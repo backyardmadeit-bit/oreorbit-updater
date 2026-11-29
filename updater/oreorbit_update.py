@@ -131,6 +131,22 @@ def remote_listing():
         if e.code == 403:
             sys.exit("update.php refused the key (403). Check the ATLAS_KEY secret against update-config.php.")
         log("could not read the file list:", e)
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+        # The website did not answer, even after http()'s own retries (about three minutes).
+        # Every result goes to update.php, so this run has nothing to do. Wait once more,
+        # then end quietly: the last good data stays online and the next run is in three hours.
+        log("website not reachable (%s); trying again in 90 s" % e)
+        time.sleep(90)
+        try:
+            j = json.loads(http(BASE + "update.php", headers={"X-Atlas-Key": KEY}, timeout=60).decode("utf-8"))
+            REMOTE = j.get("files", {}) if j.get("ok") else {}
+        except urllib.error.HTTPError as e2:
+            if e2.code == 403:
+                sys.exit("update.php refused the key (403). Check the ATLAS_KEY secret against update-config.php.")
+            log("could not read the file list:", e2)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e2:
+            print("::warning::Website %s not reachable from GitHub (%s). Run skipped; the last good data stays online." % (BASE, e2), flush=True)
+            sys.exit(0)
 
 
 def current(path):
