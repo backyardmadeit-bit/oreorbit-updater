@@ -116,6 +116,37 @@ def km(lat1, lng1, lat2, lng2):
 
 REMOTE = {}
 
+# Runs in a row in which the website did not answer. Kept in the repo (the website is the
+# usual place for state, but it is the thing that is down); the workflow commits it.
+SITE_DOWN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".github", "site-down.txt")
+SITE_DOWN_FAIL_AFTER = 3   # about nine hours at one run every three hours
+
+
+def site_down_count():
+    try:
+        return int(open(SITE_DOWN_FILE, encoding="utf-8").read().split()[0])
+    except Exception:
+        return 0
+
+
+def site_up():
+    if os.path.exists(SITE_DOWN_FILE):
+        log("website answers again after %d run(s) without it" % site_down_count())
+        os.remove(SITE_DOWN_FILE)
+
+
+def site_down(err):
+    n = site_down_count() + 1
+    os.makedirs(os.path.dirname(SITE_DOWN_FILE), exist_ok=True)
+    with open(SITE_DOWN_FILE, "w", encoding="utf-8") as f:
+        f.write("%d %s\n" % (n, iso()))
+    msg = "Website %s not reachable from GitHub (%s), %d run(s) in a row. The last good data stays online." % (BASE, err, n)
+    if n >= SITE_DOWN_FAIL_AFTER:
+        print("::error::" + msg + " The run is marked as failed so GitHub emails you.", flush=True)
+        sys.exit(1)
+    print("::warning::" + msg + " Run skipped.", flush=True)
+    sys.exit(0)
+
 
 def remote_listing():
     """What update.php already has (names and md5), so unchanged files are not re-sent."""
@@ -131,6 +162,22 @@ def remote_listing():
         if e.code == 403:
             sys.exit("update.php refused the key (403). Check the ATLAS_KEY secret against update-config.php.")
         log("could not read the file list:", e)
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+        # The website did not answer, even after http()'s own retries (about three minutes).
+        # Every result goes to update.php, so this run has nothing to do. Wait once more, then
+        # skip the run with a warning; only several runs in a row without the site fail it.
+        log("website not reachable (%s); trying again in 90 s" % e)
+        time.sleep(90)
+        try:
+            j = json.loads(http(BASE + "update.php", headers={"X-Atlas-Key": KEY}, timeout=60).decode("utf-8"))
+            REMOTE = j.get("files", {}) if j.get("ok") else {}
+        except urllib.error.HTTPError as e2:
+            if e2.code == 403:
+                sys.exit("update.php refused the key (403). Check the ATLAS_KEY secret against update-config.php.")
+            log("could not read the file list:", e2)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e2:
+            site_down(e2)
+    site_up()
 
 
 def current(path):
