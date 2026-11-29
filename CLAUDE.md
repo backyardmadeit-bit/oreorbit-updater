@@ -30,6 +30,7 @@ Reply to David in Czech unless he writes in English. Be technical and brief.
 Robot:
 - Python in `updater/`, workflow `.github/workflows/update.yml`, cron **every 3 hours**.
 - A daily heartbeat commit (`last-run.txt`) keeps the schedule alive: GitHub disables schedules after 60 days without repo activity in public repos.
+- If the website does not answer (`remote_listing()`), the run is skipped with a warning and counted in `.github/site-down.txt` (committed with the heartbeat). From the third run in a row it fails, so GitHub emails David; the first run that reaches the site deletes the file.
 
 ## Atlas deploy (since 2026-11-04)
 - The source of truth for hand-written atlas files is `atlas/` in this repo. **Do not edit the atlas via WebFTP any more**: the next deploy overwrites server files with the repo version.

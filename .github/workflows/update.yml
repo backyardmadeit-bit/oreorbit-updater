@@ -47,15 +47,19 @@ jobs:
         run: python updater/oreorbit_update.py
 
       # GitHub pauses scheduled runs in a repository with no activity for 60 days.
-      # Saving today's date once a day keeps the schedule alive.
+      # Saving today's date once a day keeps the schedule alive. The same commit carries
+      # .github/site-down.txt, the count of runs in a row in which the website did not answer.
       - name: Keep the schedule alive
         if: always()
         run: |
           mkdir -p .github
           date -u +%Y-%m-%d > .github/last-run.txt
-          if ! git diff --quiet -- .github/last-run.txt 2>/dev/null || ! git ls-files --error-unmatch .github/last-run.txt >/dev/null 2>&1; then
+          for f in .github/last-run.txt .github/site-down.txt; do
+            if [ -e "$f" ] || git ls-files --error-unmatch "$f" >/dev/null 2>&1; then git add -A -- "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
             git config user.name "oreorbit-updater"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add .github/last-run.txt
-            git commit -m "Daily heartbeat" && git push || true
+            git commit -m "Daily heartbeat" || exit 0
+            git push || { git pull --rebase -q && git push; } || true
           fi
