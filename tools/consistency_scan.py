@@ -147,7 +147,7 @@ def main():
     print("Truth: %(minerals)d minerals, %(sites)d sites, %(routes)d routes, %(concentrated)d with a stage above 65 %%" % t)
     errors = []
     for path in walk_sources():
-        scan_text(os.path.relpath(path, ROOT), open(path, encoding="utf-8", errors="replace").read(), t, errors)
+        scan_text(os.path.relpath(path, ROOT).replace(os.sep, "/"), open(path, encoding="utf-8", errors="replace").read(), t, errors)
     if a.pages:
         for d, _, files in os.walk(a.pages):
             for f in files:
@@ -155,7 +155,7 @@ def main():
                     p = os.path.join(d, f)
                     txt = open(p, encoding="utf-8", errors="replace").read()
                     txt = re.sub(r"<script\b(?![^>]*ld\+json)[^>]*>.*?</script>|<style\b[^>]*>.*?</style>", " ", txt, flags=re.S)
-                    scan_text("built:" + os.path.relpath(p, a.pages), re.sub(r">\s*<", ">\n<", txt), t, errors)
+                    scan_text("built:" + os.path.relpath(p, a.pages).replace(os.sep, "/"), re.sub(r">\s*<", ">\n<", txt), t, errors)
     gh = os.environ.get("GITHUB_ACTIONS") == "true"
     notes = [x for x in errors if HISTORICAL.match(x[0])]
     errors = [x for x in errors if not HISTORICAL.match(x[0])]
