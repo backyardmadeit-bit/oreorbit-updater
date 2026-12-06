@@ -35,6 +35,7 @@
   <div class="dm-row"><h2>Projects</h2><ul>
     <li><b>Bohemia Defense, since November 2024</b>Independent analysis of the European defence industry, NATO, Ukraine and security in Africa published here and on LinkedIn.</li>
     <li><b><a href="https://bohemiadefense.com/atlas/">OreOrbit</a></b>A free, live atlas of the twelve critical raw materials behind European defence and space: satellite pictures of 43 sites, ships at the key chokepoints, a quick check of what any product depends on, and a weekly brief of what is moving.</li>
+    <li><b><a href="https://bohemiadefense.com/book/">The Quiet War</a>, 2026</b>A book on critical minerals, great powers and the fight for European security. Free to read online.</li>
   </ul></div>
   <div class="dm-row"><h2>In the press</h2><div>
     <p>BBC News Chinese quoted me as an analyst on the security of the Taiwanese vice-president's visit to Prague, July 2025. <a href="https://www.bbc.com/zhongwen/articles/cy8gjpe7xp8o/trad" rel="noopener">Read the article</a></p>
