@@ -2235,6 +2235,30 @@ def feed_watch(prev):
     return out, "ok (%d deadlines)" % len(out)       # upload() sends it only when it changed
 
 
+def live_sitemap():
+    try:
+        return http(BASE + "sitemap.xml?u=%d" % time.time(), timeout=30).decode("utf-8")
+    except Exception:
+        return ""
+
+
+INDEXNOW_KEY = "a5d7331f1d11f5dedd859d73b911e6b4"      # public by design: the same string is served at BASE + key + ".txt"
+
+
+def indexnow(urls):
+    """Tells Bing, Seznam and the other IndexNow engines which pages changed. Never fails the run."""
+    if DRY or not urls:
+        return ""
+    try:
+        body = {"host": urllib.parse.urlparse(BASE).netloc, "key": INDEXNOW_KEY,
+                "keyLocation": BASE + INDEXNOW_KEY + ".txt", "urlList": urls[:10000]}
+        http("https://api.indexnow.org/indexnow", data=json.dumps(body).encode("utf-8"),
+             headers={"Content-Type": "application/json; charset=utf-8"}, method="POST", timeout=30)
+        return " · IndexNow: %d" % len(urls)
+    except Exception as ex:
+        return " · IndexNow failed: %s" % str(ex)[:80]
+
+
 # ---------------------------------------------------------------- part six: the readable pages (library, About, Legal, sitemap)
 
 def feed_pages(prev):
@@ -2248,6 +2272,7 @@ def feed_pages(prev):
     live = {"trade": get("live-data/live/trade.json"), "imagery": get("data/imagery.json"), "extras": get("data/orbit-extras.json"),
             "hotspots": get("live-data/live/hotspots.json"), "so2": get("live-data/live/so2.json"), "conflict": get("live-data/live/conflict.json"),
             "news": current("live-data/news.json") or [], "briefs": current("live-data/briefs.json") or [],
+            "sitemap": live_sitemap(),                                          # to keep lastmod for unchanged pages
             "depindex": current("live-data/live/depindex.json") or {}}      # the index as first published, per month (vintages)
     cfg = {}
     try:
@@ -3333,11 +3358,14 @@ def main():
             elif name == "pages":
                 # pages first, the index CSV and the vintage file (live-data/live/depindex.json) last
                 items = sorted(obj.items(), key=lambda kv: not kv[0].endswith((".html", ".xml")))
+                before = live_sitemap()
                 res = [upload_bytes(p, h if isinstance(h, bytes) else h.encode("utf-8")) for p, h in items]
                 sent = sum(1 for r in res if r != "unchanged")
                 npg = sum(1 for p in obj if p.endswith(".html"))
                 st.update({"ok": iso(), "fails": 0, "status": "ok (%d pages)" % npg})
                 note = "ok (%d pages, the sitemap and %d data files, %d changed)" % (npg, len(obj) - npg - 1, sent)
+                import oreorbit_pages as P
+                note += indexnow(P.changed_urls(before, obj.get("sitemap.xml", "")))
             elif name == "clouds":
                 res = [upload(p, o) for p, o in obj.items()]
                 st.update({"ok": iso(), "fails": 0, "status": note})

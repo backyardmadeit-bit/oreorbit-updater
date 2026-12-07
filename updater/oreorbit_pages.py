@@ -7,6 +7,7 @@ Pages carry no running scripts of their own: only structured data and one shippe
 """
 import datetime as dt
 import html
+import hashlib
 import json
 import re
 
@@ -140,7 +141,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
     sw = ('<a class="lang" href="%s" hreflang="%s" lang="%s">%s</a>' % (e(alt[2:]), "en" if cs else "cs", "en" if cs else "cs", "English" if cs else "Česky")) if alt else ""
     nav = ('<a href="index.html">Knihovna</a><a href="dependency-index-cs.html">Index</a><a href="services-cs.html">Služby</a><a href="about-cs.html">O projektu</a>%s<a class="cta" href="../?lang=cs">Otevřít atlas</a>' % sw) if cs else \
           ('<a href="index.html">Library</a><a href="dependency-index.html">Index</a><a href="services.html">Services</a><a href="about.html">About</a>%s<a class="cta" href="../">Open the atlas</a>' % sw)
-    foot = ('<p>OreOrbit vytváří a provozuje <a href="https://madali.cz/cs/">David Madali</a> v <a href="https://bohemiadefense.com/cs/">Bohemia Defense</a> v Praze. Veřejná data, automaticky obnovovaná každý den. Data k %s.</p>\n  <p><a href="services-cs.html">Služby</a> <a href="about-cs.html">O projektu</a> <a href="legal.html">Právní informace a licence (anglicky)</a> <a href="https://madali.cz/cs/">madali.cz</a> <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a></p>\n  <p>David Madali · Bohemia Defense · IČO 22229957</p>' % e(day_cs(today))) if cs else None
+    foot = ('<p>OreOrbit vytváří a provozuje <a href="https://madali.cz/cs/">David Madali</a> v <a href="https://bohemiadefense.com/cs/">Bohemia Defense</a> v Praze. Veřejná data, automaticky obnovovaná každý den. Data k %s.</p>\n  <p><a href="faq-cs.html">Otázky a odpovědi</a> <a href="services-cs.html">Služby</a> <a href="about-cs.html">O projektu</a> <a href="legal.html">Právní informace a licence (anglicky)</a> <a href="https://madali.cz/cs/">madali.cz</a> <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a></p>\n  <p>David Madali · Bohemia Defense · IČO 22229957</p>' % e(day_cs(today))) if cs else None
     return """<!doctype html>
 <html lang="%(lang)s">
 <head>
@@ -182,7 +183,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 </html>
 """ % {"title": e(title), "desc": e(desc), "desc_meta": e(meta_desc(desc)), "url": e(url), "ld": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
        "crumbs": crumb_html, "body": body, "today_txt": e(day(today)), "lang": lang, "alt": alt_head, "nav": nav, "by": "od" if cs else "by", "bdpath": "cs/" if cs else "",
-       "foot": foot or ('<p>OreOrbit is built and run by <a href="https://madali.cz/">David Madali</a> at <a href="https://bohemiadefense.com/">Bohemia Defense</a>, Prague. Public data, updated automatically every day. Data as of %s.</p>\n  <p><a href="services.html">Services</a> <a href="about.html">About</a> <a href="legal.html">Imprint, privacy and data licences</a> <a href="https://madali.cz/">madali.cz</a> <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a></p>\n  <p>David Madali · Bohemia Defense · IČO 22229957</p>' % e(day(today)))}
+       "foot": foot or ('<p>OreOrbit is built and run by <a href="https://madali.cz/">David Madali</a> at <a href="https://bohemiadefense.com/">Bohemia Defense</a>, Prague. Public data, updated automatically every day. Data as of %s.</p>\n  <p><a href="faq.html">Questions and answers</a> <a href="services.html">Services</a> <a href="about.html">About</a> <a href="legal.html">Imprint, privacy and data licences</a> <a href="https://madali.cz/">madali.cz</a> <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a></p>\n  <p>David Madali · Bohemia Defense · IČO 22229957</p>' % e(day(today)))}
 
 
 def cite_box(title, path, today):
@@ -1827,7 +1828,7 @@ def person_full(cs=False):
         "description": "David Madali je pražský analytik obranného průmyslu, kritických surovin a kosmické ekonomiky, zakladatel Bohemia Defense a autor OreOrbit, otevřeného atlasu surovin, na kterých stojí evropská obrana." if cs else
                        "David Madali is a Prague-based analyst of the defence industry, critical raw materials and the space economy, founder of Bohemia Defense and creator of OreOrbit, an open atlas of the minerals behind Europe's defence.",
         "image": "https://bohemiadefense.com/atlas/img/david-madali-founder.jpg",
-        "sameAs": ["https://www.linkedin.com/in/davidmadali/", "https://bohemiadefense.com/david-madali/", "https://bohemiadefense.com/david-madali-cz/"],
+        "sameAs": ["https://madali.cz/", "https://orcid.org/0009-0007-9174-9226", "https://www.linkedin.com/in/davidmadali/", "https://bohemiadefense.com/david-madali/", "https://bohemiadefense.com/david-madali-cz/"],
         "worksFor": {"@id": ORG["@id"]}, "homeLocation": {"@type": "Place", "name": "Prague, Czech Republic"}, "knowsLanguage": ["cs", "en"],
         "knowsAbout": knows_ld(),
         "subjectOf": {"@type": "NewsArticle", "url": BBC, "inLanguage": "zh-Hant", "datePublished": "2025-07",
@@ -2022,10 +2023,32 @@ def faq_page_cs(ref, live, cfg, today):
                       [("Atlas", ""), ("Knihovna", "p/index.html"), ("Otázky a odpovědi", path)], lang="cs", alt="p/faq.html")
 
 
-def sitemap(paths, today):
-    urls = [BASE] + [BASE + p for p in paths]
+SITEMAP_ENTRY = re.compile(r"<url><loc>([^<]+)</loc>(?:<lastmod>([\d-]+)</lastmod>)?</url>(?:<!--h:([0-9a-f]+)-->)?")
+
+
+def _page_hash(text, today):
+    """A fingerprint of a page that ignores the build date, so an unchanged page keeps its lastmod."""
+    for d in (today, day(today), day_cs(today)):
+        text = text.replace(d, "").replace(d.replace(" ", "\u00a0"), "")
+    return hashlib.md5(text.encode("utf-8")).hexdigest()[:12]
+
+
+def sitemap(pages, today, previous=""):
+    """pages: {path: html}. The fingerprint of each page is kept in a comment next to its URL."""
+    old = {u: (d, h) for u, d, h in SITEMAP_ENTRY.findall(previous or "")}
+    out = ["<url><loc>%s</loc></url>\n" % e(BASE)]
+    for p in sorted(pages):
+        u, h = e(BASE + p), _page_hash(pages[p], today)
+        d, was = old.get(u, ("", ""))
+        out.append("<url><loc>%s</loc><lastmod>%s</lastmod></url><!--h:%s-->\n" % (u, d if d and was == h else today, h))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + "".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (e(u), today) for u in urls) + "</urlset>\n")
+            + "".join(out) + "</urlset>\n")
+
+
+def changed_urls(previous, current):
+    """URLs that are new or whose fingerprint differs between two sitemaps."""
+    old = {u: h for u, _, h in SITEMAP_ENTRY.findall(previous or "")}
+    return [u for u, _, h in SITEMAP_ENTRY.findall(current) if h and old.get(u) != h]
 
 
 def _nb_cs(html):
@@ -2098,5 +2121,5 @@ def build(ref, live, cfg, today):
         if isinstance(prev, dict) and prev.get("version") == 3:      # once, on the switch to version 4: keep the old vintages
             out["live-data/live/depindex3.json"] = json.dumps(prev, ensure_ascii=False, separators=(",", ":"))
         out["live-data/live/depindex.json"] = json.dumps(vintages(ser, prev, today), ensure_ascii=False, separators=(",", ":"))
-    out["sitemap.xml"] = sitemap(sorted(k for k in out.keys() if k.endswith(".html") and k not in ("p/embed-index.html",)), today)
+    out["sitemap.xml"] = sitemap({k: v for k, v in out.items() if k.endswith(".html") and k != "p/embed-index.html"}, today, (live or {}).get("sitemap", ""))
     return out
