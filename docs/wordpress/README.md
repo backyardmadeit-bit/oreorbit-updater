@@ -1,5 +1,15 @@
 # WordPress (bohemiadefense.com)
 
+
+## 7. 12. 2026: kniha
+
+1. `home-en.html` → Elementor 5581 (https://bohemiadefense.com/wp-admin/post.php?post=5581&action=elementor), HTML widget, celý soubor (Ctrl+A, vložit). Nový čtvrtý řádek „The Quiet War“ s odkazem na /book/.
+2. `home-cs.html` → Elementor 6312, totéž. Řádek „Na čem stojí evropská obrana“ s odkazem na /kniha/.
+3. `founder-en.txt` → stránka `david-madali`, blok Vlastní HTML, celý blok. Nová položka knihy pod OreOrbit.
+4. `founder-cs.txt` → stránka `david-madali-cz`, totéž.
+
+Potom: Aktualizovat; u homepage Elementor → Nástroje → Regenerovat soubory a data; W3 Total Cache → Purge All Caches; napsat „zkontroluj WordPress“.
+
 ## 28. 11. 2026: tečková mapa zpět, zakladatel bez 450 000
 
 Úvodní stránka má zpět interaktivní tečkovou mapu (PR #67, vloženo a ověřeno živě 28. 11.). Stránky zakladatele bez věty o 450 000 zobrazení na LinkedInu.

@@ -1,6 +1,6 @@
 # Bohemia Defense
 
-> Independent analysis of Europe's defence industry, critical raw materials and geopolitical security, founded in Prague in 2024 by David Madali, an analyst of the defence industry, critical minerals and the space economy. Home of OreOrbit, a free, live atlas of the twelve critical minerals behind Europe's defence and space industries: 43 mines, refineries and magnet plants watched by satellite every week, eleven trade routes, export-control deadlines and a monthly index of the EU's import dependence on China. Bohemia Defense also offers supply-chain monitoring and readiness reviews (EU Critical Raw Materials Act, Article 24) for defence, security and space manufacturers.
+> Independent analysis of Europe's defence industry, critical raw materials and geopolitical security, founded in Prague in 2024 by David Madali, an analyst of the defence industry, critical minerals and the space economy, and author of the book The Quiet War (2026). Home of OreOrbit, a free, live atlas of the twelve critical minerals behind Europe's defence and space industries: 43 mines, refineries and magnet plants watched by satellite every week, eleven trade routes, export-control deadlines and a monthly index of the EU's import dependence on China. Bohemia Defense also offers supply-chain monitoring and readiness reviews (EU Critical Raw Materials Act, Article 24) for defence, security and space manufacturers.
 
 Bohemia Defense is a project and brand run by David Madali, sole trader, Prague, IČO 22229957. It is not a company. Texts are in British English; services, the founder page and the Dependency Index are also in Czech.
 
@@ -40,6 +40,10 @@ Bohemia Defense is a project and brand run by David Madali, sole trader, Prague,
 ## Services
 - [Services and prices](https://bohemiadefense.com/atlas/p/services.html): three levels for defence, security and space manufacturers in Central Europe: the free OreOrbit atlas (with the Monday brief by email), monitoring of the minerals a company depends on (EUR 49 per month, paid by card, cancel anytime), and a tailored readiness review of one product line for the board, scoped and priced after a free 30-minute intro call (Czech: https://bohemiadefense.com/atlas/p/services-cs.html)
 - [Sample review (PDF)](https://bohemiadefense.com/atlas/oreorbit-sample-assessment.pdf)
+
+## Book
+- [The Quiet War: Critical Minerals, Great Powers and the Fight for European Security](https://bohemiadefense.com/book/): a non-fiction book by David Madali (Bohemia Defense, December 2026) on why Europe's defence runs on metals that China processes: rare earths, gallium, germanium, antimony, cobalt, nickel and tungsten, export controls, Russian sabotage, Vrbětice, Greenland, Narva and the EU Critical Raw Materials Act. Free to read online, with PDF and EPUB editions and every fact sourced. Plain text for AI: https://bohemiadefense.com/book/book.md, summary: https://bohemiadefense.com/book/llms.txt
+- [Na čem stojí evropská obrana](https://bohemiadefense.com/kniha/): the original Czech edition of the same book (Czech: kniha Davida Madaliho o kritických surovinách a evropské obraně)
 
 ## About
 - [David Madali, personal site](https://madali.cz/): the official page about the founder, with a speaker and media kit (Czech: https://madali.cz/cs/)
