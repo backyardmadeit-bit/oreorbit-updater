@@ -44,6 +44,11 @@ def main():
     txt = open(os.path.join(ROOT, "atlas/config.js"), encoding="utf-8").read()
     cfg = {k: v for k, v in re.findall(r'(\w+)\s*:\s*"([^"]*)"', txt) if v}
     pages = P.build(ref, live, cfg, date.today().isoformat())
+    for m in ref["order"]:
+        info = ref["materials"][m].get("info") or {}
+        for en in [info.get("uses"), info.get("europe")] + [x.get("what") for x in info.get("stats") or []]:
+            if en and en not in P.C.TEXTS:
+                print("::warning::no Czech text in updater/minerals_cs.py for: %s" % en)
     bad = 0
     for path, body in pages.items():
         if isinstance(body, bytes):

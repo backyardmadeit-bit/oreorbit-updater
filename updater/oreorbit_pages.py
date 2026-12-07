@@ -11,6 +11,8 @@ import hashlib
 import json
 import re
 
+import minerals_cs as C
+
 BASE = "https://bohemiadefense.com/atlas/"
 PERSON = {"@id": "https://madali.cz/#person", "@type": "Person", "name": "David Madali", "url": "https://madali.cz/"}
 ORG = {"@id": "https://bohemiadefense.com/#organization", "@type": "Organization", "name": "Bohemia Defense", "url": "https://bohemiadefense.com/"}
@@ -329,7 +331,99 @@ def material_page(m, ref, live, today):
     ld = [{"@type": "Article", "@id": BASE + path + "#article", "headline": title, "description": desc, "dateModified": today, "inLanguage": "en",
            "author": {"@id": PERSON["@id"]}, "publisher": {"@id": ORG["@id"]}, "mainEntityOfPage": BASE + path,
            "about": {"@type": "Thing", "name": name}, "isAccessibleForFree": True}, faq_ld(path, qas)]
-    return path, page(path, title, desc, "\n".join(body), ld, today, [("Atlas", ""), ("Library", "p/index.html"), (name, path)])
+    return path, page(path, title, desc, "\n".join(body), ld, today, [("Atlas", ""), ("Library", "p/index.html"), (name, path)], alt="p/%s-cs.html" % slug)
+
+
+def material_page_cs(m, ref, live, today):
+    """The Czech page of one mineral. Texts come from minerals_cs; anything untranslated is left out."""
+    R = ref["materials"][m]
+    info, stages, worst = R.get("info") or {}, R.get("stages") or {}, R.get("worst") or {}
+    name, gen, plural = MAT_CS[m], C.GEN[m], m == "ree"
+    path, en_path = "p/%s-cs.html" % SLUG[m], "p/%s.html" % SLUG[m]
+    title = "%s: kdo %s vyrábí a co to znamená pro evropskou obranu" % (name, "je" if plural else "ho")
+    tight = _tight(R, m, True) if (worst.get("x") or {}) else ""
+    fact = "Nejužší místo řetězce: %s." % tight if tight else ""
+    uses, europe = C.TEXTS.get(info.get("uses"), ""), C.TEXTS.get(info.get("europe"), "")
+    lede = " ".join(x for x in (fact, uses) if x)
+    desc = lede[:300] or title
+    body = ['<article style="--c:%s">' % COL[m], '<p class="kicker"><i></i>Kritická surovina</p>',
+            '<h1>%s</h1>' % e(name), '<p class="lede">%s</p>' % e(lede)]
+    rows = []
+    for k in ("mine", "refine", "part"):
+        x = stages.get(k)
+        if x:
+            who = C.COUNTRY.get(x.get("who"), x.get("who", ""))
+            rows.append("<li><b>%s</b> %s: %s</li>" % (e(C.STAGE[k]), e((x.get("txt") or pct_txt(x)).replace("%", "\u00a0%")), e(who)))
+    if rows:
+        body.append('<section><h2>Kde vzniká</h2><ul class="stats">%s</ul><p class="small">Podíl vedoucí země na světové produkci v dané fázi.</p></section>' % "".join(rows))
+    ser = dependency_series(live.get("trade"))
+    share = ""
+    if ser and m in ser[-1]["per"]:
+        share = "Za %s dodala Čína %d\u00a0%% hodnoty dovozu %s do EU ze zemí mimo EU, u položek zahrnutých do Indexu závislosti OreOrbit (Eurostat Comext)." % (
+            window_txt(ser[-1], cs=True, m=m), round(ser[-1]["per"][m] * 100), gen)
+        body.append('<section><h2>Co Evropa dováží</h2><p>%s</p><p><a href="dependency-index-cs.html">Index závislosti OreOrbit</a></p></section>' % e(share))
+    if europe:
+        body.append('<section><h2>Proč na %s Evropě záleží</h2><p>%s</p></section>' % ("nich" if plural else "něm", e(europe)))
+    stats = [(s, C.TEXTS.get(s.get("what"))) for s in info.get("stats") or []]
+    if any(t for _, t in stats):
+        body.append('<section><h2>Hlavní čísla</h2><ul class="stats">%s</ul></section>' % "".join(
+            '<li><b>%s</b> %s <span class="src">%s</span></li>' % (e(_num_cs(s.get("num"))), e(t), e(_src_cs(s.get("src")))) for s, t in stats if t))
+    sites = [s for s in ref["sites"] if s.get("m") == m]
+    if sites:
+        body.append('<section><h2>Lokality v atlasu</h2><ul class="sites">%s</ul></section>' % "".join(
+            '<li><a href="%s.html" hreflang="en">%s</a><span>%s, %s</span></li>' % (
+                e(s["id"]), e(s["name"]), e(C.SITE_STAGE.get(s.get("stage"), "")), e(C.COUNTRY.get(s.get("country"), s.get("country", "")))) for s in sites))
+    dls = [d for d in (R.get("deadlines") or []) if str(d.get("date", "")) >= today and d.get("title_cs")]
+    if dls:
+        body.append('<section><h2>Co se blíží</h2><ul class="dates">%s</ul></section>' % "".join(
+            '<li><time>%s</time><span>%s%s</span></li>' % (e(day_cs(d["date"])), e(d["title_cs"]),
+                (' <a href="%s" rel="noopener">zdroj</a>' % e(d["url"])) if str(d.get("url", "")).startswith("https://") else "") for d in dls[:5]))
+    opts = []
+    if (R.get("euSp") or {}).get("n"):
+        opts.append("Strategické projekty EU pro tuto surovinu: %d." % R["euSp"]["n"])
+    rir = R.get("rir") or {}
+    if rir:
+        txt = (rir.get("txt") or "%s%%" % rir.get("v")).replace("%", "\u00a0%")
+        opts.append("Recyklace dnes pokrývá %s poptávky EU; cíl EU pro rok 2030 je 25\u00a0%%." % txt)
+    if opts:
+        body.append('<section><h2>Možnosti pro Evropu</h2><ul class="plain">%s</ul></section>' % "".join("<li>%s</li>" % e(o) for o in opts))
+    qas = []
+    if fact:
+        qas.append(("Kde je u %s nejužší místo?" % gen, fact))
+    if uses:
+        qas.append(("K čemu se v obraně a kosmu %s %s?" % ("používají" if plural else "používá", name.lower()), uses))
+    if share:
+        qas.append(("Kolik z dovozu %s do EU pochází z Číny?" % gen, share))
+    if europe:
+        qas.append(("Jak je na tom Evropa u %s?" % gen, europe))
+    if qas:
+        body.append(qa_section(qas, "Časté otázky"))
+    body.append(cite_box_cs(title, path, today))
+    body.append('<p class="open"><a class="cta" href="../?lang=cs">Otevřít atlas</a></p></article>')
+    ld = [{"@type": "Article", "@id": BASE + path + "#article", "headline": title, "description": desc, "dateModified": today, "inLanguage": "cs",
+           "author": {"@id": PERSON["@id"]}, "publisher": {"@id": ORG["@id"]}, "mainEntityOfPage": BASE + path,
+           "about": {"@type": "Thing", "name": name}, "isAccessibleForFree": True}]
+    if qas:
+        ld.append(faq_ld(path, qas))
+    return path, page(path, title, desc, "\n".join(body), ld, today, [("Atlas", ""), ("Knihovna", "p/index.html"), (name, path)], lang="cs", alt=en_path)
+
+
+def _src_cs(v):
+    """Source names stay as they are; English month names in them become Czech."""
+    v = str(v or "")
+    for en, cs in zip(MONTH, ("leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec")):
+        v = v.replace(en + " 2", cs + " 2")
+    return v.replace(", from Eurostat data", ", z dat Eurostatu").replace(" via ", " přes ")
+
+
+def _num_cs(v):
+    """The big figure of a key number, written the Czech way."""
+    v = str(v or "")
+    m = re.match(r"^(\d{1,2}) (Jan) (\d{4})$", v)
+    if m:
+        return "%s. ledna %s" % (m.group(1), m.group(3))
+    v = re.sub(r"(\d),(\d{3})", "\\1\u00a0\\2", v)
+    return v.replace("%", "\u00a0%")
 
 
 def site_page(s, ref, live, today):
@@ -2069,6 +2163,8 @@ def build(ref, live, cfg, today):
     out = {}
     for m in ref["order"]:
         p, h = material_page(m, ref, live, today)
+        out[p] = h
+        p, h = material_page_cs(m, ref, live, today)
         out[p] = h
     for s in ref["sites"]:
         if not re.match(r"^[a-z0-9-]{1,60}$", s.get("id", "")):
