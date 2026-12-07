@@ -2837,6 +2837,10 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url):
     rl = river_lines(cs)
     if rl:
         body += _mhead("Řeky v Evropě" if cs else "Europe's rivers") + "".join(_mrow(x) for x in rl)
+    body += _mrow(("<b>Na čem stojí evropská obrana</b>: kniha o kritických surovinách, mocnostech a tiché válce o evropskou bezpečnost. Zdarma ke čtení online. "
+                   + _link("https://bohemiadefense.com/kniha/", "Číst knihu")) if cs else
+                  ("<b>The Quiet War</b>: a short book on the minerals European defence stands on. Free to read online. "
+                   + _link("https://bohemiadefense.com/book/", "Read the book")))
     teams = BASE + ("?lang=cs" if cs else "") + "#teams"
     body += _mbox(("<b>Chcete to vědět ještě ten den?</b><br>Monitoring pošle upozornění v den, kdy se u vašich surovin něco změní, každé pondělí osobní vydání s daty "
                    "v Excelu a jednou měsíčně odpoví na vaši otázku. " + _link(teams, "Více o Monitoringu")) if cs else
