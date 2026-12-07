@@ -155,9 +155,12 @@ function oo_static(bool $cs): string
     $lib = ['rare-earths' => 'Rare earths', 'titanium' => 'Titanium', 'tungsten' => 'Tungsten', 'antimony' => 'Antimony', 'magnesium' => 'Magnesium',
             'manganese' => 'Manganese', 'gallium' => 'Gallium', 'germanium' => 'Germanium', 'lithium' => 'Lithium', 'cobalt' => 'Cobalt', 'nickel' => 'Nickel',
             'graphite' => 'Graphite'];
+    $labels_cs = ['rare-earths' => 'Vzácné zeminy', 'titanium' => 'Titan', 'tungsten' => 'Wolfram', 'antimony' => 'Antimon', 'magnesium' => 'Hořčík',
+            'manganese' => 'Mangan', 'gallium' => 'Galium', 'germanium' => 'Germanium', 'lithium' => 'Lithium', 'cobalt' => 'Kobalt', 'nickel' => 'Nikl',
+            'graphite' => 'Grafit'];
     $links = [];
     foreach ($lib as $slug => $label) {
-        $links[] = '<a href="p/' . $slug . '.html">' . oo_e($label) . '</a>';
+        $links[] = '<a href="p/' . $slug . ($cs ? '-cs' : '') . '.html">' . oo_e($cs ? $labels_cs[$slug] : $label) . '</a>';
     }
     $h[] = '<p class="oo-lib"><b>' . oo_e($T('Library:', 'Knihovna:')) . '</b> ' . implode(' · ', $links)
         . ' · <a href="p/index.html">' . oo_e($T('all materials and sites', 'všechny suroviny a lokality')) . '</a> · <a href="p/' . ($cs ? 'faq-cs' : 'faq') . '.html">' . oo_e($T('Questions and answers', 'Otázky a odpovědi')) . '</a> · <a href="p/' . ($cs ? 'dependency-index-cs' : 'dependency-index') . '.html">' . oo_e($T('Dependency Index', 'Index závislosti')) . '</a> · <a href="p/china-export-controls.html">' . oo_e($T('China\'s export controls', 'Čínské vývozní kontroly (anglicky)')) . '</a> · <a href="p/crma-article-24.html">' . oo_e($T('CRMA Article 24', 'Článek 24 CRMA (anglicky)')) . '</a> · <a href="p/about.html">' . oo_e($T('About', 'O projektu')) . '</a> · <a href="p/legal.html">' . oo_e($T('Imprint and licences', 'Právní informace')) . '</a></p>';
