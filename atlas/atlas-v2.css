@@ -1138,3 +1138,28 @@ html.oo-sheet-open, html.oo-sheet-open body { overflow: hidden; }
   .section .sec-head:has(> div > p, > p) { max-width: none; }
   .section .sec-head h2 { max-width: none !important; }
 }
+
+/* ---------- build 94: the opening is one sentence and the globe ---------- */
+@media (min-width: 1024px) {
+  body:not(.exploring) #plate .hero-copy { position: absolute; left: 0; right: 0; top: clamp(96px, 14vh, 150px); bottom: 0; width: auto; max-width: none; margin: 0; padding: 0 24px; transform: none; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; text-align: center; pointer-events: none; z-index: 3; }
+  body:not(.exploring) #plate .hero-copy h1 { margin: 0; max-width: none; font-size: clamp(56px, min(7.4vw, 12.5vh), 124px); font-weight: 300; line-height: 1; letter-spacing: -0.04em; }
+  body:not(.exploring) #plate .hero-copy h1 + p { margin: 6px auto 0; max-width: none; font-family: var(--mono); font-size: 14px; color: #9aa09a; }
+  body:not(.exploring) #plate .hero-copy .hero-cta, body:not(.exploring) #plate .hero-copy .hero-mon, body:not(.exploring) #plate .hero-meta { display: none !important; }
+  body:not(.exploring) #plate .hero-copy .idx-badge { position: absolute; left: var(--gutter, 56px); bottom: 24px; margin: 0; text-align: left; pointer-events: auto; padding: 12px 18px !important; background: rgba(5, 6, 7, 0.9) !important; border-radius: 4px; }
+  body:not(.exploring) #plate .hero-shade { background: linear-gradient(#050607 0%, rgba(5, 6, 7, 0.7) 36%, rgba(5, 6, 7, 0) 52%) !important; }
+  body:not(.exploring) .steps-band { display: none; }
+  body:not(.exploring):not(.presenting) #plate.hero { height: 100svh; min-height: 640px; max-height: none; }
+  body:not(.exploring) #plate .hero-copy h1 { order: 1; }
+  body:not(.exploring) #plate .hero-copy h1 + p { order: 2; }
+}
+
+
+.toplinks { display: none; }
+@media (min-width: 1200px) {
+  body:not(.exploring) .toplinks { display: flex; gap: 34px; margin: 0 auto; }
+  body:not(.exploring) #secmenu { display: none; }
+}
+.toplinks a { color: #a9ada8; text-decoration: none; font-size: 14px; white-space: nowrap; }
+.toplinks a:hover { color: #eceee9; }
+.toplinks .l-cs, html[lang="cs"] .toplinks .l-en { display: none; }
+html[lang="cs"] .toplinks .l-cs { display: inline; }

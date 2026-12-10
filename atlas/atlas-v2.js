@@ -980,7 +980,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     // v19: the opening keeps one main button; the extra line above the headline stays out
     const h1x = document.querySelector("#hero-copy h1"), over = h1x && h1x.previousElementSibling;
     if (over && over.classList.contains("label")) { over.hidden = true; over.style.display = "none"; }
-    if (h1x && h1x.nextElementSibling && h1x.nextElementSibling.tagName === "P") h1x.nextElementSibling.textContent = T("See what your product depends on, who controls it, and what is moving this week.", "Zjistěte, na čem váš výrobek závisí, kdo to ovládá a co se tento týden mění.");
+    if (h1x && h1x.nextElementSibling && h1x.nextElementSibling.tagName === "P") h1x.nextElementSibling.textContent = T("43 mines and plants, watched from orbit.", "43 dolů a závodů, sledovaných z oběžné dráhy.");
     // shared: a block header with tabs
     const block = (id, label, h2, p, tabs, cls) => {
       const s = document.createElement("section"); s.className = "section " + cls; s.id = id;
@@ -1353,13 +1353,13 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const snd = () => { try { if (O.SND && O.SND.on && O.SND.tick) O.SND.tick(); } catch (e) {} };
     // 1. the opening speaks about the visitor's product
     const h1 = document.querySelector(".hero-copy h1");
-    if (h1) h1.innerHTML = esc(T("See what your product", "Zjistěte, na čem váš výrobek")) + "<br><b>" + esc(T("depends on.", "závisí.")) + "</b>";
+    if (h1) h1.innerHTML = T("Every missile<br>has a hometown.", "Každá raketa<br>má rodné město.");
     const lede = h1 && h1.nextElementSibling;
-    if (lede && lede.tagName === "P") lede.textContent = T("The twelve critical minerals behind Europe's defence and space industry: who controls them, and what changes this week.", "Dvanáct kritických surovin, na kterých stojí evropský obranný a kosmický průmysl: kdo je ovládá a co se tento týden mění.");
+    if (lede && lede.tagName === "P") lede.textContent = T("43 mines and plants, watched from orbit.", "43 dolů a závodů, sledovaných z oběžné dráhy.");
     // the header lines up with the page: logo, menu and buttons on the content's edges
     const nav = $i("nav");
     const align = () => {
-      const ref = document.querySelector(".hero-copy h1") || document.querySelector(".section .inner"), brand = $i("brand-link");
+      const ref = (innerWidth >= 1024 ? null : document.querySelector(".hero-copy h1")) || document.querySelector(".section .inner"), brand = $i("brand-link");
       if (!nav || !ref || !brand) return;
       const x = Math.max(16, Math.round(ref.getBoundingClientRect().left));
       nav.style.paddingLeft = x + "px"; nav.style.paddingRight = x + "px";
@@ -1740,7 +1740,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     /* natural Czech on the landing page */
     if (CS) {
       const set = (sel, html) => { const e = document.querySelector(sel); if (e) e.innerHTML = html; };
-      set(".hero-copy h1", "Zjistěte, na čem<br><b>závisí váš výrobek.</b>");
+      set(".hero-copy h1", "Každá raketa<br>má rodné město.");
       set("#monday .sec-head h2", "Co se tento týden<br><b>děje.</b>");
       set("#teams .sec-head h2", "Začněte zdarma,<br><b>pak přidejte upozornění nebo posouzení.</b>");
       set("#signals .sec-head p", "Sedm průběžně aktualizovaných ukazatelů z otevřených dat a družic. Kliknutím zobrazíte plná data.");
@@ -1759,8 +1759,8 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const snd = () => { try { if (O.SND && O.SND.on && O.SND.tick) O.SND.tick(); } catch (e) {} };
     /* 2. the atlas translates the opening after load; mark it as final and keep it */
     const h1 = document.querySelector(".hero-copy h1"), lede = h1 && h1.nextElementSibling;
-    const H = CS ? "Zjistěte, na čem<br><b>závisí váš výrobek.</b>" : esc(T("See what your product", "")) + "<br><b>" + esc(T("depends on.", "")) + "</b>";
-    const P = T("The twelve critical minerals behind Europe's defence and space industry: who controls them, and what changes this week.", "Dvanáct kritických surovin, na kterých stojí evropský obranný a kosmický průmysl: kdo je ovládá a co se tento týden mění.");
+    const H = T("Every missile<br>has a hometown.", "Každá raketa<br>má rodné město.");
+    const P = T("43 mines and plants, watched from orbit.", "43 dolů a závodů, sledovaných z oběžné dráhy.");
     const Hc = (() => { const t = document.createElement("div"); t.innerHTML = H; return t.innerHTML; })();
     const keep = () => { if (h1 && h1.innerHTML !== Hc) h1.innerHTML = Hc; if (lede && lede.tagName === "P" && lede.textContent !== P) lede.textContent = P; };
     [h1, lede].forEach((e) => { if (e) { e.setAttribute("data-notr", ""); new MutationObserver(keep).observe(e, { childList: true, characterData: true, subtree: true }); } });
@@ -1815,7 +1815,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       });
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 93"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 94"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -1834,8 +1834,8 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const q = (s) => document.querySelector(s), qa = (s) => [...document.querySelectorAll(s)];
     const head = (id, label, h2, p) => { const s = document.getElementById(id); if (!s) return; pin(s.querySelector(".sec-head .label"), esc(label)); pin(s.querySelector(".sec-head h2"), h2); if (p !== null) pin(s.querySelector(".sec-head p"), esc(p)); };
     const apply = () => {
-      pin(q(".hero-copy h1"), CS ? "Zjistěte, na čem<br><b>závisí váš výrobek.</b>" : "See what your product<br><b>depends on.</b>");
-      const h1 = q(".hero-copy h1"); if (h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === "P") pin(h1.nextElementSibling, esc(T("The twelve critical minerals behind Europe's defence and space industry: who controls them, and what changes this week.", "Dvanáct kritických surovin, na kterých stojí evropský obranný a kosmický průmysl: kdo je ovládá a co se tento týden mění.")));
+      pin(q(".hero-copy h1"), T("Every missile<br>has a hometown.", "Každá raketa<br>má rodné město."));
+      const h1 = q(".hero-copy h1"); if (h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === "P") pin(h1.nextElementSibling, esc(T("43 mines and plants, watched from orbit.", "43 dolů a závodů, sledovaných z oběžné dráhy.")));
       head("check", T("Quick check", "Rychlá kontrola"), T("What does your product<br><b>depend on?</b>", "Na čem váš výrobek<br><b>závisí?</b>"), T("Pick what you make. See which minerals it needs, who controls them and what could hit it next.", "Vyberte, co vyrábíte. Uvidíte, které suroviny potřebujete, kdo je ovládá a co vás může zasáhnout."));
       head("monday", T("This week", "Tento týden"), T("What's moving<br><b>this week.</b>", "Co se tento týden<br><b>děje.</b>"), null);
       head("signals", T("Live evidence", "Živá data"), T("What the open data<br><b>says now.</b>", "Co říkají otevřená data<br><b>právě teď.</b>"), T("Seven live signals from open data and satellites. Open any of them for the full data.", "Sedm průběžně aktualizovaných ukazatelů z otevřených dat a družic. Kliknutím zobrazíte plná data."));
@@ -1865,7 +1865,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const tick = () => {
       const pk = document.getElementById("mon-pick");
       const on = pk ? [...pk.querySelectorAll('.chip2[aria-pressed="true"]')].map((b) => b.dataset.my).join(",") : "no chips";
-      box.textContent = ["build 93 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
+      box.textContent = ["build 94 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
         "product: " + (window.ooProduct || "–") + " · sync: " + (typeof window.ooSetMinerals) + " · week: " + (typeof window.ooWeekData),
         "chips on: " + on,
         "caption: " + ((document.querySelector(".wk2-cap") || {}).textContent || "–").slice(0, 90),
