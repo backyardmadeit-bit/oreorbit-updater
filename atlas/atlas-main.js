@@ -1156,7 +1156,7 @@ const globe = (function initGlobe() {
   /* earth */
   const uniforms = {
     dayMap: { value: null }, nightMap: { value: null }, specMap: { value: null },
-    sunDir: { value: new THREE.Vector3(1, 0, 0) }, even: { value: 0 }, ready: { value: 0 }, nightGain: { value: 1.25 }, cloudMap: { value: null }, cloudOn: { value: 0 },
+    sunDir: { value: new THREE.Vector3(1, 0, 0) }, even: { value: 0 }, hue: { value: 0 }, ready: { value: 0 }, nightGain: { value: 1.25 }, cloudMap: { value: null }, cloudOn: { value: 0 },
     dayTexel: { value: new THREE.Vector2(1 / 2048, 1 / 1024) }, sharp: { value: 0.55 }
   };
   scene.add(new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.ShaderMaterial({
@@ -1171,7 +1171,7 @@ const globe = (function initGlobe() {
     fragmentShader: `
       uniform sampler2D dayMap; uniform sampler2D nightMap; uniform sampler2D specMap; uniform sampler2D cloudMap;
       uniform vec3 sunDir; uniform float even; uniform float ready; uniform float nightGain; uniform float cloudOn;
-      uniform vec2 dayTexel; uniform float sharp;
+      uniform vec2 dayTexel; uniform float sharp; uniform float hue;
       varying vec2 vUv; varying vec3 vN; varying vec3 vP;
       void main() {
         vec3 n = normalize(vN);
@@ -1209,26 +1209,29 @@ const globe = (function initGlobe() {
         vec3 col = mix(sunCol, evenCol, even);
         float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0);
         col += mix(vec3(0.3, 0.55, 1.0), vec3(1.0, 0.55, 0.3), twi * 0.6) * rim * 0.42 * mix(max(dayAmt, 0.15), 1.0, even);
-        /* build 94: a monochrome Earth, so the only colour on it is the minerals. City lights keep a little warmth */
+        /* build 94: a monochrome Earth on the opening screen, so the only colour is the minerals.
+           build 95: full colour once the globe is being explored (hue 0 → 1) */
+        vec3 full = col;
         float lum = dot(col, vec3(0.299, 0.587, 0.114));
         col = vec3(max(0.0, (lum - 0.12) * 1.22 + 0.115));
         col += vec3(dot(day, vec3(0.299, 0.587, 0.114))) * 0.2 * (1.0 - dayAmt) * (1.0 - even);
         col += night * vec3(0.16, 0.11, 0.04) * (1.0 - dayAmt) * (1.0 - even);
+        col = mix(col, full, hue);
         col = mix(vec3(0.07) + rim * vec3(0.2), col, ready);
         gl_FragColor = vec4(col, 1.0);
       }`
   })));
   const atmo = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), new THREE.ShaderMaterial({
-    uniforms: { sunDir: uniforms.sunDir, even: uniforms.even },
+    uniforms: { sunDir: uniforms.sunDir, even: uniforms.even, hue: uniforms.hue },
     vertexShader: `varying vec3 vN; varying vec3 vW; void main() { vN = normalize(normalMatrix * normal); vW = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: `uniform vec3 sunDir; uniform float even; varying vec3 vN; varying vec3 vW;
+    fragmentShader: `uniform vec3 sunDir; uniform float even; uniform float hue; varying vec3 vN; varying vec3 vW;
       void main() {
         float i = pow(max(0.72 - dot(vN, vec3(0.0, 0.0, 1.0)), 0.0), 3.2);
         float s = dot(normalize(vW), sunDir);
         float dayG = smoothstep(-0.45, 0.3, s);
         float tw = exp(-pow((s + 0.06) / 0.2, 2.0)) * (1.0 - even);
         vec3 col = mix(vec3(0.12, 0.2, 0.42), vec3(0.33, 0.6, 1.0), dayG) * mix(0.32 + 0.78 * dayG, 1.0, even) + vec3(1.0, 0.48, 0.2) * tw * 0.55;
-        gl_FragColor = vec4(vec3(dot(col, vec3(0.299, 0.587, 0.114))) * i * 0.85, 1.0);
+        gl_FragColor = vec4(mix(vec3(dot(col, vec3(0.299, 0.587, 0.114))) * 0.85, col, hue) * i, 1.0);
       }`,
     side: THREE.BackSide, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false
   }));
@@ -2118,6 +2121,8 @@ const globe = (function initGlobe() {
       cam.lng -= dt * (isExploring() ? 2.2 : 3.2); dirty = true;
     }
     if (fadeIn) { const f = Math.min(1, (now - fadeIn) / 700); if (uniforms.ready.value !== f) { uniforms.ready.value = f; dirty = true; } }
+    const hueTo = isExploring() ? 1 : 0, hueNow = uniforms.hue.value;
+    if (hueNow !== hueTo) { uniforms.hue.value = reduceMotion || Math.abs(hueTo - hueNow) < 0.02 ? hueTo : hueNow + (hueTo - hueNow) * 0.09; dirty = true; }
     if (layers.routes && !reduceMotion) {
       routeObjs.forEach((o) => o.mats.forEach((m) => { m.uniforms.uTime.value = now / 1000; }));
       dirty = true;
