@@ -1922,7 +1922,7 @@ def person_full(cs=False):
         "description": "David Madali je pražský analytik obranného průmyslu, kritických surovin a kosmické ekonomiky, zakladatel Bohemia Defense a autor OreOrbit, otevřeného atlasu surovin, na kterých stojí evropská obrana." if cs else
                        "David Madali is a Prague-based analyst of the defence industry, critical raw materials and the space economy, founder of Bohemia Defense and creator of OreOrbit, an open atlas of the minerals behind Europe's defence.",
         "image": "https://bohemiadefense.com/atlas/img/david-madali-founder.jpg",
-        "sameAs": ["https://madali.cz/", "https://orcid.org/0009-0007-9174-9226", "https://www.linkedin.com/in/davidmadali/", "https://bohemiadefense.com/david-madali/", "https://bohemiadefense.com/david-madali-cz/"],
+        "sameAs": ["https://madali.cz/", "https://orcid.org/0009-0007-9174-9226", "https://www.wikidata.org/wiki/Q142449059", "https://www.linkedin.com/in/davidmadali/", "https://bohemiadefense.com/david-madali/", "https://bohemiadefense.com/david-madali-cz/"],
         "worksFor": {"@id": ORG["@id"]}, "homeLocation": {"@type": "Place", "name": "Prague, Czech Republic"}, "knowsLanguage": ["cs", "en"],
         "knowsAbout": knows_ld(),
         "subjectOf": {"@type": "NewsArticle", "url": BBC, "inLanguage": "zh-Hant", "datePublished": "2025-07",
