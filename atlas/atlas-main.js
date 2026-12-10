@@ -5200,7 +5200,7 @@ function sigFacts() {
   if (cp) out.ships = [nf(cp.last7, 0), T("ships a day through Bab-el-Mandeb, 7-day average", "lodí denně přes Bab al-Mandab, 7denní průměr")];
   const areas = LIVE.conflict && LIVE.conflict.areas ? Object.values(LIVE.conflict.areas) : [];
   const hit = areas.filter((a) => a.n > 0).length;
-  if (hit) out.conflict = [nf(hit), `${T("sites and routes with armed conflict nearby", "lokalit a tras s ozbrojeným konfliktem v okolí")}, ${trStr(cfPeriod())}`];
+  if (hit) out.conflict = [nf(hit), `${T("sites and chokepoints with armed conflict nearby", "lokalit a úžin s ozbrojeným konfliktem v okolí")}, ${trStr(cfPeriod())}`];
   out.demand = [T(`$${nf(SIPRI.europe)} bn`, `${nf(SIPRI.europe)}\u00a0mld.\u00a0$`), T(`European military spending in ${SIPRI.year}, up ${SIPRI.europeChg}%`, `vojenské výdaje Evropy v roce ${SIPRI.year}, +${SIPRI.europeChg}\u00a0%`)];
   const re = RESEARCH.series.ree;
   if (re) { const y = RESEARCH.years[RESEARCH.years.length - 1]; out.research = [nf(re.n[re.n.length - 1]), T(`papers on rare-earth-free magnets in ${y}`, `prací o magnetech bez vzácných zemin za rok ${y}`)]; }

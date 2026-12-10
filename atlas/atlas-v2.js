@@ -1279,9 +1279,10 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       pk.querySelectorAll(".chip2[data-my]").forEach((ch) => {
         const c = ch.getAttribute("aria-pressed") === "true" && document.querySelector('#mon-body .mon-card[data-mat="' + ch.dataset.my + '"]');
         const share = c ? ((c.querySelector(".mon-big b") || {}).textContent || "") : "";
-        if (!share) { if (ch.dataset.share) { delete ch.dataset.share; delete ch.dataset.lv; ch.removeAttribute("title"); } return; }
+        if (!share) { if (ch.dataset.share) { delete ch.dataset.share; delete ch.dataset.lv; ch.removeAttribute("title"); ch.removeAttribute("aria-label"); } return; }
         const rag = c.querySelector(".rag"), lv = rag ? (rag.className.match(/red|amber|green/) || ["none"])[0] : "none";
-        if (ch.dataset.share !== share || ch.dataset.lv !== lv) { ch.dataset.share = share; ch.dataset.lv = lv; ch.title = rag ? rag.textContent + ". " + ((c.querySelector(".mon-why") || {}).textContent || "") : ""; }
+        if (ch.dataset.share !== share || ch.dataset.lv !== lv) { ch.dataset.share = share; ch.dataset.lv = lv; ch.title = rag ? rag.textContent + ". " + ((c.querySelector(".mon-why") || {}).textContent || "") : "";
+          ch.setAttribute("aria-label", [ch.textContent.trim(), share, rag ? rag.textContent : ""].filter(Boolean).join(", ")); }
       });
     };
     const render = () => {

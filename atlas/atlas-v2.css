@@ -1106,7 +1106,7 @@ html.oo-sheet-open, html.oo-sheet-open body { overflow: hidden; }
 
 /* ---------- build 92: design pass ---------- */
 /* data tiles: number first, no icon, one link colour */
-.sig-tile.has-num .st-ic, .sig-tile.has-num > span:not(.st-cap) { display: none !important; }
+.sig-tile .st-ic, .sig-tile.has-num > span:not(.st-cap) { display: none !important; }
 .sig-tile::before { display: none; }
 .sig-tile .st-num { font-size: clamp(34px, 3.4vw, 44px); font-weight: 300; letter-spacing: -.03em; line-height: 1; margin-top: 8px; font-variant-numeric: tabular-nums; }
 .sig-tile .st-cap { font-size: 14px; line-height: 1.45; color: var(--dim, #a3aaae); margin-bottom: 6px; }
@@ -1133,9 +1133,8 @@ html.oo-sheet-open, html.oo-sheet-open body { overflow: hidden; }
 @media (max-width: 600px) { .idx-badge .idx-t em { display: none; } .idx-badge .idx-v { font-size: 34px; } .idx-badge .idx-spark { width: 64px; } }
 /* phone: the headline gets a darker ground than the globe behind it */
 @media (max-width: 767px) { body:not(.exploring):not(.presenting) .hero-shade { background: linear-gradient(180deg, rgba(5,6,7,.8) 0%, rgba(5,6,7,.1) 14%, rgba(5,6,7,.55) 26%, rgba(5,6,7,.9) 40%, rgba(5,6,7,.97) 100%) !important; } }
-/* wide screens: headline left, its lead right, so a section starts in one band instead of a narrow column */
+/* wide screens: section headings are not held to a narrow column, so they take two lines instead of three */
 @media (min-width: 1100px) {
   .section .sec-head:has(> div > p, > p) { max-width: none; }
-
   .section .sec-head h2 { max-width: none !important; }
 }
