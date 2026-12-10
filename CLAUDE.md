@@ -96,7 +96,7 @@ Mg and Mn were added in Nov 2026. Sources: USGS MCS 2026 for Mg (China 86 % of p
   - No degree or school in public copy or JSON-LD (no `alumniOf`).
 
 ## Cross-site pitfalls
-- Text inside **images** is invisible to text scans. Re-render OG images when counts change (`og-oreorbit-v2.png` is rendered from HTML with real site coordinates).
+- Text inside **images** is invisible to text scans. Re-render OG images when counts change (`og-oreorbit-v3.png` is rendered from HTML over a screenshot of the globe; it states no counts).
 - Social platforms cache OG images by URL. Change the filename, then re-scrape (LinkedIn Post Inspector, Facebook Sharing Debugger).
 - WEDOS SMTP from PHP can be slow or blocked. Always reply to the browser or Stripe first (`oo_reply_now`), then send mail. The robot re-sends welcome emails that did not go out.
 

@@ -225,7 +225,7 @@ try {
         // The description and image text are matched by tag, not by their English wording, so they keep
         // switching to Czech however the build writes the English text (e.g. ' or &apos;).
         $desc_cs = oo_e('Živý atlas dolů, rafinerií, námořních tras a úzkých míst za dvanácti surovinami, na kterých stojí obrana Evropy, s pondělním přehledem. Čína vyrábí 99 % světového primárního galia.');
-        $alt_cs = oo_e('OreOrbit: Obrana Evropy stojí na dvanácti surovinách. Země z oběžné dráhy při východu slunce.');
+        $alt_cs = oo_e('OreOrbit: Every rocket was once a rock. Doly a závody na kritické suroviny na glóbu.');
         $tags = [
             '#<meta name="description" content="[^"]*">#' => '<meta name="description" content="' . $desc_cs . '">',
             '#<meta property="og:description" content="[^"]*">#' => '<meta property="og:description" content="' . $desc_cs . '">',
