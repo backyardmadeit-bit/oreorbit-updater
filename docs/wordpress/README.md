@@ -1,5 +1,13 @@
 # WordPress (bohemiadefense.com)
 
+## 10. 12. 2026: články jen v jazyce stránky, nový obrázek atlasu
+
+„Latest analysis“ ukazovala vedle sebe českou a anglickou verzi téhož článku; teď EN stránka bere jen anglické a CS jen české. Obrázek OreOrbit je aktuální (`oreorbit-2026-11-28.jpg`).
+
+1. `home-en.html` → Elementor 5581, widget HTML, celý soubor → Aktualizovat.
+2. `home-cs.html` → Elementor 6312, totéž.
+3. Elementor → Nástroje → Regenerovat soubory a data; W3 Total Cache → Purge All Caches.
+
 
 ## 7. 12. 2026: kniha
 

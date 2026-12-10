@@ -1209,7 +1209,12 @@ const globe = (function initGlobe() {
         vec3 col = mix(sunCol, evenCol, even);
         float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0);
         col += mix(vec3(0.3, 0.55, 1.0), vec3(1.0, 0.55, 0.3), twi * 0.6) * rim * 0.42 * mix(max(dayAmt, 0.15), 1.0, even);
-        col = mix(vec3(0.05, 0.08, 0.12) + rim * vec3(0.1, 0.2, 0.35), col, ready);
+        /* build 94: a monochrome Earth, so the only colour on it is the minerals. City lights keep a little warmth */
+        float lum = dot(col, vec3(0.299, 0.587, 0.114));
+        col = vec3(max(0.0, (lum - 0.12) * 1.22 + 0.115));
+        col += vec3(dot(day, vec3(0.299, 0.587, 0.114))) * 0.2 * (1.0 - dayAmt) * (1.0 - even);
+        col += night * vec3(0.16, 0.11, 0.04) * (1.0 - dayAmt) * (1.0 - even);
+        col = mix(vec3(0.07) + rim * vec3(0.2), col, ready);
         gl_FragColor = vec4(col, 1.0);
       }`
   })));
@@ -1223,7 +1228,7 @@ const globe = (function initGlobe() {
         float dayG = smoothstep(-0.45, 0.3, s);
         float tw = exp(-pow((s + 0.06) / 0.2, 2.0)) * (1.0 - even);
         vec3 col = mix(vec3(0.12, 0.2, 0.42), vec3(0.33, 0.6, 1.0), dayG) * mix(0.32 + 0.78 * dayG, 1.0, even) + vec3(1.0, 0.48, 0.2) * tw * 0.55;
-        gl_FragColor = vec4(col * i, 1.0);
+        gl_FragColor = vec4(vec3(dot(col, vec3(0.299, 0.587, 0.114))) * i * 0.85, 1.0);
       }`,
     side: THREE.BackSide, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false
   }));
@@ -1724,7 +1729,7 @@ const globe = (function initGlobe() {
   });
 
   /* camera */
-  const HOME = { lat: 20, lng: 34, dist: 3.75 };
+  const HOME = { lat: 18, lng: 20, dist: 3.75 };
   const cam = { lat: HOME.lat, lng: HOME.lng, dist: HOME.dist };
   let vel = { lat: 0, lng: 0 }, anim = null, lastInteract = 0;
   /* phones (LITE): the globe stays still, one picture redrawn only when something changes, until the visitor
@@ -1895,7 +1900,7 @@ const globe = (function initGlobe() {
   $("#zout").addEventListener("click", () => flyTo(cam.lat, cam.lng, cam.dist * 1.35, 350));
 
   /* layout: keep the globe in the free space between nav, dock, drawer and the hero text */
-  const offT = { x: 0, y: 0 }, offC = { x: 0, y: 0 }; let offInit = false;
+  const offT = { x: 0, y: 0, z: 1 }, offC = { x: 0, y: 0, z: 1 }; let offInit = false;
   function resize() {
     const r = plate.getBoundingClientRect();
     W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
@@ -1912,17 +1917,29 @@ const globe = (function initGlobe() {
     const floating = ex && ps && ps.position === "absolute" && !panelEl.hidden;
     let ox = floating ? (panelEl.offsetWidth + 24) / 2 : 0;
     let oy = ex ? (dockH - navH) / 2 : 0;
-    if (!ex && W >= 1024) ox = -W * 0.16;
+    /* build 94: on a wide screen the opening is a headline with a very large globe rising under it */
+    let zoom = 1;
+    if (!ex && W >= 1024) {
+      const copy = document.querySelector("#hero-copy .hero-cta");
+      const top = Math.max(H * 0.5, copy ? copy.getBoundingClientRect().bottom - r.top + 40 : 0);
+      const radius = Math.min(W * 0.45, H * 0.82);
+      const base = (H / 2) / Math.tan(camera.fov * Math.PI / 360) / Math.sqrt(HOME.dist * HOME.dist - 1);
+      zoom = radius / base;
+      ox = 0; oy = H / 2 - (top + radius);
+    }
     if (!ex && W < 1024) oy = H * 0.2;
     /* v20: the globe glides to its new place (explore, panel, resize) instead of jumping */
-    offT.x = ox; offT.y = oy;
-    if (!offInit || (typeof reduceMotion !== "undefined" && reduceMotion)) { offC.x = ox; offC.y = oy; offInit = true; }
+    offT.x = ox; offT.y = oy; offT.z = zoom;
+    if (!offInit || (typeof reduceMotion !== "undefined" && reduceMotion)) { offC.x = ox; offC.y = oy; offC.z = zoom; offInit = true; }
+    camera.zoom = offC.z;
     camera.setViewOffset(W, H, Math.round(offC.x), Math.round(offC.y), W, H);
     camera.updateProjectionMatrix();
     dirty = true; drawnOnce = false;
   }
   function glideOffset() {
-    if (Math.abs(offC.x - offT.x) < 0.5 && Math.abs(offC.y - offT.y) < 0.5) return;
+    if (Math.abs(offC.x - offT.x) < 0.5 && Math.abs(offC.y - offT.y) < 0.5 && Math.abs(offC.z - offT.z) < 0.005) return;
+    offC.z += (offT.z - offC.z) * 0.11; if (Math.abs(offC.z - offT.z) < 0.005) offC.z = offT.z;
+    camera.zoom = offC.z;
     offC.x += (offT.x - offC.x) * 0.11; offC.y += (offT.y - offC.y) * 0.11;
     if (Math.abs(offC.x - offT.x) < 0.5) offC.x = offT.x;
     if (Math.abs(offC.y - offT.y) < 0.5) offC.y = offT.y;
@@ -2314,7 +2331,7 @@ const globe = (function initGlobe() {
     swInner.rotation.z = 0.17; /* sun-synchronous ground tracks run about 10 degrees off north-south */
     sweep.visible = true;
     cam.lat = Math.max(-60, Math.min(70, s.lat + 18)); cam.lng = s.lng + 70; cam.dist = 4.6;
-    flyTo(s.lat, s.lng, 1.62, ms || 3200);
+    flyTo(s.lat, s.lng, 2.6, ms || 3200); /* no closer: below this the globe texture breaks into blocks */
     introState = { t0: performance.now(), s, back: false };
     dirty = true;
     return true;
@@ -7466,7 +7483,7 @@ $("#nav-present").addEventListener("click", startPresent);
 /* on phones the details sheet is fixed to the screen: hide it while the reader is down in the sections */
 try { new IntersectionObserver((en) => document.body.classList.toggle("atlas-off", !en[0].isIntersecting), { threshold: 0.05 }).observe($("#plate")); } catch (e) { /* old browser: the sheet stays */ }
 (function openingSweep() {
-  if (!globe || reduceMotion || LITE || (location.hash || "").length > 1) return; /* phones: the globe stays still until touched */
+  if (!globe || reduceMotion || LITE || innerWidth >= 1024 || (location.hash || "").length > 1) return; /* build 94: no dive on wide screens, the globe is already close */ /* phones: the globe stays still until touched */
   let seen = false;
   try { seen = sessionStorage.getItem("cma-intro") === "1"; sessionStorage.setItem("cma-intro", "1"); } catch (e) { seen = false; }
   if (seen) return;
