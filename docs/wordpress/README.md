@@ -1,5 +1,16 @@
 # WordPress (bohemiadefense.com)
 
+## 10. 12. 2026: nová úvodní obrazovka s claimem (nahrazuje vložení z #81)
+
+Nejdřív mergni madali.cz (odtud se bere nový snímek atlasu), potom tento PR, a pak vlož:
+
+1. `home-en.html` celý do HTML widgetu na https://bohemiadefense.com/wp-admin/post.php?post=5581&action=elementor (Ctrl+A v poli s kódem, vložit).
+2. `home-cs.html` celý do HTML widgetu na https://bohemiadefense.com/wp-admin/post.php?post=6312&action=elementor.
+
+Co se mění: velký titulek „Every rocket was once a rock.“ (anglicky i na české stránce), pod ním jedna věta a odkaz na OreOrbit, mapa pod textem; články podle jazyka stránky; nový snímek atlasu.
+
+Po vložení: Aktualizovat, Elementor → Nástroje → Regenerovat soubory a data, W3 Total Cache → Purge All Caches, a napiš „zkontroluj WordPress“.
+
 ## 10. 12. 2026: články jen v jazyce stránky, nový obrázek atlasu
 
 „Latest analysis“ ukazovala vedle sebe českou a anglickou verzi téhož článku; teď EN stránka bere jen anglické a CS jen české. Obrázek OreOrbit je aktuální (`oreorbit-2026-11-28.jpg`).
