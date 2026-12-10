@@ -133,7 +133,7 @@ To remove a mineral, run it with the mineral as `--like` and a dummy new id (`to
 - `llms.txt`
 
 **Not text, so done by hand:**
-- **OG image `og-oreorbit-v2.png`**: it is rendered from HTML and states the counts. Render a new one at 1200×630 under a new filename (`og-oreorbit-v3.png`). Then point `og:image`, `twitter:image` and the alt text at it in `atlas/index.html` and `updater/oreorbit_pages.py`. After the deploy, David re-scrapes it (LinkedIn Post Inspector, Facebook Sharing Debugger).
+- **OG image `og-oreorbit-v3.png`**: it is rendered from HTML and states the counts. Render a new one at 1200×630 under a new filename (`og-oreorbit-v3.png`). Then point `og:image`, `twitter:image` and the alt text at it in `atlas/index.html` and `updater/oreorbit_pages.py`. After the deploy, David re-scrapes it (LinkedIn Post Inspector, Facebook Sharing Debugger).
 - **Brand book p. 11 and p. 21**: the mineral palette and list. It is David's file, so tell him.
 - **Social cards**: the robot rebuilds them on its next run.
 
