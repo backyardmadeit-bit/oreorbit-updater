@@ -10,6 +10,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
 (function () {
   "use strict";
   const O = window.OO;
+  // build 90: 19 strategic projects outside the EU (8 Dec 2026) in milestones and funding; project counts labelled "in the EU"
   // build 89: Czech mineral pages linked from the Czech plain-text block (index.php)
   // build 88: discovery (guide links in the plain-text block, ORCID in the author data, IndexNow key file)
   // build 87: shorter phone page (index.html CSS only: tighter sections, compact founder card and footer)
@@ -338,7 +339,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
           <span class="as-sig">${a.h7 !== null ? `<span title="${esc(T("Days with furnace-hot pixels within 6 km (VIIRS), last 7 and 30 days", "Dny s tepelnou anomálií do 6 km (VIIRS), posledních 7 a 30 dní"))}" class="${a.h7 ? "on" : ""}">${T("heat", "teplo")} ${a.h7}/7 · ${a.h30}/30</span>` : ""}${a.so2 !== null ? `<span title="${esc(T(`Days with SO₂ above 2 DU within 50 km (${so2Sat()})`, `Dny s SO₂ nad 2 DU do 50 km (${so2Sat()})`))}" class="${a.so2 ? "on" : ""}">SO₂ ${a.so2}/${a.so2n}</span>` : ""}${a.clear ? `<span title="${esc(T("Latest clear Sentinel-2 image", "Poslední snímek Sentinelu-2 bez mraků"))}">${T("clear", "bez mraků")} ${esc(O.fmtDay(a.clear))}</span>` : ""}</span></li>`; }).join("")}</ul>` : ""}
         <div class="label as-sl">${T("Options to consider", "Možnosti k posouzení")}</div>
         <ul class="as-opt">
-          ${sp ? `<li>${sp.n ? T(`${sp.n} EU strategic projects`, `${sp.n} strategických projektů EU`) : T("EU strategic projects", "Strategické projekty EU")}${sp.named ? `: ${esc(sp.named.join(", "))}` : ""}</li>` : `<li>${T("No EU strategic project listed yet", "Zatím bez strategického projektu EU")}</li>`}
+          ${sp ? `<li>${sp.n ? T(`${sp.n} strategic projects in the EU`, `${sp.n} strategických projektů v EU`) : T("Strategic projects in the EU", "Strategické projekty v EU")}${sp.named ? `: ${esc(sp.named.join(", "))}` : ""}</li>` : `<li>${T("No strategic project in the EU listed yet", "Zatím bez strategického projektu v EU")}</li>`}
           ${rr ? `<li>${T(`Recycling meets ${rr.txt || rr.v + "%"} of EU demand today, against a 25% goal`, `Recyklace dnes pokrývá ${rr.txt || rr.v + " %"} poptávky EU, cíl je 25 %`)}</li>` : ""}
           ${online.length ? `<li>${T("New supply on the atlas", "Nové zdroje v atlasu")}: ${online.map((s) => `${esc(s.name)} (${esc(O.trStr(O.ONLINE[s.id]))})`).join(", ")}</li>` : ""}
           ${(() => { const w = O.worstOf(m); return sites.some((s) => !w || s.country !== w.x.who); })() ? `<li>${T("Qualify a second source at a site outside the dominant country", "Ověřte druhý zdroj v lokalitě mimo dominantní zemi")}</li>` : ""}
@@ -426,7 +427,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       <p class="small">${e(O.trStr(sc.prec))}</p>
       ${rows.length ? `<table><thead><tr><th>${e(T("Part", "Díl"))}</th><th>${e(T("Product", "Výrobek"))}</th><th>${e(T("Stock", "Zásoby"))}</th><th>${e(T("Result", "Výsledek"))}</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${e(r.it.part)}</td><td>${e(r.it.prog)}</td><td>${e(fmtW(r.it.stock))}</td><td>${r.status === "short" ? `<span class="high">${e(T(`Runs out in week ${r.it.stock}`, `Dojde v ${r.it.stock}. týdnu`))}</span>` : r.status === "covered" ? e(T("Covered", "Pokryto")) : r.status === "unknown" ? e(T("Stock not recorded", "Zásoby neuvedeny")) : e(T("Bought elsewhere: check upstream origin", "Nakoupeno jinde: ověřte původ suroviny"))}</td></tr>`).join("")}</tbody></table>` : `<p>${e(T("No part on the list carries this material.", "Žádný díl v seznamu tuto surovinu neobsahuje."))}</p>`}
       <h2>${e(T("4. Options to consider", "4. Možnosti k posouzení"))}</h2>
-      <ul>${ms.map((m) => { const sp = O.EU_SP[m], rr = O.EOL_RIR[m], dl = O.deadlinesFor(m)[0]; const bits = []; if (sp) bits.push(sp.n ? T(`${sp.n} EU strategic projects`, `${sp.n} strategických projektů EU`) + (sp.named ? `: ${sp.named.join(", ")}` : "") : T("EU strategic projects", "Strategické projekty EU") + (sp.named ? `: ${sp.named.join(", ")}` : "")); if (rr) bits.push(T(`recycling meets ${rr.txt || rr.v + "%"} of EU demand`, `recyklace pokrývá ${rr.txt || rr.v + " %"} poptávky EU`)); if (dl) bits.push(T(`next deadline ${O.fmtDay(dl.date)}: ${dl.title}`, `nejbližší termín ${O.fmtDay(dl.date)}: ${dl.title_cs || dl.title}`)); return `<li><b>${e(O.mName(m))}</b>: ${e(bits.join("; ") || "–")}</li>`; }).join("")}</ul>
+      <ul>${ms.map((m) => { const sp = O.EU_SP[m], rr = O.EOL_RIR[m], dl = O.deadlinesFor(m)[0]; const bits = []; if (sp) bits.push(sp.n ? T(`${sp.n} strategic projects in the EU`, `${sp.n} strategických projektů v EU`) + (sp.named ? `: ${sp.named.join(", ")}` : "") : T("Strategic projects in the EU", "Strategické projekty v EU") + (sp.named ? `: ${sp.named.join(", ")}` : "")); if (rr) bits.push(T(`recycling meets ${rr.txt || rr.v + "%"} of EU demand`, `recyklace pokrývá ${rr.txt || rr.v + " %"} poptávky EU`)); if (dl) bits.push(T(`next deadline ${O.fmtDay(dl.date)}: ${dl.title}`, `nejbližší termín ${O.fmtDay(dl.date)}: ${dl.title_cs || dl.title}`)); return `<li><b>${e(O.mName(m))}</b>: ${e(bits.join("; ") || "–")}</li>`; }).join("")}</ul>
       <h2>${e(T("Method and limits", "Metoda a omezení"))}</h2>
       <p class="small">${e(T("Each part is scored out of 9 on its most exposed material: concentration at the most concentrated stage (up to 3), buying from that dominant country (2) or an unknown origin (1), no second source (1), stock under 8 weeks (2) or under 26 weeks or unrecorded (1), and a deadline within 45 days, a story this week or a live hazard near a site (1). High is 6 or more. The register was entered by the organisation named above and was not checked by OreOrbit. Public data only; not legal advice. Article 24 of Regulation (EU) 2024/1252 and its pending amendments set the formal requirements for the companies they cover.", "Každý díl má skóre z 9 podle nejrizikovější suroviny: koncentrace v nejkoncentrovanější fázi (až 3), nákup přímo z dominantní země (2) nebo neznámý původ (1), bez druhého zdroje (1), zásoby pod 8 týdnů (2) nebo pod 26 týdnů či neuvedené (1) a termín do 45 dnů, zpráva tento týden nebo aktivní výstraha u lokality (1). Vysoké je 6 a víc. Registr zadala výše uvedená organizace a OreOrbit ho neověřoval. Jen veřejná data; nejde o právní radu. Formální požadavky pro dotčené firmy stanoví článek 24 nařízení (EU) 2024/1252 a jeho připravované změny."))}</p>
       <p class="small">${e(T("Generated", "Vytvořeno"))} ${e(now.toISOString().slice(0, 16).replace("T", " "))} UTC · bohemiadefense.com/atlas</p>
@@ -1792,7 +1793,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       });
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 89"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 90"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -1842,7 +1843,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const tick = () => {
       const pk = document.getElementById("mon-pick");
       const on = pk ? [...pk.querySelectorAll('.chip2[aria-pressed="true"]')].map((b) => b.dataset.my).join(",") : "no chips";
-      box.textContent = ["build 89 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
+      box.textContent = ["build 90 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
         "product: " + (window.ooProduct || "–") + " · sync: " + (typeof window.ooSetMinerals) + " · week: " + (typeof window.ooWeekData),
         "chips on: " + on,
         "caption: " + ((document.querySelector(".wk2-cap") || {}).textContent || "–").slice(0, 90),
