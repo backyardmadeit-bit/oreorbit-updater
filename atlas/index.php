@@ -206,8 +206,8 @@ try {
             // the opening in Czech already on the server, as the atlas ends up showing it, so nothing changes after load
             '<link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>' => '<link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>' . "\n" . '<link rel="preload" href="fonts/hanken-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>',
             'Dependency Index <b>&nbsp;</b> <span>· China\'s share of EU imports</span>' => 'Index závislosti <b>&nbsp;</b> <span>· podíl Číny na dovozu do EU</span>',
-            '<h1 data-notr>Every missile<br>has a hometown.</h1>' => '<h1 data-notr>Každá raketa<br>má rodné město.</h1>',
-            '<p data-notr>43 mines and plants, watched from orbit.</p>' => '<p data-notr>43 dolů a závodů, sledovaných z oběžné dráhy.</p>',
+            '<h1 data-notr>Defence<br>is mined.</h1>' => '<h1 data-notr>Obrana<br>se těží.</h1>',
+            '<p data-notr>See where yours comes from. 43 mines and plants, watched from orbit.</p>' => '<p data-notr>Podívejte se, odkud je ta vaše. 43 dolů a závodů, sledovaných z oběžné dráhy.</p>',
             '>Check your product in 60 seconds <svg' => '>Prověřte svůj výrobek za 60 sekund <svg',
             '>Explore the globe <svg' => '>Prozkoumat glóbus <svg',
             '>Check your product in 60 seconds</a>' => '>Prověřte svůj výrobek za 60 sekund</a>',
