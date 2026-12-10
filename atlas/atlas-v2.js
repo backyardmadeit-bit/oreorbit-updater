@@ -980,7 +980,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     // v19: the opening keeps one main button; the extra line above the headline stays out
     const h1x = document.querySelector("#hero-copy h1"), over = h1x && h1x.previousElementSibling;
     if (over && over.classList.contains("label")) { over.hidden = true; over.style.display = "none"; }
-    if (h1x && h1x.nextElementSibling && h1x.nextElementSibling.tagName === "P") h1x.nextElementSibling.textContent = T("See where yours comes from. 43 mines and plants, watched from orbit.", "Podívejte se, odkud je ta vaše. 43 dolů a závodů, sledovaných z oběžné dráhy.");
+    if (h1x && h1x.nextElementSibling && h1x.nextElementSibling.tagName === "P") h1x.nextElementSibling.textContent = T("See where yours comes from. 43 mines and plants, watched from orbit.", "Podívejte se, kde začíná ta vaše. 43 dolů a závodů, sledovaných z oběžné dráhy.");
     // shared: a block header with tabs
     const block = (id, label, h2, p, tabs, cls) => {
       const s = document.createElement("section"); s.className = "section " + cls; s.id = id;
@@ -1353,9 +1353,9 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const snd = () => { try { if (O.SND && O.SND.on && O.SND.tick) O.SND.tick(); } catch (e) {} };
     // 1. the opening speaks about the visitor's product
     const h1 = document.querySelector(".hero-copy h1");
-    if (h1) h1.innerHTML = T("Defence<br>is mined.", "Obrana<br>se těží.");
+    if (h1) h1.innerHTML = T("Defence<br>is mined.", "Obrana začíná<br>v&nbsp;dole.");
     const lede = h1 && h1.nextElementSibling;
-    if (lede && lede.tagName === "P") lede.textContent = T("See where yours comes from. 43 mines and plants, watched from orbit.", "Podívejte se, odkud je ta vaše. 43 dolů a závodů, sledovaných z oběžné dráhy.");
+    if (lede && lede.tagName === "P") lede.textContent = T("See where yours comes from. 43 mines and plants, watched from orbit.", "Podívejte se, kde začíná ta vaše. 43 dolů a závodů, sledovaných z oběžné dráhy.");
     // the header lines up with the page: logo, menu and buttons on the content's edges
     const nav = $i("nav");
     const align = () => {
@@ -1740,7 +1740,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     /* natural Czech on the landing page */
     if (CS) {
       const set = (sel, html) => { const e = document.querySelector(sel); if (e) e.innerHTML = html; };
-      set(".hero-copy h1", "Obrana<br>se těží.");
+      set(".hero-copy h1", "Obrana začíná<br>v&nbsp;dole.");
       set("#monday .sec-head h2", "Co se tento týden<br><b>děje.</b>");
       set("#teams .sec-head h2", "Začněte zdarma,<br><b>pak přidejte upozornění nebo posouzení.</b>");
       set("#signals .sec-head p", "Sedm průběžně aktualizovaných ukazatelů z otevřených dat a družic. Kliknutím zobrazíte plná data.");
@@ -1759,8 +1759,8 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const snd = () => { try { if (O.SND && O.SND.on && O.SND.tick) O.SND.tick(); } catch (e) {} };
     /* 2. the atlas translates the opening after load; mark it as final and keep it */
     const h1 = document.querySelector(".hero-copy h1"), lede = h1 && h1.nextElementSibling;
-    const H = T("Defence<br>is mined.", "Obrana<br>se těží.");
-    const P = T("See where yours comes from. 43 mines and plants, watched from orbit.", "Podívejte se, odkud je ta vaše. 43 dolů a závodů, sledovaných z oběžné dráhy.");
+    const H = T("Defence<br>is mined.", "Obrana začíná<br>v&nbsp;dole.");
+    const P = T("See where yours comes from. 43 mines and plants, watched from orbit.", "Podívejte se, kde začíná ta vaše. 43 dolů a závodů, sledovaných z oběžné dráhy.");
     const Hc = (() => { const t = document.createElement("div"); t.innerHTML = H; return t.innerHTML; })();
     const keep = () => { if (h1 && h1.innerHTML !== Hc) h1.innerHTML = Hc; if (lede && lede.tagName === "P" && lede.textContent !== P) lede.textContent = P; };
     [h1, lede].forEach((e) => { if (e) { e.setAttribute("data-notr", ""); new MutationObserver(keep).observe(e, { childList: true, characterData: true, subtree: true }); } });
@@ -1834,8 +1834,8 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const q = (s) => document.querySelector(s), qa = (s) => [...document.querySelectorAll(s)];
     const head = (id, label, h2, p) => { const s = document.getElementById(id); if (!s) return; pin(s.querySelector(".sec-head .label"), esc(label)); pin(s.querySelector(".sec-head h2"), h2); if (p !== null) pin(s.querySelector(".sec-head p"), esc(p)); };
     const apply = () => {
-      pin(q(".hero-copy h1"), T("Defence<br>is mined.", "Obrana<br>se těží."));
-      const h1 = q(".hero-copy h1"); if (h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === "P") pin(h1.nextElementSibling, esc(T("See where yours comes from. 43 mines and plants, watched from orbit.", "Podívejte se, odkud je ta vaše. 43 dolů a závodů, sledovaných z oběžné dráhy.")));
+      pin(q(".hero-copy h1"), T("Defence<br>is mined.", "Obrana začíná<br>v&nbsp;dole."));
+      const h1 = q(".hero-copy h1"); if (h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === "P") pin(h1.nextElementSibling, esc(T("See where yours comes from. 43 mines and plants, watched from orbit.", "Podívejte se, kde začíná ta vaše. 43 dolů a závodů, sledovaných z oběžné dráhy.")));
       head("check", T("Quick check", "Rychlá kontrola"), T("What does your product<br><b>depend on?</b>", "Na čem váš výrobek<br><b>závisí?</b>"), T("Pick what you make. See which minerals it needs, who controls them and what could hit it next.", "Vyberte, co vyrábíte. Uvidíte, které suroviny potřebujete, kdo je ovládá a co vás může zasáhnout."));
       head("monday", T("This week", "Tento týden"), T("What's moving<br><b>this week.</b>", "Co se tento týden<br><b>děje.</b>"), null);
       head("signals", T("Live evidence", "Živá data"), T("What the open data<br><b>says now.</b>", "Co říkají otevřená data<br><b>právě teď.</b>"), T("Seven live signals from open data and satellites. Open any of them for the full data.", "Sedm průběžně aktualizovaných ukazatelů z otevřených dat a družic. Kliknutím zobrazíte plná data."));

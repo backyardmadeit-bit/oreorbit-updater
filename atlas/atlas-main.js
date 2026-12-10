@@ -1920,7 +1920,7 @@ const globe = (function initGlobe() {
     /* build 94: on a wide screen the opening is a headline with a very large globe rising under it */
     let zoom = 1;
     if (!ex && W >= 1024) {
-      const copy = document.querySelector("#hero-copy p");
+      const copy = document.querySelector("#hero-copy .hero-cta");
       const top = Math.max(H * 0.5, copy ? copy.getBoundingClientRect().bottom - r.top + 40 : 0);
       const radius = Math.min(W * 0.45, H * 0.82);
       const base = (H / 2) / Math.tan(camera.fov * Math.PI / 360) / Math.sqrt(HOME.dist * HOME.dist - 1);
