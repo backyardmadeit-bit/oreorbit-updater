@@ -2314,7 +2314,7 @@ const globe = (function initGlobe() {
     swInner.rotation.z = 0.17; /* sun-synchronous ground tracks run about 10 degrees off north-south */
     sweep.visible = true;
     cam.lat = Math.max(-60, Math.min(70, s.lat + 18)); cam.lng = s.lng + 70; cam.dist = 4.6;
-    flyTo(s.lat, s.lng, 1.62, ms || 3200);
+    flyTo(s.lat, s.lng, 2.6, ms || 3200); /* no closer: below this the globe texture breaks into blocks */
     introState = { t0: performance.now(), s, back: false };
     dirty = true;
     return true;
@@ -7465,7 +7465,26 @@ if (/[?&]debug\b/.test(location.search)) window.__dbg = { enterExplore, select: 
 $("#nav-present").addEventListener("click", startPresent);
 /* on phones the details sheet is fixed to the screen: hide it while the reader is down in the sections */
 try { new IntersectionObserver((en) => document.body.classList.toggle("atlas-off", !en[0].isIntersecting), { threshold: 0.05 }).observe($("#plate")); } catch (e) { /* old browser: the sheet stays */ }
-/* build 93: no automatic opening dive. The close-up showed a blurry texture; the page now opens on the whole globe */
+(function openingSweep() {
+  if (!globe || reduceMotion || LITE || (location.hash || "").length > 1) return; /* phones: the globe stays still until touched */
+  let seen = false;
+  try { seen = sessionStorage.getItem("cma-intro") === "1"; sessionStorage.setItem("cma-intro", "1"); } catch (e) { seen = false; }
+  if (seen) return;
+  setTimeout(() => {
+    if (window.scrollY > 60 || isExploring() || PRESENTING) return;
+    /* a mine in daylight right now, so the sweep is visible */
+    const cands = ["bayan-obo", "mountain-pass", "atacama", "greenbushes", "tenke", "imip", "panasqueira", "cinovec", "norilsk", "kipushi"].map((id) => SITE_BY_ID[id]).filter(Boolean);
+    const site = cands.find((x) => sunElev(x.lat, x.lng, Date.now()) > 12) || cands[0];
+    if (!globe.intro(site, 3200)) return;
+    const cap = document.createElement("div");
+    cap.className = "intro-cap"; cap.setAttribute("aria-hidden", "true");
+    cap.innerHTML = `<span class="live-dot on"></span>${esc(T(`Illustration: a Sentinel-2 swath, 290 km wide, passing over ${site.name}`, `Ilustrace: pás snímání Sentinelu-2 široký 290 km nad lokalitou ${site.name}`))}`;
+    $("#plate").appendChild(cap);
+    setTimeout(() => cap.classList.add("on"), 1500);
+    setTimeout(() => cap.classList.remove("on"), 6200);
+    setTimeout(() => cap.remove(), 7200);
+  }, 700);
+})();
 
 function renderSignals() {
   renderSignalsV11();
