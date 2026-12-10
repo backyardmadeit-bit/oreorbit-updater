@@ -1,5 +1,10 @@
 # WordPress (bohemiadefense.com)
 
+## 10. 12. 2026: claim na profilových stránkách
+
+1. `founder-en.txt` → stránka `/david-madali/`, `founder-cs.txt` → `/david-madali-cz/` (Elementor, HTML widget, celý obsah). Pod jméno přibyla věta „Every rocket was once a rock.“, jméno je tenčím řezem.
+2. Aktualizovat, Elementor → Nástroje → Regenerovat soubory a data, W3 Total Cache → Purge All Caches.
+
 ## 10. 12. 2026: nová úvodní obrazovka s claimem (nahrazuje vložení z #81)
 
 Nejdřív mergni madali.cz (odtud se bere nový snímek atlasu), potom tento PR, a pak vlož:
