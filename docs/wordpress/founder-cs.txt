@@ -3,7 +3,8 @@
 .dm-founder *{box-sizing:border-box}
 .dm-founder .dm-head{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:end;padding-bottom:clamp(28px,4vw,44px);border-bottom:1px solid var(--dm-rule)}
 .dm-founder .dm-head img{width:220px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
-.dm-founder h1{margin:0 0 14px;font-size:clamp(40px,6vw,72px);line-height:.95;letter-spacing:-.04em;font-weight:400}
+.dm-founder h1{margin:0 0 14px;font-size:clamp(40px,6vw,72px);line-height:.95;letter-spacing:-.04em;font-weight:300}
+.dm-founder .dm-claim{margin:0 0 16px;font-size:clamp(22px,2.6vw,32px);font-weight:300;letter-spacing:-.02em;line-height:1.2}
 .dm-founder .dm-lede{margin:0;font-size:clamp(18px,1.8vw,21px);opacity:.85;max-width:44ch}
 .dm-founder .dm-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:clamp(24px,3.5vw,40px) 0;border-bottom:1px solid var(--dm-rule)}
 .dm-founder h2{margin:0;font-size:16px;font-weight:600;opacity:.65;letter-spacing:.01em}
@@ -26,6 +27,7 @@
     <img src="https://bohemiadefense.com/atlas/img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy">
     <div>
       <h1>David Madali</h1>
+      <p class="dm-claim" lang="en">Every rocket was once a rock.</p>
       <p class="dm-lede">Zakladatel Bohemia Defense. Pražský analytik obranného průmyslu, kritických surovin a&nbsp;kosmické ekonomiky a&nbsp;autor OreOrbit, otevřeného atlasu surovin, na kterých stojí evropská obrana.</p>
     </div>
   </div>
