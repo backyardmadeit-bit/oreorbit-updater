@@ -1143,7 +1143,7 @@ html.oo-sheet-open, html.oo-sheet-open body { overflow: hidden; }
 @media (min-width: 1024px) {
   body:not(.exploring) #plate .hero-copy { position: absolute; left: 0; right: 0; top: clamp(96px, 14vh, 150px); bottom: 0; width: auto; max-width: none; margin: 0; padding: 0 24px; transform: none; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; text-align: center; pointer-events: none; z-index: 3; }
   body:not(.exploring) #plate .hero-copy h1 { margin: 0; max-width: none; font-size: clamp(56px, min(7.4vw, 12.5vh), 124px); font-weight: 300; line-height: 1; letter-spacing: -0.04em; }
-  body:not(.exploring) #plate .hero-copy h1 + p { margin: 6px auto 0; max-width: none; font-family: var(--mono); font-size: 14px; color: #9aa09a; }
+  body:not(.exploring) #plate .hero-copy h1 + p { margin: 6px auto 0; max-width: 66ch; line-height: 1.7; text-wrap: balance; font-family: var(--mono); font-size: 14px; color: #9aa09a; }
   body:not(.exploring) #plate .hero-copy #cta-check, body:not(.exploring) #plate .hero-copy .hero-mon, body:not(.exploring) #plate .hero-meta { display: none !important; }
   /* the one way into the full atlas on a wide screen: a plain link under the headline */
   body:not(.exploring) #plate .hero-copy .hero-cta { order: 3; display: flex; justify-content: center; margin: 14px 0 0; pointer-events: auto; }
