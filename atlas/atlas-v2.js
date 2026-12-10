@@ -10,6 +10,8 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
 (function () {
   "use strict";
   const O = window.OO;
+  // build 92: design pass: numbers on data tiles, one chip row in This week, quick check worst first, index with history
+  // build 91: lighter grey small text (4.5:1), small buttons at least 24 px high
   // build 90: 19 strategic projects outside the EU (8 Dec 2026) in milestones and funding; project counts labelled "in the EU"
   // build 89: Czech mineral pages linked from the Czech plain-text block (index.php)
   // build 88: discovery (guide links in the plain-text block, ORCID in the author data, IndexNow key file)
@@ -667,7 +669,10 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       const p = P.find((x) => x[0] === id); if (!p) return;
       current = id;
       sec.querySelectorAll(".qc-p").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.p === id)));
-      const ms = O.ORDER.filter((m) => p[2][m]);
+      /* build 92: worst first (risk level, then how concentrated the stage is) */
+      const RANK = { high: 0, med: 1, low: 2, none: 3 };
+      const sev = (m) => { const w = stOf(m, p[2][m]); return [RANK[levelOf(m, w).level] ?? 3, -((w && w.x && w.x.pct) || 0)]; };
+      const ms = O.ORDER.filter((m) => p[2][m]).map((m) => [m, sev(m)]).sort((a, b) => a[1][0] - b[1][0] || a[1][1] - b[1][1]).map((x) => x[0]);
       let conc = 0, cn = 0, next = null;
       const rows = ms.map((m) => {
         const w = stOf(m, p[2][m]), x = w && w.x, rag = levelOf(m, w), lv = LV[rag.level] || null, imp = impOf(m, p[2][m]);
@@ -698,7 +703,9 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       const BK43 = O.safeUrl ? (O.safeUrl(C43.bookingUrl) || "mailto:david@madali.cz") : (C43.bookingUrl || "mailto:david@madali.cz");
       const n43 = ms.length, csW = n43 >= 2 && n43 <= 4 ? "tyto " + n43 + " suroviny" : "těchto " + n43 + " surovin";
       const lvKey = `<button type="button" class="qc-keyb" aria-expanded="${out.classList.contains("key-on")}">${esc(T("What do the risk levels mean?", "Co znamenají úrovně rizika?"))}</button><p class="qc-key">${esc(T("High risk: one country controls more than 65% of a stage and something is moving this week (a deadline within 45 days, news, or a hazard or conflict near a site). Medium risk: only one of the two. Low risk: neither.", "Vysoké riziko: jedna země drží přes 65 % některé fáze dodavatelského řetězce a zároveň se tento týden něco děje (termín do 45 dní, zprávy, hrozba nebo konflikt u lokality). Střední riziko: platí jen jedno z toho. Nízké riziko: ani jedno."))}</p>`;
-      out.innerHTML = `<p class="qc-sum">${sum}</p>${dl}<div class="qc-rows">${rows}</div>${lvKey}
+      const head = T(`<p class="qc-big"><b>${conc} of ${ms.length}</b> <span>minerals have a stage that one country controls.</span></p>`,
+                     `<p class="qc-big"><b>${conc} ${O.zeZ(ms.length)} ${ms.length}</b> <span>surovin má fázi, kterou ovládá jedna země.</span></p>`);
+      out.innerHTML = `${head}<p class="qc-sum">${sum}</p>${dl}<div class="qc-rows">${rows}</div>${lvKey}
         <div class="qc-ctas"><a class="btn qc-mon" href="#teams">${esc(T("Get alerts for these " + n43 + " minerals", "Hlídat " + csW))}</a><a class="btn ghost" href="${O.LANG === "cs" ? "p/services-cs.html" : "p/services.html"}">${T("Full review of your product line", "Podrobné posouzení vaší produktové řady")}</a><button type="button" class="btn ghost qc-pdf">${T("Download my result (PDF)", "Stáhnout výsledek (PDF)")}</button></div>
         <p class="qc-cta-note">${esc(T("Monitoring: an email the same day something changes for these minerals, €" + PR43 + " a month, cancel anytime.", "Monitoring: e-mail ještě týž den, kdy se u těchto surovin něco změní, " + PR43 + " € měsíčně, zrušíte kdykoli."))} ${esc(T("Not sure yet?", "Ještě si nejste jistí?"))} <a href="${esc(BK43)}" target="_blank" rel="noopener">${esc(T("Book a 30-minute call", "Domluvte si 30minutový hovor"))}</a></p>`;
       out.querySelector(".qc-pdf").addEventListener("click", printResult);
@@ -1265,6 +1272,19 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     });
     let sig = "";
     let lastBox = null, lastFeed = [];
+    /* build 92: one row of chips. The share and risk level sit on the selected chip itself (as attributes, so its text stays the bare name).
+       The atlas rebuilds the chip row (translation, live data), so this also runs on the 150 ms check; it writes only when something differs */
+    const decorate = () => {
+      const pk = PK(); if (!pk) return;
+      pk.querySelectorAll(".chip2[data-my]").forEach((ch) => {
+        const c = ch.getAttribute("aria-pressed") === "true" && document.querySelector('#mon-body .mon-card[data-mat="' + ch.dataset.my + '"]');
+        const share = c ? ((c.querySelector(".mon-big b") || {}).textContent || "") : "";
+        if (!share) { if (ch.dataset.share) { delete ch.dataset.share; delete ch.dataset.lv; ch.removeAttribute("title"); ch.removeAttribute("aria-label"); } return; }
+        const rag = c.querySelector(".rag"), lv = rag ? (rag.className.match(/red|amber|green/) || ["none"])[0] : "none";
+        if (ch.dataset.share !== share || ch.dataset.lv !== lv) { ch.dataset.share = share; ch.dataset.lv = lv; ch.title = rag ? rag.textContent + ". " + ((c.querySelector(".mon-why") || {}).textContent || "") : "";
+          ch.setAttribute("aria-label", [ch.textContent.trim(), share, rag ? rag.textContent : ""].filter(Boolean).join(", ")); }
+      });
+    };
     const render = () => {
       const capE = document.querySelector("#monday .wk2-cap") || cap, boxE = document.querySelector("#monday .wk2") || box, allE = document.querySelector("#monday .wk2-all") || all;
       if (boxE !== lastBox) { sig = ""; lastBox = boxE; }
@@ -1285,6 +1305,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       const cards = [...document.querySelectorAll("#mon-body .mon-card[data-mat]")].filter((c) => !sel.length || sel.includes(c.dataset.mat));
       const status = cards.map((c) => { const rag = c.querySelector(".rag"); const r = rag ? (rag.className.match(/red|amber|green/) || ["none"])[0] : "none";
         return `<span class="wk2-st" title="${esc((c.querySelector(".mon-why") || {}).textContent || "")}"><i style="background:var(--${c.dataset.mat})"></i>${esc((c.querySelector(".mon-name") || {}).textContent || "")}<b>${esc((c.querySelector(".mon-big b") || {}).textContent || "")}</b><em class="r-${r}">${esc(rag ? rag.textContent : "")}</em></span>`; }).join("");
+      decorate();
       const W = window.ooWeekData ? window.ooWeekData(sel) : { nx: null, later: [], feed: [] };
       const nx = W.nx, later = W.later, feed = W.feed;
       const html = `<div class="wk2-status">${status}</div>` +
@@ -1308,6 +1329,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     window.ooWeekRender = render;
     setInterval(() => {
       const pk = PK(); if (!pk) return;
+      decorate();
       const s = [...pk.querySelectorAll('.chip2[data-my][aria-pressed="true"]')].map((x) => x.dataset.my).join(",");
       const capE = document.querySelector("#monday .wk2-cap");
       if (s !== lastSel || (capE && window.ooWeekCap && capE.textContent !== window.ooWeekCap) || (document.querySelector("#monday .wk2") || {}).childElementCount === 0) { lastSel = s; render(); }
@@ -1793,7 +1815,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       });
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 90"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 92"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -1843,7 +1865,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const tick = () => {
       const pk = document.getElementById("mon-pick");
       const on = pk ? [...pk.querySelectorAll('.chip2[aria-pressed="true"]')].map((b) => b.dataset.my).join(",") : "no chips";
-      box.textContent = ["build 90 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
+      box.textContent = ["build 92 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
         "product: " + (window.ooProduct || "–") + " · sync: " + (typeof window.ooSetMinerals) + " · week: " + (typeof window.ooWeekData),
         "chips on: " + on,
         "caption: " + ((document.querySelector(".wk2-cap") || {}).textContent || "–").slice(0, 90),
@@ -2187,6 +2209,13 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const IDX_NAMES = { ree: ["rare earths", "vzácné zeminy"], ti: ["titanium", "titan"], w: ["tungsten", "wolfram"], sb: ["antimony", "antimon"],
       ga: ["gallium", "galium"], ge: ["germanium", "germanium"], li: ["lithium", "lithium"], co: ["cobalt", "kobalt"], ni: ["nickel", "nikl"], gr: ["graphite", "grafit"],
       mg: ["magnesium", "hořčík"], mn: ["manganese", "mangan"] };
+    let hist = [];
+    const spark = () => {
+      if (hist.length < 6) return "";
+      const lo = Math.min(...hist), hi = Math.max(...hist), n = hist.length;
+      const pts = hist.map((y, i) => (i * 96 / (n - 1)).toFixed(1) + "," + (28 - (hi === lo ? 12 : (y - lo) * 24 / (hi - lo))).toFixed(1)).join(" ");
+      return `<svg class="idx-spark" viewBox="-2 0 100 32" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+    };
     const show = (k, v, wins) => {
       const cs = O.LANG === "cs", mi = +k.slice(5, 7) - 1, yr = k.slice(0, 4);
       const GEN = ["ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince"];
@@ -2198,12 +2227,14 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       const longer = w.filter(([, n]) => n > lo).map(([m, n]) => IDX_NAMES[m][cs ? 1 : 0] + " " + n);
       badge.title = longer.length ? (cs ? "Každá surovina nejméně za " + lo + "\u00a0" + (lo < 5 ? "měsíce" : "měsíců") + ", déle tam, kde je dovoz slabý: " + longer.join(", ") + "."
         : "Each mineral over at least " + lo + " months, longer where imports are thin: " + longer.join(", ") + ".") : "";
-      badge.innerHTML = `<i></i>${T("Dependency Index", "Index závislosti")} <b>${v}${cs ? "\u00a0%" : "%"}</b> <span>· ${esc(T("China's share of EU imports", "podíl Číny na dovozu do EU"))} · ${esc(win)}</span>`;
+      badge.innerHTML = `<b class="idx-v">${v}${cs ? "\u00a0%" : "%"}</b><span class="idx-t"><strong>${T("Dependency Index", "Index závislosti")}</strong><span>${esc(T("China's share of EU imports", "podíl Číny na dovozu do EU"))}<em> · ${esc(win)}</em></span></span>${spark()}`;
+      badge.setAttribute("data-notr", ""); badge.classList.add("idx-92");
       badge.hidden = false; badge.classList.remove("idx-wait"); badge.removeAttribute("aria-hidden"); badge.removeAttribute("tabindex"); return true;
     };
     try {
       fetch("live-data/live/depindex.json?u=" + Math.floor(Date.now() / 36e5), { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((j) => {
         const s = j && Array.isArray(j.series) ? j.series.filter((x) => x && /^\d{4}-\d{2}$/.test(x.month) && typeof x.value === "number") : [];
+        hist = s.map((x) => x.value * 100);
         if (s.length) { const x = s[s.length - 1]; pub = [x.month, Math.round(x.value * 100), x.win]; show(pub[0], pub[1], pub[2]); }
       }).catch(() => {});
     } catch (e) { /* the fallback below still runs */ }
@@ -2237,6 +2268,29 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     let n = 0; const t = setInterval(() => { if (calc() || ++n > 30) clearInterval(t); }, 1000); calc();
   }
   try { headerAndBadge(); } catch (e) { /* the atlas works without it */ }
+  /* build 92: each data tile leads with one number. The panels behind it stay behind the email gate */
+  function v92() {
+    const KEYS = [[/imports|dovoz/i, "imports"], [/chokepoint|úžin|úzk/i, "ships"], [/conflict|konflikt/i, "conflict"], [/demand|poptáv/i, "demand"], [/research|výzkum/i, "research"], [/heat|tepel|tepl/i, "heat"], [/sulphur|siřič/i, "so2"]];
+    const fill = () => {
+      if (!O.sigFacts) return;
+      let F; try { F = O.sigFacts(); } catch (e) { return; }
+      document.querySelectorAll(".sig-tile").forEach((t) => {
+        const title = (t.querySelector("b") || {}).textContent || "", hit = KEYS.find(([re]) => re.test(title)), f = hit && F[hit[1]];
+        if (!f) return;
+        let n = t.querySelector(".st-num");
+        if (!n) {
+          n = document.createElement("strong"); n.className = "st-num"; n.setAttribute("data-notr", "");
+          const c = document.createElement("span"); c.className = "st-cap"; c.setAttribute("data-notr", "");
+          t.querySelector("b").after(n, c); t.classList.add("has-num");
+        }
+        const c = t.querySelector(".st-cap");
+        if (n.textContent !== f[0]) n.textContent = f[0];
+        if (c && c.textContent !== f[1]) c.textContent = f[1];
+      });
+    };
+    fill(); setInterval(() => { if (!document.hidden) fill(); }, 1500);
+  }
+  try { v92(); } catch (e) { /* the tiles keep their text */ }
 
 
   /* ---------- v15.8: a calmer site panel: four views up front, the rest under "More" ---------- */

@@ -5185,6 +5185,37 @@ function refreshV11Slots() {
 
 /* ---- the two new page sections ---- */
 let sigMat = "ree";
+/* build 92: the one number each "open data" tile leads with; null until its feed has loaded. Order does not matter: tiles are matched by key */
+function sigFacts() {
+  const out = {};
+  const cs = LANG === "cs";
+  if (LIVE.trade) {
+    const tops = ORDER.map((m) => { const r = tradeRows(m)[0]; return r ? tradeTop(r) : null; }).filter(Boolean);
+    if (tops.length) {
+      const n = tops.filter((t) => t.pct > 50).length;
+      out.imports = [T(`${n} of ${tops.length}`, `${n} ${zeZ(tops.length)} ${tops.length}`), T("minerals where one country supplies over half of EU imports of the main product", "surovin, u jejichž hlavního produktu dodává jedna země přes polovinu dovozu do EU")];
+    }
+  }
+  const cp = cpStats("babelmandeb");
+  if (cp) out.ships = [nf(cp.last7, 0), T("ships a day through Bab-el-Mandeb, 7-day average", "lodí denně přes Bab al-Mandab, 7denní průměr")];
+  const areas = LIVE.conflict && LIVE.conflict.areas ? Object.values(LIVE.conflict.areas) : [];
+  const hit = areas.filter((a) => a.n > 0).length;
+  if (hit) out.conflict = [nf(hit), `${T("sites and chokepoints with armed conflict nearby", "lokalit a úžin s ozbrojeným konfliktem v okolí")}, ${trStr(cfPeriod())}`];
+  out.demand = [T(`$${nf(SIPRI.europe)} bn`, `${nf(SIPRI.europe)}\u00a0mld.\u00a0$`), T(`European military spending in ${SIPRI.year}, up ${SIPRI.europeChg}%`, `vojenské výdaje Evropy v roce ${SIPRI.year}, +${SIPRI.europeChg}\u00a0%`)];
+  const re = RESEARCH.series.ree;
+  if (re) { const y = RESEARCH.years[RESEARCH.years.length - 1]; out.research = [nf(re.n[re.n.length - 1]), T(`papers on rare-earth-free magnets in ${y}`, `prací o magnetech bez vzácných zemin za rok ${y}`)]; }
+  const H = LIVE.hotspots && LIVE.hotspots.sites;
+  if (H) {
+    const seen = SITES.filter((s) => H[s.id]), lit = seen.filter((s) => H[s.id].daysHot30 > 0);
+    if (seen.length) out.heat = [T(`${lit.length} of ${seen.length}`, `${lit.length} ${zeZ(seen.length)} ${seen.length}`), T("watched sites showed furnace heat in the last 30 days", "sledovaných lokalit mělo za 30 dní tepelnou anomálii")];
+  }
+  const S = LIVE.so2 && LIVE.so2.sites;
+  if (S) {
+    const rows = Object.entries(S).filter(([id]) => SITE_BY_ID[id]).map(([, so]) => so2Stats(so));
+    if (rows.length) { const n = rows.filter((r) => r.loc > 0).length; out.so2 = [T(`${n} of ${rows.length}`, `${n} ${zeZ(rows.length)} ${rows.length}`), T("smelters with sulphur dioxide above the surrounding air, last 60 days", "hutí s oxidem siřičitým nad okolní hladinou za 60 dní")]; }
+  }
+  return out;
+}
 function renderSignalsV11() {
   const el = document.getElementById("sig-body");
   if (!el) return;
@@ -7514,7 +7545,7 @@ window.OO = {
   T, esc, safeUrl, fmtDay, daysUntil, todayIso, toast, cssVar, reduceMotion,
   get LANG() { return LANG; }, get pick() { return { filter, selected, route: selRoute, choke: selChoke, mats: matsOf(filter), routeMats: selRoute && ROUTE_BY_ID[selRoute] ? ROUTE_BY_ID[selRoute].m : null }; }, get NEWS() { return NEWS; }, get DEADLINES() { return DEADLINES; }, get layers() { return layers; }, setLayer: (k, on) => setLayer(k, on), renderSecList: () => renderSecList(), get SND() { return typeof SND !== "undefined" ? SND : null; },
   SITES, SITE_BY_ID, MATERIALS, STAGES, SYSTEMS, SYS_ICON, ORDER, PIN, SCENARIOS, EU_SP, EOL_RIR, ONLINE, PART_KEYS, STRATEGIC, LIVE,
-  worstOf, ragFor, deadlinesFor, newsFor, importShare, mName, stageTxt, stageWhat, ctry, ctryGen, pctTxt, trStr, chainOf, fromCc, inCtry, csPlural, inDays, zeZ,
+  sigFacts, worstOf, ragFor, deadlinesFor, newsFor, importShare, mName, stageTxt, stageWhat, ctry, ctryGen, pctTxt, trStr, chainOf, fromCc, inCtry, csPlural, inDays, zeZ,
   showSite(id) { goGlobe(); select(id, true); },
   showMaterial(m) { goGlobe(); setFilter(m, true); },
   showParts(parts, name) {

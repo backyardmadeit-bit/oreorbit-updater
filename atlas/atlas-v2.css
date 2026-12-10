@@ -1097,3 +1097,44 @@ html.oo-sheet-open, html.oo-sheet-open body { overflow: hidden; }
 .sig-tile:hover { transform: none !important; }
 .sig-tile:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .sig-tile .st-dot { box-shadow: none !important; }
+
+/* build 91: tap targets at least 24 px high (WCAG 2.5.8), without moving anything */
+.wk3-m button { padding: 4px 0; margin: -4px 0; }
+.glegend .gl-h { min-height: 24px; margin-block: -2px; }
+.idx-badge, .wk2-arch { min-height: 24px; }
+.wk2-arch { display: inline-flex; align-items: center; }
+
+/* ---------- build 92: design pass ---------- */
+/* data tiles: number first, no icon, one link colour */
+.sig-tile .st-ic, .sig-tile.has-num > span:not(.st-cap) { display: none !important; }
+.sig-tile::before { display: none; }
+.sig-tile .st-num { font-size: clamp(34px, 3.4vw, 44px); font-weight: 300; letter-spacing: -.03em; line-height: 1; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.sig-tile .st-cap { font-size: 14px; line-height: 1.45; color: var(--dim, #a3aaae); margin-bottom: 6px; }
+.sig-tile em { color: #3ddc97 !important; }
+.sig-tile[aria-expanded="true"] { border-color: #3ddc97; }
+/* This week: one row of chips */
+#monday .wk2-cap, #monday .wk2-status { display: none !important; }
+#mon-pick .chip2[data-share]::after { content: attr(data-share); margin-left: 7px; font-weight: 600; color: var(--text, #eceee9); }
+#mon-pick .chip2[data-lv="red"]::after { color: #f87171; }
+#mon-pick .chip2[data-lv="amber"]::after { color: #f5c45c; }
+/* quick check: the finding first */
+.qc-big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 14px; }
+.qc-big b { font-size: clamp(48px, 7vw, 88px); font-weight: 300; letter-spacing: -.045em; line-height: .95; white-space: nowrap; }
+.qc-big span { font-size: clamp(19px, 2.2vw, 28px); font-weight: 300; line-height: 1.3; max-width: 22ch; }
+.qc-sum { font-size: 15px !important; color: var(--dim, #a3aaae); max-width: 70ch; }
+/* Dependency Index: figure, name, history. The empty placeholder has the same height, so nothing moves */
+.hero-copy .idx-badge { display: flex; align-items: center; gap: 14px; min-height: 48px; text-decoration: none; }
+.idx-badge.idx-92 > i { display: none; }
+.idx-badge .idx-v { font-size: 40px; font-weight: 300; letter-spacing: -.035em; line-height: 1; white-space: nowrap; }
+.idx-badge .idx-t { display: flex !important; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.35; }
+.idx-badge .idx-t strong { color: var(--text, #eceee9); font-weight: 600; font-size: 14px; }
+.idx-badge .idx-t em { font-style: normal; }
+.idx-badge .idx-spark { width: 96px; height: 32px; flex: none; color: #3ddc97; }
+@media (max-width: 600px) { .idx-badge .idx-t em { display: none; } .idx-badge .idx-v { font-size: 34px; } .idx-badge .idx-spark { width: 64px; } }
+/* phone: the headline gets a darker ground than the globe behind it */
+@media (max-width: 767px) { body:not(.exploring):not(.presenting) .hero-shade { background: linear-gradient(180deg, rgba(5,6,7,.8) 0%, rgba(5,6,7,.1) 14%, rgba(5,6,7,.55) 26%, rgba(5,6,7,.9) 40%, rgba(5,6,7,.97) 100%) !important; } }
+/* wide screens: section headings are not held to a narrow column, so they take two lines instead of three */
+@media (min-width: 1100px) {
+  .section .sec-head:has(> div > p, > p) { max-width: none; }
+  .section .sec-head h2 { max-width: none !important; }
+}
