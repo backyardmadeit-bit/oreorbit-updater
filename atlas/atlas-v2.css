@@ -1166,3 +1166,16 @@ html.oo-sheet-open, html.oo-sheet-open body { overflow: hidden; }
 .toplinks a:hover { color: #eceee9; }
 .toplinks .l-cs, html[lang="cs"] .toplinks .l-en { display: none; }
 html[lang="cs"] .toplinks .l-cs { display: inline; }
+
+/* build 96: the sections below the opening speak the same way: a light headline, centred on wide screens, and no boxes */
+#check-h, #mon-h, #sig-h, #tm-h { font-weight: 300 !important; letter-spacing: -.04em !important; }
+#check .sec-head b, #monday .sec-head b, #signals .sec-head b, #teams .sec-head b { font-weight: inherit; }
+@media (min-width: 1024px) {
+  #check .sec-head, #monday .sec-head, #signals .sec-head, #teams .sec-head { display: flex !important; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #check .sec-head > *, #monday .sec-head > *, #signals .sec-head > *, #teams .sec-head > * { margin-left: auto !important; margin-right: auto !important; }
+  #check .sec-head p, #monday .sec-head p, #signals .sec-head p, #teams .sec-head p { margin-left: auto !important; margin-right: auto !important; }
+  #check .qc-prods { justify-content: center; }
+}
+#monday .wk2-dl, #monday .wk2-feed, #teams .wx-band { background: none !important; border-width: 1px 0 0 !important; border-radius: 0 !important; padding-left: 0 !important; padding-right: 0 !important; box-shadow: none !important; }
+#teams .pl3 { border-width: 1px 0 !important; border-radius: 0 !important; }
+#teams .wx-band::before, #teams .wx-band::after { display: none; }
