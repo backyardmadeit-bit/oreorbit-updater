@@ -175,6 +175,7 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
   - Hero line `.hero-mon` (price from `config.js`, filled by `v84()` in `atlas-v2.js`); `#teams` comes right after `#monday` (flex `order`); Plans first in the section menu.
   - Collapsed, not removed: quick check shows 5 rows (`.qc-more`), This week hides the later deadlines, board pack and signup (`.wk-more`), open data opens with `.sig-more`. `v84()` adds missing buttons every 800 ms, never through an observer.
   - CSS: the `build 84` block at the end of the inline style in `index.html`.
+- **Build 91 (accessibility):** `--faint` is lighter (`#7d858a` dark, `#666d71` in light bands, also in `library.css`) so small grey text reaches 4.5:1; the small buttons (mineral "change", globe legend header, index badge, weekly archive link) are at least 24 px high.
 - **Build 90:** 19 strategic projects outside the EU (8 Dec 2026) added to `ROAD`, the funding list and the CRMA FAQ answer. No new sites. `EU_SP` counts only projects inside the EU, and the labels now say so.
 - **Build 89:** the Czech plain-text block links the Czech mineral pages (`p/<slug>-cs.html`, built by `material_page_cs`; Czech texts in `updater/minerals_cs.py`, same wording as the atlas).
 - **Build 88 (discovery):** guide links (FAQ, index, export controls, Article 24) in the plain-text block (`index.html` + `index.php`), ORCID in the author data, and `<key>.txt` in `atlas/` for IndexNow. The key must equal `INDEXNOW_KEY` in `oreorbit_update.py`; never remove the file.

@@ -1,5 +1,5 @@
 /* OreOrbit readable pages. Same palette and type as the atlas. */
-:root{--bg:#050607;--well:#0b0f12;--paper:#eceee9;--dim:#a3aaae;--faint:#697176;--rule:rgba(236,238,233,.11);--live:#3ddc97;color-scheme:dark}
+:root{--bg:#050607;--well:#0b0f12;--paper:#eceee9;--dim:#a3aaae;--faint:#7d858a;--rule:rgba(236,238,233,.11);--live:#3ddc97;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--paper);font:400 17px/1.65 "Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}

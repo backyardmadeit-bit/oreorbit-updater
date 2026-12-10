@@ -1097,3 +1097,9 @@ html.oo-sheet-open, html.oo-sheet-open body { overflow: hidden; }
 .sig-tile:hover { transform: none !important; }
 .sig-tile:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .sig-tile .st-dot { box-shadow: none !important; }
+
+/* build 91: tap targets at least 24 px high (WCAG 2.5.8), without moving anything */
+.wk3-m button { padding: 4px 0; margin: -4px 0; }
+.glegend .gl-h { min-height: 24px; margin-block: -2px; }
+.idx-badge, .wk2-arch { min-height: 24px; }
+.wk2-arch { display: inline-flex; align-items: center; }
