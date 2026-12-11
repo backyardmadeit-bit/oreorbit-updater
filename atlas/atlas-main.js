@@ -982,7 +982,7 @@ function tileShare(m) {
 }
 const filtersEl = $("#filters"), systemsEl = $("#systems");
 filtersEl.innerHTML = ORDER.map((m) => `
-  <button class="el filter" data-m="${m}" aria-pressed="false" style="--c:${cssVar(m)}" aria-label="${esc(MATERIALS[m].name)}, ${esc(tileShare(m))}">
+  <button class="el filter" data-m="${m}" aria-pressed="false" style="--c:${cssVar(m)}" aria-label="${esc(trStr(MATERIALS[m].name))}, ${esc(tileShare(m))}">
     <span class="el-top"><span>${ELEM[m].n}</span><i></i></span>
     <span class="el-s">${ELEM[m].s}</span>
     <span class="el-name">${esc(MATERIALS[m].name)}</span>
