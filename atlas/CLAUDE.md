@@ -56,6 +56,7 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - **If the hero copy changes in JS** (v17 `clarity()`, v29 `keep()`, v31 `pin()`), change the static HTML and the `index.php` Czech swaps too (build 52).
 
 ## Done in earlier builds
+- Build 97 (11 Dec 2026): phone layout under 768 px, CSS only (end of `atlas-v2.css`): the opening is 100svh with the headline at the bottom and a full-width button, the Monitoring line is hidden there, section headlines are large.
 - **Build 43 (funnel):** the quick check result leads to a primary CTA, "Get alerts for these N minerals".
   - `.qc-mon` sets the plan via `window.ooMonSet`, scrolls to `#teams .pl3-b` and counts `act:qc-mon`.
   - The full review is the secondary option; the call is a text link.
