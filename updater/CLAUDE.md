@@ -34,14 +34,16 @@ The root `CLAUDE.md` covers the rules, minerals, business model, brand and check
 - **One story, one line** (PR with build 73): `clean_title()` undoes GDELT's spaced punctuation ("Africa : Kenya", "US - Led") but keeps a real "Title - Source" dash; `news_dupe()` drops an automatic story when an automatic one within ±2 days shares ≥60 % of the shorter headline's words and at least two of them are not generic (`NEWS_GENERIC`, mineral words). Both also run over the stories already on the page; the first one found stays.
 
 ## Email (`send_mail()`)
-- **Free Monday brief**, built for each subscriber's minerals and language.
-- **Paid personal Monday edition**: status, "what it means", deadlines, what moved, rivers, other minerals, and a "Your question" section. The weekly CSV `_data_csv` is attached: monthly EU imports, daily heat and SO2 per site.
-- **Same-day alerts:**
+- **Short on purpose** (December 2026): one main message in the headline and subject, a hidden preheader (`pre`), detail in the attachment and the atlas. About 250 words free, 330 paid, 80–170 per alert. Rule-built text, so every sentence must hold for every data state. The index's year-on-year move is not quoted (it is mostly one mineral).
+- **Site of the week** (`_site_pics`, `_pick_site`, `_picture`): a dated Sentinel-2 picture of one of the reader's sites, from the hand-checked list `MAIL_SITES` only (works visible at phone width; clear and under 75 days old, else no picture). Free and paid editions, plus site alerts. `_inline_pictures` attaches it (CID), because the website prunes old pictures after 7 days. Look: brand line in the header, light headline, rules instead of boxes. Paid edition has "Where you stand": one word per mineral.
+- **Free Monday brief** (under a minute): one number (the headline, `_hundred`), one place (the picture), one date (`_date_block`), one story. The book line only in the first brief of a month.
+- **Paid personal Monday edition**: headline (deadline within 45 days, else a confirmed shift, else a site, else "nothing to act on"), what to do (max 2), where you stand, the picture, anything unusual, "Pass it on" (`_forward`: sentences ready for a colleague, mailto link), two stories, other minerals, attachment and question in one block. Keep it short: add one thing, remove one.
+- **Same-day alerts**: the most important event is the headline, then why it matters and what to check; the rest under "Also new". Triggers:
   - new news
   - deadline reminders at 30, 14, 7 and 1 days
   - river state changes
   - site alerts (`_site_events`)
-  - other-mineral news via GDELT, once a day, at most 8 queries per run (`_other_terms`, `_other_news`). Quiet terms show "no news found in the last 14 days".
+  - other-mineral news via GDELT, once a day, at most 8 queries per run (`_other_terms`, `_other_news`). Quiet terms show "nothing new".
 - **Welcome fallback** (`_welcome`) for anyone the website did not welcome.
 - **Delivery log** in `state["log"]`, plus a Monday delivery report to David that lists quiet other-mineral terms (`state.other[term].first/hit`).
 - **Mail safety net** (`_mail_step`):
