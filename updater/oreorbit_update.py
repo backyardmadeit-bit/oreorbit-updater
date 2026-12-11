@@ -2538,8 +2538,9 @@ def _other_clean(term, items):
 
 
 def _button(url, label, bg, fg):
-    return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="%s" style="background:%s;padding:13px 22px">'
-            '<a href="%s" style="color:%s;text-decoration:none;font:600 14px %s">%s</a></td></tr></table>') % (bg, bg, _esc(url), fg, _FONT, _esc(label))
+    # class: Outlook's dark mode repaints the button, so [data-ogsb]/[data-ogsc] rules in the head put its colours back
+    return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="%s" bgcolor="%s" style="background:%s;padding:13px 22px">'
+            '<a href="%s" style="color:%s;text-decoration:none;font:600 14px %s">%s</a></td></tr></table>') % ("bt1" if bg == "#eceee9" else "bt2", bg, bg, _esc(url), fg, _FONT, _esc(label))
 
 
 def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot_extra="", pre="", hero=""):
@@ -2559,11 +2560,11 @@ def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot
              '<div lang="en" style="padding:0 24px;font:300 34px/1.1 %s;color:%s">Every rocket was once a rock.</div>' % (_HEAD, _INK))
     table = '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0"'
     _h = ('<!doctype html><html lang="%(lang)s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-          '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>%(title)s</title></head>'
+          '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>%(title)s</title><style>:root{color-scheme:dark;supported-color-schemes:dark}[data-ogsb] .bg{background-color:#050607!important}[data-ogsb] td.bt1{background-color:#eceee9!important}[data-ogsc] td.bt1 a{color:#050607!important}[data-ogsb] td.bt2{background-color:#050607!important}[data-ogsc] td.bt2 a{color:#eceee9!important}[data-ogsb] .sheet{background-color:#eceee9!important}[data-ogsc] .sheet div{color:#050607!important}[data-ogsc] .sheet div.fl{color:#5d656a!important}</style></head>'
           '<body bgcolor="#050607" style="margin:0;padding:0;background:#050607;color:#eceee9">%(pre)s'
-          '%(t)s bgcolor="#050607" style="background:#050607"><tr><td align="center">'
+          '%(t)s class="bg" bgcolor="#050607" style="background:#050607"><tr><td align="center">'
           '<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->'
-          '%(t)s bgcolor="#050607" style="max-width:600px;background:#050607">'
+          '%(t)s class="bg" bgcolor="#050607" style="max-width:600px;background:#050607">'
           '<tr><td style="padding:20px 24px 18px">%(t)s><tr>%(mark)s<td style="font:500 17px %(head)s;color:#eceee9">OreOrbit</td>'
           '<td align="right" style="font:12px %(mono)s;color:#8b9397">%(kicker)s</td></tr></table></td></tr>'
           '%(hero)s'
@@ -3072,8 +3073,8 @@ def _forward(subject, text, cs):
     """A few sentences ready to pass on, on a light sheet, with a button that opens them in a new email."""
     import urllib.parse as up
     href = "mailto:?subject=%s&body=%s" % (up.quote(subject), up.quote(text + ("\n\nZdroj: OreOrbit, bohemiadefense.com/atlas" if cs else "\n\nSource: OreOrbit, bohemiadefense.com/atlas")))
-    return ('<tr><td style="padding:40px 0 0"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eceee9" style="background:#eceee9">'
-            '<tr><td style="padding:22px 22px 24px"><div style="font:11px %s;color:#5d656a">%s</div>'
+    return ('<tr><td style="padding:40px 0 0"><table role="presentation" class="sheet" width="100%%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eceee9" style="background:#eceee9">'
+            '<tr><td style="padding:22px 22px 24px"><div class="fl" style="font:11px %s;color:#5d656a">%s</div>'
             '<div style="margin-top:10px;font:17px/1.55 %s;color:#050607">%s</div>'
             '<div style="margin-top:18px">%s</div>'
             '</td></tr></table></td></tr>') % (_MONO, _esc("Připraveno k přeposlání vedení" if cs else "Ready to forward to your management"),
