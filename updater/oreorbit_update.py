@@ -2369,6 +2369,7 @@ _SYM = {m: s for m, s, c in MAIL_COL}
 _CLR = {m: c for m, s, c in MAIL_COL}
 _INK, _MUTE, _LINE, _GREEN = "#13171a", "#5b6267", "#e6e8e5", "#0f6b46"
 _FONT, _MONO = "Arial,Helvetica,sans-serif", "Menlo,Consolas,monospace"
+_HEAD = "'Helvetica Neue',Helvetica,Arial,sans-serif"
 
 
 def _chip(m):
@@ -2402,9 +2403,9 @@ def _mbar(pct, w=110):
 
 
 def _mbox(html, soft=False):
-    bg, bd = ("#f6f7f4", _LINE) if soft else ("#eef7f2", "#cfe8db")
-    return ('<tr><td style="padding:14px 0 0"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0"><tr><td style="background:%s;border:1px solid %s;'
-            'border-radius:10px;padding:14px 16px;font:15px/1.55 %s;color:%s">%s</td></tr></table></td></tr>') % (bg, bd, _FONT, _INK, html)
+    """A block set apart by one rule above it: dark ink for what matters, a hairline for the rest."""
+    return ('<tr><td style="padding:22px 0 0"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0"><tr><td style="border-top:%s;'
+            'padding:14px 0 0;font:15px/1.55 %s;color:%s">%s</td></tr></table></td></tr>') % ("1px solid " + _LINE if soft else "2px solid #050607", _FONT, _INK, html)
 
 
 def _pill(n, cs):
@@ -2545,22 +2546,21 @@ def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot
             rows += _mhead(head) + "".join(_mrow(it) for it in items)
     rows += body or ""
     label, url = cta or (("Otevřít atlas" if cs else "Open the atlas"), BASE + ("?lang=cs" if cs else ""))
-    dots = "".join('<span style="display:inline-block;width:8px;height:8px;border-radius:4px;background:%s;margin-right:4px"></span>' % c for m, s, c in MAIL_COL)
     _h = ('<!doctype html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">'
-          '<title>%s</title></head><body style="margin:0;background:#f3f4f1">%s'
-          '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:#f3f4f1"><tr><td align="center" style="padding:24px 10px">'
-          '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%%;background:#ffffff;border-radius:14px">'
-          '<tr><td style="background:#050607;border-radius:14px 14px 0 0;padding:22px 24px;font:600 16px %s;color:#eceee9">OreOrbit <span style="font-weight:400;color:#a3aaae">· %s</span>'
-          '<div style="margin-top:12px">%s</div></td></tr>'
-          '<tr><td style="padding:24px 24px 4px"><p style="margin:0 0 6px;font:12px %s;color:%s">%s</p>'
-          '<h1 style="margin:0;font:600 24px/1.25 %s;color:#050607">%s</h1><p style="margin:10px 0 0;font:15px/1.55 %s;color:#3b4247">%s</p></td></tr>'
+          '<title>%s</title></head><body style="margin:0;background:#eceee9">%s'
+          '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:#eceee9"><tr><td align="center" style="padding:20px 10px">'
+          '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%%;background:#ffffff">'
+          '<tr><td style="background:#050607;padding:20px 24px"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0"><tr>'
+          '<td style="font:600 16px %s;color:#eceee9">OreOrbit</td><td align="right" lang="en" style="font:300 13px %s;color:#a3aaae">Every rocket was once a rock.</td></tr></table></td></tr>'
+          '<tr><td style="padding:30px 24px 4px"><p style="margin:0 0 12px;font:12px %s;color:%s">%s</p>'
+          '<h1 style="margin:0;font:300 30px/1.15 %s;letter-spacing:-.02em;color:#050607">%s</h1><p style="margin:14px 0 0;font:15px/1.55 %s;color:#3b4247">%s</p></td></tr>'
           '<tr><td style="padding:0 24px"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0">%s</table></td></tr>'
-          '<tr><td style="padding:24px"><a href="%s" style="display:inline-block;background:#050607;color:#eceee9;text-decoration:none;font:600 14px %s;padding:12px 20px;border-radius:999px">%s</a></td></tr>'
+          '<tr><td style="padding:28px 24px"><a href="%s" style="display:inline-block;background:#050607;color:#eceee9;text-decoration:none;font:600 14px %s;padding:13px 22px;border-radius:999px">%s</a></td></tr>'
           '<tr><td style="padding:16px 24px 24px;border-top:1px solid %s;font:12px/1.6 %s;color:#868c90">%s%s<br>'
           '<a href="%s" style="color:#868c90">%s</a></td></tr></table></td></tr></table></body></html>') % (
         "cs" if cs else "en", _esc(title),
-        ("<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">%s</div>" % _esc(pre)) if pre else "", _FONT, _esc("Kritické suroviny z oběžné dráhy" if cs else "Critical minerals from orbit"), dots,
-        _MONO, _GREEN, _esc(kicker), _FONT, _esc(title), _FONT, _esc(lede), rows, _esc(url), _FONT, _esc(label),
+        ("<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">%s</div>" % _esc(pre)) if pre else "", _FONT, _HEAD,
+        _MONO, _GREEN, _esc(kicker), _HEAD, _esc(title), _FONT, _esc(lede), rows, _esc(url), _FONT, _esc(label),
         _LINE, _FONT, foot_extra, _esc("Bohemia Defense · David Madali · IČO 22229957 · bohemiadefense.com/atlas"), _esc(unsub),
         _esc("Odhlásit odběr" if cs else "Unsubscribe"))
     return _nb_cs(_h) if cs else _h
@@ -2836,6 +2836,80 @@ _CS_OF = {"ree": "vzácných zemin", "ti": "titanu", "w": "wolframu", "sb": "ant
           "ga": "galia", "ge": "germania", "li": "lithia", "co": "kobaltu", "ni": "niklu", "gr": "grafitu"}
 
 
+# ---- the site of the week: a dated satellite picture of a real mine or plant. Only places where the works are easy to
+# see at phone width are listed (checked by eye, December 2026); a cloudy or old picture is never shown.
+MAIL_SITES = ["mountain-pass", "mutanda", "greenbushes", "bayan-obo", "terrafame", "mount-weld", "panzhihua", "irshansk"]
+_ENDS_IN = {"ree": ("magnets in drone motors and missile fins", "magnety v motorech dronů a v kormidlech raket"),
+            "li": ("batteries for drones and soldiers' equipment", "baterie pro drony a výstroj vojáků"),
+            "co": ("jet engine alloys and magnets for missiles", "slitiny pro proudové motory a magnety do raket"),
+            "ni": ("jet engine alloys and armour steel", "slitiny pro proudové motory a pancéřovou ocel"),
+            "ti": ("airframes, jet engines and armour", "draky letadel, proudové motory a pancíře"),
+            "ga": ("chips for radar and electronic warfare", "čipy pro radary a elektronický boj")}
+
+
+def _site_pics():
+    """{site id: {path, date, name, country, stage, m}} for the listed sites with a clear picture under 75 days old."""
+    try:
+        im = (current("data/imagery.json") or {}).get("sites") or {}
+        meta = {x["id"]: x for x in CFG["sites"]}
+        out = {}
+        for sid, r in im.items():
+            s = meta.get(sid)
+            if not s or not r.get("now") or not r.get("nowDate"):
+                continue
+            if (r.get("nowClearPct") is not None and r["nowClearPct"] < 94) or (TODAY - dt.date.fromisoformat(r["nowDate"])).days > 75:
+                continue
+            out[sid] = {"path": r["now"], "date": r["nowDate"], "name": s.get("name") or sid, "country": s.get("country") or "", "stage": s.get("stage") or "", "m": s.get("m")}
+        return out
+    except Exception as ex:
+        log("mail      no site pictures: %s" % str(ex)[:80])
+        return {}
+
+
+def _pick_site(pics, mins, week):
+    """This week's site among the listed ones for the reader's minerals, a different one each week; None when there is none."""
+    pool = [k for k in MAIL_SITES if k in pics and pics[k]["m"] in mins and pics[k]["m"] in _ENDS_IN]
+    return pics[pool[dt.date.fromisoformat(week).isocalendar()[1] % len(pool)]] if pool else None
+
+
+def _picture(s, cs, label, status=""):
+    """The picture, edge to edge on a dark ground, with place, mineral, date and the licence credit under it.
+    The caption carries everything, so nothing is lost when a mail app hides pictures."""
+    import minerals_cs as C
+    country = C.COUNTRY.get(s["country"], s["country"]) if cs else s["country"]
+    stage = C.SITE_STAGE.get(s["stage"], "") if cs else {"Mine": "Mine", "Processing": "Processing plant", "Magnets": "Magnet plant", "Planned": "Planned project"}.get(s["stage"], "")
+    mname = MAT_NAME[s["m"]][1 if cs else 0] if s["m"] in MAT_NAME else ""
+    place = "%s, %s" % (s["name"], country)
+    when = ("snímek z %s" if cs else "picture taken %s") % _day(s["date"], cs)
+    alt = "%s · %s · %s" % (place, mname, when)
+    ends = _ENDS_IN.get(s["m"])
+    line = ('<div style="margin-top:10px;font:15px/1.5 %s;color:#eceee9">%s %s.</div>' % (_FONT, "Kam to míří:" if cs else "Where it ends up:", _esc(ends[1 if cs else 0]))) if ends else ""
+    stat = ('<div style="margin-top:6px;font:15px/1.5 %s;color:#3ddc97">%s</div>' % (_FONT, _esc(status))) if status else ""
+    return ('<tr><td style="padding:22px 0 0"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:#050607">'
+            '<tr><td style="padding:0"><img src="%s" width="552" alt="%s" style="display:block;width:100%%;max-width:552px;height:auto;border:0;color:#a3aaae;font:13px %s"></td></tr>'
+            '<tr><td style="padding:16px 18px 18px"><div style="font:12px %s;color:#a3aaae">%s</div>'
+            '<div style="margin-top:6px;font:300 24px/1.2 %s;color:#eceee9">%s</div>'
+            '<div style="margin-top:4px;font:12px/1.6 %s;color:#a3aaae">%s · %s · %s</div>%s%s'
+            '<div style="margin-top:10px;font:10px %s;color:#6f777b">Contains modified Copernicus Sentinel data %s</div></td></tr></table></td></tr>') % (
+        _esc(BASE + s["path"]), _esc(alt), _FONT, _MONO, _esc(label), _HEAD, _esc(place), _MONO, _esc(stage), _esc(mname), _esc(when), line, stat, _MONO, s["date"][:4])
+
+
+def _inline_pictures(html, cache):
+    """Move the site pictures into the message itself: the website deletes a picture a week after a newer one, and
+    Outlook shows an attached picture without asking. Returns (html, [(cid, bytes)]); a failed download keeps the link."""
+    parts = []
+    for url in dict.fromkeys(re.findall(r'<img src="(%simg/[a-z0-9-]+\.jpg)"' % re.escape(BASE), html)):
+        try:
+            if url not in cache:
+                cache[url] = http(url, timeout=40)
+            cid = "site%d@oreorbit" % (len(parts) + 1)
+            html = html.replace('src="%s"' % url, 'src="cid:%s"' % cid)
+            parts.append((cid, cache[url]))
+        except Exception as ex:
+            log("mail      picture not attached: %s" % str(ex)[:80])
+    return html, parts
+
+
 def _hundred(ser, mins, week, cs):
     """The number of the week: one import share told as money. A different mineral of the reader's each week, taken from
     those where China supplies at least a fifth (all of them when none does) and the three-month window is full.
@@ -2896,7 +2970,7 @@ def _more(url, label):
     return '<tr><td style="padding:10px 0 0;font:14px %s">%s</td></tr>' % (_FONT, _link(url, label))
 
 
-def _mail_free(sb, latest, dls, ser, ref, unsub_url):
+def _mail_free(sb, latest, dls, ser, ref, unsub_url, pics=None):
     """The free Monday brief, a two-minute read: one number told plainly, three things that happened, the reader's
     minerals at a glance and the next dates."""
     cs = sb.get("lang") == "cs"
@@ -2907,7 +2981,10 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url):
     num = _hundred(ser, show, wk, cs)
     dl = [d for d in dls if _mins_ok(d.get("materials"), mins)][:3]
     body = ""
-    pts = _points(latest, dl, mins, 3)
+    site = _pick_site(pics or {}, show, wk)
+    if site:
+        body += _picture(site, cs, "Místo týdne" if cs else "Site of the week")
+    pts = [x for x in _points(latest, dl, mins, 8) if x.get("materials")][:3]
     if pts:
         body += _mhead("Co se stalo" if cs else "What happened") + "".join(_point(x, mins, cs) for x in pts)
     if dl:
@@ -2942,7 +3019,7 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url):
     return subj, _mail_html(cs, kicker, title, lede, [], unsub_url, body=body, pre=pre)
 
 
-def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url):
+def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url, pics=None):
     """The paid Monday edition: the one thing that matters in the headline, what to do about it, then the numbers, dates
     and news in short form. The detail is in the attached file. Returns (subject, html, attachments)."""
     cs = sb.get("lang") == "cs"
@@ -3011,6 +3088,42 @@ def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url):
     if todo:
         body += _mbox('<div style="font:12px %s;color:%s;margin-bottom:6px">%s</div>%s' % (_MONO, _GREEN, "Co udělat tento týden" if cs else "What to do this week",
                       "".join('<div style="margin:6px 0">%d. %s</div>' % (i + 1, _esc(x)) for i, x in enumerate(todo[:3]))))
+    # where each mineral stands, in one word: the judgement first, the number beside it
+    if last:
+        body += _mhead("Jak na tom jste" if cs else "Where you stand")
+        calm = 0
+        for m in mins:
+            near = [d for d in mydl if m in (d.get("materials") or []) and left_of(d) <= 45]
+            if near:
+                word, hot = ("termín %s" % _in_days(left_of(near[0]), True)) if cs else ("deadline %s" % _in_days(left_of(near[0]), False)), True
+            elif any(v.get("m") == m for v in mine_ev):
+                word, hot = "něco se děje u lokality" if cs else "something at a site", True
+            elif m in sure and dpp.get(m, 0) >= 5:
+                word, hot = "podíl Číny roste" if cs else "China's share rising", True
+            else:
+                word, hot, calm = "klid" if cs else "calm", False, calm + 1
+            share = ""
+            if sh[m] is not None:
+                arrow = (' <span style="font:11px %s;color:%s">%s%d%s</span>' % (_MONO, _MUTE, "▲" if dpp[m] > 0 else "▼", abs(dpp[m]), "" if m in sure else "*")) if dpp.get(m) else ""
+                share = _pct(round(sh[m] * 100), cs) + arrow
+            body += ('<tr><td style="padding:10px 0;border-top:1px solid %s"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0"><tr>'
+                     '<td style="font:15px/1.4 %s;color:%s">%s%s<br><span style="font:%s 13px %s;color:%s">%s</span></td>'
+                     '<td align="right" style="font:300 22px %s;color:%s;white-space:nowrap">%s</td></tr></table></td></tr>') % (
+                     _LINE, _FONT, _INK, _chip(m), _esc(MAT_NAME[m][1 if cs else 0]), "600" if hot else "400", _FONT, "#9a4a00" if hot else _GREEN, _esc(word), _HEAD, _INK, share)
+        star = any(m not in sure and dpp.get(m) for m in mins)
+        thin = [m for m in mins if int(((last.get("win") or {}).get(m)) or 3) > 3]
+        note = ("Číslo: kolik z dovozu do EU ze zemí mimo EU je z Číny, %s. Šipka: změna za tři měsíce." if cs else
+                "The number: China's part of EU imports from outside the EU, %s. Arrow: change over three months.") % _window(last["month"], cs)
+        if star:
+            note += " * Podle tun se to nepotvrdilo." if cs else " * Not confirmed by tonnes."
+        if thin:
+            note += (" Málo obchodu, proto delší období: %s." if cs else " Little trade, so a longer period: %s.") % _names(thin, cs).lower()
+        body += _mnote(note)
+    site = _pick_site(pics or {}, mins, wk)
+    if site:
+        busy = any(v.get("sid") and (pics or {}).get(v.get("sid")) is site for v in mine_ev)
+        body += _picture(site, cs, "Jedna z vašich lokalit" if cs else "One of your sites",
+                         "" if busy or mine_ev else ("Na vašich lokalitách teď nevidíme nic neobvyklého." if cs else "Nothing unusual at your sites right now."))
     # also worth knowing
     know = []
     if move and (soon or move[0] not in sure):
@@ -3018,7 +3131,7 @@ def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url):
     know += ["%s %s" % (_chip(v["m"]), _esc(v["cs" if cs else "en"])) for v in mine_ev[:5]]
     if rv_bad:
         know += river_lines(cs)
-    if not mine_ev and nsites:
+    if not mine_ev and nsites and not site:
         know.append(("<b>%d %s</b> vašich surovin jsme zkontrolovali z oběžné dráhy: nic neobvyklého." % (nsites, _cs_pl(nsites, "lokalitu", "lokality", "lokalit"))) if cs else
                     ("We checked <b>%d sites</b> for your minerals from orbit: nothing unusual." % nsites))
     if know:
@@ -3032,7 +3145,7 @@ def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url):
     seen_u = {x.get("url") for x in allp if x.get("url")}
     since = (TODAY - dt.timedelta(days=7)).isoformat()
     moved = [n for n in news if str(n.get("date") or n.get("addedAt") or "") >= since and n.get("materials") and _mins_ok(n.get("materials"), mins) and n.get("url") not in seen_u][:3 - len(pts)]
-    tail = [x for x in allp if not x.get("materials")][:3 - len(pts) - len(moved)]
+    tail = []
     body += _mhead("Co se stalo" if cs else "What happened")
     if pts or moved or tail:
         body += "".join(_point(x, mins, cs) for x in pts) + "".join(_news_row(n, mins, cs) for n in moved) + "".join(_point(x, mins, cs) for x in tail)
@@ -3046,23 +3159,6 @@ def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url):
         for t in terms:
             its = _other_clean(t, _other_news(state, t, pbudget))[:1]
             body += _other_row(t, its[0], cs) if its else _mrow("<b>%s</b> · %s" % (_esc(_other_label(t, cs)), _esc("tento týden nic nového o dodávkách." if cs else "nothing new on supply this week.")))
-    # numbers
-    if last:
-        body += _mhead("Kolik dovozu je z Číny" if cs else "How much of the import comes from China")
-        for m in mins:
-            arrow = ""
-            if m in dpp and dpp[m]:
-                arrow = ' <span style="font:600 11px %s;color:%s">%s%d%s</span>' % (_MONO, _MUTE, "▲" if dpp[m] > 0 else "▼", abs(dpp[m]), "" if m in sure else "*")
-            body += _mline(m, sh[m], cs, arrow)
-        star = any(m not in sure and dpp.get(m) for m in mins)
-        thin = [m for m in mins if int(((last.get("win") or {}).get(m)) or 3) > 3]
-        note = ("Dovoz do EU ze zemí mimo EU podle hodnoty, %s. Šipka: změna za tři měsíce v bodech." if cs else
-                "EU imports from outside the EU by value, %s. Arrow: change over three months, in points.") % _window(last["month"], cs)
-        if star:
-            note += " * Podle tun se to nepotvrdilo." if cs else " * Not confirmed by tonnes."
-        if thin:
-            note += (" Málo obchodu, proto delší období: %s." if cs else " Little trade, so a longer period: %s.") % _names(thin, cs).lower()
-        body += _mnote(note)
     # the attached data
     if att:
         if any(f.endswith(".xlsx") for f, _ in att):
@@ -3081,13 +3177,13 @@ def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url):
     return subj, html, att
 
 
-def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=None, ref=None):
+def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=None, ref=None, pics=None):
     """A same-day alert: the one most important event in the headline, why it matters and what to check; anything else
     new follows in short. fresh: news items; due: [(deadline, days left)]; oth: [(term, item)]; se_new: new site events;
     riv: river gauges whose state just turned low or high."""
     cs = sb.get("lang") == "cs"
     mine = lambda ms: [m for m in (ms or []) if m in MAT_NAME and (not mins or m in mins)]
-    lead_m, title, check, source, report = [], "", "", "", ""
+    lead_m, title, check, source, report, shot = [], "", "", "", "", None
     rest_due, rest_news, rest_oth, rest_se, rest_riv = list(due), sorted(fresh, key=lambda n: str(n.get("date") or n.get("addedAt") or ""), reverse=True), list(oth), [v for v in se_new if v.get("m") in _SYM], list(riv)
     if rest_due:
         d, left = rest_due.pop(0)
@@ -3106,6 +3202,7 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
     elif rest_se:
         v = rest_se.pop(0)
         lead_m = [v["m"]]
+        shot = (pics or {}).get(v.get("sid"))
         title = v["cs" if cs else "en"].rstrip(".") + "."
         check = "Zda dodávky z této lokality jdou podle plánu." if cs else "Whether deliveries from this site are on schedule."
     elif rest_riv:
@@ -3127,6 +3224,8 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
         if v is not None:
             why.append(("%s<b>%s</b>: z každých 100 € dovozu do EU ze zemí mimo EU je %d € z Číny." if cs else "%s<b>%s</b>: of every €100 the EU imports from outside, €%d comes from China.")
                        % (_chip(m), _esc(MAT_NAME[m][1 if cs else 0]), round(v * 100)) + ('<br><span style="font-size:13px;color:%s">%s</span>' % (_MUTE, _esc(_stage(ref, m, cs))) if ref else ""))
+    if shot:
+        body += _picture(shot, cs, "Poslední snímek lokality" if cs else "Latest picture of the site")
     if report:
         body += _mhead("Zpráva" if cs else "The report") + report
     if why:
@@ -3173,6 +3272,7 @@ def send_mail():
     news = news if isinstance(news, list) else (news.get("items") or [])
     dls = [d for d in deadlines_from_page() if d.get("date", "") >= TODAY.isoformat()]
     sev = _site_events()   # unusual states at the sites now (heat, SO2), for the paid data pack
+    pics, piccache = _site_pics(), {}
     unsub = lambda s: BASE + "unsubscribe.php?e=" + up.quote(s["email"]) + "&t=" + s.get("token", "")
     out = []
     # 0. welcome emails the website could not send (or anyone not yet welcomed): sent here, once
@@ -3217,7 +3317,7 @@ def send_mail():
     if latest and latest.get("week") and latest["week"] != state.get("brief_week") and TODAY.weekday() in (0, 1, 2):
         # a paying client gets the brief's points inside the paid Monday edition (2a), so no free brief on top
         for sb in [x for x in subs if x.get("plan") == "brief" and (x.get("email") or "").lower() not in active]:
-            subj, html = _mail_free(sb, latest, dls, ser, ref, unsub(sb))
+            subj, html = _mail_free(sb, latest, dls, ser, ref, unsub(sb), pics=pics)
             out.append((sb["email"], subj, html))
         state["brief_week"] = latest["week"]
     edition = set()   # clients who got the Monday edition in this run: it already carries the news, so no alert on top
@@ -3227,7 +3327,7 @@ def send_mail():
         for e in sorted(active):
             edition.add(e)
             sb = next((x for x in subs if x.get("email") == e and x.get("plan") == "monitoring"), None) or next((x for x in subs if x.get("email") == e), None) or {"email": e, "minerals": [], "lang": "en", "token": ""}
-            subj, html, att = _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub(sb))
+            subj, html, att = _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub(sb), pics=pics)
             out.append((e, subj, html, att))
         state["paid_week"] = latest["week"]
     # 2b. paid monitoring: an alert only when something new happens for the client's minerals
@@ -3271,7 +3371,7 @@ def send_mail():
         riv = [r for r in rivers if rv_was and r.get("state") in ("low", "high") and rv_was.get(r.get("id")) != r.get("state")][:3]
         st["riv"] = rv_now
         if (fresh or due or oth or se_new or riv) and e not in edition:
-            subj, html = _mail_alert(sb, mins, since or TODAY.isoformat(), fresh, due, oth, se_new, riv, unsub(sb), ser=ser, ref=ref)
+            subj, html = _mail_alert(sb, mins, since or TODAY.isoformat(), fresh, due, oth, se_new, riv, unsub(sb), ser=ser, ref=ref, pics=pics)
             out.append((e, subj, html))
         st["since"] = TODAY.isoformat()
     wk = (TODAY - dt.timedelta(days=TODAY.weekday())).isoformat()
@@ -3309,7 +3409,10 @@ def send_mail():
                 m["From"], m["To"], m["Subject"] = sender, to, subj
                 m["List-Unsubscribe"] = "<%s>" % (BASE + "unsubscribe.php")
                 m.set_content("Open this email in an HTML-capable mail app, or read the brief at " + BASE)
+                html, shots = _inline_pictures(html, piccache)
                 m.add_alternative(html, subtype="html")
+                for cid, jpg in shots:
+                    m.get_payload()[-1].add_related(jpg, "image", "jpeg", cid="<%s>" % cid, disposition="inline")
                 for fname, data in (item[3] if len(item) > 3 else []):
                     if not data or len(data) > 5_000_000:
                         continue
