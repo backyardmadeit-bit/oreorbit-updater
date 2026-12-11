@@ -2536,7 +2536,7 @@ def _other_clean(term, items):
     return out
 
 
-def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot_extra=""):
+def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot_extra="", pre=""):
     """A plain, readable email in the OreOrbit style: white page, dark text, green accents, the twelve mineral colours.
     `sections` are simple (heading, [html items]) lists; `body` is ready table rows (_mhead, _mrow, _mbox ...)."""
     rows = ""
@@ -2547,7 +2547,7 @@ def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot
     label, url = cta or (("Otevřít atlas" if cs else "Open the atlas"), BASE + ("?lang=cs" if cs else ""))
     dots = "".join('<span style="display:inline-block;width:8px;height:8px;border-radius:4px;background:%s;margin-right:4px"></span>' % c for m, s, c in MAIL_COL)
     _h = ('<!doctype html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">'
-          '<title>%s</title></head><body style="margin:0;background:#f3f4f1">'
+          '<title>%s</title></head><body style="margin:0;background:#f3f4f1">%s'
           '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:#f3f4f1"><tr><td align="center" style="padding:24px 10px">'
           '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%%;background:#ffffff;border-radius:14px">'
           '<tr><td style="background:#050607;border-radius:14px 14px 0 0;padding:22px 24px;font:600 16px %s;color:#eceee9">OreOrbit <span style="font-weight:400;color:#a3aaae">· %s</span>'
@@ -2558,7 +2558,8 @@ def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot
           '<tr><td style="padding:24px"><a href="%s" style="display:inline-block;background:#050607;color:#eceee9;text-decoration:none;font:600 14px %s;padding:12px 20px;border-radius:999px">%s</a></td></tr>'
           '<tr><td style="padding:16px 24px 24px;border-top:1px solid %s;font:12px/1.6 %s;color:#868c90">%s%s<br>'
           '<a href="%s" style="color:#868c90">%s</a></td></tr></table></td></tr></table></body></html>') % (
-        "cs" if cs else "en", _esc(title), _FONT, _esc("Kritické suroviny z oběžné dráhy" if cs else "Critical minerals from orbit"), dots,
+        "cs" if cs else "en", _esc(title),
+        ("<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">%s</div>" % _esc(pre)) if pre else "", _FONT, _esc("Kritické suroviny z oběžné dráhy" if cs else "Critical minerals from orbit"), dots,
         _MONO, _GREEN, _esc(kicker), _FONT, _esc(title), _FONT, _esc(lede), rows, _esc(url), _FONT, _esc(label),
         _LINE, _FONT, foot_extra, _esc("Bohemia Defense · David Madali · IČO 22229957 · bohemiadefense.com/atlas"), _esc(unsub),
         _esc("Odhlásit odběr" if cs else "Unsubscribe"))
@@ -2783,24 +2784,6 @@ def _link(url, txt):
     return '<a href="%s" style="color:%s">%s</a>' % (_esc(url), _GREEN, _esc(txt))
 
 
-def _mindex(ser, cs):
-    """One row with the OreOrbit Dependency Index in plain words, its move against a year earlier and a link to the index page."""
-    last = ser[-1] if ser else None
-    if not last or last.get("value") is None:
-        return ""
-    v = round(last["value"] * 100)
-    ya = next((x for x in ser if x.get("month") == "%d%s" % (int(last["month"][:4]) - 1, last["month"][4:])), None)
-    mv = ""
-    if ya and ya.get("value") is not None:
-        d = v - round(ya["value"] * 100)
-        mv = ((" (o %d %s %s než loni)" % (abs(d), "bod" if abs(d) == 1 else ("body" if abs(d) < 5 else "bodů"), "víc" if d > 0 else "méně")) if cs else
-              (" (%s %d point%s on a year earlier)" % ("up" if d > 0 else "down", abs(d), "" if abs(d) == 1 else "s"))) if d else (" (stejně jako loni)" if cs else " (same as a year earlier)")
-    url = BASE + ("p/dependency-index-cs.html" if cs else "p/dependency-index.html")
-    txt = (("<b>Index závislosti OreOrbit: %s</b>%s<br>Kolik z toho, co EU dováží ze zemí mimo EU u dvanácti kritických surovin, pochází z Číny. Stav za %s. " % (_pct(v, True), mv, _month(last["month"], True))) if cs else
-           ("<b>OreOrbit Dependency Index: %s</b>%s<br>How much of what the EU imports from outside the EU for twelve critical minerals comes from China. Data to %s. " % (_pct(v, False), mv, _month(last["month"], False))))
-    return _mrow(txt + _link(url, "Jak se index vyvíjí" if cs else "See how it moves"))
-
-
 def _two(left, right, rw=110):
     """A row with text on the left and a number + bar on the right (a table, so mail apps keep it side by side)."""
     return ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0"><tr><td valign="top" style="font:15px/1.5 %s;color:%s;padding-right:10px">%s</td>'
@@ -2830,58 +2813,130 @@ def _river_names(rv, cs):
     return ", ".join(n[:-1]) + (" a " if cs else " and ") + n[-1]
 
 
+def _short_day(iso, cs):
+    """"1 Jan" / "1. 1.": a date inside a list, where the year is clear from the countdown next to it."""
+    d = dt.date.fromisoformat(str(iso)[:10])
+    return ("%d. %d." % (d.day, d.month)) if cs else ("%d %s" % (d.day, MONTH_EN[d.month - 1][:3]))
+
+
+def _window(month, cs):
+    """"July to September 2026" / "červenec až září 2026": the three months behind the import shares."""
+    y, mo = int(str(month)[:4]), int(str(month)[5:7])
+    a = (mo - 3) % 12
+    nom = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"]
+    first = (nom[a] if cs else MONTH_EN[a]) + ("" if mo >= 3 else " %d" % (y - 1))
+    return ("%s až %s %d" if cs else "%s to %s %d") % (first, nom[mo - 1] if cs else MONTH_EN[mo - 1], y)
+
+
+def _lower_name(m, cs):
+    return MAT_NAME[m][1 if cs else 0].lower()
+
+
+def _hundred(ser, mins, week, cs):
+    """The number of the week: one import share told as money. A different mineral of the reader's each week, taken from
+    those where China supplies at least a fifth (all of them when none does) and the three-month window is full.
+    Returns (mineral, headline, explanation) or None."""
+    last = ser[-1] if ser else None
+    if not last:
+        return None
+    full = [m for m in mins if _share(last, m) is not None and int(((last.get("win") or {}).get(m)) or 3) <= 3]
+    pool = [m for m in full if _share(last, m) >= 0.2] or full
+    if not pool:
+        return None
+    m = pool[dt.date.fromisoformat(week).isocalendar()[1] % len(pool)]
+    v = round(_share(last, m) * 100)
+    ya = next((x for x in ser if x.get("month") == "%d%s" % (int(last["month"][:4]) - 1, last["month"][4:])), None)
+    b = _share(ya, m) if ya else None
+    if cs:
+        head = "Z každých 100 € za %s šlo %d € do Číny." % (_lower_name(m, True), v)
+        text = "Tolik z peněz, které EU vydala za dovoz ze zemí mimo EU, šlo za zboží z Číny (%s)." % _window(last["month"], True)
+        if b is not None:
+            text += " O rok dříve to bylo %d €." % round(b * 100)
+    else:
+        head = "Of every €100 spent on %s, €%d went to China." % (_lower_name(m, False), v)
+        text = "That is China's part of what the EU paid for imports from outside the EU, %s." % _window(last["month"], False)
+        if b is not None:
+            text += " A year earlier it was €%d." % round(b * 100)
+    return m, head, text
+
+
+def _mline(m, v, cs, arrow=""):
+    """One mineral on one line: chip, name, bar, share."""
+    right = ('<table role="presentation" cellpadding="0" cellspacing="0" align="right"><tr><td style="padding-right:10px">%s</td><td align="right" style="min-width:64px;white-space:nowrap;font:600 15px %s;color:%s">%s%s</td></tr></table>'
+             % (_mbar(v * 100, 70).replace("margin-top:6px", "margin:0"), _FONT, _INK, _pct(round(v * 100), cs), arrow)) if v is not None else ""
+    return ('<tr><td style="padding:8px 0;border-top:1px solid %s"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0"><tr><td style="font:15px/1.4 %s;color:%s">%s%s</td>'
+            '<td align="right">%s</td></tr></table></td></tr>') % (_LINE, _FONT, _INK, _chip(m), _esc(MAT_NAME[m][1 if cs else 0]), right)
+
+
+def _dline(d, cs):
+    """One deadline on one line: countdown, date, what happens."""
+    left = (dt.date.fromisoformat(d["date"]) - TODAY).days
+    return '%s &nbsp;<b>%s</b> · %s' % (_pill(left, cs), _esc(_short_day(d["date"], cs)), _esc(((cs and d.get("title_cs")) or d.get("title") or "").rstrip(".")))
+
+
+def _point(x, mins, cs):
+    ch = _chips(x.get("materials"), mins)
+    src = (" " + _link(x["url"], (cs and x.get("source_cs")) or x.get("source") or ("Zdroj" if cs else "Source"))) if str(x.get("url", "")).startswith("https://") else ""
+    return _mrow((ch + "<br>" if ch else "") + ("EN · " if cs and x.get("text_cs") in (None, "", x.get("text")) else "") + _esc((cs and x.get("text_cs")) or x.get("text")) + src)
+
+
+def _points(latest, dl_shown, mins, n):
+    """The week's points for these minerals, those about a mineral first, without repeating a deadline listed below."""
+    titles = [str(d.get(k) or "").rstrip(".").lower()[:40] for d in dl_shown for k in ("title", "title_cs") if d.get(k)]
+    pts = [x for x in (latest.get("points") or []) if _mins_ok(x.get("materials"), mins)
+           and not any(t and t in (str(x.get("text") or "") + " " + str(x.get("text_cs") or "")).lower() for t in titles)]
+    return sorted(pts, key=lambda x: not x.get("materials"))[:n]
+
+
+def _more(url, label):
+    return '<tr><td style="padding:10px 0 0;font:14px %s">%s</td></tr>' % (_FONT, _link(url, label))
+
+
 def _mail_free(sb, latest, dls, ser, ref, unsub_url):
-    """The free Monday brief: the week's points, the subscriber's minerals at a glance, deadlines, unusual rivers."""
+    """The free Monday brief, a two-minute read: one number told plainly, three things that happened, the reader's
+    minerals at a glance and the next dates."""
     cs = sb.get("lang") == "cs"
     mins = [m for m in (sb.get("minerals") or []) if m in MAT_NAME]
     show = mins or [m for m, s, c in MAIL_COL]
+    wk = latest["week"]
+    atlas = BASE + ("?lang=cs" if cs else "")
+    num = _hundred(ser, show, wk, cs)
+    dl = [d for d in dls if _mins_ok(d.get("materials"), mins)][:3]
     body = ""
-    pts = [x for x in (latest.get("points") or []) if _mins_ok(x.get("materials"), mins)][:8]
+    pts = _points(latest, dl, mins, 3)
     if pts:
-        body += _mhead("Tento týden" if cs else "This week")
-        for x in pts:
-            ch = _chips(x.get("materials"), mins)
-            src = (" " + _link(x["url"], (cs and x.get("source_cs")) or x.get("source") or ("Zdroj" if cs else "Source"))) if str(x.get("url", "")).startswith("https://") else ""
-            body += _mrow((ch + "<br>" if ch else "") + ("EN · " if cs and x.get("text_cs") in (None, "", x.get("text")) else "") + _esc((cs and x.get("text_cs")) or x.get("text")) + src)
+        body += _mhead("Co se stalo" if cs else "What happened") + "".join(_point(x, mins, cs) for x in pts)
+    if dl:
+        body += _mhead("Co si hlídat" if cs else "Dates to watch") + "".join(_mrow(_dline(d, cs)) for d in dl)
     last = ser[-1] if ser else None
     if last:
-        body += _mhead(("Vaše suroviny v kostce" if mins else "Suroviny v kostce") if cs else ("Your minerals at a glance" if mins else "The minerals at a glance"))
-        for m in show:
-            v = _share(last, m)
-            w = int(((last.get("win") or {}).get(m)) or 3)
-            left = '%s<b>%s</b><br><span style="font-size:13px;color:%s">%s%s</span><br>%s' % (
-                _chip(m), _esc(MAT_NAME[m][1 if cs else 0]), _MUTE, _esc(_stage(ref, m, cs)), _esc(_thin(w, cs)),
-                _link(_page_url(m), "Dodavatelský řetězec (anglicky)" if cs else "Supply chain page"))
-            right = ('<div style="font:600 18px %s;color:%s">%s</div>%s' % (_FONT, _INK, _pct(round(v * 100), cs), _mbar(v * 100, 90))) if v is not None else ""
-            body += _mrow(_two(left, right, 96))
-        body += _mnote(("Podíl Číny na hodnotě dovozu do EU ze zemí mimo EU, 3 měsíce do %s (Eurostat Comext)" if cs else "China's share of the value of EU imports from outside the EU, 3 months to %s (Eurostat Comext)") % _month(last.get("month"), cs))
-        body += _mindex(ser, cs)
-    dl = [d for d in dls if _mins_ok(d.get("materials"), mins)][:4]
-    if dl:
-        body += _mhead("Nejbližší termíny" if cs else "Next deadlines") + "".join(_mrow(_dl_row(d, mins, cs)) for d in dl)
+        body += _mhead(("Kolik dovozu je z Číny" if cs else "How much of the import comes from China"))
+        body += "".join(_mline(m, _share(last, m), cs) for m in show)
+        body += _mnote(("Dovoz do EU ze zemí mimo EU podle hodnoty, %s. Eurostat." if cs else "EU imports from outside the EU by value, %s. Eurostat.") % _window(last["month"], cs))
+        body += _more(BASE + ("p/dependency-index-cs.html" if cs else "p/dependency-index.html"), "Všech dvanáct surovin v jednom čísle" if cs else "All twelve minerals in one number")
     rl = river_lines(cs)
     if rl:
         body += _mhead("Řeky v Evropě" if cs else "Europe's rivers") + "".join(_mrow(x) for x in rl)
-    body += _mrow(("<b>Na čem stojí evropská obrana</b>: kniha o kritických surovinách, mocnostech a tiché válce o evropskou bezpečnost. Zdarma ke čtení online. "
-                   + _link("https://bohemiadefense.com/kniha/", "Číst knihu")) if cs else
-                  ("<b>The Quiet War</b>: a short book on the minerals European defence stands on. Free to read online. "
-                   + _link("https://bohemiadefense.com/book/", "Read the book")))
-    teams = BASE + ("?lang=cs" if cs else "") + "#teams"
-    body += _mbox(("<b>Chcete to vědět ještě ten den?</b><br>Monitoring pošle upozornění v den, kdy se u vašich surovin něco změní, každé pondělí osobní vydání s daty "
-                   "v Excelu a jednou měsíčně odpoví na vaši otázku. " + _link(teams, "Více o Monitoringu")) if cs else
-                  ("<b>Want to hear it the day it happens?</b><br>Monitoring sends an alert the same day something changes for your minerals, a personal Monday edition "
-                   "with the data in Excel, and answers one question a month. " + _link(teams, "See Monitoring")), soft=True)
-    wk = latest["week"]
-    kicker = ("Pondělní přehled · týden od " if cs else "Monday brief · week of ") + _day(wk, cs)
-    subj = ("OreOrbit · pondělní přehled · " if cs else "OreOrbit · Monday brief · ") + _day(wk, cs)
-    ttl = (latest.get("title_cs") or ("Týden v datech, " + _day(wk, True))) if cs else (latest.get("title") or subj)
-    led = (latest.get("lede_cs") or "Hlavní změny týdne u vašich surovin, z dat OreOrbit a zpráv týdne.") if cs else (latest.get("lede") or "")
-    return subj, _mail_html(cs, kicker, ttl, led, [], unsub_url, body=body)
+    if dt.date.fromisoformat(wk).day <= 7:      # the book once a month, not every week
+        body += _mrow(("<b>Na čem stojí evropská obrana</b>: kniha o surovinách za zbraněmi a družicemi, zdarma online. " + _link("https://bohemiadefense.com/kniha/", "Číst knihu")) if cs else
+                      ("<b>The Quiet War</b>: a short book on the minerals behind European defence, free online. " + _link("https://bohemiadefense.com/book/", "Read the book")))
+    body += _mbox(("Chcete to vědět ještě ten den? " + _link(atlas + "#teams", "Monitoring vám napíše, jakmile se u vašich surovin něco změní.")) if cs else
+                  ("Want to know the same day? " + _link(atlas + "#teams", "Monitoring writes to you as soon as something changes for your minerals.")), soft=True)
+    kicker = ("Pondělní přehled · " if cs else "Monday brief · ") + _day(wk, cs)
+    if num:
+        title, lede = num[1], num[2]
+        subj = title.rstrip(".")
+    else:
+        title = "Váš týden v kritických surovinách." if cs else "Your week in critical minerals."
+        lede = ""
+        subj = ("OreOrbit · pondělní přehled · " if cs else "OreOrbit · Monday brief · ") + _day(wk, cs)
+    pre = " · ".join(((cs and d.get("title_cs")) or d.get("title") or "").rstrip(".") for d in dl[:1]) or lede
+    return subj, _mail_html(cs, kicker, title, lede, [], unsub_url, body=body, pre=pre)
 
 
 def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url):
-    """The paid personal Monday edition: in short, where things stand, what it means, deadlines, what moved, sites,
-    rivers, other minerals, the attached data and the monthly question. Returns (subject, html, attachments)."""
+    """The paid Monday edition: the one thing that matters in the headline, what to do about it, then the numbers, dates
+    and news in short form. The detail is in the attached file. Returns (subject, html, attachments)."""
     cs = sb.get("lang") == "cs"
     mins = [m for m in (sb.get("minerals") or []) if m in MAT_NAME] or [m for m, s, c in MAIL_COL]
     wk = latest["week"]
@@ -2902,185 +2957,179 @@ def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url):
     nsites = sum(1 for s in CFG["sites"] if s.get("m") in mins)
     rv = (current("live-data/live/hazards.json") or {}).get("rivers") or []
     rv_bad = [r for r in rv if r.get("state") in ("low", "high")]
-    # in short
-    short = []
+    # the biggest move in a share, told in a sentence that says whether the tonnes agree
+    move = None
     if dpp:
         m = max(dpp, key=lambda k: abs(dpp[k]))
         if abs(dpp[m]) >= 5:
-            up = dpp[m] > 0
-            ok = mv[m][1]
+            up, ok = dpp[m] > 0, mv[m][1]
+            now, was = round(sh[m] * 100), round(sh[m] * 100) - dpp[m]
             if cs:
-                t = "<b>%s</b>: podíl Číny na dovozu do EU ze zemí mimo EU %s o %d p. b. na %s" % (_esc(MAT_NAME[m][1]), "vzrostl" if up else "klesl", abs(dpp[m]), _pct(round(sh[m] * 100), True))
-                t += (", podle hodnoty i podle tun." if ok else
-                      " podle hodnoty, podle tun ne. Jde spíš o ceny nebo jednu dodávku než o změnu dodavatelů." if ok is False else
-                      " podle hodnoty (data v tunách nejsou úplná).")
+                t = "<b>%s</b>: před třemi měsíci šlo do Číny %d ze 100 €, teď %d." % (_esc(MAT_NAME[m][1]), was, now)
+                t += "" if ok else (" Podle tun se ale tolik nezměnilo: spíš ceny nebo jedna dodávka." if ok is False else " Data v tunách nejsou úplná.")
             else:
-                t = "<b>%s</b>: China's share of EU imports from outside the EU %s %d points to %s" % (_esc(MAT_NAME[m][0]), "rose" if up else "fell", abs(dpp[m]), _pct(round(sh[m] * 100), False))
-                t += (", by value and by tonnes." if ok else
-                      " by value but not by tonnes. More likely prices or a single delivery than a change of suppliers." if ok is False else
-                      " by value (tonnes data incomplete).")
-            short.append(t)
-    if mydl:
-        d = mydl[0]
-        short.append("<b>%s</b> (%s): %s. %s %s." % (_esc(_cap(_in_days(left_of(d), cs))), _esc(_day(d["date"], cs)), _esc(((cs and d.get("title_cs")) or d.get("title") or "").rstrip(".")),
-                                                       "Týká se:" if cs else "Affects", _esc(_names(affects(d), cs).lower())))
-    if mine_ev:
-        n = len(mine_ev)
-        short.append(("<b>%d %s</b> u vašich lokalit: viz níže." % (n, _cs_pl(n, "neobvyklý signál", "neobvyklé signály", "neobvyklých signálů"))) if cs else
-                     ("<b>%d unusual signal%s</b> at your sites: see below." % (n, "" if n == 1 else "s")))
-    elif nsites:
-        short.append(("<b>%d %s</b> vašich surovin: z oběžné dráhy nic neobvyklého." % (nsites, _cs_pl(nsites, "lokalita", "lokality", "lokalit"))) if cs else
-                     ("<b>%d sites</b> for your minerals: nothing unusual from orbit." % nsites))
-    if rv:
-        if rv_bad:
-            r = rv_bad[0]
-            short.append(("<b>%s, %s</b>: %s hladina, viz níže." % (_esc(r.get("river_cs") or r.get("river") or ""), _esc(r.get("name", "")), "nízká" if r.get("state") == "low" else "vysoká")) if cs else
-                         ("<b>%s, %s</b>: %s water, see below." % (_esc(r.get("river") or ""), _esc(r.get("name", "")), r.get("state"))))
-        else:
-            short.append(("%s: běžná hladina." if cs else "%s: normal water levels.") % _esc(_river_names(rv, cs)))
+                t = "<b>%s</b>: three months ago China got €%d of every €100, now €%d." % (_esc(MAT_NAME[m][0]), was, now)
+                t += "" if ok else (" The tonnes did not move the same way: more likely prices or a single delivery." if ok is False else " Tonnage data is incomplete.")
+            move = (m, up, t)
+    # headline: the nearest deadline within 45 days, else a real shift, else a site, else say that it is quiet
+    soon = mydl[0] if mydl and left_of(mydl[0]) <= 45 else None
+    dtitle = lambda d: ((cs and d.get("title_cs")) or d.get("title") or "").rstrip(".")
+    if soon:
+        title = "%s · %s." % (_cap(_in_days(left_of(soon), cs)), dtitle(soon))
+        lede = ("Termín %s. Týká se vás kvůli těmto surovinám: %s." if cs else "The date is %s. It reaches you through %s.") % (
+            _day(soon["date"], cs), _names(affects(soon), cs).lower())
+    elif move and move[0] in sure:
+        m, up, _t = move
+        title = ("%s: podíl Číny na dovozu %s." % (MAT_NAME[m][1], "roste" if up else "klesá")) if cs else ("%s: China's share of imports is %s." % (MAT_NAME[m][0], "rising" if up else "falling"))
+        lede = re.sub(r"<[^>]+>", "", _t)
+    elif mine_ev:
+        title = "Neobvyklý signál u jedné z vašich lokalit." if cs else "Something unusual at one of your sites."
+        lede = mine_ev[0]["cs" if cs else "en"]
+    else:
+        title = "Tento týden nemusíte nic řešit." if cs else "Nothing you need to act on this week."
+        lede = ("Žádný termín do 45 dnů a žádný neobvyklý signál u vašich lokalit." if cs else "No deadline in the next 45 days and nothing unusual at your sites.")
+    # what to do
+    todo = []
+    if soon:
+        todo.append("Spočítejte, na kolik týdnů vám vystačí zásoby (%s)." % _names(affects(soon), cs).lower() if cs else
+                    "Count how many weeks your stock of %s covers." % _names(affects(soon), cs).lower())
+        todo.append("Zeptejte se dodavatele, zda se ho termín týká a co s ním dělá." if cs else "Ask your supplier whether the date affects them and what they are doing about it.")
+    if move and move[1] and move[0] in sure:
+        todo.append(("Zeptejte se, odkud přesně pochází váš materiál (%s)." if cs else "Ask where exactly your %s comes from.") % _lower_name(move[0], cs))
+    high = sorted([m for m in mins if sh[m] is not None and sh[m] >= 0.5], key=lambda m: -sh[m])
+    if high and len(todo) < 3:
+        todo.append(("Druhý zdroj mimo Čínu hledejte hlavně pro tyto suroviny: %s." if cs else "A second source outside China matters most for %s.") % _names(high[:3], cs).lower())
     body = ""
-    if short:
-        body += _mbox('<div style="font:12px %s;color:%s;margin-bottom:6px">%s</div>%s' % (_MONO, _GREEN, "Ve zkratce" if cs else "In short",
-                      "".join('<div style="margin:4px 0">%s</div>' % x for x in short)))
-    # where things stand
-    if last:
-        body += _mhead(("Stav · podíl Číny na dovozu do EU ze zemí mimo EU, 3 měsíce do %s" if cs else "Where things stand · China's share of EU imports from outside the EU, 3 months to %s") % _month(last.get("month"), cs))
-        for m in mins:
-            w = int(((last.get("win") or {}).get(m)) or 3)
-            left = '%s<b>%s</b><br><span style="font-size:13px;color:%s">%s%s</span><br>%s' % (
-                _chip(m), _esc(MAT_NAME[m][1 if cs else 0]), _MUTE, _esc(_stage(ref, m, cs)), _esc(_thin(w, cs)),
-                _link(_page_url(m), "Dodavatelský řetězec (anglicky)" if cs else "Supply chain page"))
-            right = ""
-            if sh[m] is not None:
-                arrow = ""
-                if m in dpp and dpp[m]:
-                    arrow = ' <span style="font:600 12px %s;color:%s">%s%d%s</span>' % (_MONO, _MUTE, "▲" if dpp[m] > 0 else "▼", abs(dpp[m]), "" if m in sure else "*")
-                right = '<div style="font:600 20px %s;color:%s">%s%s</div>%s' % (_FONT, _INK, _pct(round(sh[m] * 100), cs), arrow, _mbar(sh[m] * 100, 110))
-            body += _mrow(_two(left, right, 120))
-        star = any(m not in sure and dpp.get(m) for m in mins)
-        body += _mnote(("Podíl podle hodnoty. Šipka: změna proti stavu o tři měsíce dříve, v procentních bodech%s. Nejužší fáze: USGS 2026, IEA 2026%s." if cs else
-                        "Share by value. Arrow: change against three months earlier, in percentage points%s. Tightest stage: USGS 2026, IEA 2026%s.") % (
-                        ((" (* podíl podle tun se tak nepohnul nebo chybí: spíš ceny nebo jedna dodávka)" if cs else " (* the share by tonnes did not move the same way or is missing: more likely prices or a single delivery)") if star else ""),
-                        ", SMM" if "mn" in mins else ""))
-        body += _mindex(ser, cs)
-    # what it means for you
-    means, used = [], set()
-    for d in [d for d in mydl if left_of(d) <= 30][:2]:
-        ms = affects(d)
-        used |= set(ms)
-        means.append("%s<br><b>%s</b>: %s" % (_chips(ms), _esc(_names(ms, cs)), _esc(("termín %s. Ověřte, na kolik týdnů vám vystačí zásoby." % _in_days(left_of(d), True)) if cs else
-                                                                                   ("a deadline %s. Check how many weeks your stock covers." % _in_days(left_of(d), False)))))
-    high = [m for m in mins if m not in used and sh[m] is not None and sh[m] >= 0.5]
-    if high:
-        used |= set(high)
-        means.append("%s<br><b>%s</b>: %s" % (_chips(high), _esc(_names(high, cs)), _esc("víc než polovina dovozu do EU ze zemí mimo EU je z Číny. Mějte rozpracovaný druhý zdroj." if cs else
-                                                                                        "more than half of EU imports from outside the EU come from China. Keep a second source in progress.")))
-    rising = [m for m in mins if m not in used and dpp.get(m, 0) >= 5 and m in sure]   # advice only for a shift confirmed by tonnes
-    if rising:
-        means.append("%s<br><b>%s</b>: %s" % (_chips(rising), _esc(_names(rising, cs)), _esc("podíl Číny roste. Zeptejte se dodavatele, odkud materiál pochází." if cs else
-                                                                                            "China's share is rising. Ask your supplier where their material comes from.")))
-    body += _mhead("Co to pro vás znamená" if cs else "What it means for you")
-    body += "".join(_mrow(x) for x in means) if means else _mrow(_esc("Tento týden nic, co by vyžadovalo kroky." if cs else "Nothing that needs action this week."))
-    # deadlines
-    if mydl:
-        body += _mhead("Termíny" if cs else "Deadlines") + "".join(_mrow(_dl_row(d, mins, cs)) for d in mydl[:5])
-    # this week: the free brief's points, so a paying client gets one Monday email, not the brief and the edition
-    pts = [x for x in (latest.get("points") or []) if _mins_ok(x.get("materials"), mins)][:8]
-    if pts:
-        body += _mhead("Tento týden" if cs else "This week")
-        for x in pts:
-            ch = _chips(x.get("materials"), mins)
-            src = (" " + _link(x["url"], (cs and x.get("source_cs")) or x.get("source") or ("Zdroj" if cs else "Source"))) if str(x.get("url", "")).startswith("https://") else ""
-            body += _mrow((ch + "<br>" if ch else "") + ("EN · " if cs and x.get("text_cs") in (None, "", x.get("text")) else "") + _esc((cs and x.get("text_cs")) or x.get("text")) + src)
-    seen_u = {x.get("url") for x in pts if x.get("url")}
-    # what moved (news already shown under This week is not repeated)
-    since = (TODAY - dt.timedelta(days=7)).isoformat()
-    moved = [n for n in news if str(n.get("date") or n.get("addedAt") or "") >= since and n.get("materials") and _mins_ok(n.get("materials"), mins) and n.get("url") not in seen_u][:8]
-    if moved or not pts:
-        body += _mhead("Co se změnilo za týden" if cs else "What moved this week")
-        body += "".join(_news_row(n, mins, cs) for n in moved) if moved else _mrow(_esc("Tento týden žádné nové zprávy k vašim surovinám." if cs else "No new reports on your minerals this week."))
-    # sites and rivers, only when something is unusual
-    if mine_ev:
-        body += _mhead("Vaše lokality" if cs else "Your sites") + "".join(_mrow(_chip(v["m"]) + " " + _esc(v["cs" if cs else "en"])) for v in mine_ev[:8])
+    if todo:
+        body += _mbox('<div style="font:12px %s;color:%s;margin-bottom:6px">%s</div>%s' % (_MONO, _GREEN, "Co udělat tento týden" if cs else "What to do this week",
+                      "".join('<div style="margin:6px 0">%d. %s</div>' % (i + 1, _esc(x)) for i, x in enumerate(todo[:3]))))
+    # also worth knowing
+    know = []
+    if move and (soon or move[0] not in sure):
+        know.append(move[2])
+    know += ["%s %s" % (_chip(v["m"]), _esc(v["cs" if cs else "en"])) for v in mine_ev[:5]]
     if rv_bad:
-        body += _mhead("Řeky v Evropě" if cs else "Europe's rivers") + "".join(_mrow(x) for x in river_lines(cs))
+        know += river_lines(cs)
+    if not mine_ev and nsites:
+        know.append(("<b>%d %s</b> vašich surovin jsme zkontrolovali z oběžné dráhy: nic neobvyklého." % (nsites, _cs_pl(nsites, "lokalitu", "lokality", "lokalit"))) if cs else
+                    ("We checked <b>%d sites</b> for your minerals from orbit: nothing unusual." % nsites))
+    if know:
+        body += _mhead("Dobré vědět" if cs else "Worth knowing") + "".join(_mrow(x) for x in know)
+    # dates
+    if mydl:
+        body += _mhead("Co si hlídat" if cs else "Dates to watch") + "".join(_mrow(_dline(d, cs)) for d in mydl[:3])
+    # news: three, what names the client's minerals first (the brief's points, then the news), general points to fill up
+    allp = _points(latest, mydl[:3], mins, 8)
+    pts = [x for x in allp if x.get("materials")][:3]
+    seen_u = {x.get("url") for x in allp if x.get("url")}
+    since = (TODAY - dt.timedelta(days=7)).isoformat()
+    moved = [n for n in news if str(n.get("date") or n.get("addedAt") or "") >= since and n.get("materials") and _mins_ok(n.get("materials"), mins) and n.get("url") not in seen_u][:3 - len(pts)]
+    tail = [x for x in allp if not x.get("materials")][:3 - len(pts) - len(moved)]
+    body += _mhead("Co se stalo" if cs else "What happened")
+    if pts or moved or tail:
+        body += "".join(_point(x, mins, cs) for x in pts) + "".join(_news_row(n, mins, cs) for n in moved) + "".join(_point(x, mins, cs) for x in tail)
+        body += _more(BASE + ("?lang=cs" if cs else "") + "#monday", "Všechny zprávy v atlasu" if cs else "All the news in the atlas")
+    else:
+        body += _mrow(_esc("Tento týden žádné nové zprávy k vašim surovinám." if cs else "No new reports on your minerals this week."))
     # other minerals
     terms = _other_terms(sb)
     if terms:
         body += _mhead("Další suroviny" if cs else "Your other minerals")
         for t in terms:
-            its = _other_clean(t, _other_news(state, t, pbudget))[:3]
-            if its:
-                body += "".join(_other_row(t, it, cs) for it in its)
-            else:
-                body += _mrow("<b>%s</b> · %s" % (_esc(_other_label(t, cs)), _esc("tento týden žádná zpráva o dodávkách neprošla naší kontrolou relevance." if cs else
-                                                                                   "no supply news this week passed our relevance check.")))
+            its = _other_clean(t, _other_news(state, t, pbudget))[:1]
+            body += _other_row(t, its[0], cs) if its else _mrow("<b>%s</b> · %s" % (_esc(_other_label(t, cs)), _esc("tento týden nic nového o dodávkách." if cs else "nothing new on supply this week.")))
+    # numbers
+    if last:
+        body += _mhead("Kolik dovozu je z Číny" if cs else "How much of the import comes from China")
+        for m in mins:
+            arrow = ""
+            if m in dpp and dpp[m]:
+                arrow = ' <span style="font:600 11px %s;color:%s">%s%d%s</span>' % (_MONO, _MUTE, "▲" if dpp[m] > 0 else "▼", abs(dpp[m]), "" if m in sure else "*")
+            body += _mline(m, sh[m], cs, arrow)
+        star = any(m not in sure and dpp.get(m) for m in mins)
+        thin = [m for m in mins if int(((last.get("win") or {}).get(m)) or 3) > 3]
+        note = ("Dovoz do EU ze zemí mimo EU podle hodnoty, %s. Šipka: změna za tři měsíce v bodech." if cs else
+                "EU imports from outside the EU by value, %s. Arrow: change over three months, in points.") % _window(last["month"], cs)
+        if star:
+            note += " * Podle tun se to nepotvrdilo." if cs else " * Not confirmed by tonnes."
+        if thin:
+            note += (" Málo obchodu, proto delší období: %s." if cs else " Little trade, so a longer period: %s.") % _names(thin, cs).lower()
+        body += _mnote(note)
     # the attached data
-    xl = any(f.endswith(".xlsx") for f, _ in att)
     if att:
-        tile = ('<td width="50" valign="top" style="width:50px"><div style="width:38px;height:44px;background:%s;border-radius:6px;color:#ffffff;font:600 10px/44px %s;text-align:center">%s</div></td>'
-                % (_GREEN, _MONO, "XLSX" if xl else "CSV"))
-        if xl:
-            txt = (("<b>Data za týden jsou v příloze</b><br>Přehled s grafy vývoje · dovoz do EU po měsících a produktech · satelitní signály u vašich %d %s · tabulka surových dat. Stejná data jsou přiložena i jako CSV."
-                    % (nsites, _cs_pl(nsites, "lokality", "lokalit", "lokalit"))) if cs else
-                   ("<b>Your data for the week is attached</b><br>Overview with trend charts · EU imports by month and product · satellite signals at your %d sites · raw table. The same data is attached as CSV." % nsites))
+        if any(f.endswith(".xlsx") for f, _ in att):
+            what = "grafy vývoje, dovoz po měsících a satelitní signály u vašich" if cs else "trend charts, imports by month and the satellite signals at your"
         else:
-            txt = (("<b>Data za týden jsou v příloze jako CSV</b><br>Dovoz do EU po měsících a produktech a satelitní signály u vašich %d %s, připravené pro Excel."
-                    % (nsites, _cs_pl(nsites, "lokality", "lokalit", "lokalit"))) if cs else
-                   ("<b>Your data for the week is attached as CSV</b><br>EU imports by month and product and the satellite signals at your %d sites, ready for Excel." % nsites))
-        body += _mbox('<table role="presentation" cellpadding="0" cellspacing="0" width="100%%"><tr>%s<td valign="top" style="font:15px/1.55 %s;color:%s">%s</td></tr></table>' % (tile, _FONT, _INK, txt))
-    body += _mbox(("<b>Vaše otázka na tento měsíc</b><br>Zeptejte se na cokoli kolem vašich surovin nebo dodavatelů: stačí odpovědět na tento e-mail. David Madali odpoví do dvou pracovních dnů.") if cs else
-                  ("<b>Your question this month</b><br>Ask anything about your minerals or suppliers: just reply to this email. David Madali answers within two working days."), soft=True)
+            what = "dovoz po měsících a satelitní signály u vašich" if cs else "imports by month and the satellite signals at your"
+        body += _mbox(("<b>Podrobnosti jsou v příloze</b>: %s %d %s." % (what, nsites, _cs_pl(nsites, "lokality", "lokalit", "lokalit"))) if cs else
+                      ("<b>The detail is attached</b>: %s %d sites." % (what, nsites)))
+    body += _mbox(("<b>Máte otázku?</b> Odpovězte na tento e-mail. Jednou měsíčně vám David Madali odpoví do dvou pracovních dnů.") if cs else
+                  ("<b>A question on your mind?</b> Reply to this email. Once a month, David Madali answers within two working days."), soft=True)
     foot = '<a href="%s" style="color:#868c90">%s</a> · %s<br>' % (MANAGE, "Spravovat nebo zrušit předplatné" if cs else "Manage or cancel your subscription",
                                                                  _esc("Jiné suroviny? Stačí odpovědět na tento e-mail." if cs else "To change your minerals, reply to this email."))
-    subj = ("OreOrbit · vaše pondělní vydání · " if cs else "OreOrbit · your Monday edition · ") + _day(wk, cs)
-    html = _mail_html(cs, ("Monitoring · týden od " if cs else "Monitoring · week of ") + _day(wk, cs), "Vaše suroviny tento týden" if cs else "Your minerals this week",
-                      ("Osobní vydání pro: " if cs else "Personal edition for: ") + _names(mins, cs) + ".", [], unsub_url, body=body, foot_extra=foot)
+    subj = title.rstrip(".")
+    html = _mail_html(cs, ("Vaše pondělí · " if cs else "Your Monday · ") + _day(wk, cs), title, lede, [], unsub_url, body=body, foot_extra=foot,
+                      pre=todo[0] if todo else lede)
     return subj, html, att
 
 
-def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url):
-    """A same-day alert for a paying client. fresh: news items; due: [(deadline, days left)]; oth: [(term, item)];
-    se_new: new site events; riv: river gauges whose state just turned low or high."""
+def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=None, ref=None):
+    """A same-day alert: the one most important event in the headline, why it matters and what to check; anything else
+    new follows in short. fresh: news items; due: [(deadline, days left)]; oth: [(term, item)]; se_new: new site events;
+    riv: river gauges whose state just turned low or high."""
     cs = sb.get("lang") == "cs"
-    def who(ms):
-        ms = [m for m in ms if m in MAT_NAME]
-        return ("Vaše suroviny" if cs else "Your minerals") if (not ms or len(ms) > 3) else _names(ms, cs)
-    aff = lambda d: [m for m in (d.get("materials") or []) if m in MAT_NAME and (not mins or m in mins)]
-    if due:
-        d, left = due[0]
-        ttl = ("%s: termín %s" if cs else "%s: deadline %s") % (who(aff(d)), _in_days(left, cs))
-    elif fresh:
-        ms = []
-        for n in fresh:
-            ms += [m for m in n.get("materials") or [] if m not in ms and (not mins or m in mins)]
-        ttl = ("%s: nové zprávy" if cs else "%s: new reports") % who(ms)
-    elif se_new:
-        ttl = ("%s: změna u lokality" if cs else "%s: change at a site") % who(list(dict.fromkeys(v.get("m") for v in se_new)))
-    elif riv:
-        ttl = "Řeky: změna hladiny" if cs else "Rivers: water level changed"
+    mine = lambda ms: [m for m in (ms or []) if m in MAT_NAME and (not mins or m in mins)]
+    lead_m, title, check, source = [], "", "", ""
+    rest_due, rest_news, rest_oth, rest_se, rest_riv = list(due), list(fresh), list(oth), [v for v in se_new if v.get("m") in _SYM], list(riv)
+    if rest_due:
+        d, left = rest_due.pop(0)
+        lead_m = mine(d.get("materials"))
+        title = "%s · %s." % (_cap(_in_days(left, cs)), ((cs and d.get("title_cs")) or d.get("title") or "").rstrip("."))
+        check = "Na kolik týdnů vám vystačí zásoby a zda se termín týká vašich dodavatelů." if cs else "How many weeks your stock covers, and whether the date affects your suppliers."
+        source = str(d.get("url") or "")
+    elif rest_news:
+        n = rest_news.pop(0)
+        lead_m = mine(n.get("materials"))
+        title = ((cs and n.get("title_cs")) or n.get("title") or "").rstrip(".") + "."
+        check = "Zeptejte se dodavatele, zda se to týká materiálu, který od něj berete." if cs else "Ask your supplier whether this touches the material you buy from them."
+        source = str(n.get("url") or "")
+    elif rest_se:
+        v = rest_se.pop(0)
+        lead_m = [v["m"]]
+        title = v["cs" if cs else "en"].rstrip(".") + "."
+        check = "Zda dodávky z této lokality jdou podle plánu." if cs else "Whether deliveries from this site are on schedule."
+    elif rest_riv:
+        r = rest_riv.pop(0)
+        title = ("%s: hladina se změnila." if cs else "%s: the water level has changed.") % ((cs and r.get("river_cs")) or r.get("river") or "")
+        check = "Zásilky, které jedou po této řece." if cs else "Any shipments that travel on this river."
+        rest_riv = [r]                          # the reading itself is shown below
     else:
-        ttl = ("%s: nové zprávy" if cs else "%s: new reports") % _other_label(oth[0][0], cs)
+        t, it = rest_oth.pop(0)
+        title = "%s: %s." % (_other_label(t, cs), str(it.get("t") or "").rstrip("."))
+        check = "Zeptejte se dodavatele, zda se to týká materiálu, který od něj berete." if cs else "Ask your supplier whether this touches the material you buy from them."
+        source = str(it.get("u") or "")
     body = ""
-    if due:
-        body += _mhead("Blíží se termín" if cs else "Deadline coming up")
-        for d, left in due:
-            body += _mrow(_dl_row(d, mins, cs))
-        body += _mnote("Co ověřit: na kolik týdnů vám vystačí zásoby a zda se termín týká vašich dodavatelů." if cs else
-                       "What to check: how many weeks your stock covers, and whether your suppliers are affected.")
-    if fresh:
-        body += _mhead("Nové od posledního upozornění" if cs else "New since your last alert") + "".join(_news_row(n, mins, cs) for n in fresh)
-    if oth:
-        body += _mhead("Další suroviny" if cs else "Your other minerals") + "".join(_other_row(t, it, cs) for t, it in oth)
-    if se_new:
-        body += _mhead("Vaše lokality" if cs else "Your sites") + "".join(_mrow(_chip(v["m"]) + " " + _esc(v["cs" if cs else "en"])) for v in se_new if v.get("m") in _SYM)
-    if riv:
-        body += _mhead("Řeky v Evropě" if cs else "Europe's rivers") + "".join(_mrow(_river_txt(r, cs)) for r in riv)
-    lede = ("Co se u vašich surovin změnilo dnes." if cs else "What changed for your minerals today.") if since >= TODAY.isoformat() else \
-           (("Co se u vašich surovin změnilo od %s." if cs else "What changed for your minerals since %s.") % _day(since, cs))
+    why = []
+    last = ser[-1] if ser else None
+    for m in lead_m[:2]:
+        v = _share(last, m)
+        if v is not None:
+            why.append(("%s<b>%s</b>: z každých 100 € za dovoz ze zemí mimo EU jde %d do Číny." if cs else "%s<b>%s</b>: of every €100 the EU pays for imports from outside the EU, €%d goes to China.")
+                       % (_chip(m), _esc(MAT_NAME[m][1 if cs else 0]), round(v * 100)) + ('<br><span style="font-size:13px;color:%s">%s</span>' % (_MUTE, _esc(_stage(ref, m, cs))) if ref else ""))
+    if why:
+        body += _mhead("Proč na tom záleží" if cs else "Why it matters") + "".join(_mrow(x) for x in why)
+    body += _mbox('<div style="font:12px %s;color:%s;margin-bottom:4px">%s</div>%s%s' % (_MONO, _GREEN, "Co ověřit" if cs else "What to check", _esc(check),
+                  ("<br>" + _link(source, "Zdroj" if cs else "Source")) if source.startswith("http") else ""))
+    also = "".join(_mrow(_dline(d, cs)) for d, _l in rest_due)
+    also += "".join(_news_row(n, mins, cs) for n in rest_news[:4])
+    also += "".join(_other_row(t, it, cs) for t, it in rest_oth[:3])
+    also += "".join(_mrow(_chip(v["m"]) + " " + _esc(v["cs" if cs else "en"])) for v in rest_se[:4])
+    also += "".join(_mrow(_river_txt(r, cs)) for r in rest_riv)
+    if also:
+        body += _mhead("Také nové" if cs else "Also new") + also
     foot = '<a href="%s" style="color:#868c90">%s</a><br>' % (MANAGE, "Spravovat nebo zrušit předplatné" if cs else "Manage or cancel your subscription")
-    subj = ("OreOrbit · upozornění · " if cs else "OreOrbit · alert · ") + ttl
-    return subj, _mail_html(cs, "Monitoring · upozornění" if cs else "Monitoring · alert", ttl, lede, [], unsub_url, body=body, foot_extra=foot)
+    lede = _cap(_names(lead_m[:3], cs).lower()) if lead_m else ""
+    return title.rstrip("."), _mail_html(cs, ("Upozornění · " if cs else "Alert · ") + _day(TODAY.isoformat(), cs), title, lede, [], unsub_url, body=body, foot_extra=foot, pre=check)
 
 
 def send_mail():
@@ -3209,7 +3258,7 @@ def send_mail():
         riv = [r for r in rivers if rv_was and r.get("state") in ("low", "high") and rv_was.get(r.get("id")) != r.get("state")][:3]
         st["riv"] = rv_now
         if (fresh or due or oth or se_new or riv) and e not in edition:
-            subj, html = _mail_alert(sb, mins, since or TODAY.isoformat(), fresh, due, oth, se_new, riv, unsub(sb))
+            subj, html = _mail_alert(sb, mins, since or TODAY.isoformat(), fresh, due, oth, se_new, riv, unsub(sb), ser=ser, ref=ref)
             out.append((e, subj, html))
         st["since"] = TODAY.isoformat()
     wk = (TODAY - dt.timedelta(days=TODAY.weekday())).isoformat()

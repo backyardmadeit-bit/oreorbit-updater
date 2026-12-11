@@ -34,14 +34,15 @@ The root `CLAUDE.md` covers the rules, minerals, business model, brand and check
 - **One story, one line** (PR with build 73): `clean_title()` undoes GDELT's spaced punctuation ("Africa : Kenya", "US - Led") but keeps a real "Title - Source" dash; `news_dupe()` drops an automatic story when an automatic one within ±2 days shares ≥60 % of the shorter headline's words and at least two of them are not generic (`NEWS_GENERIC`, mineral words). Both also run over the stories already on the page; the first one found stays.
 
 ## Email (`send_mail()`)
-- **Free Monday brief**, built for each subscriber's minerals and language.
-- **Paid personal Monday edition**: status, "what it means", deadlines, what moved, rivers, other minerals, and a "Your question" section. The weekly CSV `_data_csv` is attached: monthly EU imports, daily heat and SO2 per site.
-- **Same-day alerts:**
+- **Short on purpose** (December 2026): one main message in the headline and subject, a hidden preheader (`pre`), detail in the attachment and the atlas. About 250 words free, 330 paid, 80–170 per alert. Rule-built text, so every sentence must hold for every data state. The index's year-on-year move is not quoted (it is mostly one mineral).
+- **Free Monday brief**: the number of the week (`_hundred`: one import share told as money, a different mineral each week), three things that happened, three dates, one line per mineral. The book line only in the first brief of a month.
+- **Paid personal Monday edition**: headline (deadline within 45 days, else a confirmed shift, else a site, else "nothing to act on"), what to do (max 3), worth knowing, dates, three news, other minerals, shares, the attached data `_data_files`, "Your question".
+- **Same-day alerts**: the most important event is the headline, then why it matters and what to check; the rest under "Also new". Triggers:
   - new news
   - deadline reminders at 30, 14, 7 and 1 days
   - river state changes
   - site alerts (`_site_events`)
-  - other-mineral news via GDELT, once a day, at most 8 queries per run (`_other_terms`, `_other_news`). Quiet terms show "no news found in the last 14 days".
+  - other-mineral news via GDELT, once a day, at most 8 queries per run (`_other_terms`, `_other_news`). Quiet terms show "nothing new".
 - **Welcome fallback** (`_welcome`) for anyone the website did not welcome.
 - **Delivery log** in `state["log"]`, plus a Monday delivery report to David that lists quiet other-mineral terms (`state.other[term].first/hit`).
 - **Mail safety net** (`_mail_step`):
