@@ -1202,6 +1202,52 @@ def _method_block(body):
     return body[:a] + mid + body[b + len("<!--/method-->"):]
 
 
+def _ix_pic(ref, live, last, cs=False):
+    """One dated satellite picture of the mine behind the most China-dependent index mineral that has one (our own picture, from the robot)."""
+    imgs = ((live.get("imagery") or {}).get("sites")) or {}
+    sites = ref.get("sites") or []
+    for m, x in sorted(last["per"].items(), key=lambda kv: -kv[1]):
+        cand = [s for s in sites if s.get("m") == m and (imgs.get(s.get("id")) or {}).get("now")]
+        if not cand:
+            continue
+        cand.sort(key=lambda s: s.get("country") != "China")
+        s = cand[0]; im = imgs[s["id"]]
+        nm = e(s.get("name") or s["id"]); pl = e(s.get("place") or "")
+        mat = (MAT_CS.get(m, m) if cs else ((ref["materials"].get(m) or {}).get("info") or {}).get("name", m))
+        dt = e(day_cs(im.get("nowDate")) if cs else day(im.get("nowDate")))
+        who = (" · %s" % pl) if (pl and not cs) else ""
+        if cs:
+            cap = '<b>%s</b> · Copernicus Sentinel-2, %s<br>%s: Čína dodává %d&nbsp;%% dovozu do EU.' % (nm, dt, e(mat[:1].upper() + mat[1:]), round(x * 100))
+            alt = "Satelitní snímek lokality %s z %s" % (s.get("name") or s["id"], im.get("nowDate"))
+        else:
+            cap = '<b>%s</b>%s · Copernicus Sentinel-2, %s<br>%s: China supplies %d%% of EU imports.' % (nm, who, dt, e(mat[:1].upper() + mat[1:]), round(x * 100))
+            alt = "Satellite picture of %s%s, taken %s" % (s.get("name") or s["id"], (", " + s["place"]) if s.get("place") else "", im.get("nowDate"))
+        return '<figure class="pic"><img src="../%s" alt="%s" width="700" height="700" fetchpriority="high"><figcaption>%s</figcaption></figure>' % (e(im["now"]), e(alt), cap)
+    return ""
+
+
+def _ix_delta_txt(v, yago, cs=False):
+    if not yago:
+        return ""
+    yv = round(yago["value"] * 100); d = v - yv
+    if cs:
+        return ("O %d %s méně než před rokem (%d&nbsp;%%)." % (-d, _body_cs(d), yv)) if d < 0 else ("O %d %s více než před rokem (%d&nbsp;%%)." % (d, _body_cs(d), yv)) if d > 0 else ("Stejně jako před rokem (%d&nbsp;%%)." % yv)
+    return ("Down %d %s on a year earlier (%d%%)." % (-d, "point" if d == -1 else "points", yv)) if d < 0 else ("Up %d %s on a year earlier (%d%%)." % (d, "point" if d == 1 else "points", yv)) if d > 0 else ("The same as a year earlier (%d%%)." % yv)
+
+
+def _ix_peak_txt(series, cs=False):
+    pk = max(series, key=lambda x: x["value"]); last = series[-1]; v = round(last["value"] * 100); pv = round(pk["value"] * 100)
+    start = series[0]["month"]
+    if cs:
+        s0 = "%s %s" % (MON_CS[int(start[5:7]) - 1], start[:4])
+        if pk is last or pv == v:
+            return "Nejvyšší hodnota od %s." % s0
+        return "Maximum od %s: %d&nbsp;%% (%s %s), dnes %d&nbsp;%%." % (s0, pv, MONTH_CS_NOM[int(pk["month"][5:7]) - 1], pk["month"][:4], v)
+    if pk is last or pv == v:
+        return "The highest since %s." % month_txt(start)
+    return "Peak since %s: %d%% in %s. Now %d%%." % (month_txt(start), pv, month_txt(pk["month"]), v)
+
+
 def dependency_page(ref, live, today):
     path = "p/dependency-index.html"
     trade = live.get("trade")
@@ -1226,10 +1272,14 @@ def dependency_page(ref, live, today):
         v, win, (", %d%% a year earlier" % round(yago["value"] * 100)) if yago else "")
     rows = sorted(last["per"].items(), key=lambda kv: -kv[1])
     wins = last.get("win") or {}
+    def who_txt(m):
+        top, _y = suppliers(trade, last, m)
+        return " · ".join("%s %d%s" % (e(CC_EN.get(pt, pt)), round(sh * 100), "&nbsp;%" if False else "%") for pt, sh in (top or [])[:3])
     def li(m, x, before):
         wn = int(wins.get(m) or INDEX_WINDOW)
-        return '<li style="--c:%s" data-m="%s"><span>%s%s</span><span class="pc"><span class="qbar"><span style="width:%.0f%%"></span></span>%d%%%s</span></li>' % (
-            COL.get(m, "#eceee9"), m, e(names[m]), (' <span class="small">· %s</span>' % months_txt(wn, short=True)) if wn > INDEX_WINDOW else "", x * 100, round(x * 100),
+        wt = who_txt(m)
+        return '<li style="--c:%s" data-m="%s"><span class="nm">%s%s%s</span><span class="pc"><span class="qbar"><span style="width:%.0f%%"></span></span>%d%%%s</span></li>' % (
+            COL.get(m, "#eceee9"), m, e(names[m]), (' <span class="small">· %s</span>' % months_txt(wn, short=True)) if wn > INDEX_WINDOW else "", ('<span class="who">%s</span>' % wt) if wt else "", x * 100, round(x * 100),
             ("" if m not in before else ' <em>%s</em>' % e(chg(round(x * 100) - round(before[m] * 100)).replace(" points", " pts").replace(" point", " pt"))))
     trs = "".join(li(m, x, (yago or {}).get("per") or {}) for m, x in rows)
     thin_note = (" Where a mineral's imports from outside the EU stay under %s in three months, its window grows a month at a time, up to twelve months (marked), so one delivery cannot swing it." % _eur_txt(INDEX_MIN_EUR)) if last.get("thin") else ""
@@ -1267,22 +1317,21 @@ def dependency_page(ref, live, today):
             e(win))
     m1 = last.get("m1")
     qas = _ix_qas(ref, last, yago, win)
-    body = _method_block("""<article style="--c:#3ddc97">
-<p class="kicker"><i></i>Monthly · Eurostat data to %(month)s</p>
-<h1>OreOrbit Dependency Index</h1>
-<p class="lede">How much of what the EU imports from outside the EU in twelve critical minerals for defence comes from China.</p>
-<dl class="figs hero"><div><dt>%(v)d%%</dt><dd>from China, %(win)s</dd></div>%(fig2)s</dl>
-<p class="read">For the average mineral, %(v)d of every 100 euros the EU spends on imports from outside the EU goes to China. Higher means more dependent.</p>
+    body = _method_block("""<article class="ixp" style="--c:#3ddc97">
+<header class="ixh"><div class="ixh-t">
+<h1>For the average critical mineral, China supplies <em>%(v)d%%</em> of EU imports.</h1>
+<p class="read">The OreOrbit Dependency Index, %(win)s: for the average mineral, %(v)d of every 100 euros the EU spends on imports from outside the EU goes to China. %(dtx)s</p>
 <p class="small">China's share of EU imports, not of world production. Eurostat customs data, one average over twelve minerals, updated every month. <a href="#limits">What it leaves out</a> · <a href="#method">Method and checks</a> · <a href="#faq">Questions</a></p>
-<section id="chart"><h2>Month by month</h2><figure class="ix" data-ix="%(ixd)s">%(chart)s<div class="ix-chips" hidden></div><p class="ix-read small" aria-live="polite"></p></figure><p class="small">Green line: the index. Dotted line: single months, which swing when few shipments arrive. Source: Eurostat Comext, via OreOrbit.</p><p class="small"><a href="dependency-index.csv" download>Download the full monthly series (CSV)</a>, with each mineral's share, window and import value and the first published value of every month.</p><button type="button" class="dl" hidden>Download chart (SVG)</button></section>
+</div>%(pic)s</header>
+<section id="chart"><h2>Month by month</h2><p class="read2">%(peak)s</p><figure class="ix" data-ix="%(ixd)s">%(chart)s<div class="ix-chips" hidden></div><p class="ix-read small" aria-live="polite"></p></figure><p class="small">Green line: the index. Dotted line: single months, which swing when few shipments arrive. Source: Eurostat Comext, via OreOrbit.</p><p class="small"><a href="dependency-index.csv" download>Download the full monthly series (CSV)</a>, with each mineral's share, window and import value and the first published value of every month.</p><button type="button" class="dl" hidden>Download chart (SVG)</button></section>
 %(rev)s%(drivers)s
-<section id="minerals"><h2>By mineral, %(win)s</h2><ul class="idx">%(trs)s</ul><p class="small">China's share of the value of each mineral's imports from outside the EU; change against the same window a year earlier. China supplied more than half for %(over)d of the %(n)d. Change of the index from a month earlier: %(dm)s.%(thin)s</p></section>
+<section id="minerals"><h2>By mineral, %(win)s</h2><p class="small">Select a mineral to draw it on the chart.</p><ul class="idx">%(trs)s</ul><p class="small">China's share of the value of each mineral's imports from outside the EU; change against the same window a year earlier. China supplied more than half for %(over)d of the %(n)d. Change of the index from a month earlier: %(dm)s.%(thin)s</p></section>
 %(outside)s
-%(supply)s
 <section><h2>Quote it</h2><p class="cite-text">%(quote)s</p><button type="button" class="copy" data-copy="%(quote)s" hidden>Copy the sentence</button><p class="small">Journalists and analysts may quote the index and reuse the chart with credit to “OreOrbit Dependency Index (Bohemia Defense)” and a link to this page.</p></section>
 %(faq)s
 <details id="method" class="method"><summary><h2>Method and checks</h2></summary><p class="small">For analysts who want to check the number: how robust it is, how concentrated supply is, what it leaves out, how it is made and how it has changed.</p>
 <!--method-->%(robust)s
+%(supply)s
 %(conc)s
 <section id="limits"><h2>What the index measures, and what it leaves out</h2><ul class="plain">
 <li>Where the EU's direct imports from outside the EU come from: the customs origin of each shipment, the country where the product was made or last processed. It shows how concentrated that import supply is, not the EU's whole dependency.</li>
@@ -1314,7 +1363,7 @@ def dependency_page(ref, live, today):
         "rev": rev_p, "drivers": drivers_p, "robust": robust, "conc": conc_s,
         "m1": (" Under the single-month method, %s reads %d%%." % (e(month_txt(last["month"])), round(m1 * 100))) if m1 is not None else "",
         "cite": cite_box(title, path, today),
-        "fig2": _ix_hero(v, yago), "list": e(_ix_list(ref)), "ixd": _ix_data(series, _ix_names(ref)), "faq": qa_section(qas, sid="faq")})
+        "fig2": _ix_hero(v, yago), "pic": _ix_pic(ref, live, last), "dtx": e(_ix_delta_txt(v, yago)), "peak": e(_ix_peak_txt(series)), "list": e(_ix_list(ref)), "ixd": _ix_data(series, _ix_names(ref)), "faq": qa_section(qas, sid="faq")})
     ld = [_ix_dataset(ref, path, series, last, today), faq_ld(path, qas)]
     return path, page(path, title, desc[:300], body, ld, today, [("Atlas", ""), ("Library", "p/index.html"), ("Dependency Index", path)], alt="p/dependency-index-cs.html")
 
@@ -1444,10 +1493,14 @@ def dependency_page_cs(ref, live, today):
         win, v, ("; před rokem to bylo %d %%" % round(yago["value"] * 100)) if yago else "")
     rows = sorted(last["per"].items(), key=lambda kv: -kv[1])
     wins = last.get("win") or {}
+    def who_txt(m):
+        top, _y = suppliers(trade, last, m)
+        return " · ".join("%s %d%s" % (e(CC_CS.get(pt, pt)), round(sh * 100), "&nbsp;%" if True else "%") for pt, sh in (top or [])[:3])
     def li(m, x, before):
         wn = int(wins.get(m) or INDEX_WINDOW)
-        return '<li style="--c:%s" data-m="%s"><span>%s%s</span><span class="pc"><span class="qbar"><span style="width:%.0f%%"></span></span>%d %%%s</span></li>' % (
-            COL.get(m, "#eceee9"), m, e(MAT_CS.get(m, m)), (' <span class="small">· %s</span>' % months_txt(wn, True, short=True)) if wn > INDEX_WINDOW else "", x * 100, round(x * 100),
+        wt = who_txt(m)
+        return '<li style="--c:%s" data-m="%s"><span class="nm">%s%s%s</span><span class="pc"><span class="qbar"><span style="width:%.0f%%"></span></span>%d&nbsp;%%%s</span></li>' % (
+            COL.get(m, "#eceee9"), m, e(MAT_CS.get(m, m)), (' <span class="small">· %s</span>' % months_txt(wn, True, short=True)) if wn > INDEX_WINDOW else "", ('<span class="who">%s</span>' % wt) if wt else "", x * 100, round(x * 100),
             ("" if m not in before else ' <em>%s</em>' % e(chg(round(x * 100) - round(before[m] * 100)))))
     trs = "".join(li(m, x, (yago or {}).get("per") or {}) for m, x in rows)
     thin_note = (" Když dovoz suroviny ze zemí mimo EU za tři měsíce nedosáhne %s, okno se prodlužuje po měsíci až na dvanáct měsíců (označeno), aby podílem nepohnula jediná dodávka." % _eur_txt(INDEX_MIN_EUR, cs=True)) if last.get("thin") else ""
@@ -1491,22 +1544,21 @@ def dependency_page_cs(ref, live, today):
     desc = ("Čína dodává %d %% toho, co EU dováží ze zemí mimo EU u dvanácti kritických surovin pro obranu (%s%s). "
             "Měsíční Index závislosti OreOrbit z dat Eurostatu, CSV zdarma.") % (
         v, win, (", před rokem %d %%" % round(yago["value"] * 100)) if yago else "")
-    body = _method_block("""<article style="--c:#3ddc97">
-<p class="kicker"><i></i>Měsíčně · data Eurostatu do %(gen)s</p>
-<h1>Index závislosti OreOrbit</h1>
-<p class="lede">Kolik z toho, co EU dováží ze zemí mimo EU u dvanácti kritických surovin pro obranu, pochází z Číny.</p>
-<dl class="figs hero"><div><dt>%(v)d %%</dt><dd>z Číny, za %(win)s</dd></div>%(fig2)s</dl>
-<p class="read">U průměrné suroviny jde %(v)d ze 100 eur, které EU utratí za dovoz mimo EU, do Číny. Vyšší číslo znamená větší závislost.</p>
+    body = _method_block("""<article class="ixp" style="--c:#3ddc97">
+<header class="ixh"><div class="ixh-t">
+<h1>U průměrné kritické suroviny dodává Čína <em>%(v)d&nbsp;%%</em> dovozu do&nbsp;EU.</h1>
+<p class="read">Index závislosti OreOrbit, %(win)s: u průměrné suroviny jde %(v)d ze 100 eur, které EU utratí za dovoz mimo EU, do Číny. %(dtx)s</p>
 <p class="small">Podíl Číny na dovozu do EU, ne na světové produkci. Celní data Eurostatu, jeden průměr přes dvanáct surovin, obnova každý měsíc. <a href="#limits">Co index nezahrnuje</a> · <a href="#method">Metodika a kontroly</a> · <a href="#faq">Otázky</a></p>
-<section id="chart"><h2>Měsíc po měsíci</h2><figure class="ix" data-ix="%(ixd)s">%(chart)s<div class="ix-chips" hidden></div><p class="ix-read small" aria-live="polite"></p></figure><p class="small">Zelená čára: index. Tečkovaná čára: jednotlivé měsíce, které kolísají, když dorazí málo zásilek. Zdroj: Eurostat Comext, přes OreOrbit.</p><p class="small"><a href="dependency-index.csv" download>Stáhnout celou měsíční řadu (CSV)</a> s podílem, oknem a hodnotou dovozu každé suroviny a s první zveřejněnou hodnotou každého měsíce.</p><button type="button" class="dl" data-label="Stáhnout graf (SVG)" hidden>Stáhnout graf (SVG)</button></section>
+</div>%(pic)s</header>
+<section id="chart"><h2>Měsíc po měsíci</h2><p class="read2">%(peak)s</p><figure class="ix" data-ix="%(ixd)s">%(chart)s<div class="ix-chips" hidden></div><p class="ix-read small" aria-live="polite"></p></figure><p class="small">Zelená čára: index. Tečkovaná čára: jednotlivé měsíce, které kolísají, když dorazí málo zásilek. Zdroj: Eurostat Comext, přes OreOrbit.</p><p class="small"><a href="dependency-index.csv" download>Stáhnout celou měsíční řadu (CSV)</a> s podílem, oknem a hodnotou dovozu každé suroviny a s první zveřejněnou hodnotou každého měsíce.</p><button type="button" class="dl" data-label="Stáhnout graf (SVG)" hidden>Stáhnout graf (SVG)</button></section>
 %(rev)s%(drivers)s
-<section id="minerals"><h2>Podle surovin, %(win)s</h2><ul class="idx">%(trs)s</ul><p class="small">Podíl Číny na hodnotě dovozu každé suroviny do EU ze zemí mimo EU; změna proti stejnému období před rokem. Víc než polovinu dodala Čína u %(over)d z %(n)d. Změna indexu proti předchozímu měsíci: %(dm)s.%(thin)s</p></section>
+<section id="minerals"><h2>Podle surovin, %(win)s</h2><p class="small">Kliknutím na surovinu ji zobrazíte v grafu.</p><ul class="idx">%(trs)s</ul><p class="small">Podíl Číny na hodnotě dovozu každé suroviny do EU ze zemí mimo EU; změna proti stejnému období před rokem. Víc než polovinu dodala Čína u %(over)d z %(n)d. Změna indexu proti předchozímu měsíci: %(dm)s.%(thin)s</p></section>
 %(outside)s
-%(supply)s
 <section><h2>K citaci</h2><p class="cite-text">%(quote)s</p><button type="button" class="copy" data-copy="%(quote)s" data-label="Zkopírovat větu" data-done="Věta zkopírována" hidden>Zkopírovat větu</button><p class="small">Novináři a analytici mohou index citovat a graf dále použít s uvedením „Index závislosti OreOrbit (Bohemia Defense)“ a odkazem na tuto stránku.</p></section>
 %(faq)s
 <details id="method" class="method"><summary><h2>Metodika a kontroly</h2></summary><p class="small">Pro analytiky, kteří chtějí číslo ověřit: jak je spolehlivé, jak koncentrované jsou dodávky, co nezahrnuje, jak vzniká a jak se měnil.</p>
 <!--method-->%(robust)s
+%(supply)s
 %(conc)s
 <section id="limits"><h2>Co index měří a co nezahrnuje</h2><ul class="plain">
 <li>Odkud EU přímo dováží ze zemí mimo EU: celní původ každé zásilky, tedy zemi, kde byl výrobek vyroben nebo naposledy zpracován. Ukazuje, jak soustředěné jsou tyto dodávky, ne celkovou závislost EU.</li>
@@ -1535,7 +1587,7 @@ def dependency_page_cs(ref, live, today):
         "rev": rev_p, "drivers": drivers_p, "robust": robust, "conc": conc_s,
         "m1": (" Podle metody jednoho měsíce vychází %s na %d %%." % (e(mon_nom), round(m1 * 100))) if m1 is not None else "",
         "cite": cite_box_cs(title, path, today),
-        "fig2": _ix_hero(v, yago, cs=True), "list": e(_ix_list(ref, True)), "ixd": _ix_data(series, _ix_names(ref, True), cs=True),
+        "fig2": _ix_hero(v, yago, cs=True), "pic": _ix_pic(ref, live, last, cs=True), "dtx": _ix_delta_txt(v, yago, cs=True), "peak": _ix_peak_txt(series, cs=True), "list": e(_ix_list(ref, True)), "ixd": _ix_data(series, _ix_names(ref, True), cs=True),
         "faq": qa_section(qas, "Časté otázky", sid="faq")})
     ld = [_ix_dataset(ref, path, series, last, today, cs=True), faq_ld(path, qas)]
     return path, page(path, title, desc[:300], body, ld, today, [("Atlas", ""), ("Knihovna", "p/index.html"), ("Index závislosti", path)], lang="cs", alt="p/dependency-index.html")
@@ -2175,7 +2227,7 @@ def build(ref, live, cfg, today):
     out.update(snaps)
     if ser and "p/dependency-index.html" in out:
         months = " · ".join('<a href="dependency-index-%s.html">%s: %d%%</a>' % (x["month"], e(month_txt(x["month"])), round(x["value"] * 100)) for x in reversed(ser))
-        out["p/dependency-index.html"] = out["p/dependency-index.html"].replace('<aside class="cite"', '<section id="months"><h2>Every month</h2><p class="monthnav">%s</p></section><aside class="cite"' % months, 1)
+        out["p/dependency-index.html"] = out["p/dependency-index.html"].replace('<aside class="cite"', '<details id="months" class="method"><summary><h2>Every month</h2></summary><p class="monthnav">%s</p></details><aside class="cite"' % months, 1)
     for fn in (lambda: space_page(ref, live, today), lambda: crma_page(today), lambda: china_controls_page(today), lambda: faq_page(ref, live, cfg, today), lambda: faq_page_cs(ref, live, cfg, today)):
         try:
             pth, html = fn()
