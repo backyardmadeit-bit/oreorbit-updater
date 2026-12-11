@@ -11,7 +11,7 @@ import io
 import pathlib
 
 FONTS = pathlib.Path(__file__).resolve().parent.parent / "atlas" / "fonts"
-BG, PAPER, GREEN, DIM, OFF = (5, 6, 7), (236, 238, 233), (61, 220, 151), (139, 147, 151), (35, 41, 44)
+BG, PAPER, GREEN, DIM, OFF = (0, 0, 0), (236, 238, 233), (61, 220, 151), (139, 147, 151), (35, 41, 44)
 W = 1200
 LOGO = pathlib.Path(__file__).resolve().parent / "assets" / "logo-oreorbit-360.png"
 _CACHE = {}

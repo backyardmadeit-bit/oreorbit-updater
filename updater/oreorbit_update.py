@@ -2367,7 +2367,7 @@ MAIL_COL = [("ree", "Nd", "#a78bfa"), ("ti", "Ti", "#fb923c"), ("w", "W", "#facc
             ("ni", "Ni", "#a3e635"), ("gr", "C", "#e4e4e7")]
 _SYM = {m: s for m, s, c in MAIL_COL}
 _CLR = {m: c for m, s, c in MAIL_COL}
-_BG, _INK, _MUTE, _LINE, _GREEN = "#050607", "#eceee9", "#8b9397", "#1d2224", "#3ddc97"
+_BG, _INK, _MUTE, _LINE, _GREEN = "#000000", "#eceee9", "#8b9397", "#1d2224", "#3ddc97"
 _FONT, _MONO = "Arial,Helvetica,sans-serif", "Menlo,Consolas,monospace"
 _HEAD = "'Helvetica Neue',Helvetica,Arial,sans-serif"
 
@@ -2560,11 +2560,11 @@ def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot
              '<div lang="en" style="padding:0 24px;font:300 34px/1.1 %s;color:%s">Every rocket was once a rock.</div>' % (_HEAD, _INK))
     table = '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0"'
     _h = ('<!doctype html><html lang="%(lang)s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-          '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>%(title)s</title><style>:root{color-scheme:dark;supported-color-schemes:dark}[data-ogsb] .bg{background-color:#050607!important}[data-ogsb] td.bt1{background-color:#eceee9!important}[data-ogsc] td.bt1 a{color:#050607!important}[data-ogsb] td.bt2{background-color:#050607!important}[data-ogsc] td.bt2 a{color:#eceee9!important}[data-ogsb] .sheet{background-color:#eceee9!important}[data-ogsc] .sheet div{color:#050607!important}[data-ogsc] .sheet div.fl{color:#5d656a!important}</style></head>'
-          '<body bgcolor="#050607" style="margin:0;padding:0;background:#050607;color:#eceee9">%(pre)s'
-          '%(t)s class="bg" bgcolor="#050607" style="background:#050607"><tr><td align="center">'
+          '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>%(title)s</title><style>:root{color-scheme:dark;supported-color-schemes:dark}[data-ogsb] .bg{background-color:#000000!important}[data-ogsb] td.bt1{background-color:#eceee9!important}[data-ogsc] td.bt1 a{color:#000000!important}[data-ogsb] td.bt2{background-color:#000000!important}[data-ogsc] td.bt2 a{color:#eceee9!important}[data-ogsb] .sheet{background-color:#eceee9!important}[data-ogsc] .sheet div{color:#000000!important}[data-ogsc] .sheet div.fl{color:#5d656a!important}</style></head>'
+          '<body bgcolor="#000000" style="margin:0;padding:0;background:#000000;color:#eceee9">%(pre)s'
+          '%(t)s class="bg" bgcolor="#000000" style="background:#000000"><tr><td align="center">'
           '<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->'
-          '%(t)s class="bg" bgcolor="#050607" style="max-width:600px;background:#050607">'
+          '%(t)s class="bg" bgcolor="#000000" style="max-width:600px;background:#000000">'
           '<tr><td style="padding:20px 24px 18px">%(t)s><tr>%(mark)s<td style="font:500 17px %(head)s;color:#eceee9">OreOrbit</td>'
           '<td align="right" style="font:12px %(mono)s;color:#8b9397">%(kicker)s</td></tr></table></td></tr>'
           '%(hero)s'
@@ -2578,7 +2578,7 @@ def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot
         "pre": ("<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">%s</div>" % _esc(pre)) if pre else "",
         "kicker": _esc(kicker), "hero": hero, "h1": _esc(title),
         "lede": ('<p style="margin:12px 0 0;font:16px/1.55 %s;color:#b9c0c3">%s</p>' % (_FONT, _esc(lede))) if lede else "",
-        "rows": rows, "button": _button(url, label, "#eceee9", "#050607"), "claim": claim, "extra": foot_extra,
+        "rows": rows, "button": _button(url, label, "#eceee9", "#000000"), "claim": claim, "extra": foot_extra,
         "who": _esc("Bohemia Defense · David Madali · IČO 22229957 · bohemiadefense.com/atlas"), "unsub": _esc(unsub),
         "unsub_l": _esc("Odhlásit odběr" if cs else "Unsubscribe")}
     return _nb_cs(_h) if cs else _h
@@ -3077,10 +3077,10 @@ def _forward(subject, text, cs):
     href = "mailto:?subject=%s&body=%s" % (up.quote(subject), up.quote(text + ("\n\nZdroj: OreOrbit, bohemiadefense.com/atlas" if cs else "\n\nSource: OreOrbit, bohemiadefense.com/atlas")))
     return ('<tr><td style="padding:40px 0 0"><table role="presentation" class="sheet" width="100%%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eceee9" style="background:#eceee9">'
             '<tr><td style="padding:22px 22px 24px"><div class="fl" style="font:11px %s;color:#5d656a">%s</div>'
-            '<div style="margin-top:10px;font:17px/1.55 %s;color:#050607">%s</div>'
+            '<div style="margin-top:10px;font:17px/1.55 %s;color:#000000">%s</div>'
             '<div style="margin-top:18px">%s</div>'
             '</td></tr></table></td></tr>') % (_MONO, _esc("Připraveno k přeposlání vedení" if cs else "Ready to forward to your management"),
-                                              _FONT, _esc(text), _button(href, "Přeposlat" if cs else "Forward", "#050607", "#eceee9"))
+                                              _FONT, _esc(text), _button(href, "Přeposlat" if cs else "Forward", "#000000", "#eceee9"))
 
 
 def _more(url, label):
