@@ -5229,7 +5229,7 @@ function sigFacts() {
   const H = LIVE.hotspots && LIVE.hotspots.sites;
   if (H) {
     const seen = SITES.filter((s) => H[s.id]), lit = seen.filter((s) => H[s.id].daysHot30 > 0);
-    if (seen.length) out.heat = [T(`${lit.length} of ${seen.length}`, `${lit.length} ${zeZ(seen.length)} ${seen.length}`), T("watched sites showed furnace heat in the last 30 days", "sledovaných lokalit mělo za 30 dní tepelnou anomálii")];
+    if (seen.length) out.heat = [T(`${lit.length} of ${seen.length}`, `${lit.length} ${zeZ(seen.length)} ${seen.length}`), T("watched sites had heat detected in the last 30 days", "sledovaných lokalit mělo za 30 dní tepelnou anomálii")];
   }
   const S = LIVE.so2 && LIVE.so2.sites;
   if (S) {
@@ -5555,7 +5555,7 @@ function dayStrip(byDay, days, hot) {
 }
 function hotspotHtml(hs, compact) {
   return `<div class="v11-card bare">
-    <div class="v11-row"><span>${T("Furnace-hot pixels within 6 km (VIIRS), last 7 days", "Dny s tepelnou anomálií do 6 km (VIIRS), posledních 7 dní")}</span><b class="${hs.daysHot7 ? "hi" : ""}">${T(`${hs.daysHot7} of 7 days`, `${hs.daysHot7}× za 7 dní`)}</b></div>
+    <div class="v11-row"><span>${T("Heat detected within 6 km (VIIRS), last 7 days", "Dny s tepelnou anomálií do 6 km (VIIRS), posledních 7 dní")}</span><b class="${hs.daysHot7 ? "hi" : ""}">${T(`${hs.daysHot7} of 7 days`, `${hs.daysHot7}× za 7 dní`)}</b></div>
     ${dayStrip(hs.byDay || {}, 30, (v) => v && (v.px || v.n || 0) > 0)}
     ${compact ? "" : `<p class="srcs">${T("Each square is a day over the last 30; lit when the 375 m thermal-anomaly product flagged a pixel much hotter than its surroundings: a furnace, a flare or a fire. Grey: no data.", "Každý čtverec je den za posledních 30; svítí, když produkt tepelných anomálií 375 m označil pixel mnohem teplejší než okolí: pec, fléru nebo požár. Šedá: bez dat.")}</p>`}
   </div>`;
@@ -5642,7 +5642,7 @@ function changesForV13(ms) {
   });
   const H = LIVE.hotspots && LIVE.hotspots.sites;
   if (H) SITES.filter((s) => ms.includes(s.m) && H[s.id] && H[s.id].daysHot7 > 0).slice(0, 3).forEach((s) => {
-    const t = T(`${s.name}: furnace-hot pixels on ${H[s.id].daysHot7} of the last 7 days`, `${s.name}: tepelná anomálie ${H[s.id].daysHot7}× za posledních 7 dní`);
+    const t = T(`${s.name}: heat detected on ${H[s.id].daysHot7} of the last 7 days`, `${s.name}: tepelná anomálie ${H[s.id].daysHot7}× za posledních 7 dní`);
     items.push({ kind: "orbit", html: `<button class="tlink" data-sitego="${s.id}">${esc(t)}</button><span class="ch-meta">VIIRS</span>`, text: t, src: "NASA VIIRS" });
   });
   return items;
@@ -6056,8 +6056,8 @@ function heatPlantsHtml() {
   rows.sort((a, b) => ((b.hs ? b.hs.daysHot30 : 0) - (a.hs ? a.hs.daysHot30 : 0)) || ((b.h ? b.h.hotHa : 0) - (a.h ? a.h.hotHa : 0)));
   const lit = rows.filter((r) => r.hs && r.hs.daysHot30 > 0);
   if (!rows.length) return `<p class="srcs">${T("Waiting for the heat feeds.", "Čekám na tepelná data.")}</p>`;
-  return `<ul class="heat-list">${(lit.length ? lit : rows.slice(0, 6)).slice(0, 8).map(({ s, hs, h }) => `<li><button class="row-btn" data-site="${s.id}"><i class="dot" style="background:${cssVar(s.m)}"></i><span><span class="rb-name">${esc(s.name)}</span><span class="rb-sub">${hs ? T(`furnace-hot on ${hs.daysHot7} of the last 7 days`, `tepelná anomálie ${hs.daysHot7}× za posledních 7 dní`) : ""}${h ? ` · Landsat ${esc(fmtDay(h.date))}: ${steepOf(s) ? T("steep ground, read with care", "strmý terén, berte s rezervou") : T(`${nf(h.hotHa, h.hotHa < 10 ? 1 : 0)} ha 8 °C above its surroundings`, `${nf(h.hotHa, h.hotHa < 10 ? 1 : 0)} ha o 8 °C nad okolím`)}` : ""}</span></span></button>${hs ? dayStrip(hs.byDay || {}, 30, (v) => v && (v.px || v.n || 0) > 0) : ""}</li>`).join("")}</ul>
-    <p class="srcs">${T(`${lit.length} of ${rows.length} sites showed furnace-level heat in the last 30 days. A lit square is a day when NASA's VIIRS 375 m thermal-anomaly product flagged a pixel within 6 km much hotter than its surroundings: a furnace, a flare or a fire. Clouds hide it; a dark day is not proof of a shutdown.`, `${lit.length} ${zeZ(rows.length)} ${rows.length} lokalit mělo za posledních 30 dní tepelnou anomálii. Rozsvícený čtverec je den, kdy produkt tepelných anomálií VIIRS 375 m od NASA označil pixel do 6 km mnohem teplejší než okolí: pec, fléru nebo požár. Mraky ho skryjí; tmavý den není důkaz odstávky.`)} NASA GIBS / FIRMS</p>`;
+  return `<ul class="heat-list">${(lit.length ? lit : rows.slice(0, 6)).slice(0, 8).map(({ s, hs, h }) => `<li><button class="row-btn" data-site="${s.id}"><i class="dot" style="background:${cssVar(s.m)}"></i><span><span class="rb-name">${esc(s.name)}</span><span class="rb-sub">${hs ? T(`heat detected on ${hs.daysHot7} of the last 7 days`, `tepelná anomálie ${hs.daysHot7}× za posledních 7 dní`) : ""}${h ? ` · Landsat ${esc(fmtDay(h.date))}: ${steepOf(s) ? T("steep ground, read with care", "strmý terén, berte s rezervou") : T(`${nf(h.hotHa, h.hotHa < 10 ? 1 : 0)} ha 8 °C above its surroundings`, `${nf(h.hotHa, h.hotHa < 10 ? 1 : 0)} ha o 8 °C nad okolím`)}` : ""}</span></span></button>${hs ? dayStrip(hs.byDay || {}, 30, (v) => v && (v.px || v.n || 0) > 0) : ""}</li>`).join("")}</ul>
+    <p class="srcs">${T(`${lit.length} of ${rows.length} sites had heat detected in the last 30 days. A lit square is a day when NASA's VIIRS 375 m thermal-anomaly product flagged a pixel within 6 km much hotter than its surroundings: a furnace, a flare or a fire. Clouds hide it; a dark day is not proof of a shutdown.`, `${lit.length} ${zeZ(rows.length)} ${rows.length} lokalit mělo za posledních 30 dní tepelnou anomálii. Rozsvícený čtverec je den, kdy produkt tepelných anomálií VIIRS 375 m od NASA označil pixel do 6 km mnohem teplejší než okolí: pec, fléru nebo požár. Mraky ho skryjí; tmavý den není důkaz odstávky.`)} NASA GIBS / FIRMS</p>`;
 }
 /* v15: which satellite the sulphur dioxide data came from (the updater records the NASA GIBS layer it used) */
 function so2Kind() { const l = (LIVE.so2 && LIVE.so2.layer) || ""; return !l || /TROPOMI|S5P|Sentinel/i.test(l) ? "s5p" : /NOAA20/i.test(l) ? "n20" : /^OMPS/i.test(l) ? "npp" : /^OMI/i.test(l) ? "omi" : "s5p"; }
