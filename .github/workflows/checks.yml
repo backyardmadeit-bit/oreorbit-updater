@@ -27,6 +27,11 @@ jobs:
       - name: Python compiles
         run: python -m py_compile updater/*.py tools/*.py
 
+      - name: Email pictures draw (fonts load on Linux, every Czech letter has a glyph)
+        run: |
+          pip install --quiet pillow
+          python updater/mail_art.py
+
       - name: JavaScript syntax
         run: for f in atlas/*.js; do node --check "$f"; done
 
