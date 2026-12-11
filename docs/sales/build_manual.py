@@ -479,7 +479,7 @@ def capture(langs, src=ATLAS):
     with sync_playwright() as p:
         b = p.chromium.launch(args=args)
         for lang in langs:
-            url = src + ("?lang=cs" if lang == "cs" else "")
+            url = src + ("?lang=cs" if lang == "cs" else "?lang=en")  # explicit: without it the atlas follows the browser language and time zone
             ctx = b.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1.25)
             pg = ctx.new_page()
             pg.goto(url, wait_until="load", timeout=90000)
@@ -499,7 +499,7 @@ def capture(langs, src=ATLAS):
             pg.locator("#panel").screenshot(path=str(IMG / ("%s-panel.jpg" % lang)), type="jpeg", quality=JPEG_Q)
             pg.goto(url, wait_until="load", timeout=90000)
             pg.wait_for_timeout(6000)
-            pg.add_style_tag(content="#nav{display:none!important}")
+            pg.add_style_tag(content="#nav{display:none!important} #monday .one{display:none!important}")  # build 98: the week's number block is left out of the This week shot, the page is laid out without it
             pg.evaluate("document.querySelector('.qc-p[data-p=\"%s\"]').click()" % PRODUCT)
             pg.wait_for_timeout(1500)
             for name, w, a, z in CROPS:
