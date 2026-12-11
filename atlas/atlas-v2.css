@@ -1196,3 +1196,20 @@ html[lang="cs"] .toplinks .l-cs { display: inline; }
   #check-h, #mon-h, #sig-h, #tm-h { font-size: clamp(38px, 11vw, 48px) !important; line-height: 1.03 !important; text-wrap: balance; }
   #check .sec-head, #monday .sec-head, #signals .sec-head, #teams .sec-head { margin-bottom: 28px !important; }
 }
+
+/* build 98: one number and one place at the head of This week. Light type, no boxes, no motion. */
+.one { margin: 8px 0 44px; display: grid; gap: 28px; }
+.one-n { margin: 0; font-weight: 200; font-size: clamp(120px, 34vw, 230px); line-height: .84; letter-spacing: -.055em; color: var(--text, #eceee9); }
+.one-n span { margin-left: .12em; font-size: .27em; font-weight: 300; letter-spacing: -.02em; }
+.one-t { margin: 22px 0 0; font-size: clamp(22px, 5.6vw, 28px); font-weight: 300; line-height: 1.2; letter-spacing: -.02em; max-width: 24ch; }
+.one-g { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin-top: 26px; max-width: 560px; }
+.one-g i { aspect-ratio: 1 / .82; background: var(--one); } .one-g i.off { background: #23292c; }
+.one-s { margin: 10px 0 0; font-size: 13px; color: var(--dim, #a3aaae); }
+.one-f { margin: 0; } .one-f img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: cover; filter: saturate(.75) contrast(1.08); }
+.one-f figcaption { margin-top: 14px; font-size: 16px; line-height: 1.5; color: #d6dad7; } .one-f figcaption b { font-weight: 300; font-size: 22px; letter-spacing: -.02em; color: var(--text, #eceee9); }
+.one-f small { display: block; margin-top: 8px; font: 400 11.5px/1.7 "DM Mono", ui-monospace, monospace; color: var(--faint, #6f777c); }
+@media (min-width: 900px) { .one { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: start; } }
+/* This week below it: rules instead of boxes, paper instead of amber */
+.wk2-dl, .wk2-feed { padding: 22px 0 0; border-radius: 0; border: 0; border-top: 1px solid rgba(236,238,233,.12); background: none; }
+.wk2-big { color: #eceee9; } .wk2-dlt:hover { color: #3ddc97; }
+@media (max-width: 600px) { .one { gap: 22px; margin-bottom: 32px; } .one-f img { max-height: 250px; } .one-g { gap: 3px; } }
