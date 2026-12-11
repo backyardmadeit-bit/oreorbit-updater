@@ -1252,7 +1252,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const mon = $i("monday"), inner = mon && mon.querySelector(".inner"), pick = $i("mon-pick");
     if (!inner || !pick || inner.querySelector(".wk2")) return;
     mon.classList.add("wk2-on");
-    /* build 98: one number and one place at the head of This week. The same pick as the Monday brief (updater/oreorbit_update.py:
+    /* build 99: one number and one place at the head of This week. The same pick as the Monday brief (updater/oreorbit_update.py:
        _hundred, MAIL_SITES, _pick_site): keep the two in step. Built from the published index and the Sentinel-2 list; if either is
        missing nothing is added. data-notr: the text is made here in the page language. */
     (() => {
@@ -1278,7 +1278,11 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
         if (!last || !last.per || !/^\d{4}-\d{2}$/.test(last.month || "")) return;
         const wk = isoWeek(new Date()), win = last.win || {};
         const full = ORDER.filter((m) => typeof last.per[m] === "number" && (win[m] || 3) <= 3);
-        const pool = full.filter((m) => last.per[m] >= 0.2), use = pool.length ? pool : full;
+        const today = Date.now(), sites = (img && img.sites) || {}, byId = Object.fromEntries((O.SITES || []).map((s) => [s.id, s]));
+        const ok = SITES.filter((id) => { const r = sites[id], s = byId[id]; return r && s && r.now && r.nowDate && ENDS[s.m] && (r.nowClearPct == null || r.nowClearPct >= 94) && (today - Date.parse(r.nowDate)) / 864e5 <= 75; });
+        // the number and the picture tell one story: prefer minerals that have a picture this week (same rule as _hundred in the brief)
+        const have = new Set(ok.map((id) => byId[id].m));
+        const pool0 = full.filter((m) => last.per[m] >= 0.2), pool1 = pool0.length ? pool0 : full, pool2 = pool1.filter((m) => have.has(m)), use = pool2.length ? pool2 : pool1;
         if (!use.length) return;
         const m = use[wk % use.length], v = Math.round(last.per[m] * 100);
         const mo = +last.month.slice(5, 7), yr = +last.month.slice(0, 4), a = (mo + 9) % 12;
@@ -1286,9 +1290,6 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
         const span = names[a] + (mo >= 3 ? "" : " " + (yr - 1)) + (CS ? " až " : " to ") + names[mo - 1] + " " + yr;
         const head = CS ? "Z každých 100 € dovozu " + OF[m] + " ze zemí mimo EU je " + v + " € z Číny." : "Of every €100 of " + EN[m] + " the EU imports from outside, €" + v + " comes from China.";
         const sub = CS ? "Dovoz do EU podle hodnoty, " + span + "." : "EU imports by value, " + span + ".";
-        // the picture: a listed site with a clear, recent picture; one of this mineral's when there is one
-        const today = Date.now(), sites = (img && img.sites) || {}, byId = Object.fromEntries((O.SITES || []).map((s) => [s.id, s]));
-        const ok = SITES.filter((id) => { const r = sites[id], s = byId[id]; return r && s && r.now && r.nowDate && ENDS[s.m] && (r.nowClearPct == null || r.nowClearPct >= 94) && (today - Date.parse(r.nowDate)) / 864e5 <= 75; });
         const mine = ok.filter((id) => byId[id].m === m), pick = mine.length ? mine : ok, sid = pick.length ? pick[wk % pick.length] : null;
         let fig = "";
         if (sid) {
@@ -1869,7 +1870,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       });
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 98"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 99"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -1919,7 +1920,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const tick = () => {
       const pk = document.getElementById("mon-pick");
       const on = pk ? [...pk.querySelectorAll('.chip2[aria-pressed="true"]')].map((b) => b.dataset.my).join(",") : "no chips";
-      box.textContent = ["build 98 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
+      box.textContent = ["build 99 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
         "product: " + (window.ooProduct || "–") + " · sync: " + (typeof window.ooSetMinerals) + " · week: " + (typeof window.ooWeekData),
         "chips on: " + on,
         "caption: " + ((document.querySelector(".wk2-cap") || {}).textContent || "–").slice(0, 90),
