@@ -2572,7 +2572,7 @@ def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot
           '<tr><td style="padding:0 24px">%(t)s>%(rows)s</table></td></tr>'
           '<tr><td style="padding:34px 24px 0">%(button)s</td></tr>'
           '<tr><td style="padding:46px 0 0">%(claim)s</td></tr>'
-          '<tr><td style="padding:18px 24px 30px;font:12px/1.8 %(font)s;color:#6b7377">%(extra)s%(who)s<br><a href="%(unsub)s" style="color:#6b7377">%(unsub_l)s</a></td></tr>'
+          '<tr><td style="padding:18px 24px 30px;font:12px/1.8 %(font)s;color:#8b9397">%(extra)s%(who)s<br><a href="%(unsub)s" style="color:#8b9397">%(unsub_l)s</a></td></tr>'
           '</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>') % {
         "lang": "cs" if cs else "en", "title": _esc(title), "t": table % (), "mark": mark, "head": _HEAD, "mono": _MONO, "font": _FONT,
         "pre": ("<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">%s</div>" % _esc(pre)) if pre else "",
@@ -2919,7 +2919,7 @@ def _place(s, cs):
 
 def _credit(s, cs):
     """The caption under a picture: where, when, and the licence credit."""
-    return '<tr><td style="padding:10px 24px 0;font:11px/1.7 %s;color:#6b7377">%s, %s. Contains modified Copernicus Sentinel data %s</td></tr>' % (
+    return '<tr><td style="padding:10px 24px 0;font:11px/1.7 %s;color:#8b9397">%s, %s. Contains modified Copernicus Sentinel data %s</td></tr>' % (
         _MONO, _esc(_place(s, cs)), _esc(_day(s["date"], cs)), s["date"][:4])
 
 
@@ -2976,7 +2976,7 @@ def _picture(s, cs, status=""):
     if status:
         out += '<tr><td style="padding:6px 0 0;font:15px/1.55 %s;color:%s">%s</td></tr>' % (_FONT, _GREEN, _esc(status))
     if src:
-        out += '<tr><td style="padding:10px 0 0;font:11px %s;color:#6b7377">Contains modified Copernicus Sentinel data %s</td></tr>' % (_MONO, s["date"][:4])
+        out += '<tr><td style="padding:10px 0 0;font:11px %s;color:#8b9397">Contains modified Copernicus Sentinel data %s</td></tr>' % (_MONO, s["date"][:4])
     return out
 
 
@@ -2991,7 +2991,7 @@ def _inline_pictures(html):
     return html, parts
 
 
-def _hundred(ser, mins, week, cs):
+def _hundred(ser, mins, week, cs, have=None):
     """The number of the week: one import share told as money. A different mineral of the reader's each week, taken from
     those where China supplies at least a fifth (all of them when none does) and the three-month window is full.
     Returns (mineral, headline, explanation) or None."""
@@ -3000,6 +3000,8 @@ def _hundred(ser, mins, week, cs):
         return None
     full = [m for m in mins if _share(last, m) is not None and int(((last.get("win") or {}).get(m)) or 3) <= 3]
     pool = [m for m in full if _share(last, m) >= 0.2] or full
+    # the number and the picture under it tell one story: prefer minerals that have a picture this week (same rule in the atlas, `.one`)
+    pool = [m for m in pool if have and m in have] or pool
     if not pool:
         return None
     m = pool[dt.date.fromisoformat(week).isocalendar()[1] % len(pool)]
@@ -3093,7 +3095,8 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url, pics=None):
     show = mins or [m for m, s, c in MAIL_COL]
     wk = latest["week"]
     atlas = BASE + ("?lang=cs" if cs else "")
-    num = _hundred(ser, show, wk, cs)
+    have = {pics[k]["m"] for k in MAIL_SITES if k in (pics or {}) and pics[k]["m"] in _ENDS_IN}
+    num = _hundred(ser, show, wk, cs, have)
     dl = [d for d in dls if _mins_ok(d.get("materials"), mins)][:1]
     body = ""
     every = [m for m, s, c in MAIL_COL]
