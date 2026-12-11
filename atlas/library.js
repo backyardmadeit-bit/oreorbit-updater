@@ -1,6 +1,8 @@
 /* OreOrbit readable pages: copy a citation, download a chart. The pages work without this file. */
 (function () {
   function ooHit(e){try{if(navigator.doNotTrack==="1"||navigator.globalPrivacyControl)return;var u="https://bohemiadefense.com/atlas/count.php?e="+encodeURIComponent(e);if(navigator.sendBeacon)navigator.sendBeacon(u);else fetch(u,{method:"POST",mode:"no-cors",keepalive:true});}catch(x){}}
+  function ooOpen(){var h=location.hash;if(h.length<2)return;var el;try{el=document.getElementById(decodeURIComponent(h.slice(1)));}catch(x){return;}var d=el&&el.closest&&el.closest("details");if(d&&!d.open){d.open=true;el.scrollIntoView();}}
+  ooOpen();window.addEventListener("hashchange",ooOpen);
   document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a,button");if(!a)return;var h=a.getAttribute("href")||"";if(/^mailto:/.test(h))ooHit("act:mail");else if(/sample-assessment/.test(h))ooHit("act:sample");else if(/services(-cs)?\.html/.test(h))ooHit("act:services");else if(/linkedin\.com/.test(h))ooHit("act:linkedin");else if(a.id==="nav-tour")ooHit("act:tour");},true);
   var pg = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 34); ooHit("lib:" + (pg || "index"));
   document.querySelectorAll("button.copy").forEach(function (b) {

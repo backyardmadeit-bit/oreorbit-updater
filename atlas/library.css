@@ -95,8 +95,19 @@ ul.idx .pc em{font-style:normal;font-weight:400;font-size:13px;color:var(--faint
 .monthnav{line-height:2}.monthnav a{white-space:nowrap}
 .guides{margin:8px 0 28px}
 ul.brief li{padding:6px 0;border-bottom:1px solid rgba(236,238,233,.1);margin:0}
-.figs.hero{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.figs.hero dt{font-size:clamp(40px,6vw,64px)}
+.figs.hero{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 56px;margin-top:30px;background:none;border:0;border-radius:0;overflow:visible}
+.figs.hero div{background:none;padding:0}
+.figs.hero dt{font-size:clamp(56px,9vw,104px);letter-spacing:-.05em}
+.figs.hero{align-items:end}
+.figs.hero div+div dt{font-size:clamp(26px,3.6vw,40px);letter-spacing:-.03em;color:var(--dim)}
+.figs.hero dd{font-size:15px}
+p.read{margin:26px 0 0;max-width:34em;font-size:clamp(20px,2.2vw,24px);line-height:1.45;color:var(--paper)}
+details.method>summary{display:flex;align-items:baseline;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;border-top:1px solid var(--rule);padding-top:22px}
+details.method>summary::-webkit-details-marker{display:none}
+details.method>summary h2{margin:0}
+details.method>summary::after{content:"+";font-size:26px;font-weight:300;color:var(--dim)}
+details.method[open]>summary::after{content:"\2212"}
+details.method>summary:hover::after{color:var(--paper)}
 ul.key{margin-top:22px}
 ul.key b{color:var(--paper);font-weight:600}
 .method h3{font-size:18px;margin:28px 0 8px}

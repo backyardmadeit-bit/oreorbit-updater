@@ -1272,19 +1272,16 @@ def dependency_page(ref, live, today):
 <h1>OreOrbit Dependency Index</h1>
 <p class="lede">How much of what the EU imports from outside the EU in twelve critical minerals for defence comes from China.</p>
 <dl class="figs hero"><div><dt>%(v)d%%</dt><dd>from China, %(win)s</dd></div>%(fig2)s</dl>
-<ul class="plain key">
-<li><b>What it tracks.</b> China's share of the value of the EU's imports from outside the EU of %(list)s.</li>
-<li><b>How it is calculated.</b> For each mineral, China's share over the latest three months, longer when few shipments arrive. Then a plain average, so every mineral counts equally. Eurostat customs data, updated every month.</li>
-<li><b>How to read it.</b> Higher means more dependent on China. %(v)d%% means that, on average across the twelve minerals, China supplies %(v)d%% of what the EU buys from outside the EU.</li></ul>
-<p class="small">It is not China's share of world mining or refining, which is higher for most of these minerals, and it leaves out finished products such as motors, batteries and electronics. <a href="#limits">What it leaves out</a> · <a href="#method">Method and checks</a> · <a href="#faq">Questions</a></p>
-%(rev)s%(drivers)s
+<p class="read">For the average mineral, %(v)d of every 100 euros the EU spends on imports from outside the EU goes to China. Higher means more dependent.</p>
+<p class="small">China's share of EU imports, not of world production. Eurostat customs data, one average over twelve minerals, updated every month. <a href="#limits">What it leaves out</a> · <a href="#method">Method and checks</a> · <a href="#faq">Questions</a></p>
 <section id="chart"><h2>Month by month</h2><figure class="ix" data-ix="%(ixd)s">%(chart)s<div class="ix-chips" hidden></div><p class="ix-read small" aria-live="polite"></p></figure><p class="small">Green line: the index. Dotted line: single months, which swing when few shipments arrive. Source: Eurostat Comext, via OreOrbit.</p><p class="small"><a href="dependency-index.csv" download>Download the full monthly series (CSV)</a>, with each mineral's share, window and import value and the first published value of every month.</p><button type="button" class="dl" hidden>Download chart (SVG)</button></section>
+%(rev)s%(drivers)s
 <section id="minerals"><h2>By mineral, %(win)s</h2><ul class="idx">%(trs)s</ul><p class="small">China's share of the value of each mineral's imports from outside the EU; change against the same window a year earlier. China supplied more than half for %(over)d of the %(n)d. Change of the index from a month earlier: %(dm)s.%(thin)s</p></section>
 %(outside)s
 %(supply)s
 <section><h2>Quote it</h2><p class="cite-text">%(quote)s</p><button type="button" class="copy" data-copy="%(quote)s" hidden>Copy the sentence</button><p class="small">Journalists and analysts may quote the index and reuse the chart with credit to “OreOrbit Dependency Index (Bohemia Defense)” and a link to this page.</p></section>
 %(faq)s
-<section id="method" class="method"><h2>Method and checks</h2><p class="small">For analysts who want to check the number: how robust it is, how concentrated supply is, what it leaves out, how it is made and how it has changed.</p>
+<details id="method" class="method"><summary><h2>Method and checks</h2></summary><p class="small">For analysts who want to check the number: how robust it is, how concentrated supply is, what it leaves out, how it is made and how it has changed.</p>
 <!--method-->%(robust)s
 %(conc)s
 <section id="limits"><h2>What the index measures, and what it leaves out</h2><ul class="plain">
@@ -1296,6 +1293,7 @@ def dependency_page(ref, live, today):
 <li>The basket covers raw materials, intermediates and some parts (magnets, carbide, alloys), not finished products such as motors, batteries or electronics that contain the minerals.</li>
 <li>For who controls each stage, from mine to refinery to finished part, see <a href="../">the live atlas</a> and the <a href="index.html">mineral pages</a>.</li></ul></section>
 <section><h2>How it is made</h2><ul class="plain">
+<li>What it tracks: China's share of the value of the EU's imports from outside the EU of %(list)s.</li>
 <li>For each of the twelve minerals, OreOrbit adds up the value of the EU's imports from outside the EU of a fixed basket of products (for rare earths: permanent magnets, compounds and metals; for tungsten: ores, APT, oxides, carbide, powder, metal and articles) and takes China's share.</li>
 <li>The window ends with the latest month Eurostat has published. It covers at least three months and grows one month at a time, up to twelve, until the mineral's imports reach %(minv)s, so a market with few shipments is measured over enough deliveries. A month weighs only what it is worth.</li>
 <li>The index is the plain average of the twelve shares, so a small but critical mineral such as gallium counts as much as lithium.</li>
@@ -1306,7 +1304,7 @@ def dependency_page(ref, live, today):
 <section><h2>Version 2, %(v2)s</h2><p>Until %(v2)s the headline was a single month. Single months swung by up to %(swing)d points from one month to the next when few shipments arrived, so version 2 added up three months.%(m1)s</p></section>
 <section><h2>Embed this chart</h2><p>Paste this code into an article or a blog post. The chart updates itself every month and credits OreOrbit.</p>
 <p class="cite-text" style="font-family:monospace;font-size:13px;word-break:break-all">%(embed)s</p><button type="button" class="copy" data-copy="%(embed)s" data-label="Copy the embed code" data-done="Embed code copied" hidden>Copy the embed code</button></section>
-<!--/method--></section>
+<!--/method--></details>
 %(cite)s
 <p class="open"><a class="cta" href="../">See the minerals on the live atlas</a></p></article>""" % {
         "embed": e('<iframe src="' + BASE + 'p/embed-index.html" width="100%" height="420" style="border:0;max-width:760px" title="OreOrbit Dependency Index" loading="lazy"></iframe>'),
@@ -1498,19 +1496,16 @@ def dependency_page_cs(ref, live, today):
 <h1>Index závislosti OreOrbit</h1>
 <p class="lede">Kolik z toho, co EU dováží ze zemí mimo EU u dvanácti kritických surovin pro obranu, pochází z Číny.</p>
 <dl class="figs hero"><div><dt>%(v)d %%</dt><dd>z Číny, za %(win)s</dd></div>%(fig2)s</dl>
-<ul class="plain key">
-<li><b>Co sleduje.</b> Podíl Číny na hodnotě dovozu do EU ze zemí mimo EU u těchto surovin: %(list)s.</li>
-<li><b>Jak se počítá.</b> U každé suroviny podíl Číny za poslední tři měsíce, a když dorazí málo zásilek, tak za delší dobu. Pak prostý průměr, takže každá surovina váží stejně. Celní data Eurostatu, obnova každý měsíc.</li>
-<li><b>Jak ho číst.</b> Vyšší číslo znamená větší závislost na Číně. %(v)d %% znamená, že Čína v průměru za dvanáct surovin dodává %(v)d %% toho, co EU nakupuje mimo EU.</li></ul>
-<p class="small">Není to podíl Číny na světové těžbě nebo rafinaci, který je u většiny těchto surovin vyšší, a nezahrnuje hotové výrobky jako motory, baterie a elektroniku. <a href="#limits">Co index nezahrnuje</a> · <a href="#method">Metodika a kontroly</a> · <a href="#faq">Otázky</a></p>
-%(rev)s%(drivers)s
+<p class="read">U průměrné suroviny jde %(v)d ze 100 eur, které EU utratí za dovoz mimo EU, do Číny. Vyšší číslo znamená větší závislost.</p>
+<p class="small">Podíl Číny na dovozu do EU, ne na světové produkci. Celní data Eurostatu, jeden průměr přes dvanáct surovin, obnova každý měsíc. <a href="#limits">Co index nezahrnuje</a> · <a href="#method">Metodika a kontroly</a> · <a href="#faq">Otázky</a></p>
 <section id="chart"><h2>Měsíc po měsíci</h2><figure class="ix" data-ix="%(ixd)s">%(chart)s<div class="ix-chips" hidden></div><p class="ix-read small" aria-live="polite"></p></figure><p class="small">Zelená čára: index. Tečkovaná čára: jednotlivé měsíce, které kolísají, když dorazí málo zásilek. Zdroj: Eurostat Comext, přes OreOrbit.</p><p class="small"><a href="dependency-index.csv" download>Stáhnout celou měsíční řadu (CSV)</a> s podílem, oknem a hodnotou dovozu každé suroviny a s první zveřejněnou hodnotou každého měsíce.</p><button type="button" class="dl" data-label="Stáhnout graf (SVG)" hidden>Stáhnout graf (SVG)</button></section>
+%(rev)s%(drivers)s
 <section id="minerals"><h2>Podle surovin, %(win)s</h2><ul class="idx">%(trs)s</ul><p class="small">Podíl Číny na hodnotě dovozu každé suroviny do EU ze zemí mimo EU; změna proti stejnému období před rokem. Víc než polovinu dodala Čína u %(over)d z %(n)d. Změna indexu proti předchozímu měsíci: %(dm)s.%(thin)s</p></section>
 %(outside)s
 %(supply)s
 <section><h2>K citaci</h2><p class="cite-text">%(quote)s</p><button type="button" class="copy" data-copy="%(quote)s" data-label="Zkopírovat větu" data-done="Věta zkopírována" hidden>Zkopírovat větu</button><p class="small">Novináři a analytici mohou index citovat a graf dále použít s uvedením „Index závislosti OreOrbit (Bohemia Defense)“ a odkazem na tuto stránku.</p></section>
 %(faq)s
-<section id="method" class="method"><h2>Metodika a kontroly</h2><p class="small">Pro analytiky, kteří chtějí číslo ověřit: jak je spolehlivé, jak koncentrované jsou dodávky, co nezahrnuje, jak vzniká a jak se měnil.</p>
+<details id="method" class="method"><summary><h2>Metodika a kontroly</h2></summary><p class="small">Pro analytiky, kteří chtějí číslo ověřit: jak je spolehlivé, jak koncentrované jsou dodávky, co nezahrnuje, jak vzniká a jak se měnil.</p>
 <!--method-->%(robust)s
 %(conc)s
 <section id="limits"><h2>Co index měří a co nezahrnuje</h2><ul class="plain">
@@ -1522,6 +1517,7 @@ def dependency_page_cs(ref, live, today):
 <li>Koš zahrnuje suroviny, meziprodukty a některé díly (magnety, karbid, slitiny), ne hotové výrobky jako motory, baterie nebo elektroniku, v nichž suroviny jsou.</li>
 <li>Kdo ovládá jednotlivé fáze od dolu přes rafinerii po hotový díl, ukazuje <a href="../?lang=cs">živý atlas</a> a <a href="index.html">stránky surovin</a>.</li></ul></section>
 <section><h2>Jak index vzniká</h2><ul class="plain">
+<li>Co sleduje: podíl Číny na hodnotě dovozu do EU ze zemí mimo EU u těchto surovin: %(list)s.</li>
 <li>U každé z dvanácti surovin OreOrbit sečte hodnotu dovozu pevného koše produktů do EU ze zemí mimo EU (u vzácných zemin permanentní magnety, sloučeniny a kovy, u wolframu rudy, parawolframan amonný, oxidy, karbid, prášek, kov a výrobky) a spočítá podíl Číny.</li>
 <li>Okno končí posledním měsícem, který Eurostat zveřejnil. Má nejméně tři měsíce a prodlužuje se po jednom měsíci, nejvýš na dvanáct, dokud dovoz suroviny nedosáhne %(minv)s, takže trh s málo zásilkami se měří přes dost dodávek. Měsíc s málo zásilkami váží jen tolik, kolik v něm skutečně dorazilo.</li>
 <li>Index je prostý průměr dvanácti podílů, takže malá, ale kritická surovina jako galium váží stejně jako lithium.</li>
@@ -1530,7 +1526,7 @@ def dependency_page_cs(ref, live, today):
 <section id="versions"><h2>Verze 4, od 22. listopadu 2026</h2><p>Verze 4 přidává hořčík (surový kov) a mangan (kov a rudu), takže index pokrývá všech dvanáct surovin atlasu. Každý měsíc od ledna 2022 je přepočítaný, takže řada zůstává srovnatelná; hodnoty zveřejněné podle verze 3 se už jako revize neukazují.</p><ul class="plain">%(log)s</ul></section>
 <section><h2>Verze 3, od 21. listopadu 2026</h2><p>Verze 3 sleduje podoby, které průmysl skutečně nakupuje: wolfram jako parawolframan amonný, karbid a prášek, nejen rudu, titan jako tvářený kov, nikl jako slitiny. Vypouští titanové rudy, které z většiny končí v bílém pigmentu, ne v kovu. Surovina, jejíž dovoz ze zemí mimo EU za tři měsíce nedosáhne %(minv)s, se měří za delší okno, aby s ní nepohnula jediná dodávka. Celá řada od ledna 2022 počítá verzí 3; každá měsíční stránka (anglicky) uchovává hodnotu, která byla pro daný měsíc zveřejněna jako první.</p></section>
 <section><h2>Verze 2, listopad 2026</h2><p>Do listopadu 2026 byl titulním číslem jediný měsíc. Když dorazilo málo zásilek, skočil podíl z měsíce na měsíc až o %(sw)d %(swb)s, a proto verze 2 sečetla tři měsíce.%(m1)s</p></section>
-<!--/method--></section>
+<!--/method--></details>
 %(cite)s
 <p class="open"><a class="cta" href="../?lang=cs">Suroviny na živém atlasu</a></p></article>""" % {
         "gen": e(mon_gen), "win": e(win), "v": v, "dm": e(chg(d_m)), "dy": e(chg(d_y)), "over": last["over50"], "n": last["n"],
