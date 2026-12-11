@@ -35,7 +35,7 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
   - `subs-export.php`: the robot reads subscribers and state through it. Same key as `update.php`.
   - `unsubscribe.php`.
   - `stats.php`: private and key-protected. Traffic, data freshness from `live-data/live/runstatus.json`, subscriber list + CSV, paying-client delivery table.
-  - `mail-test.php`.
+  - `mail-test.php`: retired (11 Dec 2026), now a stub that answers 410. The deploy never deletes server files, so a stub overwrites the old page.
   - `mail-lib.php`: branded HTML email, SMTP 465 → 587 → `mail()` fallback, welcome emails, `oo_reply_now`.
   - `count.php`: anonymous event counter, key format `^[a-z0-9:-]{1,40}$`.
 - **Server-only config** (never commit, never show; templates are `*.example.php`):
