@@ -2971,13 +2971,21 @@ def _date_block(d, cs):
     """One date, large: the days left, then what happens."""
     left = (dt.date.fromisoformat(d["date"]) - TODAY).days
     return ('<tr><td style="padding:12px 0;border-top:1px solid %s"><div style="font:300 40px/1.1 %s;color:#050607">%s</div>'
-            '<div style="margin-top:6px;font:15px/1.5 %s;color:%s">%s <span style="color:%s">%s.</span></div></td></tr>') % (
+            '<div style="margin-top:6px;font:15px/1.5 %s;color:%s">%s <span style="color:%s;white-space:nowrap">%s.</span></div></td></tr>') % (
         _LINE, _HEAD, _esc(_cap(_in_days(left, cs))), _FONT, _INK, _esc(((cs and d.get("title_cs")) or d.get("title") or "").rstrip(".") + "."), _MUTE, _esc(_day(d["date"], cs)))
 
 
-def _line(chips, text, url, cs):
+def _outlet(url):
+    """The site a link goes to, without www."""
+    m = re.match(r"https?://(?:www\.)?([^/?#]+)", str(url or ""))
+    return m.group(1) if m and "bohemiadefense.com" not in m.group(1) else ""
+
+
+def _line(chips, text, url, cs, source=""):
     """A piece of news on one line: its minerals, the headline as the link."""
     t = '<a href="%s" style="color:%s">%s</a>' % (_esc(url), _INK, _esc(text)) if str(url or "").startswith("http") else _esc(text)
+    if source:
+        t += ' <span style="font-size:13px;color:%s;white-space:nowrap">%s</span>' % (_MUTE, _esc(source))
     return _mrow(chips + t)
 
 
@@ -3014,7 +3022,7 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url, pics=None):
     pts = [x for x in _points(latest, dl, mins, 8) if x.get("materials")][:1]
     if pts:
         x = pts[0]
-        body += _mhead("Jedna zpráva" if cs else "One story") + _line(_chips(x.get("materials"), mins), (cs and x.get("text_cs")) or x.get("text"), x.get("url"), cs)
+        body += _mhead("Jedna zpráva" if cs else "One story") + _line(_chips(x.get("materials"), mins), (cs and x.get("text_cs")) or x.get("text"), x.get("url"), cs, _outlet(x.get("url")))
     rl = river_lines(cs)
     if rl:
         body += _mhead("Řeky v Evropě" if cs else "Europe's rivers") + "".join(_mrow(x) for x in rl)
@@ -3163,7 +3171,7 @@ def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url, 
               if str(n.get("date") or n.get("addedAt") or "") >= since and n.get("materials") and _mins_ok(n.get("materials"), mins) and n.get("url") not in seen_u]
     if items:
         body += _mhead("Dvě zprávy" if cs and len(items) > 1 else "Zpráva" if cs else "Two stories" if len(items) > 1 else "One story")
-        body += "".join(_line(c_, t_, u_, cs) for c_, t_, u_ in items[:2])
+        body += "".join(_line(c_, t_, u_, cs, _outlet(u_)) for c_, t_, u_ in items[:2])
     # other minerals
     terms = _other_terms(sb)
     if terms:
@@ -3242,7 +3250,7 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
     body += _mbox('<div style="font:12px %s;color:%s;margin-bottom:4px">%s</div>%s%s' % (_MONO, _GREEN, "Co ověřit" if cs else "What to check", _esc(check),
                   ("<br>" + _link(source, "Zdroj" if cs else "Source")) if source.startswith("http") else ""))
     more = [_line("", "%s · %s" % (_cap(_in_days(l_, cs)), (cs and d.get("title_cs")) or d.get("title")), d.get("url"), cs) for d, l_ in rest_due]
-    more += [_line(_chips(n.get("materials"), mins), (cs and n.get("title_cs")) or n.get("title"), n.get("url"), cs) for n in rest_news]
+    more += [_line(_chips(n.get("materials"), mins), (cs and n.get("title_cs")) or n.get("title"), n.get("url"), cs, _outlet(n.get("url"))) for n in rest_news]
     more += [_line("", "%s: %s" % (_other_label(t_, cs), it.get("t")), it.get("u"), cs) for t_, it in rest_oth]
     more += [_mrow(_chip(v["m"]) + " " + _esc(v["cs" if cs else "en"])) for v in rest_se]
     more += [_mrow(_river_txt(r, cs)) for r in rest_riv]
