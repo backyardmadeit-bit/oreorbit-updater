@@ -1298,7 +1298,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
           const when = CS ? d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear() : d.getDate() + " " + MON_EN[d.getMonth()].slice(0, 3) + " " + d.getFullYear();
           const place = s.name + ", " + O.ctry(s.country);
           fig = `<figure class="one-f"><img src="${esc(r.now)}" width="700" height="700" alt="${esc(place + " · " + when)}" loading="lazy" decoding="async">
-            <figcaption><b>${esc(place)}.</b> ${esc(ENDS[s.m][CS ? 1 : 0])}<small>${Math.abs(s.lat).toFixed(2)}° ${ns}  ${Math.abs(s.lng).toFixed(2)}° ${ew} · ${esc(when)} · Contains modified Copernicus Sentinel data ${esc(r.nowDate.slice(0, 4))}</small></figcaption></figure>`;
+            <figcaption><b>${esc(place)}.</b> ${esc(nb(ENDS[s.m][CS ? 1 : 0]))}<small>${Math.abs(s.lat).toFixed(2)}° ${ns}  ${Math.abs(s.lng).toFixed(2)}° ${ew} · ${esc(when)} · Contains modified Copernicus Sentinel data ${esc(r.nowDate.slice(0, 4))}</small></figcaption></figure>`;
         }
         const cells = Array.from({ length: 100 }, (_, i) => `<i${i < v ? "" : ' class="off"'}></i>`).join("");
         const box = document.createElement("div"); box.className = "one"; box.setAttribute("data-notr", ""); box.style.setProperty("--one", "var(--" + m + ")");
@@ -1870,7 +1870,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       });
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 100"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 101"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -1920,7 +1920,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const tick = () => {
       const pk = document.getElementById("mon-pick");
       const on = pk ? [...pk.querySelectorAll('.chip2[aria-pressed="true"]')].map((b) => b.dataset.my).join(",") : "no chips";
-      box.textContent = ["build 100 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
+      box.textContent = ["build 101 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
         "product: " + (window.ooProduct || "–") + " · sync: " + (typeof window.ooSetMinerals) + " · week: " + (typeof window.ooWeekData),
         "chips on: " + on,
         "caption: " + ((document.querySelector(".wk2-cap") || {}).textContent || "–").slice(0, 90),
@@ -1937,7 +1937,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
   function v37() {
     /* the ship layer in Czech */
     const sh = document.querySelector("#lyr-ships small");
-    if (sh && CS) { const t = "Hlášení lodí ve 3D, posunuté podle kurzu a rychlosti"; sh.setAttribute("data-notr", ""); sh.textContent = t; new MutationObserver(() => { if (sh.textContent !== t) sh.textContent = t; }).observe(sh, { childList: true, characterData: true, subtree: true }); }
+    if (sh && CS) { const t = "Hlášení lodí ve 3D, posunuté podle kurzu a\u00a0rychlosti"; sh.setAttribute("data-notr", ""); sh.textContent = t; new MutationObserver(() => { if (sh.textContent !== t) sh.textContent = t; }).observe(sh, { childList: true, characterData: true, subtree: true }); }
     /* monitoring: "Watch: …" belongs to the column, so the three plan buttons stay on one line */
     const col = document.querySelector(".pl3-b"), forL = document.querySelector(".pl3-y .mon-for"), pick = document.querySelector(".pl3-y .wk3-pick");
     if (col && forL) { col.appendChild(forL); if (pick) col.appendChild(pick); }
