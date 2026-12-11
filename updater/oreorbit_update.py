@@ -2839,12 +2839,11 @@ _CS_OF = {"ree": "vzácných zemin", "ti": "titanu", "w": "wolframu", "sb": "ant
 # ---- the site of the week: a dated satellite picture of a real mine or plant. Only places where the works are easy to
 # see at phone width are listed (checked by eye, December 2026); a cloudy or old picture is never shown.
 MAIL_SITES = ["mountain-pass", "mutanda", "greenbushes", "bayan-obo", "terrafame", "mount-weld", "panzhihua", "irshansk"]
-_ENDS_IN = {"ree": ("magnets in drone motors and missile fins", "magnety v motorech dronů a v kormidlech raket"),
-            "li": ("batteries for drones and soldiers' equipment", "baterie pro drony a výstroj vojáků"),
-            "co": ("jet engine alloys and magnets for missiles", "slitiny pro proudové motory a magnety do raket"),
-            "ni": ("jet engine alloys and armour steel", "slitiny pro proudové motory a pancéřovou ocel"),
-            "ti": ("airframes, jet engines and armour", "draky letadel, proudové motory a pancíře"),
-            "ga": ("chips for radar and electronic warfare", "čipy pro radary a elektronický boj")}
+_ENDS_IN = {"ree": ("Rare earths end up in magnets for drone motors and missile fins.", "Vzácné zeminy končí v magnetech pro motory dronů a kormidla raket."),
+            "li": ("Lithium ends up in batteries for drones and soldiers' equipment.", "Lithium končí v bateriích pro drony a výstroj vojáků."),
+            "co": ("Cobalt ends up in jet engines and in magnets for missiles.", "Kobalt končí v proudových motorech a v magnetech pro rakety."),
+            "ni": ("Nickel ends up in jet engines and armour steel.", "Nikl končí v proudových motorech a pancéřové oceli."),
+            "ti": ("Titanium ends up in airframes, jet engines and armour.", "Titan končí v dracích letadel, proudových motorech a pancířích.")}
 
 
 def _site_pics():
@@ -2866,9 +2865,11 @@ def _site_pics():
         return {}
 
 
-def _pick_site(pics, mins, week):
-    """This week's site among the listed ones for the reader's minerals, a different one each week; None when there is none."""
+def _pick_site(pics, mins, week, prefer=None):
+    """This week's site among the listed ones for these minerals: one of the mineral `prefer` when there is one, a
+    different one each week; None when there is none."""
     pool = [k for k in MAIL_SITES if k in pics and pics[k]["m"] in mins and pics[k]["m"] in _ENDS_IN]
+    pool = [k for k in pool if pics[k]["m"] == prefer] or pool
     return pics[pool[dt.date.fromisoformat(week).isocalendar()[1] % len(pool)]] if pool else None
 
 
@@ -2883,7 +2884,7 @@ def _picture(s, cs, label, status=""):
     when = ("snímek z %s" if cs else "picture taken %s") % _day(s["date"], cs)
     alt = "%s · %s · %s" % (place, mname, when)
     ends = _ENDS_IN.get(s["m"])
-    line = ('<div style="margin-top:10px;font:15px/1.5 %s;color:#eceee9">%s %s.</div>' % (_FONT, "Kam to míří:" if cs else "Where it ends up:", _esc(ends[1 if cs else 0]))) if ends else ""
+    line = ('<div style="margin-top:10px;font:15px/1.5 %s;color:#eceee9">%s</div>' % (_FONT, _esc(ends[1 if cs else 0]))) if ends else ""
     stat = ('<div style="margin-top:6px;font:15px/1.5 %s;color:#3ddc97">%s</div>' % (_FONT, _esc(status))) if status else ""
     return ('<tr><td style="padding:22px 0 0"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:#050607">'
             '<tr><td style="padding:0"><img src="%s" width="552" alt="%s" style="display:block;width:100%%;max-width:552px;height:auto;border:0;color:#a3aaae;font:13px %s"></td></tr>'
@@ -2981,7 +2982,8 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url, pics=None):
     num = _hundred(ser, show, wk, cs)
     dl = [d for d in dls if _mins_ok(d.get("materials"), mins)][:3]
     body = ""
-    site = _pick_site(pics or {}, show, wk)
+    every = [m for m, s, c in MAIL_COL]
+    site = _pick_site(pics or {}, show, wk, num[0] if num else None) or _pick_site(pics or {}, every, wk)
     if site:
         body += _picture(site, cs, "Místo týdne" if cs else "Site of the week")
     pts = [x for x in _points(latest, dl, mins, 8) if x.get("materials")][:3]
