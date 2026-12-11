@@ -1870,7 +1870,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       });
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 101"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 102"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -1920,7 +1920,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const tick = () => {
       const pk = document.getElementById("mon-pick");
       const on = pk ? [...pk.querySelectorAll('.chip2[aria-pressed="true"]')].map((b) => b.dataset.my).join(",") : "no chips";
-      box.textContent = ["build 101 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
+      box.textContent = ["build 102 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
         "product: " + (window.ooProduct || "–") + " · sync: " + (typeof window.ooSetMinerals) + " · week: " + (typeof window.ooWeekData),
         "chips on: " + on,
         "caption: " + ((document.querySelector(".wk2-cap") || {}).textContent || "–").slice(0, 90),
@@ -2280,9 +2280,9 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       const win = cs ? span + "\u00a0" + (lo === hi && lo > 1 && lo < 5 ? "měsíce" : "měsíců") + " do\u00a0" + GEN[mi] + "\u00a0" + yr
         : span + " months to " + new Date(+yr, mi, 15).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
       const longer = w.filter(([, n]) => n > lo).map(([m, n]) => IDX_NAMES[m][cs ? 1 : 0] + " " + n);
-      badge.title = longer.length ? (cs ? "Každá surovina nejméně za " + lo + "\u00a0" + (lo < 5 ? "měsíce" : "měsíců") + ", déle tam, kde je dovoz slabý: " + longer.join(", ") + "."
-        : "Each mineral over at least " + lo + " months, longer where imports are thin: " + longer.join(", ") + ".") : "";
-      badge.innerHTML = `<b class="idx-v">${v}${cs ? "\u00a0%" : "%"}</b><span class="idx-t"><strong>${T("Dependency Index", "Index závislosti")}</strong><span>${esc(T("China's share of EU imports", "podíl Číny na dovozu do EU"))}<em> · ${esc(win)}</em></span></span>${spark()}`;
+      badge.title = (cs ? "Okno: " : "Window: ") + win + (longer.length ? " \u00b7 " : "") + (longer.length ? (cs ? "Každá surovina nejméně za " + lo + "\u00a0" + (lo < 5 ? "měsíce" : "měsíců") + ", déle tam, kde je dovoz slabý: " + longer.join(", ") + "."
+        : "Each mineral over at least " + lo + " months, longer where imports are thin: " + longer.join(", ") + ".") : "");
+      badge.innerHTML = `<b class="idx-v">${v}${cs ? "\u00a0%" : "%"}</b><span class="idx-t"><strong>${T("Dependency Index", "Index závislosti")}</strong><span>${esc(T("China's share of EU critical-mineral imports", "podíl Číny na dovozu kritických surovin do\u00a0EU"))}</span></span>${spark()}`;
       badge.setAttribute("data-notr", ""); badge.classList.add("idx-92");
       badge.hidden = false; badge.classList.remove("idx-wait"); badge.removeAttribute("aria-hidden"); badge.removeAttribute("tabindex"); return true;
     };

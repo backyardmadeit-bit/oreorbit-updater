@@ -1213,3 +1213,6 @@ html[lang="cs"] .toplinks .l-cs { display: inline; }
 .wk2-dl, .wk2-feed { padding: 22px 0 0; border-radius: 0; border: 0; border-top: 1px solid rgba(236,238,233,.12); background: none; }
 .wk2-big { color: #eceee9; } .wk2-dlt:hover { color: #3ddc97; }
 @media (max-width: 600px) { .one { gap: 22px; margin-bottom: 32px; } .one-f img { max-height: 250px; } .one-g { gap: 3px; } }
+/* build 102: the index figure in the opening says in plain words what it is, on phone too, and sits on the globe without a box */
+@media (min-width: 1024px) { body:not(.exploring) #plate .hero-copy .idx-badge { padding: 0 !important; background: none !important; border-radius: 0; } body:not(.exploring) #plate .hero-copy .idx-badge .idx-t { text-shadow: 0 1px 14px rgba(5,6,7,.95); } body:not(.exploring) #plate .hero-copy .idx-badge .idx-v { text-shadow: 0 1px 18px rgba(5,6,7,.95); } }
+@media (max-width: 600px) { .hero-copy .idx-badge { min-height: 70px; } .idx-badge .idx-t > span { display: block; font-size: 12.5px; line-height: 1.35; max-width: 17em; } .idx-badge .idx-spark { width: 48px; } }
