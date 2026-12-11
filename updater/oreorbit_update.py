@@ -2081,7 +2081,7 @@ def feed_brief(prev):
         if hot:
             d7, sid = hot[0]
             pts.append({"materials": [smat.get(sid)] if smat.get(sid) else [], "source": "NASA FIRMS", "url": "https://firms.modaps.eosdis.nasa.gov",
-                        "text": "Heat at the plants: %d of %d sites showed furnace-hot pixels in the last 7 days, %s the most often (%d of 7 days)." % (len(hot), len(hs), names.get(sid, sid), d7),
+                        "text": "Heat at the plants: heat detected at %d of %d sites in the last 7 days, %s the most often (%d of 7 days)." % (len(hot), len(hs), names.get(sid, sid), d7),
                         "text_cs": "Tepelné anomálie u závodů: %d %s %d lokalit mělo za posledních 7 dní tepelnou anomálii, nejčastěji %s (%d× za 7 dní)." % (len(hot), _cs_z(len(hs)), len(hs), names.get(sid, sid), d7)})
     # 3. sulphur dioxide
     so = current("live-data/live/so2.json") or {}
@@ -2154,7 +2154,7 @@ def feed_brief(prev):
     alerts = len((current("live-data/live/hazards.json") or {}).get("alerts") or [])
     brief = {"id": monday, "week": monday, "auto": True, "writtenAt": TODAY.isoformat(),
              "title": "The week in data, %s" % day_txt(monday, False), "title_cs": "Týden v datech, %s" % day_txt(monday, True),
-             "lede": ("%d stories on the " + _w_en(len(MAT_NAME)) + " materials in the last 7 days, %d of %d plants with furnace-hot pixels, and %d serious disaster alerts worldwide.") % (len(week_news), len(hot), len(hs) or len(CFG["sites"]), alerts),
+             "lede": ("%d stories on the " + _w_en(len(MAT_NAME)) + " materials in the last 7 days, %d of %d plants with heat detected, and %d serious disaster alerts worldwide.") % (len(week_news), len(hot), len(hs) or len(CFG["sites"]), alerts),
              "lede_cs": ("%d %s o " + _w_cs_gen(len(MAT_NAME)) + " surovinách za posledních 7 dní, %d %s %d závodů s tepelnou anomálií a %d %s před katastrofami ve světě.") % (len(week_news), _cs_pl(len(week_news), "zpráva", "zprávy", "zpráv"), len(hot), _cs_z(len(hs) or len(CFG["sites"])), len(hs) or len(CFG["sites"]), alerts, _cs_pl(alerts, "vážná výstraha", "vážné výstrahy", "vážných výstrah")),
              "points": pts[:8], "soWhat": "", "soWhat_cs": "", "watchNext": watch_en, "watchNext_cs": watch_cs}
     briefs = [b for b in briefs if b.get("week") != monday] + [brief]
@@ -2373,7 +2373,7 @@ _HEAD = "'Helvetica Neue',Helvetica,Arial,sans-serif"
 
 
 def _chip(m):
-    return '<span style="font:12px %s;color:%s;white-space:nowrap;margin-right:9px">%s</span>' % (_MONO, _CLR[m], _SYM[m])
+    return '<span style="font:12px %s;color:%s;white-space:nowrap;margin-right:9px">%s&nbsp;</span>' % (_MONO, _CLR[m], _SYM[m])
 
 
 def _chips(ms, mins=None):
@@ -2579,8 +2579,11 @@ def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot
         "kicker": _esc(kicker), "hero": hero, "h1": _esc(title),
         "lede": ('<p style="margin:12px 0 0;font:16px/1.55 %s;color:#b9c0c3">%s</p>' % (_FONT, _esc(lede))) if lede else "",
         "rows": rows, "button": _button(url, label, "#eceee9", "#000000"), "claim": claim, "extra": foot_extra,
-        "who": _esc("Bohemia Defense · David Madali · IČO 22229957 · bohemiadefense.com/atlas"), "unsub": _esc(unsub),
+        "who": _esc("Bohemia Defense · David Madali · IČO 22229957 · ") + '<a href="https://bohemiadefense.com/atlas" style="color:#8b9397;text-decoration:none">bohemiadefense.com/atlas</a>', "unsub": _esc(unsub),
         "unsub_l": _esc("Odhlásit odběr" if cs else "Unsubscribe")}
+    # every cell carries the black itself: Gmail on iPhone and Outlook drop the ground of a wrapper and repaint the cells
+    _h = re.sub(r"<td(?![^>]*(?:bgcolor|background))([^>]*?)style=\"", '<td bgcolor="#000000"\\1style="background-color:#000000;', _h)
+    _h = re.sub(r"<td(?![^>]*(?:bgcolor|background))((?:\s[^>]*)?)>", r'<td bgcolor="#000000" style="background-color:#000000"\1>', _h)
     return _nb_cs(_h) if cs else _h
 
 
@@ -2658,7 +2661,7 @@ def _other_news(state, term, budget):
 
 def _site_events():
     """Unusual states at the sites right now, from the daily heat (FIRMS) and SO2 files: {"<site>|<kind>": event}.
-    quiet: no furnace-hot pixels for 7 days after at least 4 hot days in the 14 before; flare: hot on 2+ of the last 7
+    quiet: no heat detected for 7 days after at least 4 hot days in the 14 before; flare: hot on 2+ of the last 7
     days after none in the 14 before; so2: the first reading above 2 DU in 30 days, within the last week."""
     hs = (current("live-data/live/hotspots.json") or {}).get("sites") or {}
     so_file = current("live-data/live/so2.json") or {}
@@ -2675,11 +2678,11 @@ def _site_events():
             before = sum(1 for d in prev if hot(d))
             if last7 == 0 and before >= 4:
                 ev[sid + "|quiet"] = {"sid": sid, "m": s.get("m"), "kind": "quiet",
-                                      "en": "%s: no furnace-hot pixels for 7 days, after %d hot days in the %d days before. A stoppage, or simply clouds." % (nm, before, len(prev)),
+                                      "en": "%s: no heat detected for 7 days, after %d hot days in the %d days before. A stoppage, or simply clouds." % (nm, before, len(prev)),
                                       "cs": "%s: 7 dní bez tepelné anomálie, předtím anomálie v %d %s %d dní. Odstávka, nebo jen oblačnost." % (nm, before, _cs_z(len(prev)), len(prev))}
             elif last7 >= 2 and before == 0:
                 ev[sid + "|flare"] = {"sid": sid, "m": s.get("m"), "kind": "flare",
-                                      "en": "%s: furnace-hot pixels on %d of the last 7 days, none in the %d days before. A start-up or a ramp-up." % (nm, last7, len(prev)),
+                                      "en": "%s: heat detected on %d of the last 7 days, none in the %d days before. A start-up or a ramp-up." % (nm, last7, len(prev)),
                                       "cs": "%s: tepelná anomálie %d× za posledních 7 dní, předtím %d dní žádná. Najíždění, nebo zvýšení výroby." % (nm, last7, len(prev))}
         ser = sorted((x.get("d"), x.get("near")) for x in ((so.get(sid) or {}).get("series") or [])
                      if x.get("d") and isinstance(x.get("near"), (int, float)))
@@ -3067,7 +3070,8 @@ def _line(chips, text, url, cs, source=""):
     """A piece of news on one line: its minerals, the headline as the link."""
     t = '<a href="%s" style="color:%s">%s</a>' % (_esc(url), _INK, _esc(text)) if str(url or "").startswith("http") else _esc(text)
     if source:
-        t += ' <span style="font-size:13px;color:%s;white-space:nowrap">%s</span>' % (_MUTE, _esc(source))
+        # a bare domain would be auto-linked in blue by Gmail on iPhone: make it our own link with our colour
+        t += ' <span style="font-size:13px;white-space:nowrap"><a href="%s" style="color:%s;text-decoration:none">%s</a></span>' % (_esc(url), _MUTE, _esc(source))
     return _mrow(chips + t)
 
 
@@ -3076,7 +3080,7 @@ def _forward(subject, text, cs):
     import urllib.parse as up
     href = "mailto:?subject=%s&body=%s" % (up.quote(subject), up.quote(text + ("\n\nZdroj: OreOrbit, bohemiadefense.com/atlas" if cs else "\n\nSource: OreOrbit, bohemiadefense.com/atlas")))
     return ('<tr><td style="padding:40px 0 0"><table role="presentation" class="sheet" width="100%%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eceee9" style="background:#eceee9">'
-            '<tr><td style="padding:22px 22px 24px"><div class="fl" style="font:11px %s;color:#5d656a">%s</div>'
+            '<tr><td bgcolor="#eceee9" style="background-color:#eceee9;padding:22px 22px 24px"><div class="fl" style="font:11px %s;color:#5d656a">%s</div>'
             '<div style="margin-top:10px;font:17px/1.55 %s;color:#000000">%s</div>'
             '<div style="margin-top:18px">%s</div>'
             '</td></tr></table></td></tr>') % (_MONO, _esc("Připraveno k přeposlání vedení" if cs else "Ready to forward to your management"),

@@ -461,7 +461,7 @@ def site_page(s, ref, live, today):
             e(im["now"]), e(s["name"]), ('<img class="ov" src="../%s" alt="" width="700" height="700" loading="lazy">' % e(ch["file"])) if ch.get("file") else "", e(cap)))
     sig = []
     if hs:
-        sig.append(("Heat", "%s of the last 7 days and %s of the last 30 had furnace-hot pixels within 6 km (NASA FIRMS)." % (hs.get("daysHot7", 0), hs.get("daysHot30", 0))))
+        sig.append(("Heat", "%s of the last 7 days and %s of the last 30 had heat detected within 6 km (NASA FIRMS)." % (hs.get("daysHot7", 0), hs.get("daysHot30", 0))))
     h = ox.get("heat") or {}
     if h.get("date"):
         sig.append(("Surface temperature", "Landsat, %s: typical ground %s °C; %s ha more than 8 °C warmer than the land around it; hottest spot %s °C above it." % (
