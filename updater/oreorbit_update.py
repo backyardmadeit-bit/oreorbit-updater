@@ -2832,6 +2832,10 @@ def _lower_name(m, cs):
     return MAT_NAME[m][1 if cs else 0].lower()
 
 
+_CS_OF = {"ree": "vzácných zemin", "ti": "titanu", "w": "wolframu", "sb": "antimonu", "mg": "hořčíku", "mn": "manganu",
+          "ga": "galia", "ge": "germania", "li": "lithia", "co": "kobaltu", "ni": "niklu", "gr": "grafitu"}
+
+
 def _hundred(ser, mins, week, cs):
     """The number of the week: one import share told as money. A different mineral of the reader's each week, taken from
     those where China supplies at least a fifth (all of them when none does) and the three-month window is full.
@@ -2848,13 +2852,13 @@ def _hundred(ser, mins, week, cs):
     ya = next((x for x in ser if x.get("month") == "%d%s" % (int(last["month"][:4]) - 1, last["month"][4:])), None)
     b = _share(ya, m) if ya else None
     if cs:
-        head = "Z každých 100 € za %s šlo %d € do Číny." % (_lower_name(m, True), v)
-        text = "Tolik z peněz, které EU vydala za dovoz ze zemí mimo EU, šlo za zboží z Číny (%s)." % _window(last["month"], True)
+        head = "Z každých 100 € dovozu %s ze zemí mimo EU je %d € z Číny." % (_CS_OF.get(m, _lower_name(m, True)), v)
+        text = "Dovoz do EU podle hodnoty, %s." % _window(last["month"], True)
         if b is not None:
             text += " O rok dříve to bylo %d €." % round(b * 100)
     else:
-        head = "Of every €100 spent on %s, €%d went to China." % (_lower_name(m, False), v)
-        text = "That is China's part of what the EU paid for imports from outside the EU, %s." % _window(last["month"], False)
+        head = "Of every €100 of %s the EU imports from outside, €%d comes from China." % (_lower_name(m, False), v)
+        text = "EU imports by value, %s." % _window(last["month"], False)
         if b is not None:
             text += " A year earlier it was €%d." % round(b * 100)
     return m, head, text
@@ -2912,7 +2916,11 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url):
     if last:
         body += _mhead(("Kolik dovozu je z Číny" if cs else "How much of the import comes from China"))
         body += "".join(_mline(m, _share(last, m), cs) for m in show)
-        body += _mnote(("Dovoz do EU ze zemí mimo EU podle hodnoty, %s. Eurostat." if cs else "EU imports from outside the EU by value, %s. Eurostat.") % _window(last["month"], cs))
+        note = ("Dovoz do EU ze zemí mimo EU podle hodnoty, %s. Eurostat." if cs else "EU imports from outside the EU by value, %s. Eurostat.") % _window(last["month"], cs)
+        thin = [m for m in show if int(((last.get("win") or {}).get(m)) or 3) > 3]
+        if thin:
+            note += (" Málo obchodu, proto delší období: %s." if cs else " Little trade, so a longer period: %s.") % _names(thin, cs).lower()
+        body += _mnote(note)
         body += _more(BASE + ("p/dependency-index-cs.html" if cs else "p/dependency-index.html"), "Všech dvanáct surovin v jednom čísle" if cs else "All twelve minerals in one number")
     rl = river_lines(cs)
     if rl:
@@ -2925,7 +2933,7 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url):
     kicker = ("Pondělní přehled · " if cs else "Monday brief · ") + _day(wk, cs)
     if num:
         title, lede = num[1], num[2]
-        subj = title.rstrip(".")
+        subj = "%s · %s" % (title.rstrip("."), _short_day(wk, cs))
     else:
         title = "Váš týden v kritických surovinách." if cs else "Your week in critical minerals."
         lede = ""
@@ -2965,10 +2973,10 @@ def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url):
             up, ok = dpp[m] > 0, mv[m][1]
             now, was = round(sh[m] * 100), round(sh[m] * 100) - dpp[m]
             if cs:
-                t = "<b>%s</b>: před třemi měsíci šlo do Číny %d ze 100 €, teď %d." % (_esc(MAT_NAME[m][1]), was, now)
+                t = "<b>%s</b>: ze 100 € dovozu ze zemí mimo EU bylo před třemi měsíci z Číny %d €, teď %d €." % (_esc(MAT_NAME[m][1]), was, now)
                 t += "" if ok else (" Podle tun se ale tolik nezměnilo: spíš ceny nebo jedna dodávka." if ok is False else " Data v tunách nejsou úplná.")
             else:
-                t = "<b>%s</b>: three months ago China got €%d of every €100, now €%d." % (_esc(MAT_NAME[m][0]), was, now)
+                t = "<b>%s</b>: of every €100 imported from outside the EU, €%d came from China three months ago, now €%d." % (_esc(MAT_NAME[m][0]), was, now)
                 t += "" if ok else (" The tonnes did not move the same way: more likely prices or a single delivery." if ok is False else " Tonnage data is incomplete.")
             move = (m, up, t)
     # headline: the nearest deadline within 45 days, else a real shift, else a site, else say that it is quiet
@@ -2986,8 +2994,8 @@ def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url):
         title = "Neobvyklý signál u jedné z vašich lokalit." if cs else "Something unusual at one of your sites."
         lede = mine_ev[0]["cs" if cs else "en"]
     else:
-        title = "Tento týden nemusíte nic řešit." if cs else "Nothing you need to act on this week."
-        lede = ("Žádný termín do 45 dnů a žádný neobvyklý signál u vašich lokalit." if cs else "No deadline in the next 45 days and nothing unusual at your sites.")
+        title = "Do 45 dnů žádný termín a u vašich lokalit nic neobvyklého." if cs else "No deadline within 45 days, nothing unusual at your sites."
+        lede = ""
     # what to do
     todo = []
     if soon:
@@ -3067,7 +3075,7 @@ def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url):
                   ("<b>A question on your mind?</b> Reply to this email. Once a month, David Madali answers within two working days."), soft=True)
     foot = '<a href="%s" style="color:#868c90">%s</a> · %s<br>' % (MANAGE, "Spravovat nebo zrušit předplatné" if cs else "Manage or cancel your subscription",
                                                                  _esc("Jiné suroviny? Stačí odpovědět na tento e-mail." if cs else "To change your minerals, reply to this email."))
-    subj = title.rstrip(".")
+    subj = ("Vaše pondělí · " if cs else "Your Monday · ") + title.rstrip(".")
     html = _mail_html(cs, ("Vaše pondělí · " if cs else "Your Monday · ") + _day(wk, cs), title, lede, [], unsub_url, body=body, foot_extra=foot,
                       pre=todo[0] if todo else lede)
     return subj, html, att
@@ -3079,8 +3087,8 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
     riv: river gauges whose state just turned low or high."""
     cs = sb.get("lang") == "cs"
     mine = lambda ms: [m for m in (ms or []) if m in MAT_NAME and (not mins or m in mins)]
-    lead_m, title, check, source = [], "", "", ""
-    rest_due, rest_news, rest_oth, rest_se, rest_riv = list(due), list(fresh), list(oth), [v for v in se_new if v.get("m") in _SYM], list(riv)
+    lead_m, title, check, source, report = [], "", "", "", ""
+    rest_due, rest_news, rest_oth, rest_se, rest_riv = list(due), sorted(fresh, key=lambda n: str(n.get("date") or n.get("addedAt") or ""), reverse=True), list(oth), [v for v in se_new if v.get("m") in _SYM], list(riv)
     if rest_due:
         d, left = rest_due.pop(0)
         lead_m = mine(d.get("materials"))
@@ -3090,7 +3098,9 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
     elif rest_news:
         n = rest_news.pop(0)
         lead_m = mine(n.get("materials"))
-        title = ((cs and n.get("title_cs")) or n.get("title") or "").rstrip(".") + "."
+        who = _cap(_names(lead_m[:3], cs).lower()) if lead_m else ("Vaše suroviny" if cs else "Your minerals")
+        title = "%s · %s%s." % (who, "nová zpráva" if cs else "new report", (" (%s)" % n["source"]) if n.get("source") else "")
+        report = _news_row(n, mins, cs)
         check = "Zeptejte se dodavatele, zda se to týká materiálu, který od něj berete." if cs else "Ask your supplier whether this touches the material you buy from them."
         source = str(n.get("url") or "")
     elif rest_se:
@@ -3105,7 +3115,8 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
         rest_riv = [r]                          # the reading itself is shown below
     else:
         t, it = rest_oth.pop(0)
-        title = "%s: %s." % (_other_label(t, cs), str(it.get("t") or "").rstrip("."))
+        title = "%s · %s%s." % (_other_label(t, cs), "nová zpráva" if cs else "new report", (" (%s)" % it["s"]) if it.get("s") else "")
+        report = _other_row(t, it, cs)
         check = "Zeptejte se dodavatele, zda se to týká materiálu, který od něj berete." if cs else "Ask your supplier whether this touches the material you buy from them."
         source = str(it.get("u") or "")
     body = ""
@@ -3114,8 +3125,10 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
     for m in lead_m[:2]:
         v = _share(last, m)
         if v is not None:
-            why.append(("%s<b>%s</b>: z každých 100 € za dovoz ze zemí mimo EU jde %d do Číny." if cs else "%s<b>%s</b>: of every €100 the EU pays for imports from outside the EU, €%d goes to China.")
+            why.append(("%s<b>%s</b>: z každých 100 € dovozu do EU ze zemí mimo EU je %d € z Číny." if cs else "%s<b>%s</b>: of every €100 the EU imports from outside, €%d comes from China.")
                        % (_chip(m), _esc(MAT_NAME[m][1 if cs else 0]), round(v * 100)) + ('<br><span style="font-size:13px;color:%s">%s</span>' % (_MUTE, _esc(_stage(ref, m, cs))) if ref else ""))
+    if report:
+        body += _mhead("Zpráva" if cs else "The report") + report
     if why:
         body += _mhead("Proč na tom záleží" if cs else "Why it matters") + "".join(_mrow(x) for x in why)
     body += _mbox('<div style="font:12px %s;color:%s;margin-bottom:4px">%s</div>%s%s' % (_MONO, _GREEN, "Co ověřit" if cs else "What to check", _esc(check),
@@ -3128,7 +3141,7 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
     if also:
         body += _mhead("Také nové" if cs else "Also new") + also
     foot = '<a href="%s" style="color:#868c90">%s</a><br>' % (MANAGE, "Spravovat nebo zrušit předplatné" if cs else "Manage or cancel your subscription")
-    lede = _cap(_names(lead_m[:3], cs).lower()) if lead_m else ""
+    lede = _cap(_names(lead_m[:3], cs).lower()) if (lead_m and not report) else ""
     return title.rstrip("."), _mail_html(cs, ("Upozornění · " if cs else "Alert · ") + _day(TODAY.isoformat(), cs), title, lede, [], unsub_url, body=body, foot_extra=foot, pre=check)
 
 
