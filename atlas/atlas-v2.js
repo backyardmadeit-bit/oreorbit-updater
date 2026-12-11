@@ -338,7 +338,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
         <div class="as-chain">${chain.map(([k, x, note]) => `<div class="${x && x.pct > 65 ? "over" : ""}"><span class="label">${esc(O.stageTxt(k))}</span>${x ? `<b>${esc(O.pctTxt(x))}</b><span>${esc(O.ctry(x.who))}</span>` : `<span class="muted">${esc(note ? O.trStr(note) : T("No public figure", "Bez veřejného údaje"))}</span>`}</div>`).join("")}</div>
         ${sites.length ? `<div class="label as-sl">${T("Sites on the atlas, seen from orbit", "Lokality v atlasu, viděné z oběžné dráhy")}</div>
         <ul class="as-sites">${sites.map((s) => { const a = act(s.id); return `<li><button type="button" class="as-site" data-site="${esc(s.id)}"><span class="as-tn">${esc(s.name)}</span><span class="as-tp">${esc(O.ctry(s.country))} · ${esc(O.trStr(s.stage))}${O.ONLINE[s.id] ? ` · ${T("online", "v provozu")} ${esc(O.trStr(O.ONLINE[s.id]))}` : ""}</span></button>
-          <span class="as-sig">${a.h7 !== null ? `<span title="${esc(T("Days with furnace-hot pixels within 6 km (VIIRS), last 7 and 30 days", "Dny s tepelnou anomálií do 6 km (VIIRS), posledních 7 a 30 dní"))}" class="${a.h7 ? "on" : ""}">${T("heat", "teplo")} ${a.h7}/7 · ${a.h30}/30</span>` : ""}${a.so2 !== null ? `<span title="${esc(T(`Days with SO₂ above 2 DU within 50 km (${so2Sat()})`, `Dny s SO₂ nad 2 DU do 50 km (${so2Sat()})`))}" class="${a.so2 ? "on" : ""}">SO₂ ${a.so2}/${a.so2n}</span>` : ""}${a.clear ? `<span title="${esc(T("Latest clear Sentinel-2 image", "Poslední snímek Sentinelu-2 bez mraků"))}">${T("clear", "bez mraků")} ${esc(O.fmtDay(a.clear))}</span>` : ""}</span></li>`; }).join("")}</ul>` : ""}
+          <span class="as-sig">${a.h7 !== null ? `<span title="${esc(T("Days with heat detected within 6 km (VIIRS), last 7 and 30 days", "Dny s tepelnou anomálií do 6 km (VIIRS), posledních 7 a 30 dní"))}" class="${a.h7 ? "on" : ""}">${T("heat", "teplo")} ${a.h7}/7 · ${a.h30}/30</span>` : ""}${a.so2 !== null ? `<span title="${esc(T(`Days with SO₂ above 2 DU within 50 km (${so2Sat()})`, `Dny s SO₂ nad 2 DU do 50 km (${so2Sat()})`))}" class="${a.so2 ? "on" : ""}">SO₂ ${a.so2}/${a.so2n}</span>` : ""}${a.clear ? `<span title="${esc(T("Latest clear Sentinel-2 image", "Poslední snímek Sentinelu-2 bez mraků"))}">${T("clear", "bez mraků")} ${esc(O.fmtDay(a.clear))}</span>` : ""}</span></li>`; }).join("")}</ul>` : ""}
         <div class="label as-sl">${T("Options to consider", "Možnosti k posouzení")}</div>
         <ul class="as-opt">
           ${sp ? `<li>${sp.n ? T(`${sp.n} strategic projects in the EU`, `${sp.n} strategických projektů v EU`) : T("Strategic projects in the EU", "Strategické projekty v EU")}${sp.named ? `: ${esc(sp.named.join(", "))}` : ""}</li>` : `<li>${T("No strategic project in the EU listed yet", "Zatím bez strategického projektu v EU")}</li>`}
@@ -821,7 +821,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       [/^Armed conflict|^Ozbrojen/i, T("Fighting near a mine or a route raises the risk of stoppages and the cost of insurance. It does not by itself mean output has stopped.", "Boje poblíž dolu nebo trasy zvyšují riziko výpadků a cenu pojištění. Samy o sobě neznamenají, že se výroba zastavila.")],
       [/^Europe's defence demand|^Poptávka/i, T("More tenders for weapons and ammunition mean more demand for the same scarce minerals, and longer delivery times from suppliers.", "Více zakázek na zbraně a munici znamená vyšší poptávku po stejných vzácných surovinách a delší dodací lhůty.")],
       [/^Research|^Výzkum/i, T("More research on substitutes shows Europe looking for a way around a dependency. It takes years before it changes supply.", "Přibývající výzkum náhrad ukazuje, že Evropa hledá, jak závislost obejít. Na dodávkách se to projeví až za roky.")],
-      [/^Heat|^Teplo/i, T("Furnace-hot pixels at a smelter or refinery usually mean it is running. Weeks without heat can mean a stoppage, or simply clouds.", "Tepelná anomálie u huti nebo rafinerie obvykle znamená, že běží. Týdny bez tepla mohou znamenat odstávku, nebo jen mraky.")],
+      [/^Heat|^Teplo/i, T("Heat detected at a smelter or refinery usually means it is running. Weeks without heat can mean a stoppage, or simply clouds.", "Tepelná anomálie u huti nebo rafinerie obvykle znamená, že běží. Týdny bez tepla mohou znamenat odstávku, nebo jen mraky.")],
       [/^Sulphur|^Oxid siřičitý/i, T("Sulphur dioxide over a smelter tracks how hard it is working: a sudden drop can be a slowdown, a rise a ramp-up.", "Oxid siřičitý nad hutí prozradí, jak naplno jede: náhlý pokles může znamenat útlum, nárůst rozjezd výroby.")],
     ];
     const sig = document.getElementById("signals");
@@ -1870,7 +1870,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       });
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 99"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 100"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -1920,7 +1920,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const tick = () => {
       const pk = document.getElementById("mon-pick");
       const on = pk ? [...pk.querySelectorAll('.chip2[aria-pressed="true"]')].map((b) => b.dataset.my).join(",") : "no chips";
-      box.textContent = ["build 99 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
+      box.textContent = ["build 100 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
         "product: " + (window.ooProduct || "–") + " · sync: " + (typeof window.ooSetMinerals) + " · week: " + (typeof window.ooWeekData),
         "chips on: " + on,
         "caption: " + ((document.querySelector(".wk2-cap") || {}).textContent || "–").slice(0, 90),
