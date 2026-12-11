@@ -56,6 +56,9 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - **If the hero copy changes in JS** (v17 `clarity()`, v29 `keep()`, v31 `pin()`), change the static HTML and the `index.php` Czech swaps too (build 52).
 
 ## Done in earlier builds
+- Build 99 (11 Dec 2026): the number in `.one` is now chosen only among minerals that have a fresh site picture this week (else all), so number and picture tell one story. Same rule in the brief (`_hundred(..., have)`): keep them in step.
+- Build 98 (11 Dec 2026): the number and a place at the head of This week (`.one`, built in atlas-v2.js right after `mon.classList.add("wk2-on")`, CSS at the end of `atlas-v2.css`). One import share told as money ("Of every €100 of magnesium … €94 comes from China", hundred squares in the mineral colour) and a dated Sentinel-2 picture of a listed site with place, coordinates, date and the Copernicus credit. **It is the same pick as the Monday brief** (`_hundred`, `MAIL_SITES`, `_pick_site` in `updater/oreorbit_update.py`: twelve minerals in order, window ≤ 3 months, share ≥ 20 % else all, ISO week modulo pool; sites ≤ 75 days old, clear ≥ 94 %): change one, change the other. Built from `live-data/live/depindex.json` and `data/imagery.json`; if either is missing nothing is added. `data-notr`, no animation, no observer. The amber boxed deadline/feed cards below it became plain rules (`.wk2-dl`, `.wk2-feed`). Phone page about one screen longer.
+- Build 97 (11 Dec 2026): phone layout under 768 px, CSS only (end of `atlas-v2.css`): the opening is 100svh with the headline at the bottom and a full-width button, the Monitoring line is hidden there, section headlines are large.
 - **Build 43 (funnel):** the quick check result leads to a primary CTA, "Get alerts for these N minerals".
   - `.qc-mon` sets the plan via `window.ooMonSet`, scrolls to `#teams .pl3-b` and counts `act:qc-mon`.
   - The full review is the secondary option; the call is a text link.

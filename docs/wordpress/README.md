@@ -1,5 +1,13 @@
 # WordPress (bohemiadefense.com)
 
+## 11. 12. 2026: klidnější úvodní stránky (bez pulzování, záře a rámečků)
+
+Pravidlo z designu: žádné pulzující tečky, záře ani karty. Na úvodních stránkách zůstalo pulzující kolečko na mapě, pulzující tečka v pruhu „live“, záře u zapnuté tlačítkové tečky a řádky s kulatými rohy a barevným přechodem po najetí myší. Vše je pryč, nic jiného se nemění.
+
+1. `home-en.html` celý do HTML widgetu na https://bohemiadefense.com/wp-admin/post.php?post=5581&action=elementor (Ctrl+A v poli s kódem, vložit).
+2. `home-cs.html` celý do HTML widgetu na https://bohemiadefense.com/wp-admin/post.php?post=6312&action=elementor.
+3. Aktualizovat, Elementor → Nástroje → Regenerovat soubory a data, W3 Total Cache → Purge All Caches. Potom napiš „zkontroluj WordPress“.
+
 ## 10. 12. 2026: claim na profilových stránkách
 
 1. `founder-en.txt` → stránka `/david-madali/`, `founder-cs.txt` → `/david-madali-cz/` (Elementor, HTML widget, celý obsah). Pod jméno přibyla věta „Every rocket was once a rock.“, jméno je tenčím řezem.

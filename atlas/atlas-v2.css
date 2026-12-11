@@ -1179,3 +1179,37 @@ html[lang="cs"] .toplinks .l-cs { display: inline; }
 #monday .wk2-dl, #monday .wk2-feed, #teams .wx-band { background: none !important; border-width: 1px 0 0 !important; border-radius: 0 !important; padding-left: 0 !important; padding-right: 0 !important; box-shadow: none !important; }
 #teams .pl3 { border-width: 1px 0 !important; border-radius: 0 !important; }
 #teams .wx-band::before, #teams .wx-band::after { display: none; }
+
+/* build 97: the phone. The opening is the whole screen with the sentence at the bottom and one button; every section below starts with a large headline and room to breathe. */
+@media (max-width: 767px) {
+  body:not(.exploring):not(.presenting) #plate.hero { height: 100svh !important; min-height: 600px; max-height: none !important; }
+  body:not(.exploring) #plate .hero-copy { position: absolute !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 20px 24px !important; transform: none !important; display: flex; flex-direction: column; align-items: stretch; text-align: left; }
+  body:not(.exploring) #plate .hero-copy h1 { order: 1; font-size: clamp(40px, 12.6vw, 64px) !important; line-height: 1 !important; letter-spacing: -.045em !important; font-weight: 300; margin: 0 !important; }
+  body:not(.exploring) #plate .hero-copy h1 + p { order: 2; font-size: 16px !important; line-height: 1.55; max-width: 34ch; margin: 16px 0 0 !important; }
+  body:not(.exploring) #plate .hero-copy .hero-cta { order: 3; display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin: 22px 0 0 !important; }
+  body:not(.exploring) #plate .hero-copy #cta-check { width: 100%; justify-content: center; min-height: 52px; }
+  body:not(.exploring) #plate .hero-copy #cta-explore { align-self: center; }
+  body:not(.exploring) #plate .hero-copy .idx-badge { order: 4; align-self: stretch; margin: 14px 0 0 !important; padding: 14px 0 0 !important; border-top: 1px solid rgba(236, 238, 233, .16); justify-content: center; }
+  body:not(.exploring) #plate .hero-copy .hero-mon { display: none !important; }
+  body:not(.exploring) #plate .hero-shade { background: linear-gradient(rgba(5, 6, 7, 0) 30%, rgba(5, 6, 7, .72) 52%, #050607 96%) !important; }
+  #check, #monday, #teams, #signals { padding-top: 76px !important; }
+  #check-h, #mon-h, #sig-h, #tm-h { font-size: clamp(38px, 11vw, 48px) !important; line-height: 1.03 !important; text-wrap: balance; }
+  #check .sec-head, #monday .sec-head, #signals .sec-head, #teams .sec-head { margin-bottom: 28px !important; }
+}
+
+/* build 98: one number and one place at the head of This week. Light type, no boxes, no motion. */
+.one { margin: 8px 0 44px; display: grid; gap: 28px; }
+.one-n { margin: 0; font-weight: 200; font-size: clamp(120px, 34vw, 230px); line-height: .84; letter-spacing: -.055em; color: var(--text, #eceee9); }
+.one-n span { margin-left: .12em; font-size: .27em; font-weight: 300; letter-spacing: -.02em; }
+.one-t { margin: 22px 0 0; font-size: clamp(22px, 5.6vw, 28px); font-weight: 300; line-height: 1.2; letter-spacing: -.02em; max-width: 24ch; }
+.one-g { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin-top: 26px; max-width: 560px; }
+.one-g i { aspect-ratio: 1 / .82; background: var(--one); } .one-g i.off { background: #23292c; }
+.one-s { margin: 10px 0 0; font-size: 13px; color: var(--dim, #a3aaae); }
+.one-f { margin: 0; } .one-f img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: cover; filter: saturate(.75) contrast(1.08); }
+.one-f figcaption { margin-top: 14px; font-size: 16px; line-height: 1.5; color: #d6dad7; } .one-f figcaption b { font-weight: 300; font-size: 22px; letter-spacing: -.02em; color: var(--text, #eceee9); }
+.one-f small { display: block; margin-top: 8px; font: 400 11.5px/1.7 "DM Mono", ui-monospace, monospace; color: var(--faint, #6f777c); }
+@media (min-width: 900px) { .one { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: start; } }
+/* This week below it: rules instead of boxes, paper instead of amber */
+.wk2-dl, .wk2-feed { padding: 22px 0 0; border-radius: 0; border: 0; border-top: 1px solid rgba(236,238,233,.12); background: none; }
+.wk2-big { color: #eceee9; } .wk2-dlt:hover { color: #3ddc97; }
+@media (max-width: 600px) { .one { gap: 22px; margin-bottom: 32px; } .one-f img { max-height: 250px; } .one-g { gap: 3px; } }

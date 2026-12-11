@@ -1252,6 +1252,61 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const mon = $i("monday"), inner = mon && mon.querySelector(".inner"), pick = $i("mon-pick");
     if (!inner || !pick || inner.querySelector(".wk2")) return;
     mon.classList.add("wk2-on");
+    /* build 99: one number and one place at the head of This week. The same pick as the Monday brief (updater/oreorbit_update.py:
+       _hundred, MAIL_SITES, _pick_site): keep the two in step. Built from the published index and the Sentinel-2 list; if either is
+       missing nothing is added. data-notr: the text is made here in the page language. */
+    (() => {
+      const SITES = ["mountain-pass", "mutanda", "greenbushes", "bayan-obo", "terrafame", "mount-weld", "panzhihua", "irshansk"];
+      const ORDER = ["ree", "ti", "w", "sb", "mg", "mn", "ga", "ge", "li", "co", "ni", "gr"];
+      const OF = { ree: "vzácných zemin", ti: "titanu", w: "wolframu", sb: "antimonu", mg: "hořčíku", mn: "manganu", ga: "galia", ge: "germania", li: "lithia", co: "kobaltu", ni: "niklu", gr: "grafitu" };
+      const EN = { ree: "rare earths", ti: "titanium", w: "tungsten", sb: "antimony", mg: "magnesium", mn: "manganese", ga: "gallium", ge: "germanium", li: "lithium", co: "cobalt", ni: "nickel", gr: "graphite" };
+      const ENDS = { ree: ["Rare earths end up in magnets for drone motors and missile fins.", "Vzácné zeminy končí v magnetech pro motory dronů a kormidla raket."],
+        li: ["Lithium ends up in batteries for drones and soldiers' equipment.", "Lithium končí v bateriích pro drony a výstroj vojáků."],
+        co: ["Cobalt ends up in jet engines and in magnets for missiles.", "Kobalt končí v proudových motorech a v magnetech pro rakety."],
+        ni: ["Nickel ends up in jet engines and armour steel.", "Nikl končí v proudových motorech a pancéřové oceli."],
+        ti: ["Titanium ends up in airframes, jet engines and armour.", "Titan končí v dracích letadel, proudových motorech a pancířích."] };
+      const MON_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const MON_CS = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
+      const isoWeek = (d) => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n); return Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7); };
+      const nb = (s) => (CS ? s.replace(/(^|[\s(])([ksvzouiaKSVZOUIA]) /g, "$1$2\u00a0").replace(/ €/g, "\u00a0€") : s);
+      Promise.all([
+        fetch("live-data/live/depindex.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)),
+        fetch("data/imagery.json").then((r) => (r.ok ? r.json() : null)),
+      ]).then(([dep, img]) => {
+        if (inner.querySelector(".one")) return;
+        const ser = dep && Array.isArray(dep.series) ? dep.series : [], last = ser[ser.length - 1];
+        if (!last || !last.per || !/^\d{4}-\d{2}$/.test(last.month || "")) return;
+        const wk = isoWeek(new Date()), win = last.win || {};
+        const full = ORDER.filter((m) => typeof last.per[m] === "number" && (win[m] || 3) <= 3);
+        const today = Date.now(), sites = (img && img.sites) || {}, byId = Object.fromEntries((O.SITES || []).map((s) => [s.id, s]));
+        const ok = SITES.filter((id) => { const r = sites[id], s = byId[id]; return r && s && r.now && r.nowDate && ENDS[s.m] && (r.nowClearPct == null || r.nowClearPct >= 94) && (today - Date.parse(r.nowDate)) / 864e5 <= 75; });
+        // the number and the picture tell one story: prefer minerals that have a picture this week (same rule as _hundred in the brief)
+        const have = new Set(ok.map((id) => byId[id].m));
+        const pool0 = full.filter((m) => last.per[m] >= 0.2), pool1 = pool0.length ? pool0 : full, pool2 = pool1.filter((m) => have.has(m)), use = pool2.length ? pool2 : pool1;
+        if (!use.length) return;
+        const m = use[wk % use.length], v = Math.round(last.per[m] * 100);
+        const mo = +last.month.slice(5, 7), yr = +last.month.slice(0, 4), a = (mo + 9) % 12;
+        const names = CS ? MON_CS : MON_EN;
+        const span = names[a] + (mo >= 3 ? "" : " " + (yr - 1)) + (CS ? " až " : " to ") + names[mo - 1] + " " + yr;
+        const head = CS ? "Z každých 100 € dovozu " + OF[m] + " ze zemí mimo EU je " + v + " € z Číny." : "Of every €100 of " + EN[m] + " the EU imports from outside, €" + v + " comes from China.";
+        const sub = CS ? "Dovoz do EU podle hodnoty, " + span + "." : "EU imports by value, " + span + ".";
+        const mine = ok.filter((id) => byId[id].m === m), pick = mine.length ? mine : ok, sid = pick.length ? pick[wk % pick.length] : null;
+        let fig = "";
+        if (sid) {
+          const s = byId[sid], r = sites[sid], d = new Date(r.nowDate + "T12:00:00");
+          const ns = s.lat < 0 ? (CS ? "J" : "S") : (CS ? "S" : "N"), ew = s.lng < 0 ? (CS ? "Z" : "W") : (CS ? "V" : "E");
+          const when = CS ? d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear() : d.getDate() + " " + MON_EN[d.getMonth()].slice(0, 3) + " " + d.getFullYear();
+          const place = s.name + ", " + O.ctry(s.country);
+          fig = `<figure class="one-f"><img src="${esc(r.now)}" width="700" height="700" alt="${esc(place + " · " + when)}" loading="lazy" decoding="async">
+            <figcaption><b>${esc(place)}.</b> ${esc(ENDS[s.m][CS ? 1 : 0])}<small>${Math.abs(s.lat).toFixed(2)}° ${ns}  ${Math.abs(s.lng).toFixed(2)}° ${ew} · ${esc(when)} · Contains modified Copernicus Sentinel data ${esc(r.nowDate.slice(0, 4))}</small></figcaption></figure>`;
+        }
+        const cells = Array.from({ length: 100 }, (_, i) => `<i${i < v ? "" : ' class="off"'}></i>`).join("");
+        const box = document.createElement("div"); box.className = "one"; box.setAttribute("data-notr", ""); box.style.setProperty("--one", "var(--" + m + ")");
+        box.innerHTML = `<div class="one-l"><p class="one-n" aria-hidden="true"><b>${CS ? v : "€" + v}</b>${CS ? "<span>€</span>" : ""}</p>
+          <h3 class="one-t">${esc(nb(head))}</h3><div class="one-g" aria-hidden="true">${cells}</div><p class="one-s">${esc(nb(sub))}</p></div>${fig}`;
+        const sh = inner.querySelector(".sec-head"); if (sh) sh.after(box);
+      }).catch(() => {});
+    })();
     const NAMES = { ree: [T("Rare earths", "Vzácné zeminy"), /rare.?earth|magnet|neodym|dyspros|terbium|yttrium/i], ti: [T("Titanium", "Titan"), /titan/i], w: [T("Tungsten", "Wolfram"), /tungsten|wolfram/i],
                     sb: [T("Antimony", "Antimon"), /antimon/i], ga: [T("Gallium", "Galium"), /gallium|galium/i], ge: [T("Germanium", "Germanium"), /germanium/i], li: [T("Lithium", "Lithium"), /lithium/i],
                     co: [T("Cobalt", "Kobalt"), /cobalt|kobalt/i], ni: [T("Nickel", "Nikl"), /nickel|nikl/i], gr: [T("Graphite", "Grafit"), /graphite|grafit/i] };
@@ -1815,7 +1870,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       });
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 96"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 99"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -1865,7 +1920,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const tick = () => {
       const pk = document.getElementById("mon-pick");
       const on = pk ? [...pk.querySelectorAll('.chip2[aria-pressed="true"]')].map((b) => b.dataset.my).join(",") : "no chips";
-      box.textContent = ["build 96 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
+      box.textContent = ["build 99 · " + (CS ? "cs" : "en") + " · " + location.pathname + location.search,
         "product: " + (window.ooProduct || "–") + " · sync: " + (typeof window.ooSetMinerals) + " · week: " + (typeof window.ooWeekData),
         "chips on: " + on,
         "caption: " + ((document.querySelector(".wk2-cap") || {}).textContent || "–").slice(0, 90),
