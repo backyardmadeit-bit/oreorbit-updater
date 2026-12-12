@@ -3979,6 +3979,8 @@ document.addEventListener("click", (e) => {
   if (!layersPop.hidden && !e.target.closest(".layers-wrap")) { layersPop.hidden = true; layersBtn.setAttribute("aria-expanded", "false"); }
 });
 $("#exit-explore").addEventListener("click", exitExplore);
+/* build 105: the logo is the way home, also out of the globe */
+$("#brand-link").addEventListener("click", (e) => { if (!isExploring()) return; e.preventDefault(); exploreY = null; exitExplore(); window.scrollTo(0, 0); });
 /* build 84: on a phone, a link to a part of the page closes the full-screen globe first */
 document.addEventListener("click", (e) => {
   if (!isExploring() || !PHONE()) return;
