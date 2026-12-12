@@ -301,12 +301,12 @@ def gdacs_alerts(since):
     errors = []
     for name, url in tries:
         try:
-            raw = http(url, headers={"Accept": "application/json"}, timeout=90).decode("utf-8", "replace").strip()
+            raw = http(url, headers={"Accept": "application/json"}, timeout=30, tries=1).decode("utf-8", "replace").strip()
             return gdacs_from_features(json.loads(raw) if raw else {"features": []}, since), name
         except Exception as e:
             errors.append("%s %s" % (name, why(e)))
     try:
-        return gdacs_from_rss(http("https://www.gdacs.org/xml/rss.xml", timeout=90), since), "rss"
+        return gdacs_from_rss(http("https://www.gdacs.org/xml/rss.xml", timeout=30, tries=1), since), "rss"
     except Exception as e:
         errors.append("rss " + why(e))
     raise RuntimeError("; ".join(errors))
