@@ -148,7 +148,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <html lang="%(lang)s">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%%3E%%3Crect width='32' height='32' rx='7' fill='%%23050607'/%%3E%%3Ccircle cx='16' cy='16' r='5.6' stroke='%%23eceee9' stroke-width='2.2'/%%3E%%3Cellipse cx='16' cy='16' rx='13.4' ry='5.1' stroke='%%23eceee9' stroke-width='1.8' transform='rotate(-28 16 16)'/%%3E%%3Ccircle cx='27.7' cy='9.9' r='2.7' fill='%%233ddc97'/%%3E%%3C/svg%%3E">
+<link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%%3E%%3Crect width='64' height='64' rx='13' fill='%%23050607'/%%3E%%3Cpath d='M57.69 26.68A26.24 26.24 0 1 1 45 9.21L38.5 20.6A13.12 13.12 0 1 0 44.85 29.34Z' fill='%%23eceee9'/%%3E%%3Ccircle cx='47.92' cy='20.43' r='6.56' fill='%%233ddc97'/%%3E%%3C/svg%%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>%(title)s · OreOrbit</title>
 <meta name="description" content="%(desc_meta)s">
@@ -169,7 +169,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="../"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="4.9" stroke="#eceee9" stroke-width="1.4"/><ellipse cx="14" cy="14" rx="12.2" ry="4.6" stroke="#eceee9" stroke-width="1.1" transform="rotate(-28 14 14)"/><circle cx="24.7" cy="8.4" r="1.8" fill="#3ddc97"/></svg>OreOrbit</a>
+  <a class="brand" href="../"><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M83.13 33.48A42 42 0 1 1 62.81 5.52L53.89 21.15A24 24 0 1 0 65.5 37.13Z" fill="#eceee9"/><circle cx="68.7" cy="22.6" r="9" fill="#3ddc97"/></svg>OreOrbit</a>
   <span class="by">%(by)s <a href="https://bohemiadefense.com/%(bdpath)s">Bohemia Defense</a></span>
   <nav>%(nav)s</nav>
 </header>

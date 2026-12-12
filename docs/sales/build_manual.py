@@ -35,10 +35,9 @@ SITE_SEARCH = "Mittersill"     # the site whose drawer the guide shows
 PRODUCT = "drones"             # the quick check the guide shows
 MINERAL = "ga"                 # the mineral drawer shown enlarged on the globe page
 
-SIGNET = ('<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#050607"/>'
-          '<circle cx="16" cy="16" r="5.6" stroke="#eceee9" stroke-width="2.2"/>'
-          '<ellipse cx="16" cy="16" rx="13.4" ry="5.1" stroke="#eceee9" stroke-width="1.8" transform="rotate(-28 16 16)"/>'
-          '<circle cx="27.7" cy="9.9" r="2.7" fill="#3ddc97"/></svg>')
+SIGNET = ('<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#050607"/>'
+          '<path d="M57.69 26.68A26.24 26.24 0 1 1 45 9.21L38.5 20.6A13.12 13.12 0 1 0 44.85 29.34Z" fill="#eceee9"/>'
+          '<circle cx="47.92" cy="20.43" r="6.56" fill="#3ddc97"/></svg>')
 
 MON_EN = "January February March April May June July August September October November December".split()
 MON_CS = "leden únor březen duben květen červen červenec srpen září říjen listopad prosinec".split()
