@@ -25,7 +25,7 @@
 .as-table { display: grid; border-top: 1px solid var(--line); }
 .as-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr) minmax(0, 1.7fr) minmax(0, 0.9fr) 84px 108px 104px 28px; gap: 4px 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .as-f { display: grid; gap: 3px; min-width: 0; }
-.as-f > span:first-child { font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+.as-f > span:first-child { font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
 .as-row:not(:first-child) .as-f > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .as-in { width: 100%; min-width: 0; font: 500 14px var(--font); color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 6px 7px; margin-left: -7px; outline: none; }
 .as-in:hover { border-color: var(--line); }
@@ -100,7 +100,7 @@
 .as-prec { margin: 0; max-width: 78ch; color: var(--dim); font-size: 14.5px; }
 .as-sum1 { margin: 0; font-size: 19px; font-weight: 500; letter-spacing: -0.01em; max-width: 60ch; }
 .as-runs { display: grid; gap: 0; }
-.as-axis { position: relative; height: 22px; margin-left: calc(min(34%, 340px) + 16px); margin-right: min(30%, 300px); font: 10.5px var(--mono); color: var(--faint); }
+.as-axis { position: relative; height: 22px; margin-left: calc(min(34%, 340px) + 16px); margin-right: min(30%, 300px); font: 11.5px var(--mono); color: var(--faint); }
 .as-axis span { position: absolute; transform: translateX(-50%); }
 .as-axis span:first-child { transform: none; }
 .as-axis span:last-child { transform: translateX(-100%); }
@@ -1216,3 +1216,9 @@ html[lang="cs"] .toplinks .l-cs { display: inline; }
 /* build 102: the index figure in the opening says in plain words what it is, on phone too, and sits on the globe without a box */
 @media (min-width: 1024px) { body:not(.exploring) #plate .hero-copy .idx-badge { padding: 0 !important; background: none !important; border-radius: 0; } body:not(.exploring) #plate .hero-copy .idx-badge .idx-t { text-shadow: 0 1px 14px rgba(5,6,7,.95); } body:not(.exploring) #plate .hero-copy .idx-badge .idx-v { text-shadow: 0 1px 18px rgba(5,6,7,.95); } }
 @media (max-width: 600px) { .hero-copy .idx-badge { min-height: 70px; } .idx-badge .idx-t > span { display: block; font-size: 12.5px; line-height: 1.35; max-width: 17em; } .idx-badge .idx-spark { width: 48px; } }
+
+/* build 106: footer links are tall enough to tap on a phone */
+@media (max-width: 640px) {
+  body .site-foot .foot-links { row-gap: 0; }
+  body .site-foot .foot-links a { display: flex; align-items: center; min-height: 40px; }
+}
