@@ -176,7 +176,6 @@ main.doc:has(.ixp){max-width:1160px}
 .ixp ul.idx li{padding:12px 0;gap:6px}
 .ixp ul.idx .nm{font-size:17px}
 .ixp ul.idx .who{margin-top:1px;font-size:13px}
-.ixp svg.chart .c-x{font-size:18px}
 .ixp svg.chart .c-x[text-anchor="end"]{display:none}
 .ixp #chart .dl{display:none}
 }
@@ -196,6 +195,7 @@ main.doc:has(.ixp){max-width:1160px}
 .ixp ul.idx .pc{font-size:18px}
 .ixp .ixh .read{font-size:17px}
 .ixp .mx-d{display:none}
-.ixp svg.chart text{font-size:20px}
-.ixp svg.chart .c-x{font-size:18px}
+.ixp svg.chart{overflow:visible}
+.ixp svg.chart .c-x{font-size:23px;fill:#8d949a}
+.ixp svg.chart .c-y{transform:translateY(-11px)}
 }
