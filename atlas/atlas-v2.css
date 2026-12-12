@@ -1222,3 +1222,6 @@ html[lang="cs"] .toplinks .l-cs { display: inline; }
   body .site-foot .foot-links { row-gap: 0; }
   body .site-foot .foot-links a { display: flex; align-items: center; min-height: 40px; }
 }
+
+/* build 107: the name in the footer leads to the main site */
+#oo-who a { color: inherit; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 8px 0; }
