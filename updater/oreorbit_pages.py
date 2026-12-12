@@ -1248,6 +1248,11 @@ def _ix_peak_txt(series, cs=False):
     return "Peak since %s: %d%% in %s. Now %d%%." % (month_txt(start), pv, month_txt(pk["month"]), v)
 
 
+# What each metal is used for in defence, in plain words (index page list).
+IX_USE_EN = {'ree': 'Magnets in drones, motors and radar', 'ti': 'Aircraft frames and engines, missiles', 'w': 'Armour-piercing rounds, cutting tools', 'sb': 'Ammunition primers, flame retardants', 'mg': 'Light alloys for aircraft and vehicles', 'mn': 'Steel for armour and vehicles', 'ga': 'Chips for radar and communications', 'ge': 'Night-vision and infrared optics', 'li': "Batteries for drones and soldiers' kit", 'co': 'Jet-engine alloys, batteries', 'ni': 'Jet-engine alloys, stainless steel', 'gr': 'Battery anodes'}
+IX_USE_CS = {'ree': 'Magnety v&nbsp;dronech, motorech a&nbsp;radarech', 'ti': 'Draky a&nbsp;motory letadel, rakety', 'w': 'Průbojná munice, nástroje', 'sb': 'Zápalky munice, zpomalovače hoření', 'mg': 'Lehké slitiny pro letadla a&nbsp;vozidla', 'mn': 'Ocel pro pancíře a&nbsp;vozidla', 'ga': 'Čipy pro radary a&nbsp;komunikaci', 'ge': 'Noční vidění a&nbsp;infračervená optika', 'li': 'Baterie pro drony a&nbsp;vybavení vojáků', 'co': 'Slitiny do tryskových motorů, baterie', 'ni': 'Slitiny do tryskových motorů, nerezová ocel', 'gr': 'Anody baterií'}
+
+
 def dependency_page(ref, live, today):
     path = "p/dependency-index.html"
     trade = live.get("trade")
@@ -1278,9 +1283,9 @@ def dependency_page(ref, live, today):
     def li(m, x, before):
         wn = int(wins.get(m) or INDEX_WINDOW)
         wt = who_txt(m)
-        return '<li style="--c:%s" data-m="%s"><span class="nm">%s%s%s</span><span class="pc"><span class="qbar"><span style="width:%.0f%%"></span></span>%d%%%s</span></li>' % (
-            COL.get(m, "#eceee9"), m, e(names[m]), (' <span class="small">· %s</span>' % months_txt(wn, short=True)) if wn > INDEX_WINDOW else "", ('<span class="who">%s</span>' % wt) if wt else "", x * 100, round(x * 100),
-            ("" if m not in before else ' <em>%s</em>' % e(chg(round(x * 100) - round(before[m] * 100)).replace(" points", " pts").replace(" point", " pt"))))
+        us = IX_USE_EN.get(m)
+        return '<li style="--c:%s" data-m="%s"><span class="nm">%s%s%s</span><span class="pc"><span class="qbar"><span style="width:%.0f%%"></span></span>%d%%</span></li>' % (
+            COL.get(m, "#eceee9"), m, e(names[m]), (' <span class="small">· %s</span>' % months_txt(wn, short=True)) if wn > INDEX_WINDOW else "", ('<span class="who">%s</span>' % e(us)) if us else "", x * 100, round(x * 100))
     trs = "".join(li(m, x, (yago or {}).get("per") or {}) for m, x in rows)
     thin_note = (" Where a mineral's imports from outside the EU stay under %s in three months, its window grows a month at a time, up to twelve months (marked), so one delivery cannot swing it." % _eur_txt(INDEX_MIN_EUR)) if last.get("thin") else ""
     dr = _drivers_txt(last, yago, names)
@@ -1319,17 +1324,18 @@ def dependency_page(ref, live, today):
     qas = _ix_qas(ref, last, yago, win)
     body = _method_block("""<article class="ixp" style="--c:#3ddc97">
 <header class="ixh"><div class="ixh-t">
-<h1>For the average critical mineral, China supplies <em>%(v)d%%</em> of EU imports.</h1>
-<p class="read">The OreOrbit Dependency Index, %(win)s: for the average mineral, %(v)d of every 100 euros the EU spends on imports from outside the EU goes to China. %(dtx)s</p>
-<p class="small">China's share of EU imports, not of world production. Eurostat customs data, one average over twelve minerals, updated every month. <a href="#limits">What it leaves out</a> · <a href="#method">Method and checks</a> · <a href="#faq">Questions</a></p>
+<h1>For the average critical mineral, China supplies <em>%(v)d%%</em> <span>of EU imports.</span></h1>
+<p class="read">Of every 100 euros the EU spends on these twelve metals from outside Europe, about %(v)d go to China, averaged over the twelve (%(win)s). %(dtx)s</p>
+<p class="small">It measures what the EU buys, not what China produces. Eurostat customs data, updated every month. <a href="#method">Method and checks</a> · <a href="#faq">Questions</a></p>
 </div>%(pic)s</header>
-<section id="chart"><h2>Month by month</h2><p class="read2">%(peak)s</p><figure class="ix" data-ix="%(ixd)s">%(chart)s<div class="ix-chips" hidden></div><p class="ix-read small" aria-live="polite"></p></figure><p class="small">Green line: the index. Dotted line: single months, which swing when few shipments arrive. Source: Eurostat Comext, via OreOrbit.</p><p class="small"><a href="dependency-index.csv" download>Download the full monthly series (CSV)</a>, with each mineral's share, window and import value and the first published value of every month.</p><button type="button" class="dl" hidden>Download chart (SVG)</button></section>
-%(rev)s%(drivers)s
-<section id="minerals"><h2>By mineral, %(win)s</h2><p class="small">Select a mineral to draw it on the chart.</p><ul class="idx">%(trs)s</ul><p class="small">China's share of the value of each mineral's imports from outside the EU; change against the same window a year earlier. China supplied more than half for %(over)d of the %(n)d. Change of the index from a month earlier: %(dm)s.%(thin)s</p></section>
+<section class="ixg"><div><h3>Twelve metals</h3><p>Those inside drones, missiles, radar, ammunition, satellites and batteries: %(list)s.</p></div><div><h3>Bought from outside Europe</h3><p>Every month we read the EU's customs figures and look only at what comes in from countries outside the EU.</p></div><div><h3>How much is Chinese</h3><p>For each metal we take China's share. The index is the average of the twelve. The lower it is, the less Europe leans on one country.</p></div></section>
+<section id="chart"><h2>Month by month</h2><p class="read2">%(peak)s</p><figure class="ix" data-ix="%(ixd)s">%(chart)s<div class="ix-chips" hidden></div><p class="ix-read small" aria-live="polite"></p></figure><p class="small">Green line: the index. Dotted line: single months, which swing when few shipments arrive. Source: Eurostat Comext, via OreOrbit. <a href="dependency-index.csv" download>Download the data (CSV)</a></p><button type="button" class="dl" hidden>Download chart (SVG)</button></section>
+<section id="minerals"><h2>The twelve metals, %(win)s</h2><p class="read2">China's share of what the EU buys from outside Europe. Take %(topn)s (%(topp)d%%): of every 100 euros the EU spends on it from outside Europe, %(topp)d go to China.</p><p class="small">Select a metal to draw it on the chart.</p><ul class="idx">%(trs)s</ul><p class="small">China supplies more than half for %(over)d of the %(n)d.%(thin)s</p></section>
 %(outside)s
-<section><h2>Quote it</h2><p class="cite-text">%(quote)s</p><button type="button" class="copy" data-copy="%(quote)s" hidden>Copy the sentence</button><p class="small">Journalists and analysts may quote the index and reuse the chart with credit to “OreOrbit Dependency Index (Bohemia Defense)” and a link to this page.</p></section>
 %(faq)s
 <details id="method" class="method"><summary><h2>Method and checks</h2></summary><p class="small">For analysts who want to check the number: how robust it is, how concentrated supply is, what it leaves out, how it is made and how it has changed.</p>
+%(rev)s%(drivers)s<p class="small">Change of the index from a month earlier: %(dm)s.</p>
+<section><h2>Quote it</h2><p class="cite-text">%(quote)s</p><button type="button" class="copy" data-copy="%(quote)s" hidden>Copy the sentence</button><p class="small">Journalists and analysts may quote the index and reuse the chart with credit to “OreOrbit Dependency Index (Bohemia Defense)” and a link to this page.</p></section>
 <!--method-->%(robust)s
 %(supply)s
 %(conc)s
@@ -1361,6 +1367,7 @@ def dependency_page(ref, live, today):
         "chart": index_chart(series, single=True), "quote": e(quote), "trs": trs, "thin": e(thin_note), "supply": supply, "outside": outside,
         "v2": INDEX_V2_FROM, "v3": INDEX_V3_FROM, "v4": INDEX_V4_FROM, "swing": _max_swing(series), "minv": e(_eur_txt(INDEX_MIN_EUR)), "log": _changelog(),
         "rev": rev_p, "drivers": drivers_p, "robust": robust, "conc": conc_s,
+        "topp": round(rows[0][1] * 100), "topn": e(names[rows[0][0]].lower()),
         "m1": (" Under the single-month method, %s reads %d%%." % (e(month_txt(last["month"])), round(m1 * 100))) if m1 is not None else "",
         "cite": cite_box(title, path, today),
         "fig2": _ix_hero(v, yago), "pic": _ix_pic(ref, live, last), "dtx": e(_ix_delta_txt(v, yago)), "peak": e(_ix_peak_txt(series)), "list": e(_ix_list(ref)), "ixd": _ix_data(series, _ix_names(ref)), "faq": qa_section(qas, sid="faq")})
@@ -1499,9 +1506,9 @@ def dependency_page_cs(ref, live, today):
     def li(m, x, before):
         wn = int(wins.get(m) or INDEX_WINDOW)
         wt = who_txt(m)
-        return '<li style="--c:%s" data-m="%s"><span class="nm">%s%s%s</span><span class="pc"><span class="qbar"><span style="width:%.0f%%"></span></span>%d&nbsp;%%%s</span></li>' % (
-            COL.get(m, "#eceee9"), m, e(MAT_CS.get(m, m)), (' <span class="small">· %s</span>' % months_txt(wn, True, short=True)) if wn > INDEX_WINDOW else "", ('<span class="who">%s</span>' % wt) if wt else "", x * 100, round(x * 100),
-            ("" if m not in before else ' <em>%s</em>' % e(chg(round(x * 100) - round(before[m] * 100)))))
+        us = IX_USE_CS.get(m)
+        return '<li style="--c:%s" data-m="%s"><span class="nm">%s%s%s</span><span class="pc"><span class="qbar"><span style="width:%.0f%%"></span></span>%d&nbsp;%%</span></li>' % (
+            COL.get(m, "#eceee9"), m, e(MAT_CS.get(m, m)), (' <span class="small">· %s</span>' % months_txt(wn, True, short=True)) if wn > INDEX_WINDOW else "", ('<span class="who">%s</span>' % us) if us else "", x * 100, round(x * 100))
     trs = "".join(li(m, x, (yago or {}).get("per") or {}) for m, x in rows)
     thin_note = (" Když dovoz suroviny ze zemí mimo EU za tři měsíce nedosáhne %s, okno se prodlužuje po měsíci až na dvanáct měsíců (označeno), aby podílem nepohnula jediná dodávka." % _eur_txt(INDEX_MIN_EUR, cs=True)) if last.get("thin") else ""
     dr = _drivers_txt(last, yago, {}, cs=True)
@@ -1546,17 +1553,18 @@ def dependency_page_cs(ref, live, today):
         v, win, (", před rokem %d %%" % round(yago["value"] * 100)) if yago else "")
     body = _method_block("""<article class="ixp" style="--c:#3ddc97">
 <header class="ixh"><div class="ixh-t">
-<h1>U průměrné kritické suroviny dodává Čína <em>%(v)d&nbsp;%%</em> dovozu do&nbsp;EU.</h1>
-<p class="read">Index závislosti OreOrbit, %(win)s: u průměrné suroviny jde %(v)d ze 100 eur, které EU utratí za dovoz mimo EU, do Číny. %(dtx)s</p>
-<p class="small">Podíl Číny na dovozu do EU, ne na světové produkci. Celní data Eurostatu, jeden průměr přes dvanáct surovin, obnova každý měsíc. <a href="#limits">Co index nezahrnuje</a> · <a href="#method">Metodika a kontroly</a> · <a href="#faq">Otázky</a></p>
+<h1>U průměrné kritické suroviny dodává Čína <em>%(v)d&nbsp;%%</em> <span>dovozu do&nbsp;EU.</span></h1>
+<p class="read">Ze 100 eur, které EU utratí za dovoz těchto dvanácti kovů mimo Evropu, jde v&nbsp;průměru asi %(v)d do Číny (%(win)s). %(dtx)s</p>
+<p class="small">Měří, co EU nakupuje, ne co Čína vyrábí. Celní data Eurostatu, obnova každý měsíc. <a href="#method">Metodika a kontroly</a> · <a href="#faq">Otázky</a></p>
 </div>%(pic)s</header>
-<section id="chart"><h2>Měsíc po měsíci</h2><p class="read2">%(peak)s</p><figure class="ix" data-ix="%(ixd)s">%(chart)s<div class="ix-chips" hidden></div><p class="ix-read small" aria-live="polite"></p></figure><p class="small">Zelená čára: index. Tečkovaná čára: jednotlivé měsíce, které kolísají, když dorazí málo zásilek. Zdroj: Eurostat Comext, přes OreOrbit.</p><p class="small"><a href="dependency-index.csv" download>Stáhnout celou měsíční řadu (CSV)</a> s podílem, oknem a hodnotou dovozu každé suroviny a s první zveřejněnou hodnotou každého měsíce.</p><button type="button" class="dl" data-label="Stáhnout graf (SVG)" hidden>Stáhnout graf (SVG)</button></section>
-%(rev)s%(drivers)s
-<section id="minerals"><h2>Podle surovin, %(win)s</h2><p class="small">Kliknutím na surovinu ji zobrazíte v grafu.</p><ul class="idx">%(trs)s</ul><p class="small">Podíl Číny na hodnotě dovozu každé suroviny do EU ze zemí mimo EU; změna proti stejnému období před rokem. Víc než polovinu dodala Čína u %(over)d z %(n)d. Změna indexu proti předchozímu měsíci: %(dm)s.%(thin)s</p></section>
+<section class="ixg"><div><h3>Dvanáct kovů</h3><p>Ty, které jsou v&nbsp;dronech, raketách, radarech, munici, satelitech a&nbsp;bateriích: %(list)s.</p></div><div><h3>Nakupované mimo Evropu</h3><p>Každý měsíc čteme celní čísla EU a&nbsp;díváme se jen na to, co přichází ze zemí mimo EU.</p></div><div><h3>Kolik je čínské</h3><p>U každého kovu vezmeme podíl Číny. Index je průměr z&nbsp;dvanácti. Čím je nižší, tím méně se Evropa opírá o&nbsp;jednu zemi.</p></div></section>
+<section id="chart"><h2>Měsíc po měsíci</h2><p class="read2">%(peak)s</p><figure class="ix" data-ix="%(ixd)s">%(chart)s<div class="ix-chips" hidden></div><p class="ix-read small" aria-live="polite"></p></figure><p class="small">Zelená čára: index. Tečkovaná čára: jednotlivé měsíce, které kolísají, když dorazí málo zásilek. Zdroj: Eurostat Comext, přes OreOrbit. <a href="dependency-index.csv" download>Stáhnout data (CSV)</a></p><button type="button" class="dl" data-label="Stáhnout graf (SVG)" hidden>Stáhnout graf (SVG)</button></section>
+<section id="minerals"><h2>Dvanáct kovů, %(win)s</h2><p class="read2">Podíl Číny na tom, co EU nakupuje mimo Evropu. Příklad, %(topn)s (%(topp)d&nbsp;%%): ze 100 eur, které EU mimo Evropu za tuto surovinu utratí, jde %(topp)d do Číny.</p><p class="small">Kliknutím na kov ho zobrazíte v&nbsp;grafu.</p><ul class="idx">%(trs)s</ul><p class="small">Víc než polovinu dodává Čína u %(over)d z %(n)d.%(thin)s</p></section>
 %(outside)s
-<section><h2>K citaci</h2><p class="cite-text">%(quote)s</p><button type="button" class="copy" data-copy="%(quote)s" data-label="Zkopírovat větu" data-done="Věta zkopírována" hidden>Zkopírovat větu</button><p class="small">Novináři a analytici mohou index citovat a graf dále použít s uvedením „Index závislosti OreOrbit (Bohemia Defense)“ a odkazem na tuto stránku.</p></section>
 %(faq)s
 <details id="method" class="method"><summary><h2>Metodika a kontroly</h2></summary><p class="small">Pro analytiky, kteří chtějí číslo ověřit: jak je spolehlivé, jak koncentrované jsou dodávky, co nezahrnuje, jak vzniká a jak se měnil.</p>
+%(rev)s%(drivers)s<p class="small">Změna indexu proti předchozímu měsíci: %(dm)s.</p>
+<section><h2>K citaci</h2><p class="cite-text">%(quote)s</p><button type="button" class="copy" data-copy="%(quote)s" data-label="Zkopírovat větu" data-done="Věta zkopírována" hidden>Zkopírovat větu</button><p class="small">Novináři a analytici mohou index citovat a graf dále použít s uvedením „Index závislosti OreOrbit (Bohemia Defense)“ a odkazem na tuto stránku.</p></section>
 <!--method-->%(robust)s
 %(supply)s
 %(conc)s
@@ -1585,6 +1593,7 @@ def dependency_page_cs(ref, live, today):
         "chart": index_chart(series, single=True), "quote": e(quote), "trs": trs, "thin": e(thin_note), "supply": supply, "outside": outside,
         "sw": sw, "swb": _body_cs(sw), "minv": e(_eur_txt(INDEX_MIN_EUR, cs=True)), "log": _changelog(cs=True),
         "rev": rev_p, "drivers": drivers_p, "robust": robust, "conc": conc_s,
+        "topp": round(rows[0][1] * 100), "topn": e(MAT_CS.get(rows[0][0], rows[0][0]).lower()),
         "m1": (" Podle metody jednoho měsíce vychází %s na %d %%." % (e(mon_nom), round(m1 * 100))) if m1 is not None else "",
         "cite": cite_box_cs(title, path, today),
         "fig2": _ix_hero(v, yago, cs=True), "pic": _ix_pic(ref, live, last, cs=True), "dtx": _ix_delta_txt(v, yago, cs=True), "peak": _ix_peak_txt(series, cs=True), "list": e(_ix_list(ref, True)), "ixd": _ix_data(series, _ix_names(ref, True), cs=True),
