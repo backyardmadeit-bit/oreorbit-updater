@@ -169,7 +169,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="../"><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M83.13 33.48A42 42 0 1 1 62.81 5.52L53.89 21.15A24 24 0 1 0 65.5 37.13Z" fill="#eceee9"/><circle cx="68.7" cy="22.6" r="9" fill="#3ddc97"/></svg>OreOrbit</a>
+  <a class="brand" href="../"><svg viewBox="-2 -2 88 88" aria-hidden="true"><path d="M83.13 33.48A42 42 0 1 1 62.81 5.52L53.89 21.15A24 24 0 1 0 65.5 37.13Z" fill="#eceee9"/><circle cx="68.7" cy="22.6" r="9" fill="#3ddc97"/></svg>OreOrbit</a>
   <span class="by">%(by)s <a href="https://bohemiadefense.com/%(bdpath)s">Bohemia Defense</a></span>
   <nav>%(nav)s</nav>
 </header>
