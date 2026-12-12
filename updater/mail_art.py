@@ -14,6 +14,7 @@ FONTS = pathlib.Path(__file__).resolve().parent.parent / "atlas" / "fonts"
 BG, PAPER, GREEN, DIM, OFF = (0, 0, 0), (236, 238, 233), (61, 220, 151), (139, 147, 151), (35, 41, 44)
 W = 1200
 LOGO = pathlib.Path(__file__).resolve().parent / "assets" / "logo-oreorbit-360.png"
+SIGNET_PNG = pathlib.Path(__file__).resolve().parent / "assets" / "signet-128.png"
 _CACHE = {}
 
 
@@ -147,15 +148,9 @@ def site(jpg, left="", right=""):
 
 
 def signet():
-    """The brand signet, cut from the left of the OreOrbit logo (the mark ends at the first empty column)."""
+    """The brand signet (own file: the OreOrbit logo's first O is the mark, so it can no longer be cut from the left)."""
     from PIL import Image
-    logo = Image.open(LOGO).convert("RGBA")
-    alpha = logo.getchannel("A")
-    used = [alpha.crop((x, 0, x + 1, logo.height)).getbbox() is not None for x in range(logo.width)]
-    x0 = used.index(True)
-    x1 = used.index(False, x0)
-    mark = logo.crop((x0, 0, x1, logo.height))
-    mark = mark.crop(mark.getbbox())
+    mark = Image.open(SIGNET_PNG).convert("RGBA")
     mark.thumbnail((64, 64), Image.LANCZOS)
     im = Image.new("RGB", (64, 64), BG)
     im.paste(mark, ((64 - mark.width) // 2, (64 - mark.height) // 2), mark)
