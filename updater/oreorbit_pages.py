@@ -1528,7 +1528,7 @@ def dependency_page_cs(ref, live, today):
         oth = [(pt, sh) for pt, sh in (suppliers(trade, last, m)[0] or []) if CC_CS.get(pt, pt) != "Čína"][:2]
         dw = ", ".join("%s %d\u00a0%%" % (CC_CS.get(pt, pt), round(sh * 100)) for pt, sh in oth)
         return '<li style="--c:%s" data-m="%s" data-p="%d" data-u="%s" data-w="%s"><span class="nm">%s%s%s</span><span class="pc"><span class="qbar"><span style="width:%.0f%%"></span></span>%d&nbsp;%%</span></li>' % (
-            COL.get(m, "#eceee9"), m, round(x * 100), e(us or ""), e(dw), e(MAT_CS.get(m, m)), (' <span class="small">· %s</span>' % months_txt(wn, True, short=True)) if wn > INDEX_WINDOW else "", ('<span class="who">%s</span>' % us) if us else "", x * 100, round(x * 100))
+            COL.get(m, "#eceee9"), m, round(x * 100), e(html.unescape(us or "")), e(dw), e(MAT_CS.get(m, m)), (' <span class="small">· %s</span>' % months_txt(wn, True, short=True)) if wn > INDEX_WINDOW else "", ('<span class="who">%s</span>' % us) if us else "", x * 100, round(x * 100))
     trs = "".join(li(m, x, (yago or {}).get("per") or {}) for m, x in rows)
     thin_note = (" Když dovoz suroviny ze zemí mimo EU za tři měsíce nedosáhne %s, okno se prodlužuje po měsíci až na dvanáct měsíců (označeno), aby podílem nepohnula jediná dodávka." % _eur_txt(INDEX_MIN_EUR, cs=True)) if last.get("thin") else ""
     dr = _drivers_txt(last, yago, {}, cs=True)
