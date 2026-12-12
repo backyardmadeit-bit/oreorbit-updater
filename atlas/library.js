@@ -81,7 +81,7 @@
       sel = (m && m !== sel) ? m : null;
       chips.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-m") || null) === sel)); });
       document.querySelectorAll("ul.idx li[data-m]").forEach(function (li) { var on = li.getAttribute("data-m") === sel; li.classList.toggle("on", on); li.setAttribute("aria-pressed", String(on)); });
-      draw(); panel(sel); ooHit("act:ix-" + (sel || "all"));
+      draw(); panel(sel); if (key) key.sync(); ooHit("act:ix-" + (sel || "all"));
     }
     var mx = document.querySelector(".mx");
     if (mx) mx.__d = mx.querySelector(".mx-s").textContent;
@@ -96,6 +96,20 @@
     var mk = function (m, label) { var b = document.createElement("button"); b.type = "button"; if (m) { b.setAttribute("data-m", m); b.style.setProperty("--c", d.col[m]); } b.setAttribute("aria-pressed", String(!m)); b.textContent = label; b.addEventListener("click", function () { pick(m, "chip"); }); chips.appendChild(b); };
     mk(null, cs ? "Jen index" : "Index only");
     Object.keys(d.nm).forEach(function (m) { mk(m, d.nm[m]); });
+    var key = null;
+    if (fig.closest(".ixp")) {
+      key = document.createElement("div"); key.className = "ix-key";
+      var lab = document.createElement("label"), pickEl = document.createElement("select");
+      lab.appendChild(document.createTextNode(cs ? "Porovnat s kovem " : "Compare with "));
+      [null].concat(Object.keys(d.nm)).forEach(function (m) { var o = document.createElement("option"); o.value = m || ""; o.textContent = m ? d.nm[m] : (cs ? "vyberte" : "choose a metal"); pickEl.appendChild(o); });
+      pickEl.addEventListener("change", function () { var m = pickEl.value || null; if (m !== sel) pick(m, "select"); });
+      lab.appendChild(pickEl); key.appendChild(lab);
+      var leg = document.createElement("p"); leg.className = "ix-leg";
+      leg.innerHTML = '<span style="--c:#3ddc97"></span><span hidden></span>';
+      leg.firstChild.textContent = cs ? "Průměr všech dvanácti" : "Average of all twelve";
+      key.appendChild(leg); fig.insertBefore(key, fig.firstChild);
+      key.sync = function () { pickEl.value = sel || ""; var b = leg.lastChild; b.hidden = !sel; if (sel) { b.textContent = d.nm[sel]; b.style.setProperty("--c", d.col[sel]); } };
+    }
     chips.setAttribute("role", "group"); chips.setAttribute("aria-label", cs ? "Ukázat surovinu v grafu" : "Show a mineral on the chart"); chips.hidden = false;
     document.querySelectorAll("ul.idx li[data-m]").forEach(function (li) {
       li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-pressed", "false"); li.title = cs ? "Ukázat v grafu" : "Show on the chart";
