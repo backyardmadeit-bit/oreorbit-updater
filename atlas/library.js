@@ -52,7 +52,8 @@
       var shown = d.v.slice(); if (sel) shown = shown.concat(d.per[sel]); else shown = shown.concat(d.m1);
       shown = shown.filter(function (v) { return v != null; });
       lo = Math.max(0, Math.min.apply(null, shown) - 10); hi = Math.min(100, Math.max.apply(null, shown) + 10);
-      for (var g = Math.ceil(lo / 10) * 10; g <= hi; g += 10) { s.appendChild(el("line", { x1: left, x2: W - 10, y1: Y(g).toFixed(1), y2: Y(g).toFixed(1), stroke: "rgba(236,238,233,.08)" })); s.appendChild(el("text", { x: 0, y: (Y(g) + 4).toFixed(1), "class": "c-x" }, g + "%")); }
+      var step = fig.clientWidth && fig.clientWidth < 500 ? 20 : 10; // phones: larger labels, fewer of them
+      for (var g = Math.ceil(lo / step) * step; g <= hi; g += step) { s.appendChild(el("line", { x1: left, x2: W - 10, y1: Y(g).toFixed(1), y2: Y(g).toFixed(1), stroke: "rgba(236,238,233,.08)" })); s.appendChild(el("text", { x: 0, y: (Y(g) + 4).toFixed(1), "class": "c-x c-y" }, g + "%")); }
       var a;
       if (!sel && (a = line(d.m1, { stroke: "rgba(236,238,233,.38)", "stroke-width": "1.5", "stroke-dasharray": "2 4", "stroke-linecap": "round", "stroke-linejoin": "round" }))) s.appendChild(a);
       if ((a = line(d.v, { stroke: "#3ddc97", "stroke-width": "2.5", "stroke-linejoin": "round", opacity: sel ? ".45" : "1" }))) s.appendChild(a);
