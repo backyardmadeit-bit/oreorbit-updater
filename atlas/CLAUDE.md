@@ -57,6 +57,7 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 
 ## Done in earlier builds
 - Build 100 (11 Dec 2026): wording only. FIRMS heat is shown as "heat detected", never "furnace-hot" (a satellite pixel cannot tell a furnace from a flare or a fire; the explanatory notes that name all three stay). Same change in the robot texts and the Monday emails.
+- Build 104 (12 Dec 2026): the mark has a 2-unit margin in its viewBox (`-2 -2 88 88`, was flush with the edge, which can clip the anti-aliasing), atlas and library pages.
 - Build 103 (12 Dec 2026): new brand mark (ring with an exit and a green satellite) in the header, loader, footer, favicon, library pages, email signet and sales guide; sources in `01 Brand/Logo 2026-12` (private work folder). `updater/assets/signet-128.png` is the email signet, `logo-oreorbit-360.png` the OreOrbit wordmark for the xlsx (the first O of the wordmark is the mark, so the signet can no longer be cut from it).
 - Build 102 (12 Dec 2026): the index figure in the opening says in plain words what it is ("China's share of EU critical-mineral imports", also on phone, where the badge reserves 70 px so nothing moves); the window ("3–12 months to …") moved into the tooltip; no box behind it on desktop.
 - Build 99 (11 Dec 2026): the number in `.one` is now chosen only among minerals that have a fresh site picture this week (else all), so number and picture tell one story. Same rule in the brief (`_hundred(..., have)`): keep them in step.
