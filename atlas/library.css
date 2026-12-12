@@ -125,12 +125,13 @@ ul.idx li[data-m][role=button]:focus-visible{outline:1px solid #3ddc97;outline-o
 /* the Dependency Index page: one statement, one picture of our own, the line, the twelve minerals (12 Dec 2026) */
 main.doc:has(.ixp){max-width:1160px}
 .ixp .ixh{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start;margin:6px 0 clamp(36px,6vw,72px)}
-.ixp .ixh h1{margin:0;font-size:clamp(30px,4vw,56px);font-weight:300;letter-spacing:-.03em;line-height:1.08;color:var(--dim);text-wrap:balance}
-.ixp .ixh h1 em{font-style:normal;color:var(--paper)}
+.ixp .ixh h1{margin:0;font-size:clamp(30px,4vw,56px);font-weight:300;letter-spacing:-.03em;line-height:1.08;color:var(--paper);text-wrap:balance}
+.ixp .ixh h1 em{font-style:normal;color:#3ddc97}
 .ixp .g100{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(2px,.4vw,5px)}
 .ixp .g100 i{aspect-ratio:1;background:rgba(236,238,233,.1)}
 .ixp .g100 i.on{background:#3ddc97}
 .ixp #minerals{max-width:none}
+.ixp .mx-d{grid-column:1/-1;margin:0 0 4px}
 .ixp .mx{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:20px}
 .ixp .mx-p{position:sticky;top:84px}
 .ixp .mx-p .g100{max-width:360px}
