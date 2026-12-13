@@ -296,3 +296,4 @@ main.doc:has(.ixp){max-width:1160px}
 .lb-s h3{font-size:15px;color:var(--dim);margin:14px 0 2px;break-after:avoid}
 .lb-s a{display:inline-block;padding:9px 0;color:var(--paper)}
 @media(min-width:800px){.lb-g{grid-template-columns:1fr 1fr}.lb-m a{grid-template-columns:190px minmax(0,1fr) 96px 250px;align-items:center}.lb-m b{order:1}.lb-m i{order:2;grid-column:auto;margin:0;height:10px}.lb-m em{order:3}.lb-m span{order:4;grid-column:auto}}
+.chart.mv-dlsvg{display:none}
