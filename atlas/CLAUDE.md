@@ -198,3 +198,4 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - Build 110 (13 Dec 2026): library index (`index_page`, EN and the new `p/index-cs.html`): one share per mineral sorted, guides below, all sites folded. Words per row in `LIB`.
 - Build 111 (13 Dec 2026): the mineral page picture follows the headline country unless it is under 80 % clear; the stage bars have their SVG download again.
 - Build 112 (13 Dec 2026): About pages (`about_body`, copy in `AB`): headline, Bayan Obo picture, three rows, founder, the rest folded.
+- Build 113 (13 Dec 2026): the Czech atlas opening says „Každá raketa začíná v dole.“ (David); English pages keep „Every rocket was once a rock.“ The text is set in `atlas-v2.js` (4 places) and `index.php`.
