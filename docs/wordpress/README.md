@@ -1,5 +1,11 @@
 # WordPress (bohemiadefense.com)
 
+## 14. 12. 2026: nové logo
+
+1. `home-en.html` (stránka 5581) a `home-cs.html` (6312): nový snímek atlasu `oreorbit-2026-12-14.jpg` s novým znakem. Vložit celé soubory.
+2. Ikona webu (Vzhled, Identita webu): nový čtverec s dvanácti čtverci.
+3. Logo v JSON-LD má stejnou adresu, soubor se vyměnil s nasazením atlasu.
+
 ## 11. 12. 2026: klidnější úvodní stránky (bez pulzování, záře a rámečků)
 
 Pravidlo z designu: žádné pulzující tečky, záře ani karty. Na úvodních stránkách zůstalo pulzující kolečko na mapě, pulzující tečka v pruhu „live“, záře u zapnuté tlačítkové tečky a řádky s kulatými rohy a barevným přechodem po najetí myší. Vše je pryč, nic jiného se nemění.
