@@ -35,9 +35,8 @@ SITE_SEARCH = "Mittersill"     # the site whose drawer the guide shows
 PRODUCT = "drones"             # the quick check the guide shows
 MINERAL = "ga"                 # the mineral drawer shown enlarged on the globe page
 
-SIGNET = ('<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#050607"/>'
-          '<path d="M57.69 26.68A26.24 26.24 0 1 1 45 9.21L38.5 20.6A13.12 13.12 0 1 0 44.85 29.34Z" fill="#eceee9"/>'
-          '<circle cx="47.92" cy="20.43" r="6.56" fill="#3ddc97"/></svg>')
+SIGNET = ('<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#050607"/>'
+          '<path fill="#eceee9" fill-rule="evenodd" d="M0.5 2.5h3v3h-3z"/><path fill="#eceee9" fill-rule="evenodd" d="M4.5 2.5h3v3h-3z"/><path fill="#eceee9" fill-rule="evenodd" d="M8.5 2.5h3v3h-3z"/><path fill="#eceee9" fill-rule="evenodd" d="M12.5 2.5h3v3h-3z"/><path fill="#eceee9" fill-rule="evenodd" d="M0.5 6.5h3v3h-3z"/><path fill="#eceee9" fill-rule="evenodd" d="M4.5 6.5h3v3h-3z"/><path fill="#eceee9" fill-rule="evenodd" d="M8.5 6.5h3v3h-3z"/><path fill="#eceee9" fill-rule="evenodd" d="M12.5 6.5h3v3h-3z"/><path fill="#eceee9" fill-rule="evenodd" d="M0.5 10.5h3v3h-3z"/><path fill="#eceee9" fill-rule="evenodd" d="M4.5 10.5h3v3h-3z"/><path fill="#eceee9" fill-rule="evenodd" d="M8.5 10.5h3v3h-3zM9.5 11.5v1h1v-1z"/><path fill="#eceee9" fill-rule="evenodd" d="M12.5 10.5h3v3h-3zM13.5 11.5v1h1v-1z"/></svg>')
 
 MON_EN = "January February March April May June July August September October November December".split()
 MON_CS = "leden únor březen duben květen červen červenec srpen září říjen listopad prosinec".split()

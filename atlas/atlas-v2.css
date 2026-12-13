@@ -613,7 +613,7 @@ body:not(.exploring) #nav-tour { display: none !important; }
 /* the header: a bigger logo, everything on one line and on the content's edges */
 #nav { align-items: center; }
 #nav .brand { font-size: 17px; gap: 12px; }
-#nav .brand svg { width: 34px !important; height: 34px !important; }
+#nav .brand svg { width: 30px !important; height: auto !important; }
 #sec-btn, #nav .lang-switch, #nav-sound, #nav-check { height: 40px; }
 #nav-check { display: inline-flex; align-items: center; }
 /* the opening */

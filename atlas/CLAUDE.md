@@ -201,3 +201,4 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - Build 113 (13 Dec 2026): the Czech atlas opening says „Každá raketa začíná v dole.“ (David); English pages keep „Every rocket was once a rock.“ The text is set in `atlas-v2.js` (4 places) and `index.php`.
 - Build 114 (13 Dec 2026): Czech emails, share image (`og-oreorbit-cs-v1.png`) and Czech sales guide carry „Každá raketa začíná v dole.“
 - Build 115 (13 Dec 2026): the open evidence tile (or the one asked for behind the email gate) has a white line under it and the others are dimmed.
+- Build 116 (13 Dec 2026): new mark, approved by David: twelve squares, ten filled and two hollow (the minerals; Sb and Ge have no stage over 65 %). Fixed at 10 of 12, do not redraw when data moves. Header, loader, footer, favicon, library pages, email and xlsx logo, sales guide, JSON-LD logo file. Replaces the ring and green satellite of build 103.
