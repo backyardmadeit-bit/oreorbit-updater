@@ -246,17 +246,17 @@ def trade_chart(m, row, cs=False):
 
 
 # Mineral pages (build 109): one dated picture, one sentence. Keyed by (mineral, tightest stage); {p} share, {w} country.
-H1 = {("ree", "part"): ("{p} of the world’s rare-earth magnets are made in {w}.", "{p} světových magnetů ze vzácných zemin vzniká {w}."),
-      ("ti", "refine"): ("{p} of the world’s titanium sponge is made in {w}.", "{p} světové titanové houby vzniká {w}."),
+H1 = {("ree", "part"): ("{p} of the world’s rare-earth magnets are made in {w}.", "{p} světových magnetů ze vzácných zemin se vyrábí {w}."),
+      ("ti", "refine"): ("{p} of the world’s titanium sponge is made in {w}.", "{p} světové titanové houby se vyrábí {w}."),
       ("w", "mine"): ("{p} of the world’s tungsten is mined in {w}.", "{p} světového wolframu se vytěží {w}."),
       ("sb", "mine"): ("{p} of the world’s antimony is mined in {w}.", "{p} světového antimonu se vytěží {w}."),
-      ("mg", "refine"): ("{p} of the world’s magnesium metal is made in {w}.", "{p} světového kovového hořčíku vzniká {w}."),
-      ("mn", "refine"): ("{p} of the world’s manganese metal is made in {w}.", "{p} světového kovového manganu vzniká {w}."),
-      ("ga", "refine"): ("{p} of the world’s primary gallium is made in {w}.", "{p} světového primárního galia vzniká {w}."),
+      ("mg", "refine"): ("{p} of the world’s magnesium metal is made in {w}.", "{p} světového kovového hořčíku se vyrábí {w}."),
+      ("mn", "refine"): ("{p} of the world’s manganese metal is made in {w}.", "{p} světového kovového manganu se vyrábí {w}."),
+      ("ga", "refine"): ("{p} of the world’s primary gallium is made in {w}.", "{p} světového primárního galia se vyrábí {w}."),
       ("li", "refine"): ("{p} of the world’s lithium is refined in {w}.", "{p} světového lithia se zpracuje {w}."),
       ("co", "refine"): ("{p} of the world’s cobalt is refined in {w}.", "{p} světového kobaltu se rafinuje {w}."),
       ("ni", "mine"): ("{p} of the world’s nickel is mined in {w}.", "{p} světového niklu se vytěží {w}."),
-      ("gr", "refine"): ("{p} of the world’s battery graphite is made in {w}.", "{p} světového bateriového grafitu vzniká {w}.")}
+      ("gr", "refine"): ("{p} of the world’s battery graphite is made in {w}.", "{p} světového bateriového grafitu se vyrábí {w}.")}
 CS_IN = {"China": "v\u00a0Číně", "Indonesia": "v\u00a0Indonésii"}
 
 
@@ -562,12 +562,12 @@ def site_page(s, ref, live, today):
 
 
 # Library (build 110): one number per mineral. (mineral, tightest stage) -> words around the share; {w} country.
-LIB = {("ree", "part"): ("magnets, made in {w}", "magnety, vznikají {w}"), ("ti", "refine"): ("sponge, made in {w}", "houba, vzniká {w}"),
+LIB = {("ree", "part"): ("magnets, made in {w}", "magnety, vyrábí se {w}"), ("ti", "refine"): ("sponge, made in {w}", "titanová houba, vyrábí se {w}"),
        ("w", "mine"): ("mined in {w}", "vytěženo {w}"), ("sb", "mine"): ("mined in {w}", "vytěženo {w}"),
-       ("mg", "refine"): ("made in {w}", "vyrobeno {w}"), ("mn", "refine"): ("metal, made in {w}", "kov, vzniká {w}"),
-       ("ga", "refine"): ("made in {w}", "vyrobeno {w}"), ("li", "refine"): ("refined in {w}", "zpracováno {w}"),
+       ("mg", "refine"): ("made in {w}", "vyrábí se {w}"), ("mn", "refine"): ("metal, made in {w}", "kovový mangan, vyrábí se {w}"),
+       ("ga", "refine"): ("made in {w}", "vyrábí se {w}"), ("li", "refine"): ("refined in {w}", "zpracováno {w}"),
        ("co", "refine"): ("refined in {w}", "rafinováno {w}"), ("ni", "mine"): ("mined in {w}", "vytěženo {w}"),
-       ("gr", "refine"): ("battery grade, made in {w}", "bateriový, vzniká {w}")}
+       ("gr", "refine"): ("battery grade, made in {w}", "bateriový grafit, vyrábí se {w}")}
 CS_NUM_GEN = {7: "sedmi", 8: "osmi", 9: "devíti", 10: "deseti", 11: "jedenácti", 12: "dvanácti", 13: "třinácti"}
 
 
@@ -581,7 +581,7 @@ def index_page(ref, today, cs=False):
         title = "Knihovna OreOrbit: %d kritických surovin a %d lokalit" % (n, ns)
         desc = "Stránky o %d kritických surovinách, na kterých stojí evropská obrana, a o %d dolech a závodech, které OreOrbit sleduje z oběžné dráhy." % (n, ns)
         h1 = "Suroviny, na kterých stojí evropská obrana."
-        lede = "Sledujeme jich %d. U %s z nich drží jedna země, Čína, přes 65 %% alespoň jedné fáze řetězce." % (n, CS_NUM_GEN.get(cn, str(cn)))
+        lede = "Sledujeme %d surovin. U %s z nich má jediná země, Čína, přes 65 %% alespoň v jednom kroku výroby." % (n, CS_NUM_GEN.get(cn, str(cn)))
     else:
         title = "The OreOrbit library: %s critical minerals and %d sites" % (w_en(n), ns)
         desc = "Readable, citable pages on the %s critical raw materials behind Europe's defence and the %d mines and plants OreOrbit watches from orbit." % (w_en(n), ns)
@@ -625,7 +625,7 @@ def index_page(ref, today, cs=False):
                   ("briefs.html", "Weekly briefs", "Every Monday, the week in data.")]
     body = ('<article class="lb"><h1>%s</h1><p class="lede">%s</p><ul class="lb-m">%s</ul><h2>%s</h2><ul class="lb-g">%s</ul>'
             '<details><summary>%s</summary><div class="lb-s">%s</div></details></article>') % (
-        e(h1), e(lede), "".join(r for _, r in sorted(rows, key=lambda r: -r[0])), "Číst dál." if cs else "Read.",
+        e(h1), e(lede), "".join(r for _, r in sorted(rows, key=lambda r: -r[0])), "K přečtení." if cs else "Read.",
         "".join('<li><a href="%s">%s<span>%s</span></a></li>' % (u, e(a), e(b)) for u, a, b in guides),
         e(("Všechny doly a závody (%d)" if cs else "All %d mines and plants") % ns), "".join(groups))
     ld = [{"@type": "CollectionPage", "@id": BASE + path + "#collection", "name": title, "dateModified": today, "author": {"@id": PERSON["@id"]}, "publisher": {"@id": ORG["@id"]}}]
@@ -656,14 +656,14 @@ AB = {
         lede="Obrana Evropy stojí na %(n_min)s surovinách a u %(n_cn)s z nich ovládá Čína alespoň jednu fázi dodavatelského řetězce.",
         cap="Sentinel-2, %s. Contains modified Copernicus Sentinel-2 data.",
         does="Co děláme.",
-        rows=(("Díváme se.", "Doly, rafinerie a továrny na magnety (celkem %(n_sites)d), ze satelitu každý týden.", "../?lang=cs", "Otevřít atlas"),
+        rows=(("Sledujeme.", "Doly, rafinerie a továrny na magnety (celkem %(n_sites)d), ze satelitu každý týden.", "../?lang=cs", "Otevřít atlas"),
               ("Počítáme.", "Co Evropa dováží a kolik z toho pochází z Číny, každý měsíc.", "dependency-index-cs.html", "Index závislosti"),
               ("Upozorňujeme.", "Vývozní kontroly, termíny a potíže v lokalitách, a každé pondělí přehled.", "services-cs.html", "Služby a ceny")),
-        who="Kdo to dělá.",
+        who="Kdo za tím stojí.",
         bio=("<a href=\"https://madali.cz/cs/\"><b>David Madali</b></a> je pražský analytik obranného průmyslu, kritických surovin a kosmické ekonomiky. V roce 2024 založil <a href=\"https://bohemiadefense.com/cs/\">Bohemia Defense</a> a v roce 2026 vytvořil OreOrbit.",
              "Jako analytika ho citovala čínská služba BBC News (<a href=\"%(bbc)s\" rel=\"noopener\">červenec 2025</a>). Má zkušenosti z ekonomie, ekonomické diplomacie na Ministerstvu zahraničních věcí ČR a exportního poradenství v CzechTrade, kde založil klastr 12 firem z bezpečnostního průmyslu.",
              "<a href=\"https://madali.cz/cs/\">madali.cz</a> · <a href=\"https://www.linkedin.com/in/davidmadali/\">LinkedIn</a> · <a href=\"https://bohemiadefense.com/david-madali-cz/\">Stránka zakladatele</a>"),
-        work="Zjistěte, kde se zastaví váš výrobek.", cta="Služby a ceny", cta_href="services-cs.html",
+        work="Zjistěte, na čem se může zastavit vaše výroba.", cta="Služby a ceny", cta_href="services-cs.html",
         second="<a href=\"mailto:%(mail)s?subject=OreOrbit\">Napsat na %(mail)s</a>",
         more="Více.",
         fold=(("Jak to funguje", "<p>Všechno pochází z veřejných zdrojů, uvedených a datovaných tam, kde jsou použity. Automatická aktualizace sbírá a zpracovává data každé tři hodiny a stránky obnovuje každý den. Automaticky nalezené zprávy jsou označené jako neověřené. OreOrbit ukazuje měření a veřejné záznamy; nepředpovídá a není investiční ani právní radou.</p><p>Úplný seznam zdrojů a jejich licencí je na <a href=\"legal.html\">právní stránce</a> (anglicky).</p>"),
@@ -791,7 +791,7 @@ SV = {
         who=("Pro koho to je", '<ul class="plain"><li>Výrobci a dodavatelé munice, obrněných vozidel, dronů, optiky, radarů a elektroniky, jejichž díly závisejí na surovinách zpracovávaných převážně v Číně.</li><li>Kosmické firmy s galiem a germaniem v solárních článcích a elektronice.</li><li>Velké firmy, které mají podle článku 24 nařízení EU o kritických surovinách posuzovat svůj dodavatelský řetězec, a dodavatelé, na které se teď obracejí jejich hlavní zákazníci.</li></ul>'),
         data=("Co bude s našimi daty", "<p>Váš registr patří vám. Na požádání podepíšeme dohodu o mlčenlivosti, registr lze vyplnit přímo ve vašem prohlížeči, takže neopustí vaši firmu, a nic o vaší firmě nikdy nezveřejníme. Anonymizované souhrnné údaje použijeme jen s vaším písemným souhlasem.</p>"),
         legal=("Je to právní rada nebo certifikace", "<p>Ne. Posouzení je nezávislá analýza rizik dodavatelského řetězce z veřejných dat a informací, které nám poskytnete. Slouží jako podklad pro dokumentaci podle nařízení o kritických surovinách, není ale právní radou ani certifikací; své právní povinnosti si ověřte s právníkem.</p>"),
-        person=("Kdo práci dělá", '<div class="person"><img src="../img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy"><div><p><a href="https://madali.cz/cs/"><b>David Madali</b></a>, zakladatel <a href="https://bohemiadefense.com/cs/">Bohemia Defense</a> a autor OreOrbit. Analytik obranného průmyslu, kritických surovin a kosmické ekonomiky, citovaný čínskou službou BBC News, se zkušenostmi z ekonomické diplomacie na Ministerstvu zahraničních věcí ČR a z exportního poradenství v CzechTrade.</p></div></div>'),
+        person=("Kdo za tím stojí", '<div class="person"><img src="../img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy"><div><p><a href="https://madali.cz/cs/"><b>David Madali</b></a>, zakladatel <a href="https://bohemiadefense.com/cs/">Bohemia Defense</a> a autor OreOrbit. Analytik obranného průmyslu, kritických surovin a kosmické ekonomiky, citovaný čínskou službou BBC News, se zkušenostmi z ekonomické diplomacie na Ministerstvu zahraničních věcí ČR a z exportního poradenství v CzechTrade.</p></div></div>'),
     ),
 }
 
