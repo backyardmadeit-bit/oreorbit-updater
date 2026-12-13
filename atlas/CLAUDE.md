@@ -197,3 +197,4 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - Build 109 (13 Dec 2026): mineral pages (`material_page`, `_cs`): satellite picture, one sentence (`H1` in `oreorbit_pages.py`, add a line when a mineral's tightest stage changes), imports, sites, the rest in `<details>`. `library.css` is linked with `?v=`.
 - Build 110 (13 Dec 2026): library index (`index_page`, EN and the new `p/index-cs.html`): one share per mineral sorted, guides below, all sites folded. Words per row in `LIB`.
 - Build 111 (13 Dec 2026): the mineral page picture follows the headline country unless it is under 80 % clear; the stage bars have their SVG download again.
+- Build 112 (13 Dec 2026): About pages (`about_body`, copy in `AB`): headline, Bayan Obo picture, three rows, founder, the rest folded.

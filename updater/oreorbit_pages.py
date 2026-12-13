@@ -157,7 +157,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <link rel="canonical" href="%(url)s">
 %(alt)s
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../library.css?v=111">
+<link rel="stylesheet" href="../library.css?v=112">
 <meta property="og:type" content="article">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -633,36 +633,73 @@ def index_page(ref, today, cs=False):
                       lang="cs" if cs else "en", alt="p/index.html" if cs else "p/index-cs.html")
 
 
-def about_page(ref, cfg, today):
+# About (build 112): one sentence, one picture, three things we do, who does it. The rest is folded.
+AB = {
+    "en": dict(h1="We watch from orbit where Europe’s defence gets its minerals.",
+        lede="Europe’s defence runs on %(n_min)s minerals, and for %(n_cn)s of them China controls at least one stage of the supply chain.",
+        cap="Sentinel-2, %s. Contains modified Copernicus Sentinel-2 data.",
+        does="What we do.",
+        rows=(("We look.", "%(n_sites)d mines, refineries and magnet factories, photographed by satellite every week.", "../", "Open the atlas"),
+              ("We count.", "What Europe imports and how much of it comes from China, every month.", "dependency-index.html", "Dependency Index"),
+              ("We warn.", "Export controls, deadlines and trouble at the sites, with a brief every Monday.", "services.html", "Services and prices")),
+        who="Who does it.",
+        bio=("<a href=\"https://madali.cz/\"><b>David Madali</b></a> is a Prague-based analyst of the defence industry, critical raw materials and the space economy. He founded <a href=\"https://bohemiadefense.com/\">Bohemia Defense</a> in 2024 and built OreOrbit in 2026.",
+             "BBC News Chinese has quoted him as an analyst (<a href=\"%(bbc)s\" rel=\"noopener\">July 2025</a>). His background is in economics, economic diplomacy at the Czech Ministry of Foreign Affairs and export consulting at CzechTrade, where he set up a cluster of 12 security-industry companies.",
+             "<a href=\"https://madali.cz/\">madali.cz</a> · <a href=\"https://www.linkedin.com/in/davidmadali/\">LinkedIn</a> · <a href=\"https://bohemiadefense.com/david-madali/\">Founder page</a>"),
+        work="Find out where your product stops.", cta="See services and prices", cta_href="services.html",
+        second="<a href=\"../oreorbit-sample-assessment.pdf\">Read a sample review (PDF)</a>",
+        more="More.",
+        fold=(("How it works", "<p>Everything comes from public sources, named and dated on the page where it is used. An automatic updater collects and processes the data every three hours and rebuilds these pages every day. Stories found automatically are labelled as not checked. OreOrbit shows measurements and the public record; it does not forecast and is not investment or legal advice.</p><p>The full list of sources and their licences is on the <a href=\"legal.html\">legal page</a>.</p>"),
+              ("Everything in the atlas", "<ul class=\"plain\"><li>%(n_sites)d sites, %(n_routes)s and the chokepoints between them.</li><li>Sentinel-2 photos, ground cleared since 2018, Sentinel-1 radar and Landsat heat maps.</li><li>Heat at the plants, ships at the chokepoints, earthquakes, disaster alerts and conflict near the supply chain.</li><li>A <a href=\"index.html\">library</a> of pages on every material and site, and plain <a href=\"faq.html\">questions and answers</a>.</li></ul>"),
+              ("How to cite OreOrbit", "<p class=\"cite-text\">Madali, D. (%(year)s). OreOrbit: critical minerals from orbit. Bohemia Defense. https://bohemiadefense.com/atlas/</p><p class=\"small\">Each page in the library has its own citation. Figures and charts may be quoted and reused with credit to “OreOrbit (Bohemia Defense)” and a link.</p>"))),
+    "cs": dict(h1="Z oběžné dráhy sledujeme, odkud má evropská obrana suroviny.",
+        lede="Obrana Evropy stojí na %(n_min)s surovinách a u %(n_cn)s z nich ovládá Čína alespoň jednu fázi dodavatelského řetězce.",
+        cap="Sentinel-2, %s. Contains modified Copernicus Sentinel-2 data.",
+        does="Co děláme.",
+        rows=(("Díváme se.", "Doly, rafinerie a továrny na magnety (celkem %(n_sites)d), ze satelitu každý týden.", "../?lang=cs", "Otevřít atlas"),
+              ("Počítáme.", "Co Evropa dováží a kolik z toho pochází z Číny, každý měsíc.", "dependency-index-cs.html", "Index závislosti"),
+              ("Upozorňujeme.", "Vývozní kontroly, termíny a potíže v lokalitách, a každé pondělí přehled.", "services-cs.html", "Služby a ceny")),
+        who="Kdo to dělá.",
+        bio=("<a href=\"https://madali.cz/cs/\"><b>David Madali</b></a> je pražský analytik obranného průmyslu, kritických surovin a kosmické ekonomiky. V roce 2024 založil <a href=\"https://bohemiadefense.com/cs/\">Bohemia Defense</a> a v roce 2026 vytvořil OreOrbit.",
+             "Jako analytika ho citovala čínská služba BBC News (<a href=\"%(bbc)s\" rel=\"noopener\">červenec 2025</a>). Má zkušenosti z ekonomie, ekonomické diplomacie na Ministerstvu zahraničních věcí ČR a exportního poradenství v CzechTrade, kde založil klastr 12 firem z bezpečnostního průmyslu.",
+             "<a href=\"https://madali.cz/cs/\">madali.cz</a> · <a href=\"https://www.linkedin.com/in/davidmadali/\">LinkedIn</a> · <a href=\"https://bohemiadefense.com/david-madali-cz/\">Stránka zakladatele</a>"),
+        work="Zjistěte, kde se zastaví váš výrobek.", cta="Služby a ceny", cta_href="services-cs.html",
+        second="<a href=\"mailto:%(mail)s?subject=OreOrbit\">Napsat na %(mail)s</a>",
+        more="Více.",
+        fold=(("Jak to funguje", "<p>Všechno pochází z veřejných zdrojů, uvedených a datovaných tam, kde jsou použity. Automatická aktualizace sbírá a zpracovává data každé tři hodiny a stránky obnovuje každý den. Automaticky nalezené zprávy jsou označené jako neověřené. OreOrbit ukazuje měření a veřejné záznamy; nepředpovídá a není investiční ani právní radou.</p><p>Úplný seznam zdrojů a jejich licencí je na <a href=\"legal.html\">právní stránce</a> (anglicky).</p>"),
+              ("Co všechno atlas ukazuje", "<ul class=\"plain\"><li>Lokality (%(n_sites)d), trasy mezi nimi (%(n_routes)s) a úzká místa na cestě.</li><li>Fotografie Sentinel-2, odlesněná plocha od roku 2018, radar Sentinel-1 a tepelné mapy Landsat.</li><li>Teplo v závodech, lodě v úžinách, zemětřesení, výstrahy a konflikty u dodavatelského řetězce.</li><li><a href=\"index-cs.html\">Knihovna</a> stránek o každé surovině a lokalitě a <a href=\"faq-cs.html\">otázky a odpovědi</a>.</li></ul>"),
+              ("Jak OreOrbit citovat", "<p class=\"cite-text\">Madali, D. (%(year)s). OreOrbit: kritické suroviny z oběžné dráhy. Bohemia Defense. https://bohemiadefense.com/atlas/</p>"))),
+}
+
+
+def about_body(lang, ref, live, cfg, today):
+    cs, t = lang == "cs", AB[lang]
+    v = dict({"bbc": BBC, "mail": e(cfg.get("contactEmail") or "david@madali.cz"), "year": today[:4]}, **_about_counts(ref, cs))
+    site = next((s for s in ref["sites"] if s["id"] == "bayan-obo"), None)
+    im = (((live or {}).get("imagery") or {}).get("sites") or {}).get("bayan-obo") or {}
+    pic = ""
+    if site and im.get("now"):
+        cap = t["cap"] % (day_cs(im.get("nowDate")) if cs else day(im.get("nowDate")))
+        where = C.COUNTRY.get(site.get("country"), "") if cs else site.get("country", "")
+        pic = ('<figure class="ab-pic"><a href="bayan-obo.html"%s><img src="../%s" alt="%s %s" width="700" height="700" fetchpriority="high"></a>'
+               '<figcaption><b>%s</b>, %s. %s</figcaption></figure>') % (
+            ' hreflang="en"' if cs else "", e(im["now"]), "Satelitní snímek lokality" if cs else "Satellite picture of", e(site["name"]), e(site["name"]), e(where), e(cap))
+    rows = "".join('<li><h3>%s</h3><p>%s</p><a href="%s">%s</a></li>' % (a, b % v, u, l) for a, b, u, l in t["rows"])
+    return ('<article class="ab"><div class="ab-hero"><div><h1>%s</h1><p class="lede">%s</p></div>%s</div>'
+            '<section><h2>%s</h2><ul class="ab-do">%s</ul></section>'
+            '<section><h2>%s</h2><div class="ab-who"><img src="../img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy"><div>%s</div></div></section>'
+            '<section class="ab-go"><h2>%s</h2><p class="open"><a class="cta" href="%s">%s</a> &nbsp; %s</p></section>'
+            '<section class="ab-more"><h2>%s</h2>%s</section></article>') % (
+        t["h1"], t["lede"] % v, pic, t["does"], rows, t["who"], "".join("<p>%s</p>" % (x % v) for x in t["bio"]),
+        t["work"], t["cta_href"], t["cta"], t["second"] % v, t["more"],
+        "".join("<details><summary>%s</summary>%s</details>" % (a, b % v) for a, b in t["fold"]))
+
+
+def about_page(ref, cfg, today, live=None):
     path = "p/about.html"
     title = "About OreOrbit"
     desc = "OreOrbit is a free, live atlas of the critical raw materials behind Europe's defence and space industries, built by David Madali at Bohemia Defense in Prague."
-    mail = cfg.get("contactEmail") or "david@madali.cz"
-    body = """<h1>About OreOrbit</h1>
-<p class="lede">Europe's defence runs on %(n_min)s minerals, and for %(n_cn)s of them China controls at least one stage of the supply chain. OreOrbit shows where those minerals are mined and refined, how they reach Europe, and what is changing this week, from public data and satellite pictures.</p>
-<section><h2>Who is behind it</h2>
-<div class="person"><img src="../img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy"><div>
-<p><a href="https://madali.cz/"><b>David Madali</b></a> is a Prague-based analyst of the defence industry, critical raw materials and the space economy. He founded <a href="https://bohemiadefense.com/">Bohemia Defense</a> in 2024, an independent analysis project on Europe's defence industry, security and foreign policy, and built OreOrbit in 2026.</p>
-<p>BBC News Chinese has quoted him as an analyst (<a href="%(bbc)s" rel="noopener">July 2025</a>). His background is in economics, economic diplomacy at the Czech Ministry of Foreign Affairs and export consulting at CzechTrade, where he set up a cluster of 12 security-industry companies.</p>
-<p><a href="https://madali.cz/">madali.cz</a> · <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a> · <a href="https://bohemiadefense.com/david-madali/">Founder page</a></p>
-</div></div></section>
-<section><h2>What it is</h2><ul class="plain">
-<li>A live atlas of %(n_sites)d mines, refineries and magnet factories, %(n_routes)s and the chokepoints between them.</li>
-<li>Satellite pictures of every site, refreshed weekly: Sentinel-2 photos, ground cleared since 2018, Sentinel-1 radar and Landsat heat maps.</li>
-<li>Signals every few hours: heat at the plants, ships at the chokepoints, earthquakes and disaster alerts, conflict near the supply chain.</li>
-<li>Monthly EU import data and export-control deadlines, a quick check of what any product depends on, and a weekly brief of what is moving.</li>
-<li>For companies: monitoring of the minerals you depend on, and a readiness review of one product line for your board. See <a href="services.html">services</a>.</li>
-<li>A <a href="index.html">library</a> of readable pages on every material and site, made to be quoted and cited.</li>
-<li>Plain <a href="faq.html">questions and answers</a> on Europe's critical-mineral dependencies, the chokepoints, the EU Critical Raw Materials Act and China's export controls, with current figures.</li>
-</ul></section>
-<section><h2>How it works</h2>
-<p>Everything comes from public sources, named and dated on the page where it is used. An automatic updater collects and processes the data every three hours and rebuilds these pages every day. Stories found automatically are labelled as not checked. OreOrbit shows measurements and the public record; it does not forecast and is not investment or legal advice.</p>
-<p>The full list of sources and their licences is on the <a href="legal.html">legal page</a>.</p></section>
-<section><h2>Working with us</h2>
-<p>OreOrbit is free. For defence and space manufacturers who need a defensible answer, Bohemia Defense offers a fixed-scope supply-chain risk review of one product line, supporting documentation under Article 24 of the EU Critical Raw Materials Act, and ongoing monitoring of the materials, sites and deadlines in your own register.</p>
-<p><a class="cta" href="services.html">See services and prices</a> &nbsp; <a href="../oreorbit-sample-assessment.pdf">Read a sample review (PDF)</a></p></section>
-<section><h2>How to cite OreOrbit</h2><p class="cite-text">Madali, D. (%(year)s). OreOrbit: critical minerals from orbit. Bohemia Defense. https://bohemiadefense.com/atlas/</p>
-<p class="small">Each page in the library has its own citation. Figures and charts may be quoted and reused with credit to “OreOrbit (Bohemia Defense)” and a link.</p></section>""" % dict({"bbc": BBC, "mail": e(mail), "year": today[:4]}, **_about_counts(ref, False))
+    body = about_body("en", ref, live, cfg, today)
     ld = [{"@type": "AboutPage", "@id": BASE + path + "#about", "name": title, "description": desc, "dateModified": today, "about": {"@id": ATLAS["@id"]}, "author": {"@id": PERSON["@id"]},
            "mainEntity": {"@id": PERSON["@id"]}}, person_full(), org_full()]
     return path, page(path, title, desc, body, ld, today, [("Atlas", ""), ("About", path)], alt="p/about-cs.html")
@@ -1604,35 +1641,11 @@ def services_page_cs(cfg, today):
     return path, page(path, title, desc, body, ld, today, [("Atlas", ""), ("Služby", path)], lang="cs", alt="p/services.html")
 
 
-def about_page_cs(ref, cfg, today):
+def about_page_cs(ref, cfg, today, live=None):
     path = "p/about-cs.html"
     title = "O projektu OreOrbit"
     desc = "OreOrbit je bezplatný živý atlas kritických surovin, na kterých stojí evropský obranný a kosmický průmysl. Vytvořil ho David Madali v Bohemia Defense v Praze."
-    mail = cfg.get("contactEmail") or "david@madali.cz"
-    body = """<h1>O projektu OreOrbit</h1>
-<p class="lede">Obrana Evropy stojí na %(n_min)s surovinách a u %(n_cn)s z nich ovládá Čína alespoň jednu fázi dodavatelského řetězce. OreOrbit ukazuje, kde se tyto suroviny těží a zpracovávají, jak se dostávají do Evropy a co se tento týden mění, z veřejných dat a satelitních snímků.</p>
-<section><h2>Kdo za tím stojí</h2>
-<div class="person"><img src="../img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy"><div>
-<p><a href="https://madali.cz/cs/"><b>David Madali</b></a> je pražský analytik obranného průmyslu, kritických surovin a kosmické ekonomiky. V roce 2024 založil <a href="https://bohemiadefense.com/cs/">Bohemia Defense</a>, nezávislý analytický projekt o evropském obranném průmyslu, bezpečnosti a zahraniční politice, a v roce 2026 vytvořil OreOrbit.</p>
-<p>Jako analytika ho citovala čínská služba BBC News (<a href="%(bbc)s" rel="noopener">červenec 2025</a>). Má zkušenosti z ekonomie, ekonomické diplomacie na Ministerstvu zahraničních věcí ČR a exportního poradenství v CzechTrade, kde založil klastr 12 firem z bezpečnostního průmyslu.</p>
-<p><a href="https://madali.cz/cs/">madali.cz</a> · <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a> · <a href="https://bohemiadefense.com/david-madali-cz/">Stránka zakladatele</a></p>
-</div></div></section>
-<section><h2>Co to je</h2><ul class="plain">
-<li>Živý atlas %(n_sites)d dolů, rafinerií a továren na magnety, %(n_routes)s a úzkých míst mezi nimi.</li>
-<li>Satelitní snímky každé lokality každý týden: fotografie Sentinel-2, odlesněná plocha od roku 2018, radar Sentinel-1 a tepelné mapy Landsat.</li>
-<li>Signály každých pár hodin: teplo v závodech, lodě v úžinách, zemětřesení a výstrahy, konflikty u dodavatelského řetězce.</li>
-<li>Měsíční data o dovozu do EU a termíny vývozních kontrol, rychlá kontrola toho, na čem závisí jakýkoli výrobek, a týdenní přehled toho, co se mění.</li>
-<li>Pro firmy: monitoring surovin, na kterých závisíte, a posouzení připravenosti jedné výrobní řady pro vaše vedení. Viz <a href="services-cs.html">služby</a>.</li>
-<li><a href="index-cs.html">Knihovna</a> stránek o každé surovině a lokalitě k citaci a měsíční <a href="dependency-index-cs.html">Index závislosti</a>.</li>
-<li><a href="faq-cs.html">Otázky a odpovědi</a> o kritických závislostech Evropy, úzkých místech dopravy, nařízení EU o kritických surovinách a čínských vývozních kontrolách, s aktuálními čísly.</li>
-</ul></section>
-<section><h2>Jak to funguje</h2>
-<p>Všechno pochází z veřejných zdrojů, uvedených a datovaných tam, kde jsou použity. Automatická aktualizace sbírá a zpracovává data každé tři hodiny a stránky obnovuje každý den. Automaticky nalezené zprávy jsou označené jako neověřené. OreOrbit ukazuje měření a veřejné záznamy; nepředpovídá a není investiční ani právní radou.</p>
-<p>Úplný seznam zdrojů a jejich licencí je na <a href="legal.html">právní stránce</a> (anglicky).</p></section>
-<section><h2>Spolupráce</h2>
-<p>OreOrbit je zdarma. Výrobcům obranné a kosmické techniky, kteří potřebují obhajitelnou odpověď, nabízí Bohemia Defense posouzení rizik jedné výrobní řady s pevným rozsahem jako podklad pro článek 24 nařízení EU o kritických surovinách a průběžné sledování surovin, lokalit a termínů z vašeho registru.</p>
-<p><a class="cta" href="services-cs.html">Služby a ceny</a> &nbsp; <a href="mailto:%(mail)s?subject=OreOrbit">Napsat na %(mail)s</a></p></section>
-<section><h2>Jak OreOrbit citovat</h2><p class="cite-text">Madali, D. (%(year)s). OreOrbit: kritické suroviny z oběžné dráhy. Bohemia Defense. https://bohemiadefense.com/atlas/</p></section>""" % dict({"bbc": BBC, "mail": e(mail), "year": today[:4]}, **_about_counts(ref, True))
+    body = about_body("cs", ref, live, cfg, today)
     ld = [{"@type": "AboutPage", "@id": BASE + path + "#about", "name": title, "description": desc, "inLanguage": "cs", "dateModified": today, "about": {"@id": ATLAS["@id"]}, "author": {"@id": PERSON["@id"]},
            "mainEntity": {"@id": PERSON["@id"]}}, person_full(cs=True), org_full(cs=True)]
     return path, page(path, title, desc, body, ld, today, [("Atlas", ""), ("O projektu", path)], lang="cs", alt="p/about.html")
@@ -2397,7 +2410,7 @@ def build(ref, live, cfg, today):
             continue
         p, h = site_page(s, ref, live, today)
         out[p] = h
-    for fn in (lambda: index_page(ref, today), lambda: index_page(ref, today, cs=True), lambda: dependency_page(ref, live, today), lambda: dependency_page_cs(ref, live, today), lambda: services_page_cs(cfg, today), lambda: about_page_cs(ref, cfg, today), lambda: services_page(cfg, today), lambda: about_page(ref, cfg, today), lambda: legal_page(cfg, today)):
+    for fn in (lambda: index_page(ref, today), lambda: index_page(ref, today, cs=True), lambda: dependency_page(ref, live, today), lambda: dependency_page_cs(ref, live, today), lambda: services_page_cs(cfg, today), lambda: about_page_cs(ref, cfg, today, live), lambda: services_page(cfg, today), lambda: about_page(ref, cfg, today, live), lambda: legal_page(cfg, today)):
         p, h = fn()
         out[p] = h
     out.update(brief_pages(live, today))
