@@ -271,3 +271,28 @@ main.doc:has(.ixp){max-width:1160px}
 @media(min-width:900px){.mv-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}.mv-pic{margin:0;order:2}.mv-pic figcaption{padding:10px 0 0}.mv-hero.mv-nopic{grid-template-columns:minmax(0,820px)}}
 @media(max-width:700px){.mv svg.chart .c-x{font-size:22px}.mv svg.chart .c-x.c-alt{display:none}}
 .mv .cite-text{overflow-wrap:anywhere}
+/* build 110: library. One number per mineral, guides below, sites folded. */
+.doc:has(.lb){max-width:980px}
+.doc:has(.lb) .crumbs{display:none}
+.lb h1{margin:0;font-size:clamp(32px,4.6vw,56px);text-wrap:balance;max-width:22ch}
+.lb .lede{margin-top:18px}
+.lb ul{list-style:none;margin:0;padding:0}
+.lb .lb-m{margin-top:clamp(40px,6vw,72px)}
+.lb-m a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:12px 0;text-decoration:none;color:var(--paper);border-top:1px solid var(--rule)}
+.lb-m b{font-weight:400;font-size:19px}
+.lb-m em{font-style:normal;font-weight:300;font-size:26px;letter-spacing:-.02em;text-align:right}
+.lb-m span{grid-column:1/-1;font-size:14px;color:var(--dim)}
+.lb-m i{grid-column:1/-1;height:4px;margin-top:6px;background:linear-gradient(90deg,var(--c) var(--a),rgba(236,238,233,.08) var(--a))}
+.lb h2{font-weight:300;font-size:clamp(25px,2.6vw,30px);margin:clamp(72px,9vw,112px) 0 8px}
+.lb-g{display:grid;grid-template-columns:minmax(0,1fr);column-gap:48px}
+.lb-g a{display:block;padding:16px 0;border-top:1px solid var(--rule);text-decoration:none;color:var(--paper);height:100%}
+.lb-g span{display:block;font-size:14px;color:var(--dim);margin-top:4px}
+.lb details{border-block:1px solid var(--rule);margin-top:40px}
+.lb summary{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:16px 0;cursor:pointer;color:var(--paper)}
+.lb summary::-webkit-details-marker{display:none}
+.lb summary::after{content:"+";color:var(--dim)}
+.lb details[open] summary::after{content:"\2212"}
+.lb-s{columns:2 240px;column-gap:48px;padding-bottom:20px}
+.lb-s h3{font-size:15px;color:var(--dim);margin:14px 0 2px;break-after:avoid}
+.lb-s a{display:inline-block;padding:9px 0;color:var(--paper)}
+@media(min-width:800px){.lb-g{grid-template-columns:1fr 1fr}.lb-m a{grid-template-columns:190px minmax(0,1fr) 96px 250px;align-items:center}.lb-m b{order:1}.lb-m i{order:2;grid-column:auto;margin:0;height:10px}.lb-m em{order:3}.lb-m span{order:4;grid-column:auto}}

@@ -141,7 +141,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
         en_url, cs_url = (BASE + alt, url) if cs else (url, BASE + alt)
         alt_head = '<link rel="alternate" hreflang="en" href="%s">\n<link rel="alternate" hreflang="cs" href="%s">\n<link rel="alternate" hreflang="x-default" href="%s">\n' % (e(en_url), e(cs_url), e(en_url))
     sw = ('<a class="lang" href="%s" hreflang="%s" lang="%s">%s</a>' % (e(alt[2:]), "en" if cs else "cs", "en" if cs else "cs", "English" if cs else "Česky")) if alt else ""
-    nav = ('<a href="index.html">Knihovna</a><a href="dependency-index-cs.html">Index</a><a href="services-cs.html">Služby</a><a href="about-cs.html">O projektu</a>%s<a class="cta" href="../?lang=cs">Otevřít atlas</a>' % sw) if cs else \
+    nav = ('<a href="index-cs.html">Knihovna</a><a href="dependency-index-cs.html">Index</a><a href="services-cs.html">Služby</a><a href="about-cs.html">O projektu</a>%s<a class="cta" href="../?lang=cs">Otevřít atlas</a>' % sw) if cs else \
           ('<a href="index.html">Library</a><a href="dependency-index.html">Index</a><a href="services.html">Services</a><a href="about.html">About</a>%s<a class="cta" href="../">Open the atlas</a>' % sw)
     foot = ('<p>OreOrbit vytváří a provozuje <a href="https://madali.cz/cs/">David Madali</a> v <a href="https://bohemiadefense.com/cs/">Bohemia Defense</a> v Praze. Veřejná data, automaticky obnovovaná každý den. Data k %s.</p>\n  <p><a href="faq-cs.html">Otázky a odpovědi</a> <a href="services-cs.html">Služby</a> <a href="about-cs.html">O projektu</a> <a href="legal.html">Právní informace a licence (anglicky)</a> <a href="https://madali.cz/cs/">madali.cz</a> <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a></p>\n  <p>David Madali · Bohemia Defense · IČO 22229957</p>' % e(day_cs(today))) if cs else None
     return """<!doctype html>
@@ -157,7 +157,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <link rel="canonical" href="%(url)s">
 %(alt)s
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../library.css?v=109">
+<link rel="stylesheet" href="../library.css?v=110">
 <meta property="og:type" content="article">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -470,7 +470,7 @@ def material_page_cs(m, ref, live, today):
            "about": {"@type": "Thing", "name": name}, "isAccessibleForFree": True}]
     if qas:
         ld.append(faq_ld(path, qas))
-    return path, page(path, title, desc, "\n".join(body), ld, today, [("Atlas", ""), ("Knihovna", "p/index.html"), (name, path)], lang="cs", alt=en_path)
+    return path, page(path, title, desc, "\n".join(body), ld, today, [("Atlas", ""), ("Knihovna", "p/index-cs.html"), (name, path)], lang="cs", alt=en_path)
 
 
 def _src_cs(v):
@@ -554,24 +554,76 @@ def site_page(s, ref, live, today):
     return path, page(path, title, desc[:300], "\n".join(body), ld, today, [("Atlas", ""), ("Library", "p/index.html"), (mname, "p/%s.html" % SLUG.get(m, m)), (s["name"], path)])
 
 
-def index_page(ref, today):
-    path = "p/index.html"
+# Library (build 110): one number per mineral. (mineral, tightest stage) -> words around the share; {w} country.
+LIB = {("ree", "part"): ("magnets, made in {w}", "magnety, vznikají {w}"), ("ti", "refine"): ("sponge, made in {w}", "houba, vzniká {w}"),
+       ("w", "mine"): ("mined in {w}", "vytěženo {w}"), ("sb", "mine"): ("mined in {w}", "vytěženo {w}"),
+       ("mg", "refine"): ("made in {w}", "vyrobeno {w}"), ("mn", "refine"): ("metal, made in {w}", "kov, vzniká {w}"),
+       ("ga", "refine"): ("made in {w}", "vyrobeno {w}"), ("li", "refine"): ("refined in {w}", "zpracováno {w}"),
+       ("co", "refine"): ("refined in {w}", "rafinováno {w}"), ("ni", "mine"): ("mined in {w}", "vytěženo {w}"),
+       ("gr", "refine"): ("battery grade, made in {w}", "bateriový, vzniká {w}")}
+CS_NUM_GEN = {7: "sedmi", 8: "osmi", 9: "devíti", 10: "deseti", 11: "jedenácti", 12: "dvanácti", 13: "třinácti"}
+
+
+def index_page(ref, today, cs=False):
+    path = "p/index-cs.html" if cs else "p/index.html"
     c = counts(ref)
-    title = "The OreOrbit library: %s critical minerals and %d sites" % (w_en(c["minerals"]), c["sites"])
-    desc = "Readable, citable pages on the %s critical raw materials behind Europe's defence and the %d mines and plants OreOrbit watches from orbit." % (w_en(c["minerals"]), c["sites"])
-    rows = []
+    n, ns = c["minerals"], c["sites"]
+    cn = sum(1 for m in ref["order"] if any((x or {}).get("who") == "China" and float((x or {}).get("pct") or 0) > 65
+             for x in (ref["materials"][m].get("stages") or {}).values() if isinstance(x, dict)))
+    if cs:
+        title = "Knihovna OreOrbit: %d kritických surovin a %d lokalit" % (n, ns)
+        desc = "Stránky o %d kritických surovinách, na kterých stojí evropská obrana, a o %d dolech a závodech, které OreOrbit sleduje z oběžné dráhy." % (n, ns)
+        h1 = "Suroviny, na kterých stojí evropská obrana."
+        lede = "Sledujeme jich %d. U %s z nich drží jedna země, Čína, přes 65 %% alespoň jedné fáze řetězce." % (n, CS_NUM_GEN.get(cn, str(cn)))
+    else:
+        title = "The OreOrbit library: %s critical minerals and %d sites" % (w_en(n), ns)
+        desc = "Readable, citable pages on the %s critical raw materials behind Europe's defence and the %d mines and plants OreOrbit watches from orbit." % (w_en(n), ns)
+        h1 = "%s minerals Europe’s defence runs on." % str(w_en(n)).capitalize()
+        lede = "For %s of them, one country, China, holds more than 65%% of at least one stage of the supply chain." % w_en(cn)
+    rows, groups = [], []
     for m in ref["order"]:
         R = ref["materials"][m]
-        info, wx = R.get("info") or {}, (R.get("worst") or {}).get("x") or {}
-        ss = [s for s in ref["sites"] if s.get("m") == m]
-        rows.append('<li style="--c:%s"><a href="%s.html"><i></i>%s</a><span>%s</span><ul>%s</ul></li>' % (
-            COL[m], SLUG[m], e(info.get("name", m)), e(("%s %s" % (pct_txt(wx), wx.get("who", ""))) if wx else ""),
-            "".join('<li><a href="%s.html">%s</a></li>' % (e(s["id"]), e(s["name"])) for s in ss)))
-    body = ('<h1>Library</h1><p class="lede">Every material and every site on OreOrbit as a page you can read, link to and cite. '
-            'Rebuilt every day from the same data as the live atlas.</p>'
-            '<p class="open"><a class="cta" href="dependency-index.html">OreOrbit Dependency Index: the monthly number</a></p><ul class="lib">%s</ul>') % "".join(rows)
+        w = R.get("worst") or {}
+        x, t = w.get("x") or {}, LIB.get((m, w.get("k")))
+        name = MAT_CS[m] if cs else (R.get("info") or {}).get("name", m)
+        share, num, say = 0.0, "—", ""
+        if x:
+            share = float(x.get("pct") or 0)
+            num = (x.get("txt") or pct_txt(x))
+            who = x.get("who", "")
+            if cs:
+                num = num.replace("%", "\u00a0%")
+                say = t[1].format(w=CS_IN[who]) if t and who in CS_IN else C.COUNTRY.get(who, who)
+            else:
+                say = t[0].format(w=who) if t else who
+        elif m == "ge":
+            say = "vede Čína, veřejný světový součet není" if cs else "China leads, no public total"
+        rows.append((share, '<li><a href="%s%s.html" style="--c:%s;--a:%s%%"><b>%s</b><em>%s</em><span>%s</span><i></i></a></li>' % (
+            SLUG[m], "-cs" if cs else "", COL[m], min(100, share), e(name), e(num), e(say))))
+        groups.append('<h3>%s</h3><ul>%s</ul>' % (e(name), "".join('<li><a href="%s.html"%s>%s</a></li>' % (
+            e(s["id"]), ' hreflang="en"' if cs else "", e(s["name"])) for s in ref["sites"] if s.get("m") == m)))
+    if cs:
+        guides = [("dependency-index-cs.html", "Index závislosti", "Měsíční číslo: kolik z toho, co Evropa dováží, pochází z Číny."),
+                  ("faq-cs.html", "Otázky a odpovědi", "Závislosti, úzká místa a pravidla jednoduše."),
+                  ("china-export-controls.html", "Čínské kontroly vývozu (anglicky)", "Co platí, co je pozastavené a do kdy."),
+                  ("crma-article-24.html", "Článek 24 aktu o kritických surovinách (anglicky)", "Co musí velcí výrobci ověřit."),
+                  ("space.html", "Suroviny pro kosmický průmysl (anglicky)", "Družice, nosiče a co potřebují."),
+                  ("briefs.html", "Týdenní přehledy (anglicky)", "Každé pondělí týden v datech.")]
+    else:
+        guides = [("dependency-index.html", "Dependency Index", "The monthly number: how much of what Europe imports comes from China."),
+                  ("faq.html", "Questions and answers", "Dependencies, chokepoints and the rules, in plain words."),
+                  ("china-export-controls.html", "China's export controls", "What is in force, what is paused and until when."),
+                  ("crma-article-24.html", "Article 24 of the Critical Raw Materials Act", "What large manufacturers have to check."),
+                  ("space.html", "Minerals for the space industry", "Satellites, launchers and what they need."),
+                  ("briefs.html", "Weekly briefs", "Every Monday, the week in data.")]
+    body = ('<article class="lb"><h1>%s</h1><p class="lede">%s</p><ul class="lb-m">%s</ul><h2>%s</h2><ul class="lb-g">%s</ul>'
+            '<details><summary>%s</summary><div class="lb-s">%s</div></details></article>') % (
+        e(h1), e(lede), "".join(r for _, r in sorted(rows, key=lambda r: -r[0])), "Číst dál." if cs else "Read.",
+        "".join('<li><a href="%s">%s<span>%s</span></a></li>' % (u, e(a), e(b)) for u, a, b in guides),
+        e(("Všechny doly a závody (%d)" if cs else "All %d mines and plants") % ns), "".join(groups))
     ld = [{"@type": "CollectionPage", "@id": BASE + path + "#collection", "name": title, "dateModified": today, "author": {"@id": PERSON["@id"]}, "publisher": {"@id": ORG["@id"]}}]
-    return path, page(path, title, desc, body, ld, today, [("Atlas", ""), ("Library", path)])
+    return path, page(path, title, desc, body, ld, today, [("Atlas", ""), ("Knihovna" if cs else "Library", path)],
+                      lang="cs" if cs else "en", alt="p/index.html" if cs else "p/index-cs.html")
 
 
 def about_page(ref, cfg, today):
@@ -1564,7 +1616,7 @@ def about_page_cs(ref, cfg, today):
 <li>Signály každých pár hodin: teplo v závodech, lodě v úžinách, zemětřesení a výstrahy, konflikty u dodavatelského řetězce.</li>
 <li>Měsíční data o dovozu do EU a termíny vývozních kontrol, rychlá kontrola toho, na čem závisí jakýkoli výrobek, a týdenní přehled toho, co se mění.</li>
 <li>Pro firmy: monitoring surovin, na kterých závisíte, a posouzení připravenosti jedné výrobní řady pro vaše vedení. Viz <a href="services-cs.html">služby</a>.</li>
-<li><a href="index.html">Knihovna</a> stránek o každé surovině a lokalitě k citaci (anglicky) a měsíční <a href="dependency-index-cs.html">Index závislosti</a>.</li>
+<li><a href="index-cs.html">Knihovna</a> stránek o každé surovině a lokalitě k citaci a měsíční <a href="dependency-index-cs.html">Index závislosti</a>.</li>
 <li><a href="faq-cs.html">Otázky a odpovědi</a> o kritických závislostech Evropy, úzkých místech dopravy, nařízení EU o kritických surovinách a čínských vývozních kontrolách, s aktuálními čísly.</li>
 </ul></section>
 <section><h2>Jak to funguje</h2>
@@ -1685,7 +1737,7 @@ def dependency_page_cs(ref, live, today):
 <li>Podíly jsou podle hodnoty, takže se hýbou s cenami: když jednomu dodavateli vyskočí cena, podíl se změní, i když nepřibude ani tuna. Kontrolou je verze podle tun.</li>
 <li>Stejná váha je volba. Drží na očích malé, ale kritické trhy jako galium a germanium, jenže trh za pár milionů eur měsíčně pak pohne indexem stejně jako nikl. Když se verze se stejnými vahami, podle tun a vážená hodnotou pohnou opačným směrem, stránka to řekne a uvede surovinu, která pohyb táhne.</li>
 <li>Koš zahrnuje suroviny, meziprodukty a některé díly (magnety, karbid, slitiny), ne hotové výrobky jako motory, baterie nebo elektroniku, v nichž suroviny jsou.</li>
-<li>Kdo ovládá jednotlivé fáze od dolu přes rafinerii po hotový díl, ukazuje <a href="../?lang=cs">živý atlas</a> a <a href="index.html">stránky surovin</a>.</li></ul></section>
+<li>Kdo ovládá jednotlivé fáze od dolu přes rafinerii po hotový díl, ukazuje <a href="../?lang=cs">živý atlas</a> a <a href="index-cs.html">stránky surovin</a>.</li></ul></section>
 <section><h2>Jak index vzniká</h2><ul class="plain">
 <li>Co sleduje: podíl Číny na hodnotě dovozu do EU ze zemí mimo EU u těchto surovin: %(list)s.</li>
 <li>U každé z dvanácti surovin OreOrbit sečte hodnotu dovozu pevného koše produktů do EU ze zemí mimo EU (u vzácných zemin permanentní magnety, sloučeniny a kovy, u wolframu rudy, parawolframan amonný, oxidy, karbid, prášek, kov a výrobky) a spočítá podíl Číny.</li>
@@ -1709,7 +1761,7 @@ def dependency_page_cs(ref, live, today):
         "fig2": _ix_hero(v, yago, cs=True), "pic": _ix_pic(ref, live, last, cs=True), "dtx": _ix_delta_txt(v, yago, cs=True), "peak": _ix_peak_txt(series, cs=True), "list": e(_ix_list(ref, True)), "ixd": _ix_data(series, _ix_names(ref, True), cs=True),
         "faq": qa_section(qas, "Časté otázky", sid="faq")})
     ld = [_ix_dataset(ref, path, series, last, today, cs=True), faq_ld(path, qas)]
-    return path, page(path, title, desc[:300], body, ld, today, [("Atlas", ""), ("Knihovna", "p/index.html"), ("Index závislosti", path)], lang="cs", alt="p/dependency-index.html")
+    return path, page(path, title, desc[:300], body, ld, today, [("Atlas", ""), ("Knihovna", "p/index-cs.html"), ("Index závislosti", path)], lang="cs", alt="p/dependency-index.html")
 
 
 # ---------------------------------------------------------------- the weekly LinkedIn cards and the embeddable chart
@@ -2281,7 +2333,7 @@ def faq_page_cs(ref, live, cfg, today):
     art = dict(article_ld(path, title, desc, today, about="Kritické suroviny pro evropský obranný průmysl"), inLanguage="cs")
     fq = dict(faq_ld(path, qa), inLanguage="cs")
     return path, page(path, title, desc, body, [art, fq, person_full(cs=True), org_full(cs=True)], today,
-                      [("Atlas", ""), ("Knihovna", "p/index.html"), ("Otázky a odpovědi", path)], lang="cs", alt="p/faq.html")
+                      [("Atlas", ""), ("Knihovna", "p/index-cs.html"), ("Otázky a odpovědi", path)], lang="cs", alt="p/faq.html")
 
 
 SITEMAP_ENTRY = re.compile(r"<url><loc>([^<]+)</loc>(?:<lastmod>([\d-]+)</lastmod>)?</url>(?:<!--h:([0-9a-f]+)-->)?")
@@ -2338,7 +2390,7 @@ def build(ref, live, cfg, today):
             continue
         p, h = site_page(s, ref, live, today)
         out[p] = h
-    for fn in (lambda: index_page(ref, today), lambda: dependency_page(ref, live, today), lambda: dependency_page_cs(ref, live, today), lambda: services_page_cs(cfg, today), lambda: about_page_cs(ref, cfg, today), lambda: services_page(cfg, today), lambda: about_page(ref, cfg, today), lambda: legal_page(cfg, today)):
+    for fn in (lambda: index_page(ref, today), lambda: index_page(ref, today, cs=True), lambda: dependency_page(ref, live, today), lambda: dependency_page_cs(ref, live, today), lambda: services_page_cs(cfg, today), lambda: about_page_cs(ref, cfg, today), lambda: services_page(cfg, today), lambda: about_page(ref, cfg, today), lambda: legal_page(cfg, today)):
         p, h = fn()
         out[p] = h
     out.update(brief_pages(live, today))
@@ -2353,15 +2405,6 @@ def build(ref, live, cfg, today):
             out[pth] = html
         except Exception as ex:
             print("page failed:", ex)
-    if "p/index.html" in out:
-        guides = ('<section class="guides"><h2>Guides and archives</h2><ul class="lib">'
-                  '<li><a href="faq.html">Questions and answers</a><span>Europe\'s dependencies, chokepoints, the CRMA and China\'s controls, with current data (<a href="faq-cs.html" hreflang="cs" lang="cs">česky</a>)</span></li>'
-                  '<li><a href="space.html">Critical minerals for the space industry</a><span>Satellites, launchers and the minerals they need</span></li>'
-                  '<li><a href="crma-article-24.html">Article 24 of the Critical Raw Materials Act</a><span>What large manufacturers must do, and the 2026 changes</span></li>'
-                  '<li><a href="china-export-controls.html">China\'s export controls on critical minerals</a><span>Timeline, the 0.1% rule and what is paused until January 2027</span></li>'
-                  '<li><a href="briefs.html">Weekly briefs</a><span>Every Monday, the week in data</span></li>'
-                  '<li><a href="dependency-index.html">OreOrbit Dependency Index</a><span>The monthly number, with every month on its own page</span></li></ul></section>')
-        out["p/index.html"] = out["p/index.html"].replace('<ul class="lib">', guides + '<h2>Materials and sites</h2><ul class="lib">', 1)
     price = str(cfg.get("monitoringPrice") or "49").strip()
     for k in ("p/services.html", "p/services-cs.html", "p/about.html", "p/about-cs.html"):
         if k in out:
