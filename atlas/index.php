@@ -229,7 +229,8 @@ try {
         $tags = [
             '#<meta name="description" content="[^"]*">#' => '<meta name="description" content="' . $desc_cs . '">',
             '#<meta property="og:description" content="[^"]*">#' => '<meta property="og:description" content="' . $desc_cs . '">',
-            '#<meta (property="og:image"|name="twitter:image") content="[^"]*">#' => '<meta $1 content="' . OO_BASE . 'og-oreorbit-cs-v1.png">',
+            '#<meta property="og:image" content="[^"]*">#' => '<meta property="og:image" content="' . OO_BASE . 'og-oreorbit-cs-v1.png">',
+            '#<meta name="twitter:image" content="[^"]*">#' => '<meta name="twitter:image" content="' . OO_BASE . 'og-oreorbit-cs-v1.png">',
             '#<meta property="og:image:alt" content="[^"]*">#' => '<meta property="og:image:alt" content="' . $alt_cs . '">',
             '#<title>[^<]*</title>#' => '<title>OreOrbit · Atlas kritických surovin pro evropskou obranu | Bohemia Defense</title>',
             '#<meta property="og:title" content="[^"]*">#' => '<meta property="og:title" content="OreOrbit · Kritické suroviny z oběžné dráhy">',
