@@ -149,7 +149,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <html lang="%(lang)s">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%%3E%%3Crect width='64' height='64' rx='13' fill='%%23050607'/%%3E%%3Cpath d='M57.69 26.68A26.24 26.24 0 1 1 45 9.21L38.5 20.6A13.12 13.12 0 1 0 44.85 29.34Z' fill='%%23eceee9'/%%3E%%3Ccircle cx='47.92' cy='20.43' r='6.56' fill='%%233ddc97'/%%3E%%3C/svg%%3E">
+<link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%%3E%%3Crect width='16' height='16' rx='3' fill='%%23050607'/%%3E%%3Cpath fill='%%23eceee9' fill-rule='evenodd' d='M0.5 2.5h3v3h-3z'/%%3E%%3Cpath fill='%%23eceee9' fill-rule='evenodd' d='M4.5 2.5h3v3h-3z'/%%3E%%3Cpath fill='%%23eceee9' fill-rule='evenodd' d='M8.5 2.5h3v3h-3z'/%%3E%%3Cpath fill='%%23eceee9' fill-rule='evenodd' d='M12.5 2.5h3v3h-3z'/%%3E%%3Cpath fill='%%23eceee9' fill-rule='evenodd' d='M0.5 6.5h3v3h-3z'/%%3E%%3Cpath fill='%%23eceee9' fill-rule='evenodd' d='M4.5 6.5h3v3h-3z'/%%3E%%3Cpath fill='%%23eceee9' fill-rule='evenodd' d='M8.5 6.5h3v3h-3z'/%%3E%%3Cpath fill='%%23eceee9' fill-rule='evenodd' d='M12.5 6.5h3v3h-3z'/%%3E%%3Cpath fill='%%23eceee9' fill-rule='evenodd' d='M0.5 10.5h3v3h-3z'/%%3E%%3Cpath fill='%%23eceee9' fill-rule='evenodd' d='M4.5 10.5h3v3h-3z'/%%3E%%3Cpath fill='%%23eceee9' fill-rule='evenodd' d='M8.5 10.5h3v3h-3zM9.5 11.5v1h1v-1z'/%%3E%%3Cpath fill='%%23eceee9' fill-rule='evenodd' d='M12.5 10.5h3v3h-3zM13.5 11.5v1h1v-1z'/%%3E%%3C/svg%%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>%(title)s · OreOrbit</title>
 <meta name="description" content="%(desc_meta)s">
@@ -158,7 +158,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <link rel="canonical" href="%(url)s">
 %(alt)s
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../library.css?v=112">
+<link rel="stylesheet" href="../library.css?v=113">
 <meta property="og:type" content="article">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -170,7 +170,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="../"><svg viewBox="-2 -2 88 88" aria-hidden="true"><path d="M83.13 33.48A42 42 0 1 1 62.81 5.52L53.89 21.15A24 24 0 1 0 65.5 37.13Z" fill="#eceee9"/><circle cx="68.7" cy="22.6" r="9" fill="#3ddc97"/></svg>OreOrbit</a>
+  <a class="brand" href="../"><svg viewBox="0 0 230 169" aria-hidden="true"><path fill="#eceee9" fill-rule="evenodd" d="M0 0h47v47h-47z"/><path fill="#eceee9" fill-rule="evenodd" d="M61 0h47v47h-47z"/><path fill="#eceee9" fill-rule="evenodd" d="M122 0h47v47h-47z"/><path fill="#eceee9" fill-rule="evenodd" d="M183 0h47v47h-47z"/><path fill="#eceee9" fill-rule="evenodd" d="M0 61h47v47h-47z"/><path fill="#eceee9" fill-rule="evenodd" d="M61 61h47v47h-47z"/><path fill="#eceee9" fill-rule="evenodd" d="M122 61h47v47h-47z"/><path fill="#eceee9" fill-rule="evenodd" d="M183 61h47v47h-47z"/><path fill="#eceee9" fill-rule="evenodd" d="M0 122h47v47h-47z"/><path fill="#eceee9" fill-rule="evenodd" d="M61 122h47v47h-47z"/><path fill="#eceee9" fill-rule="evenodd" d="M122 122h47v47h-47zM130 130v31h31v-31z"/><path fill="#eceee9" fill-rule="evenodd" d="M183 122h47v47h-47zM191 130v31h31v-31z"/></svg>OreOrbit</a>
   <span class="by">%(by)s <a href="https://bohemiadefense.com/%(bdpath)s">Bohemia Defense</a></span>
   <nav>%(nav)s</nav>
 </header>
