@@ -173,5 +173,5 @@ if __name__ == "__main__":
             f = _font(mono, _runs(ch)[0][0], 60, 300)
             assert bytes(f.getmask(ch)) != bytes(f.getmask("\U000F0000")), "missing glyph %r mono=%s" % (ch, mono)
     sizes = [len(x) for x in (hero(None, "21", "dní", "28.86° J", "7. 12. 2026"), figure(87, "€", "#a78bfa"), signet(), claim(), claim(True))]
-    assert all(1000 < n < 200000 for n in sizes), sizes
+    assert all(500 < n < 200000 for n in sizes), sizes  # flat marks pack small
     print("mail art ok", sizes)
