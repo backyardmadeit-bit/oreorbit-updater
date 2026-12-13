@@ -246,7 +246,7 @@ def copy(lang, c, r):
         "title": "OreOrbit: co to je a jak začít",
         "foot": "OreOrbit · Bohemia Defense",
         "cover_k": "Pro výrobce z obranného a kosmického průmyslu",
-        "cover_h": "Every rocket<br>was once a rock.",
+        "cover_h": "Každá raketa<br>začíná v&nbsp;dole.",
         "cover_lede": "%s kritických surovin, na kterých stojí evropský obranný a kosmický průmysl: kdo je ovládá a co se tento týden mění." % twelve.capitalize(),
         "proof": ["Pro každého, bez přihlášení", "Aktualizováno denně", "Citováno v čínské službě BBC News"],
         "p2_k": "01 · Co je OreOrbit",

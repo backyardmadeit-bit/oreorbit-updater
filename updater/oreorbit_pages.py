@@ -144,6 +144,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
     nav = ('<a href="index-cs.html">Knihovna</a><a href="dependency-index-cs.html">Index</a><a href="services-cs.html">Služby</a><a href="about-cs.html">O projektu</a>%s<a class="cta" href="../?lang=cs">Otevřít atlas</a>' % sw) if cs else \
           ('<a href="index.html">Library</a><a href="dependency-index.html">Index</a><a href="services.html">Services</a><a href="about.html">About</a>%s<a class="cta" href="../">Open the atlas</a>' % sw)
     foot = ('<p>OreOrbit vytváří a provozuje <a href="https://madali.cz/cs/">David Madali</a> v <a href="https://bohemiadefense.com/cs/">Bohemia Defense</a> v Praze. Veřejná data, automaticky obnovovaná každý den. Data k %s.</p>\n  <p><a href="faq-cs.html">Otázky a odpovědi</a> <a href="services-cs.html">Služby</a> <a href="about-cs.html">O projektu</a> <a href="legal.html">Právní informace a licence (anglicky)</a> <a href="https://madali.cz/cs/">madali.cz</a> <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a></p>\n  <p>David Madali · Bohemia Defense · IČO 22229957</p>' % e(day_cs(today))) if cs else None
+    share = "og-oreorbit-cs-v1.png" if cs else "og-oreorbit-v3.png"
     return """<!doctype html>
 <html lang="%(lang)s">
 <head>
@@ -162,9 +163,9 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
 <meta property="og:url" content="%(url)s">
-<meta property="og:image" content="https://bohemiadefense.com/atlas/og-oreorbit-v3.png">
+<meta property="og:image" content="https://bohemiadefense.com/atlas/%(share)s">
 <meta property="og:site_name" content="OreOrbit">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bohemiadefense.com/atlas/og-oreorbit-v3.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bohemiadefense.com/atlas/%(share)s">
 <script type="application/ld+json">%(ld)s</script>
 </head>
 <body>
@@ -184,7 +185,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 </body>
 </html>
 """ % {"title": e(title), "desc": e(desc), "desc_meta": e(meta_desc(desc)), "url": e(url), "ld": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
-       "crumbs": crumb_html, "body": body, "today_txt": e(day(today)), "lang": lang, "alt": alt_head, "nav": nav, "by": "od" if cs else "by", "bdpath": "cs/" if cs else "",
+       "crumbs": crumb_html, "body": body, "today_txt": e(day(today)), "lang": lang, "share": share, "alt": alt_head, "nav": nav, "by": "od" if cs else "by", "bdpath": "cs/" if cs else "",
        "foot": foot or ('<p>OreOrbit is built and run by <a href="https://madali.cz/">David Madali</a> at <a href="https://bohemiadefense.com/">Bohemia Defense</a>, Prague. Public data, updated automatically every day. Data as of %s.</p>\n  <p><a href="faq.html">Questions and answers</a> <a href="services.html">Services</a> <a href="about.html">About</a> <a href="legal.html">Imprint, privacy and data licences</a> <a href="https://madali.cz/">madali.cz</a> <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a></p>\n  <p>David Madali · Bohemia Defense · IČO 22229957</p>' % e(day(today)))}
 
 

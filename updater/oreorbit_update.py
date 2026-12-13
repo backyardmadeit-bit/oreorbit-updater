@@ -2555,9 +2555,10 @@ def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot
     label, url = cta or (("Otevřít atlas" if cs else "Open the atlas"), BASE + ("?lang=cs" if cs else ""))
     mark = _art("signet", lambda M: M.signet(), "png")
     mark = ('<td width="33" style="padding-right:9px;line-height:0"><img src="%s" width="24" height="24" alt="" style="display:block;border:0"></td>' % mark) if mark else ""
-    claim = _art("claim", lambda M: M.claim(), "png")
-    claim = (_img(claim, "Every rocket was once a rock.") if claim else
-             '<div lang="en" style="padding:0 24px;font:300 34px/1.1 %s;color:%s">Every rocket was once a rock.</div>' % (_HEAD, _INK))
+    line = "Každá raketa začíná v\u00a0dole." if cs else "Every rocket was once a rock."
+    claim = _art("claim-cs" if cs else "claim", lambda M: M.claim(cs), "png")
+    claim = (_img(claim, line) if claim else
+             '<div style="padding:0 24px;font:300 34px/1.1 %s;color:%s">%s</div>' % (_HEAD, _INK, line))
     table = '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0"'
     _h = ('<!doctype html><html lang="%(lang)s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
           '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>%(title)s</title><style>:root{color-scheme:dark;supported-color-schemes:dark}[data-ogsb] .bg{background-color:#000000!important}[data-ogsb] td.bt1{background-color:#eceee9!important}[data-ogsc] td.bt1 a{color:#000000!important}[data-ogsb] td.bt2{background-color:#000000!important}[data-ogsc] td.bt2 a{color:#eceee9!important}[data-ogsb] .sheet{background-color:#eceee9!important}[data-ogsc] .sheet div{color:#000000!important}[data-ogsc] .sheet div.fl{color:#5d656a!important}</style></head>'

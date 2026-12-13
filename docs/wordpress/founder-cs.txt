@@ -27,7 +27,7 @@
     <img src="https://bohemiadefense.com/atlas/img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy">
     <div>
       <h1>David Madali</h1>
-      <p class="dm-claim" lang="en">Every rocket was once a rock.</p>
+      <p class="dm-claim">Každá raketa začíná v&nbsp;dole.</p>
       <p class="dm-lede">Zakladatel Bohemia Defense. Pražský analytik obranného průmyslu, kritických surovin a&nbsp;kosmické ekonomiky a&nbsp;autor OreOrbit, otevřeného atlasu surovin, na kterých stojí evropská obrana.</p>
     </div>
   </div>
