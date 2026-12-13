@@ -157,7 +157,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <link rel="canonical" href="%(url)s">
 %(alt)s
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../library.css?v=110">
+<link rel="stylesheet" href="../library.css?v=111">
 <meta property="og:type" content="article">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -196,18 +196,19 @@ def cite_box(title, path, today):
             '<p class="small">Figures and charts may be quoted and reused with credit to “OreOrbit (Bohemia Defense)” and a link to this page.</p></aside>') % (e(text), e(text))
 
 
-def stage_chart(m, stages):
+def stage_chart(m, stages, cs=False):
     rows = [(k, stages.get(k), stages.get(k + "Note")) for k in ("mine", "refine", "part") if stages.get(k) or stages.get(k + "Note")]
     h = 46 * len(rows) + 10
-    out = ['<svg class="chart" viewBox="0 0 640 %d" role="img" aria-label="Top producing country by stage" data-name="oreorbit-%s-stages">' % (h, SLUG[m])]
+    names = C.STAGE if cs else STAGE_NAME
+    out = ['<svg class="chart" viewBox="0 0 680 %d" role="img" aria-label="Top producing country by stage" data-name="oreorbit-%s-stages">' % (h, SLUG[m])]
     for i, (k, x, note) in enumerate(rows):
         y = 10 + i * 46
-        out.append('<text x="0" y="%d" class="c-l">%s</text>' % (y + 18, e(STAGE_NAME[k])))
+        out.append('<text x="0" y="%d" class="c-l">%s</text>' % (y + 18, e(names[k])))
         out.append('<rect x="120" y="%d" width="400" height="22" rx="4" class="c-track"/>' % (y + 2))
         if x:
             w = max(4, 400 * min(100, float(x.get("pct") or 0)) / 100)
             out.append('<rect x="120" y="%d" width="%.1f" height="22" rx="4" fill="%s"/>' % (y + 2, w, COL[m]))
-            out.append('<text x="530" y="%d" class="c-v">%s %s</text>' % (y + 18, e(pct_txt(x)), e(x.get("who", ""))))
+            out.append('<text x="530" y="%d" class="c-v">%s %s</text>' % (y + 18, e(pct_txt(x).replace("%", "\u00a0%") if cs else pct_txt(x)), e(C.COUNTRY.get(x.get("who"), x.get("who", "")) if cs else x.get("who", ""))))
         else:
             out.append('<text x="130" y="%d" class="c-n">%s</text>' % (y + 18, e(note or "No public figure")))
     out.append("</svg>")
@@ -278,8 +279,9 @@ def mat_pic(m, ref, live, cs=False):
     cand = [s for s in ref["sites"] if s.get("m") == m and (imgs.get(s["id"]) or {}).get("now")]
     if not cand:
         return ""
-    # a cloudy picture is worse than one from another country: clear pictures first
-    cand.sort(key=lambda s: (s.get("stage") == "Planned", (imgs[s["id"]].get("nowClearPct") or 100) < 95, s.get("country") != who, s.get("country") != "China"))
+    # the picture shows the country the headline names, unless more than a fifth of it is cloud
+    cand.sort(key=lambda s: (s.get("stage") == "Planned", (imgs[s["id"]].get("nowClearPct") or 100) < 80, s.get("country") != who,
+                             (imgs[s["id"]].get("nowClearPct") or 100) < 95, s.get("country") != "China"))
     s = cand[0]
     im = imgs[s["id"]]
     if cs:
@@ -304,6 +306,11 @@ def mat_bars(rows):
     """rows of (stage, share or None, label). One bar per stage, readable on a phone."""
     return '<ul class="mv-bars">%s</ul>' % "".join(
         '<li><span>%s</span><b>%s</b>%s</li>' % (e(a), e(c), ('<i style="--a:%s%%"></i>' % min(100, p)) if p is not None else "") for a, p, c in rows)
+
+
+def stage_dl(m, stages, cs=False):
+    return '%s<button type="button" class="dl" hidden>%s</button>' % (
+        stage_chart(m, stages, cs).replace('class="chart"', 'class="chart mv-dlsvg"'), "Stáhnout graf (SVG)" if cs else "Download chart (SVG)")
 
 
 def mat_fold(heading, inner):
@@ -334,9 +341,9 @@ def material_page(m, ref, live, today):
             mat_hero(m, ref, live, name, info.get("uses") or lede_fact, nxt)]
     st = [(STAGE_NAME[k], stages.get(k), stages.get(k + "Note")) for k in ("mine", "refine", "part") if stages.get(k) or stages.get(k + "Note")]
     if len(st) > 1:
-        body.append('<section><h2>Where it is made</h2>%s<p class="small">Share of world output held by the leading country at each stage. Sources: %s.</p></section>' % (
+        body.append('<section><h2>Where it is made</h2>%s<p class="small">Share of world output held by the leading country at each stage. Sources: %s.</p>%s</section>' % (
             mat_bars([(a, float(x.get("pct") or 0) if x else None, "%s %s" % (pct_txt(x), x.get("who", "")) if x else (n or "No public figure")) for a, x, n in st]),
-            e(", ".join(sorted({(x or {}).get("note", "") for _, x, _n in st} - {""})) or "USGS, IEA")))
+            e(", ".join(sorted({(x or {}).get("note", "") for _, x, _n in st} - {""})) or "USGS, IEA"), stage_dl(m, stages)))
     if t_svg:
         if t_meta[3] is not None:
             say = "In the 12 months to %s, China supplied %d%% of EU imports of %s from outside the EU." % (t_meta[1], round(t_meta[3] * 100), lab)
@@ -414,8 +421,8 @@ def material_page_cs(m, ref, live, today):
     body = ['<article class="mv" style="--c:%s">' % COL[m], mat_hero(m, ref, live, name, uses or fact, nxt, cs=True)]
     st = [(C.STAGE[k], stages.get(k)) for k in ("mine", "refine", "part") if stages.get(k)]
     if len(st) > 1:
-        body.append('<section><h2>Kde vzniká</h2>%s<p class="small">Podíl vedoucí země na světové produkci v dané fázi.</p></section>' % mat_bars(
-            [(a, float(x.get("pct") or 0), "%s %s" % ((x.get("txt") or pct_txt(x)).replace("%", "\u00a0%"), C.COUNTRY.get(x.get("who"), x.get("who", "")))) for a, x in st]))
+        body.append('<section><h2>Kde vzniká</h2>%s<p class="small">Podíl vedoucí země na světové produkci v dané fázi.</p>%s</section>' % (mat_bars(
+            [(a, float(x.get("pct") or 0), "%s %s" % ((x.get("txt") or pct_txt(x)).replace("%", "\u00a0%"), C.COUNTRY.get(x.get("who"), x.get("who", "")))) for a, x in st]), stage_dl(m, stages, cs=True)))
     ser = dependency_series(live.get("trade"))
     share = ""
     if ser and m in ser[-1]["per"]:
