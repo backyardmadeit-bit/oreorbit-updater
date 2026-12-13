@@ -297,3 +297,32 @@ main.doc:has(.ixp){max-width:1160px}
 .lb-s a{display:inline-block;padding:9px 0;color:var(--paper)}
 @media(min-width:800px){.lb-g{grid-template-columns:1fr 1fr}.lb-m a{grid-template-columns:190px minmax(0,1fr) 96px 250px;align-items:center}.lb-m b{order:1}.lb-m i{order:2;grid-column:auto;margin:0;height:10px}.lb-m em{order:3}.lb-m span{order:4;grid-column:auto}}
 .chart.mv-dlsvg{display:none}
+/* build 112: About. One sentence, one picture, three rows, one person. */
+.doc:has(.ab){max-width:1180px}
+.doc:has(.ab) .crumbs{display:none}
+.ab h1{margin:0;font-size:clamp(34px,4.6vw,60px);text-wrap:balance}
+.ab .lede{margin-top:20px}
+.ab-pic{margin:clamp(32px,5vw,56px) calc(-1*clamp(18px,4vw,40px)) 0}
+.ab-pic img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.ab-pic figcaption{padding:10px clamp(18px,4vw,40px) 0;font-size:13px;line-height:1.5;color:var(--dim)}
+.ab-pic figcaption b{font-weight:500;color:var(--paper)}
+.ab section{margin-top:clamp(72px,10vw,128px);border:0;padding-top:0}
+.ab section h2{font-weight:300;font-size:clamp(25px,2.6vw,30px)}
+.ab-do{list-style:none;margin:0;padding:0}
+.ab-do li{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 32px;padding:22px 0;border-top:1px solid var(--rule)}
+.ab-do h3{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:300;color:var(--paper)}
+.ab-do p{margin:0;color:var(--dim)}
+.ab-do a{justify-self:start;display:inline-block;padding:9px 0;color:var(--paper)}
+.ab-who{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.ab-who img{display:block;width:100%;max-width:360px;height:auto;filter:grayscale(1)}
+.ab-who p{margin-top:0}
+.ab-go h2{max-width:20ch}
+.ab-more details{border-top:1px solid var(--rule)}
+.ab-more details:last-child{border-bottom:1px solid var(--rule)}
+.ab-more summary{display:flex;justify-content:space-between;gap:16px;padding:16px 0;cursor:pointer;list-style:none;color:var(--paper)}
+.ab-more summary::-webkit-details-marker{display:none}
+.ab-more summary::after{content:"+";color:var(--dim)}
+.ab-more details[open] summary::after{content:"\2212"}
+.ab-more .cite-text{overflow-wrap:anywhere}
+.ab-more details>*:last-child{margin-bottom:22px}
+@media(min-width:900px){.ab-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}.ab-pic{margin:0}.ab-pic figcaption{padding-inline:0}.ab-do li{grid-template-columns:280px minmax(0,1fr) 220px;align-items:baseline}.ab-do a{justify-self:end}.ab-who{grid-template-columns:360px minmax(0,1fr);gap:56px}}
