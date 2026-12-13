@@ -206,7 +206,7 @@ try {
             // the opening in Czech already on the server, as the atlas ends up showing it, so nothing changes after load
             '<link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>' => '<link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>' . "\n" . '<link rel="preload" href="fonts/hanken-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>',
             'Dependency Index <b>&nbsp;</b> <span>· China\'s share of EU imports</span>' => 'Index závislosti <b>&nbsp;</b> <span>· podíl Číny na dovozu do EU</span>',
-            '<h1 data-notr>Every rocket<br>was once a rock.</h1>' => '<h1 data-notr>Every rocket<br>was once a rock.</h1>',
+            '<h1 data-notr>Every rocket<br>was once a rock.</h1>' => '<h1 data-notr>Každá raketa<br>začíná v&nbsp;dole.</h1>',
             '<p data-notr>Critical minerals behind drones, satellites and ammunition. 43 mines and plants, watched from orbit.</p>' => '<p data-notr>Z čeho jsou drony, družice a munice a kdo to těží. 43 dolů a závodů na kritické suroviny, sledovaných z oběžné dráhy.</p>',
             '>Check your product in 60 seconds <svg' => '>Prověřte svůj výrobek za 60 sekund <svg',
             '>Explore the globe <svg' => '>Prozkoumat glóbus <svg',

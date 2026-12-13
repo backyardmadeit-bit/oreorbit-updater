@@ -1408,7 +1408,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const snd = () => { try { if (O.SND && O.SND.on && O.SND.tick) O.SND.tick(); } catch (e) {} };
     // 1. the opening speaks about the visitor's product
     const h1 = document.querySelector(".hero-copy h1");
-    if (h1) h1.innerHTML = T("Every rocket<br>was once a rock.", "Every rocket<br>was once a rock.");
+    if (h1) h1.innerHTML = T("Every rocket<br>was once a rock.", "Každá raketa<br>začíná v&nbsp;dole.");
     const lede = h1 && h1.nextElementSibling;
     if (lede && lede.tagName === "P") lede.textContent = T("Critical minerals behind drones, satellites and ammunition. 43 mines and plants, watched from orbit.", "Z čeho jsou drony, družice a munice a kdo to těží. 43 dolů a závodů na kritické suroviny, sledovaných z oběžné dráhy.");
     // the header lines up with the page: logo, menu and buttons on the content's edges
@@ -1795,7 +1795,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     /* natural Czech on the landing page */
     if (CS) {
       const set = (sel, html) => { const e = document.querySelector(sel); if (e) e.innerHTML = html; };
-      set(".hero-copy h1", "Every rocket<br>was once a rock.");
+      set(".hero-copy h1", "Každá raketa<br>začíná v&nbsp;dole.");
       set("#monday .sec-head h2", "Co se tento týden<br><b>děje.</b>");
       set("#teams .sec-head h2", "Začněte zdarma,<br><b>pak přidejte upozornění nebo posouzení.</b>");
       set("#signals .sec-head p", "Sedm průběžně aktualizovaných ukazatelů z otevřených dat a družic. Kliknutím zobrazíte plná data.");
@@ -1814,7 +1814,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const snd = () => { try { if (O.SND && O.SND.on && O.SND.tick) O.SND.tick(); } catch (e) {} };
     /* 2. the atlas translates the opening after load; mark it as final and keep it */
     const h1 = document.querySelector(".hero-copy h1"), lede = h1 && h1.nextElementSibling;
-    const H = T("Every rocket<br>was once a rock.", "Every rocket<br>was once a rock.");
+    const H = T("Every rocket<br>was once a rock.", "Každá raketa<br>začíná v&nbsp;dole.");
     const P = T("Critical minerals behind drones, satellites and ammunition. 43 mines and plants, watched from orbit.", "Z čeho jsou drony, družice a munice a kdo to těží. 43 dolů a závodů na kritické suroviny, sledovaných z oběžné dráhy.");
     const Hc = (() => { const t = document.createElement("div"); t.innerHTML = H; return t.innerHTML; })();
     const keep = () => { if (h1 && h1.innerHTML !== Hc) h1.innerHTML = Hc; if (lede && lede.tagName === "P" && lede.textContent !== P) lede.textContent = P; };
@@ -1883,7 +1883,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 112"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 113"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -1902,7 +1902,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const q = (s) => document.querySelector(s), qa = (s) => [...document.querySelectorAll(s)];
     const head = (id, label, h2, p) => { const s = document.getElementById(id); if (!s) return; pin(s.querySelector(".sec-head .label"), esc(label)); pin(s.querySelector(".sec-head h2"), h2); if (p !== null) pin(s.querySelector(".sec-head p"), esc(p)); };
     const apply = () => {
-      pin(q(".hero-copy h1"), T("Every rocket<br>was once a rock.", "Every rocket<br>was once a rock."));
+      pin(q(".hero-copy h1"), T("Every rocket<br>was once a rock.", "Každá raketa<br>začíná v&nbsp;dole."));
       const h1 = q(".hero-copy h1"); if (h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === "P") pin(h1.nextElementSibling, esc(T("Critical minerals behind drones, satellites and ammunition. 43 mines and plants, watched from orbit.", "Z čeho jsou drony, družice a munice a kdo to těží. 43 dolů a závodů na kritické suroviny, sledovaných z oběžné dráhy.")));
       head("check", T("Quick check", "Rychlá kontrola"), T("What does your product<br><b>depend on?</b>", "Na čem váš výrobek<br><b>závisí?</b>"), T("Pick what you make. See which minerals it needs, who controls them and what could hit it next.", "Vyberte, co vyrábíte. Uvidíte, které suroviny potřebujete, kdo je ovládá a co vás může zasáhnout."));
       head("monday", T("This week", "Tento týden"), T("What's moving<br><b>this week.</b>", "Co se tento týden<br><b>děje.</b>"), null);
