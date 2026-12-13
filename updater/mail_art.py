@@ -157,12 +157,12 @@ def signet():
     return _png(im)
 
 
-def claim():
+def claim(cs=False):
     from PIL import Image, ImageDraw
     im = Image.new("RGB", (W, 250), BG)
     d = ImageDraw.Draw(im)
-    _text(d, 46, 100, "Every rocket was", 104, 200, track=-.035)
-    _text(d, 46, 212, "once a rock.", 104, 200, track=-.035)
+    _text(d, 46, 100, "Každá raketa" if cs else "Every rocket was", 104, 200, track=-.035)
+    _text(d, 46, 212, "začíná v\u00a0dole." if cs else "once a rock.", 104, 200, track=-.035)
     return _png(im)
 
 
@@ -172,6 +172,6 @@ if __name__ == "__main__":
         for mono in (False, True):
             f = _font(mono, _runs(ch)[0][0], 60, 300)
             assert bytes(f.getmask(ch)) != bytes(f.getmask("\U000F0000")), "missing glyph %r mono=%s" % (ch, mono)
-    sizes = [len(x) for x in (hero(None, "21", "dní", "28.86° J", "7. 12. 2026"), figure(87, "€", "#a78bfa"), signet(), claim())]
+    sizes = [len(x) for x in (hero(None, "21", "dní", "28.86° J", "7. 12. 2026"), figure(87, "€", "#a78bfa"), signet(), claim(), claim(True))]
     assert all(1000 < n < 200000 for n in sizes), sizes
     print("mail art ok", sizes)
