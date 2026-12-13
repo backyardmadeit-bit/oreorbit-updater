@@ -581,38 +581,89 @@ def legal_page(cfg, today):
     return path, page(path, title, desc, body, [], today, [("Atlas", ""), ("Legal", path)])
 
 
+SV = {
+    "en": dict(
+        h1="Know which of your products stop when a border closes.",
+        lede="In two to three weeks we show which parts of one product line depend on critical raw materials, when production would stop and what to do about it.",
+        call="Book a free 30-minute intro call", sample="Read a sample review (PDF, 7 pages)",
+        cap="Sample review of a fictional drone maker: China halts exports for 26 weeks.",
+        h_a="With today&rsquo;s stock the line stops in week 6.", h_b="After our recommendations it runs all 26 weeks.",
+        bars=(("Motors", 23, "week 6", "26 weeks of stock"), ("Battery pack", 31, "week 8", "second supplier"),
+              ("Thermal lens", 38, "week 10", "glass lens instead"), ("Radio amplifier", 100, "second source", "second source")),
+        sw=("Today&rsquo;s stock", "After our recommendations"),
+        ways="Three ways to use it.",
+        free=("&euro;0", "", "Atlas", "The map, the quick check and, with your email, the Monday brief and all live data. No login.", "Open the atlas", "../"),
+        mon=("€390 / month", "", "Monitoring", "We watch the minerals you choose, around the clock. You hear from us when something changes, and every Monday. One question a month, answered within two working days.", "Start on the atlas", "../#teams"),
+        rev=("One call", "", "Readiness review", "Your product line part by part, with slides for your board. Scope and price are agreed in a free 30-minute call.", "Book the call"),
+        small="Monitoring starts with your email on the atlas; David replies within one working day with a sample alert for your minerals.",
+        run="How a review runs.",
+        days=(("Day 1", "A free 30-minute call to agree the product line and the people involved."),
+              ("Week 1", "Two working sessions with your engineers and buyers to fill the register, part by part."),
+              ("Week 2", "Stress tests against export controls, chokepoints and sites."),
+              ("Week 3", "Report and presentation for management. You keep the register.")),
+        q="Questions.",
+        who=("Who is it for", '<ul class="plain"><li>Manufacturers and suppliers of ammunition, armoured vehicles, drones, optics, radar and electronics, whose parts depend on minerals refined mostly in China.</li><li>Space companies with gallium and germanium in their solar cells and electronics.</li><li>Large companies asked to assess their raw-material supply chains under Article 24 of the EU Critical Raw Materials Act, and the suppliers their prime contractors are now questioning.</li></ul>'),
+        data=("What happens to our data", "<p>Your register stays yours. We sign a non-disclosure agreement on request, the register can be built in your browser so that it never leaves your premises, and nothing about your company is ever published. Anonymised, aggregated figures are only used with your written consent.</p>"),
+        legal=("Is it legal advice or certification", "<p>No. A review is an independent analysis of supply-chain risk, from public data and the information you provide. It supports the documentation the Critical Raw Materials Act asks for, but it is not legal advice or a certification; confirm your legal obligations with counsel.</p>"),
+        person=("Who does the work", '<div class="person"><img src="../img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy"><div><p><a href="https://madali.cz/"><b>David Madali</b></a>, founder of <a href="https://bohemiadefense.com/">Bohemia Defense</a> and creator of OreOrbit. An analyst of the defence industry, critical raw materials and the space economy, quoted by BBC News Chinese, with a background in economic diplomacy at the Czech Ministry of Foreign Affairs and export consulting at CzechTrade.</p></div></div>'),
+    ),
+    "cs": dict(
+        h1="Zjistěte, které vaše výrobky se zastaví, když se zavře hranice.",
+        lede="Za dva až tři týdny ukážeme, které díly jedné výrobní řady závisejí na kritických surovinách, kdy by se výroba zastavila a co s tím.",
+        call="Domluvit úvodní 30minutový hovor zdarma", sample="Ukázkové posouzení (PDF, 7 stran, anglicky)",
+        cap="Ukázkové posouzení smyšleného výrobce dronů: Čína na 26 týdnů zastaví vývoz.",
+        h_a="Se současnými zásobami se výroba zastaví v 6. týdnu.", h_b="Po našich doporučeních vydrží všech 26 týdnů.",
+        bars=(("Motory", 23, "6. týden", "zásoba na 26 týdnů"), ("Baterie", 31, "8. týden", "druhý dodavatel"),
+              ("Objektiv termokamery", 38, "10. týden", "skleněná náhrada"), ("Rádiový zesilovač", 100, "druhý zdroj", "druhý zdroj")),
+        sw=("Současné zásoby", "Po našich doporučeních"),
+        ways="Tři způsoby, jak ho využít.",
+        free=("0 €", "", "Atlas", "Mapa, rychlá kontrola a s e-mailem i pondělní přehled a všechna živá data. Bez přihlášení.", "Otevřít atlas", "../?lang=cs"),
+        mon=("390 € měsíčně", "", "Monitoring", "Nepřetržitě sledujeme suroviny, které si zvolíte. Ozveme se, když se něco změní, a každé pondělí. Jedna otázka měsíčně s odpovědí do dvou pracovních dnů.", "Začít v atlasu", "../?lang=cs#teams"),
+        rev=("Jeden hovor", "", "Posouzení připravenosti", "Vaše výrobní řada díl po dílu, s podklady pro vedení. Rozsah a cenu domluvíme na 30minutovém hovoru zdarma.", "Domluvit hovor"),
+        small="Monitoring začíná e-mailem v atlasu; David se do jednoho pracovního dne ozve s ukázkovým upozorněním pro vaše suroviny.",
+        run="Jak posouzení probíhá.",
+        days=(("Den 1", "Úvodní 30minutový hovor zdarma: výrobní řada a lidé, kteří se zapojí."),
+              ("Týden 1", "Dvě pracovní setkání s vaší konstrukcí a nákupem, při kterých díl po dílu vyplníme registr."),
+              ("Týden 2", "Zátěžové testy proti vývozním kontrolám, úzkým místům a lokalitám."),
+              ("Týden 3", "Zpráva a prezentace pro vedení. Registr zůstává vám.")),
+        q="Otázky.",
+        who=("Pro koho to je", '<ul class="plain"><li>Výrobci a dodavatelé munice, obrněných vozidel, dronů, optiky, radarů a elektroniky, jejichž díly závisejí na surovinách zpracovávaných převážně v Číně.</li><li>Kosmické firmy s galiem a germaniem v solárních článcích a elektronice.</li><li>Velké firmy, které mají podle článku 24 nařízení EU o kritických surovinách posuzovat svůj dodavatelský řetězec, a dodavatelé, na které se teď obracejí jejich hlavní zákazníci.</li></ul>'),
+        data=("Co bude s našimi daty", "<p>Váš registr patří vám. Na požádání podepíšeme dohodu o mlčenlivosti, registr lze vyplnit přímo ve vašem prohlížeči, takže neopustí vaši firmu, a nic o vaší firmě nikdy nezveřejníme. Anonymizované souhrnné údaje použijeme jen s vaším písemným souhlasem.</p>"),
+        legal=("Je to právní rada nebo certifikace", "<p>Ne. Posouzení je nezávislá analýza rizik dodavatelského řetězce z veřejných dat a informací, které nám poskytnete. Slouží jako podklad pro dokumentaci podle nařízení o kritických surovinách, není ale právní radou ani certifikací; své právní povinnosti si ověřte s právníkem.</p>"),
+        person=("Kdo práci dělá", '<div class="person"><img src="../img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy"><div><p><a href="https://madali.cz/cs/"><b>David Madali</b></a>, zakladatel <a href="https://bohemiadefense.com/cs/">Bohemia Defense</a> a autor OreOrbit. Analytik obranného průmyslu, kritických surovin a kosmické ekonomiky, citovaný čínskou službou BBC News, se zkušenostmi z ekonomické diplomacie na Ministerstvu zahraničních věcí ČR a z exportního poradenství v CzechTrade.</p></div></div>'),
+    ),
+}
+
+
+def services_body(lang, subj):
+    """Services (13 Dec 2026): the sample stress test is the picture, the rest is short."""
+    t = SV[lang]
+    s = e(subj)
+    bars = "".join(
+        '<li%s style="--a:%d%%"><span>%s</span><div class="sv-t"><i></i><em class="sv-a">%s</em><em class="sv-b">%s</em></div></li>'
+        % (' class="sv-first"' if i == 0 else (' class="sv-full"' if w == 100 else ""), w, name, a, b)
+        for i, (name, w, a, b) in enumerate(t["bars"]))
+    way = lambda x, href: ('<div><p class="sv-big">%s</p><h3>%s</h3><p>%s</p><a href="%s">%s</a></div>' % (x[0], x[2], x[3], href, x[4]))
+    return ('<div class="sv"><div class="sv-hero"><div><h1>%s</h1><p class="lede">%s</p>'
+            '<p class="open"><a class="cta" href="%s">%s</a> &nbsp; <a href="../oreorbit-sample-assessment.pdf">%s</a></p></div>'
+            '<figure class="sv-fig"><figcaption>%s</figcaption><p class="sv-head"><span class="sv-a">%s</span><span class="sv-b">%s</span></p>'
+            '<ul>%s</ul><div class="sv-sw" hidden><button type="button" aria-pressed="true">%s</button><button type="button" aria-pressed="false">%s</button></div></figure></div>'
+            % (t["h1"], t["lede"], s, t["call"], t["sample"], t["cap"], t["h_a"], t["h_b"], bars, t["sw"][0], t["sw"][1])
+            + '<section><h2>%s</h2><div class="sv-ways">%s%s%s</div><p class="small">%s</p></section>'
+            % (t["ways"], way(t["free"], t["free"][5]), way(t["mon"], t["mon"][5]), way(t["rev"], s), t["small"])
+            + '<section><h2>%s</h2><ul class="dates">%s</ul></section>'
+            % (t["run"], "".join('<li><time>%s</time><span>%s</span></li>' % d for d in t["days"]))
+            + '<section class="sv-q"><h2>%s</h2>%s</section></div>'
+            % (t["q"], "".join('<details><summary>%s</summary>%s</details>' % t[k] for k in ("who", "data", "legal", "person"))))
+
+
 def services_page(cfg, today):
     path = "p/services.html"
     title = "Services: critical raw materials risk review for defence and space manufacturers"
     desc = "Know which of your products stop when a border closes. Free atlas, monitoring of your minerals, and a two-to-three-week readiness review of one product line, by Bohemia Defense with OreOrbit data."
     mail = cfg.get("contactEmail") or "david@madali.cz"
     subj = cfg.get("bookingUrl") or ("mailto:%s?subject=%s" % (mail, "Intro%20call%20about%20a%20raw%20materials%20review"))
-    body = """<h1>Know which of your products stop when a border closes.</h1>
-<p class="lede">For defence, security and space manufacturers in Central Europe: a two-to-three-week review of one product line's exposure to critical raw materials, built on OreOrbit's live data and signed by an analyst.</p>
-<p class="open"><a class="cta" href="%(subj)s">Book a free 30-minute intro call</a> &nbsp; <a href="../oreorbit-sample-assessment.pdf">Read a sample review (PDF, 7 pages)</a></p>
-<section><h2>Who it is for</h2><ul class="plain">
-<li>Manufacturers and suppliers of ammunition, armoured vehicles, drones, optics, radar and electronics, whose parts depend on minerals refined mostly in China.</li>
-<li>Space companies with gallium and germanium in their solar cells and electronics.</li>
-<li>Large companies asked to assess their raw-material supply chains under Article 24 of the EU Critical Raw Materials Act, and the suppliers their prime contractors are now questioning.</li>
-</ul></section>
-<section><h2>What we offer</h2>
-<dl class="signals">
-<div><dt>Free<br><b>€0</b></dt><dd>The interactive atlas, the quick check for your product, this week's headlines and the live evidence. With your email, also the Monday brief for your minerals and all live-data panels in full. No login.</dd></div>
-<div><dt>Monitoring<br><b>€390 / month</b></dt><dd>We watch the minerals you choose, their sites and deadlines around the clock. You hear from us when something changes, and every Monday. Ask us one question a month: a person answers within two working days. Includes a weekly data file for your minerals. Start on the atlas.</dd></div>
-<div><dt>Readiness review<br><b>For your board</b></dt><dd>One product line in two to three weeks: the register of every part with a critical raw material and where it comes from, a rating for each part, stress tests against current export controls, the rules that decide who can supply you, and slides for your board. Scope and price are agreed in a free 30-minute intro call.</dd></div>
-</dl>
-<p class="small">Monitoring starts with your email on the atlas; David replies within one working day with a sample alert for your minerals.</p></section>
-<section><h2>How a review runs</h2><ul class="dates">
-<li><time>Day 1</time><span>A free 30-minute intro call to agree the product line and the people involved.</span></li>
-<li><time>Week 1</time><span>Two working sessions with your engineering and purchasing teams to fill the register, part by part.</span></li>
-<li><time>Week 2</time><span>Analysis and stress tests against export controls, chokepoints and sites, using OreOrbit's live data.</span></li>
-<li><time>Week 3</time><span>The report and a presentation for management. You keep the register.</span></li>
-</ul></section>
-<section><h2>Your data</h2><p>Your register stays yours. We sign a non-disclosure agreement on request, the register can be built in your browser so that it never leaves your premises, and nothing about your company is ever published. Anonymised, aggregated figures are only used with your written consent.</p></section>
-<section><h2>What it is, and what it is not</h2><p>A review is an independent analysis of supply-chain risk, from public data and the information you provide. It supports the documentation the Critical Raw Materials Act asks for, but it is not legal advice or a certification; confirm your legal obligations with counsel.</p></section>
-<section><h2>Who does the work</h2><div class="person"><img src="../img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy"><div>
-<p><a href="https://madali.cz/"><b>David Madali</b></a>, founder of <a href="https://bohemiadefense.com/">Bohemia Defense</a> and creator of OreOrbit. An analyst of the defence industry, critical raw materials and the space economy, quoted by BBC News Chinese, with a background in economic diplomacy at the Czech Ministry of Foreign Affairs and export consulting at CzechTrade.</p>
-<p><a class="cta" href="%(subj)s">Book a free 30-minute intro call</a></p></div></div></section>""" % {"subj": e(subj)}
+    body = services_body("en", subj)
     ld = [{"@type": "Service", "@id": BASE + path + "#service", "name": "Critical raw materials supply-chain risk review", "serviceType": "Supply-chain risk assessment",
            "description": desc, "provider": {"@id": ORG["@id"]}, "areaServed": "Europe", "url": BASE + path,
            "offers": [{"@type": "Offer", "name": "OreOrbit atlas and Monday brief", "price": "0", "priceCurrency": "EUR"},
@@ -1420,32 +1471,7 @@ def services_page_cs(cfg, today):
     desc = "Zjistěte, které vaše výrobky se zastaví, když se zavře hranice. Atlas zdarma, monitoring vašich surovin a posouzení připravenosti jedné výrobní řady za dva až tři týdny, od Bohemia Defense s daty OreOrbit."
     mail = cfg.get("contactEmail") or "david@madali.cz"
     subj = cfg.get("bookingUrl") or ("mailto:%s?subject=%s" % (mail, "%C3%9Avodn%C3%AD%20hovor%20k%20posouzen%C3%AD%20surovin"))
-    body = """<h1>Zjistěte, které vaše výrobky se zastaví, když se zavře hranice.</h1>
-<p class="lede">Pro výrobce obranné, bezpečnostní a kosmické techniky ve střední Evropě: posouzení závislosti jedné výrobní řady na kritických surovinách za dva až tři týdny, postavené na živých datech OreOrbit a podepsané analytikem.</p>
-<p class="open"><a class="cta" href="%(subj)s">Domluvit úvodní 30minutový hovor zdarma</a> &nbsp; <a href="../oreorbit-sample-assessment.pdf">Ukázkové posouzení (PDF, 7 stran, anglicky)</a></p>
-<section><h2>Pro koho to je</h2><ul class="plain">
-<li>Výrobci a dodavatelé munice, obrněných vozidel, dronů, optiky, radarů a elektroniky, jejichž díly závisejí na surovinách zpracovávaných převážně v Číně.</li>
-<li>Kosmické firmy s galiem a germaniem v solárních článcích a elektronice.</li>
-<li>Velké firmy, které mají podle článku 24 nařízení EU o kritických surovinách posuzovat svůj dodavatelský řetězec, a dodavatelé, na které se teď obracejí jejich hlavní zákazníci.</li>
-</ul></section>
-<section><h2>Co nabízíme</h2>
-<dl class="signals">
-<div><dt>Zdarma<br><b>0 €</b></dt><dd>Interaktivní atlas, rychlá kontrola vašeho výrobku, titulky týdne a živé důkazy. S e-mailem navíc pondělní přehled pro vaše suroviny a všechny panely živých dat v plném rozsahu. Bez přihlášení.</dd></div>
-<div><dt>Monitoring<br><b>390 € měsíčně</b></dt><dd>Sledujeme suroviny, které si zvolíte, jejich lokality a termíny nepřetržitě. Ozveme se, když se něco změní, a každé pondělí. Jednou měsíčně se nás můžete na cokoli zeptat: odpoví člověk do dvou pracovních dnů. Součástí je týdenní datový soubor pro vaše suroviny. Začnete v atlasu.</dd></div>
-<div><dt>Posouzení připravenosti<br><b>Pro vaše vedení</b></dt><dd>Jedna výrobní řada za dva až tři týdny: registr všech dílů s kritickou surovinou a jejich původu, hodnocení každého dílu, zátěžové testy proti platným vývozním kontrolám, pravidla, která rozhodují, kdo vám smí dodávat, a podklady pro vedení. Rozsah a cenu domluvíme na úvodním 30minutovém hovoru zdarma.</dd></div>
-</dl>
-<p class="small">Monitoring začíná e-mailem v atlasu; David se do jednoho pracovního dne ozve s ukázkovým upozorněním pro vaše suroviny.</p></section>
-<section><h2>Jak posouzení probíhá</h2><ul class="dates">
-<li><time>Den 1</time><span>Úvodní 30minutový hovor zdarma: výrobní řada a lidé, kteří se zapojí.</span></li>
-<li><time>Týden 1</time><span>Dvě pracovní setkání s vaší konstrukcí a nákupem, při kterých díl po dílu vyplníme registr.</span></li>
-<li><time>Týden 2</time><span>Analýza a zátěžové testy proti vývozním kontrolám, úzkým místům a lokalitám s živými daty OreOrbit.</span></li>
-<li><time>Týden 3</time><span>Zpráva a prezentace pro vedení. Registr zůstává vám.</span></li>
-</ul></section>
-<section><h2>Vaše data</h2><p>Váš registr patří vám. Na požádání podepíšeme dohodu o mlčenlivosti, registr lze vyplnit přímo ve vašem prohlížeči, takže neopustí vaši firmu, a nic o vaší firmě nikdy nezveřejníme. Anonymizované souhrnné údaje použijeme jen s vaším písemným souhlasem.</p></section>
-<section><h2>Co to je a co ne</h2><p>Posouzení je nezávislá analýza rizik dodavatelského řetězce z veřejných dat a informací, které nám poskytnete. Slouží jako podklad pro dokumentaci podle nařízení o kritických surovinách, není ale právní radou ani certifikací; své právní povinnosti si ověřte s právníkem.</p></section>
-<section><h2>Kdo práci dělá</h2><div class="person"><img src="../img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy"><div>
-<p><a href="https://madali.cz/cs/"><b>David Madali</b></a>, zakladatel <a href="https://bohemiadefense.com/cs/">Bohemia Defense</a> a autor OreOrbit. Analytik obranného průmyslu, kritických surovin a kosmické ekonomiky, citovaný čínskou službou BBC News, se zkušenostmi z ekonomické diplomacie na Ministerstvu zahraničních věcí ČR a z exportního poradenství v CzechTrade.</p>
-<p><a class="cta" href="%(subj)s">Domluvit úvodní 30minutový hovor zdarma</a></p></div></div></section>""" % {"subj": e(subj)}
+    body = services_body("cs", subj)
     ld = [{"@type": "Service", "@id": BASE + path + "#service", "name": "Posouzení rizik kritických surovin v dodavatelském řetězci", "inLanguage": "cs", "description": desc,
            "provider": {"@id": ORG["@id"]}, "areaServed": "Europe", "url": BASE + path,
            "offers": [{"@type": "Offer", "name": "Atlas OreOrbit a pondělní přehled", "price": "0", "priceCurrency": "EUR"},

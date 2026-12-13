@@ -120,3 +120,16 @@
     draw();
   });
 })();
+/* services (13 Dec 2026): today's stock against the recommendations in the sample stress test */
+(function () {
+  var f = document.querySelector(".sv-fig"), sw = f && f.querySelector(".sv-sw");
+  if (!sw) return;
+  var b = sw.querySelectorAll("button");
+  sw.hidden = false;
+  b.forEach(function (x, i) {
+    x.addEventListener("click", function () {
+      f.classList.toggle("sv-on", i === 1);
+      b.forEach(function (y, j) { y.setAttribute("aria-pressed", String(i === j)); });
+    });
+  });
+})();

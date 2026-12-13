@@ -1869,8 +1869,21 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
         ooHit("act:qc-other");
       });
     }
+    /* build 108: on a phone the row of chips hid most of the products, so one native select lists them all */
+    if (box && !document.querySelector("#check .qc-pick")) {
+      const btns = [...box.querySelectorAll(".qc-p")];
+      const lab = document.createElement("label"); lab.className = "qc-pick";
+      lab.innerHTML = `<span>${esc(T("Your product", "Váš výrobek"))} · ${esc(T(btns.length - 1 + " to choose from", "na výběr z " + (btns.length - 1)))}</span><select></select>`;
+      const sel = lab.querySelector("select");
+      btns.forEach((x, i) => sel.add(new Option(x.textContent, String(i))));
+      const sync = () => { const i = btns.findIndex((x) => x.getAttribute("aria-pressed") === "true"); if (i >= 0) sel.selectedIndex = i; };
+      sel.addEventListener("change", () => btns[sel.selectedIndex].click());
+      new MutationObserver(sync).observe(box, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+      sync();
+      box.after(lab);
+    }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 107"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 108"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
