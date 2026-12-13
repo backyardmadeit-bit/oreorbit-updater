@@ -157,7 +157,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <link rel="canonical" href="%(url)s">
 %(alt)s
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../library.css">
+<link rel="stylesheet" href="../library.css?v=109">
 <meta property="og:type" content="article">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -214,7 +214,7 @@ def stage_chart(m, stages):
     return "".join(out)
 
 
-def trade_chart(m, row):
+def trade_chart(m, row, cs=False):
     mo = row.get("monthly") or {}
     cn, ext, frm = mo.get("cn") or [], mo.get("ext") or [], mo.get("from") or ""
     n = min(len(cn), len(ext), 12)
@@ -225,23 +225,89 @@ def trade_chart(m, row):
     labels = []
     for i in range(n):
         mm = m0 + i - 1
-        labels.append(MON[mm % 12] + (" " + str(y0 + mm // 12)[2:] if (mm % 12 == 0 or i == 0) else ""))
+        labels.append((MON_CS_SHORT if cs else MON)[mm % 12] + (" " + str(y0 + mm // 12)[2:] if (mm % 12 == 0 or i == 0) else ""))
     top = max(ext) or 1
     W, H, bw = 640, 200, 640 / n
-    out = ['<svg class="chart" viewBox="0 0 %d %d" role="img" aria-label="Monthly EU imports from outside the EU, China highlighted" data-name="oreorbit-%s-imports">' % (W, H + 28, SLUG[m])]
+    out = ['<svg class="chart" viewBox="0 0 %d %d" role="img" aria-label="%s" data-name="oreorbit-%s-imports">' % (W, H + 28, "Měsíční dovoz do EU ze zemí mimo EU, Čína zvýrazněná" if cs else "Monthly EU imports from outside the EU, China highlighted", SLUG[m])]
     for i in range(n):
         x = i * bw + 6
         th = H * ext[i] / top
         ch = H * cn[i] / top
         out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="3" class="c-track"/>' % (x, H - th, bw - 12, th))
         out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="3" fill="%s"/>' % (x, H - ch, bw - 12, ch, COL[m]))
-        out.append('<text x="%.1f" y="%d" class="c-x">%s</text>' % (x, H + 20, e(labels[i])))
+        out.append('<text x="%.1f" y="%d" class="c-x%s">%s</text>' % (x, H + 20, " c-alt" if i % 2 else "", e(labels[i])))
     out.append("</svg>")
     share = (cn[-1] / ext[-1]) if ext[-1] else None
     mm = m0 + n - 2
     # build 63: one month swings a lot (gallium 7 % in a month against 77 % for the year), so the headline is the 12-month share
     share12 = (sum(cn) / sum(ext)) if n == 12 and sum(ext) else None
     return "".join(out), (share, "%s %d" % (MONTH[mm % 12], y0 + mm // 12), ext[-1], share12)
+
+
+# Mineral pages (build 109): one dated picture, one sentence. Keyed by (mineral, tightest stage); {p} share, {w} country.
+H1 = {("ree", "part"): ("{p} of the world’s rare-earth magnets are made in {w}.", "{p} světových magnetů ze vzácných zemin vzniká {w}."),
+      ("ti", "refine"): ("{p} of the world’s titanium sponge is made in {w}.", "{p} světové titanové houby vzniká {w}."),
+      ("w", "mine"): ("{p} of the world’s tungsten is mined in {w}.", "{p} světového wolframu se vytěží {w}."),
+      ("sb", "mine"): ("{p} of the world’s antimony is mined in {w}.", "{p} světového antimonu se vytěží {w}."),
+      ("mg", "refine"): ("{p} of the world’s magnesium metal is made in {w}.", "{p} světového kovového hořčíku vzniká {w}."),
+      ("mn", "refine"): ("{p} of the world’s manganese metal is made in {w}.", "{p} světového kovového manganu vzniká {w}."),
+      ("ga", "refine"): ("{p} of the world’s primary gallium is made in {w}.", "{p} světového primárního galia vzniká {w}."),
+      ("li", "refine"): ("{p} of the world’s lithium is refined in {w}.", "{p} světového lithia se zpracuje {w}."),
+      ("co", "refine"): ("{p} of the world’s cobalt is refined in {w}.", "{p} světového kobaltu se rafinuje {w}."),
+      ("ni", "mine"): ("{p} of the world’s nickel is mined in {w}.", "{p} světového niklu se vytěží {w}."),
+      ("gr", "refine"): ("{p} of the world’s battery graphite is made in {w}.", "{p} světového bateriového grafitu vzniká {w}.")}
+CS_IN = {"China": "v\u00a0Číně", "Indonesia": "v\u00a0Indonésii"}
+
+
+def mat_h1(m, R, cs=False):
+    w = R.get("worst") or {}
+    x, t = w.get("x") or {}, H1.get((m, w.get("k")))
+    if t and x and (not cs or x.get("who") in CS_IN):
+        pc = pct_txt(x)
+        pc = pc.replace(">", "Přes " if cs else "Over ")
+        return t[1 if cs else 0].format(p=pc.replace("%", "\u00a0%") if cs else pc, w=CS_IN[x["who"]] if cs else x["who"])
+    if m == "ge":
+        return "Světovou výrobu germania vede Čína." if cs else "China leads the world’s germanium production."
+    return MAT_CS[m] if cs else ((R.get("info") or {}).get("name") or m)
+
+
+def mat_pic(m, ref, live, cs=False):
+    """Our newest picture of one of this mineral's sites: the leading country first, then China, built before planned."""
+    imgs = ((live.get("imagery") or {}).get("sites")) or {}
+    who = (((ref["materials"][m].get("worst") or {}).get("x")) or {}).get("who")
+    cand = [s for s in ref["sites"] if s.get("m") == m and (imgs.get(s["id"]) or {}).get("now")]
+    if not cand:
+        return ""
+    # a cloudy picture is worse than one from another country: clear pictures first
+    cand.sort(key=lambda s: (s.get("stage") == "Planned", (imgs[s["id"]].get("nowClearPct") or 100) < 95, s.get("country") != who, s.get("country") != "China"))
+    s = cand[0]
+    im = imgs[s["id"]]
+    if cs:
+        where, stage, d = C.COUNTRY.get(s.get("country"), s.get("country", "")), C.SITE_STAGE.get(s.get("stage"), ""), day_cs(im.get("nowDate"))
+        alt = "Satelitní snímek lokality %s" % s["name"]
+    else:
+        where, stage, d = s.get("country", ""), SITE_STAGE.get(s.get("stage"), ""), day(im.get("nowDate"))
+        alt = "Satellite picture of %s" % s["name"]
+    return ('<figure class="mv-pic"><a href="%s.html"%s><img src="../%s" alt="%s" width="700" height="700" fetchpriority="high"></a>'
+            '<figcaption><b>%s</b>, %s%s. Sentinel-2, %s. Contains modified Copernicus Sentinel-2 data.</figcaption></figure>') % (
+        e(s["id"]), ' hreflang="en"' if cs else "", e(im["now"]), e(alt), e(s["name"]), e(where), (" · " + e(stage)) if stage else "", e(d))
+
+
+def mat_hero(m, ref, live, kicker, lede, nxt, cs=False):
+    pic = mat_pic(m, ref, live, cs)
+    return '<div class="mv-hero%s">%s<div><p class="kicker"><i></i>%s</p><h1>%s</h1><p class="lede">%s</p>%s</div></div>' % (
+        "" if pic else " mv-nopic", pic, e(kicker), e(mat_h1(m, ref["materials"][m], cs)), e(lede),
+        ('<p class="mv-next"><b>%s</b>%s</p>' % (e(nxt[0]), e(nxt[1]))) if nxt else "")
+
+
+def mat_bars(rows):
+    """rows of (stage, share or None, label). One bar per stage, readable on a phone."""
+    return '<ul class="mv-bars">%s</ul>' % "".join(
+        '<li><span>%s</span><b>%s</b>%s</li>' % (e(a), e(c), ('<i style="--a:%s%%"></i>' % min(100, p)) if p is not None else "") for a, p, c in rows)
+
+
+def mat_fold(heading, inner):
+    return '<details><summary><h2>%s</h2></summary>%s</details>' % (e(heading), inner)
 
 
 def material_page(m, ref, live, today):
@@ -262,35 +328,31 @@ def material_page(m, ref, live, today):
     news = [x for x in (live.get("news") or []) if isinstance(x, dict) and m in (x.get("materials") or [])][:6]
     title = "%s: who makes %s, and what it means for Europe's defence" % (name, "them" if m == "ree" else "it")   # "Rare earths" is plural
     desc = ("%s %s" % (lede_fact, info.get("uses") or "")).strip()[:300]
-    figs = []
-    if wx:
-        figs.append((pct_txt(wx), "of %s is in %s" % ((wx.get("what") or STAGE_NAME.get(worst.get("k"), "")).lower(), wx.get("who", ""))))
-    if t_meta and t_meta[3] is not None:
-        figs.append(("%d%%" % round(t_meta[3] * 100), "of EU imports of %s from outside the EU came from China in the 12 months to %s%s" % (
-            (trade_rows[0].get("label") or "").lower(), t_meta[1], " (%s alone: %d%%)" % (t_meta[1].split(" ")[0], round(t_meta[0] * 100)) if t_meta[0] is not None else "")))
-    elif t_meta and t_meta[0] is not None:
-        figs.append(("%d%%" % round(t_meta[0] * 100), "of EU imports of %s from outside the EU came from China in %s" % ((trade_rows[0].get("label") or "").lower(), t_meta[1])))
-    figs.append((str(len(sites)), "site%s watched from orbit on OreOrbit" % ("" if len(sites) == 1 else "s")))
-    if dls:
-        figs.append((day(dls[0]["date"])[:-5], "next deadline: " + dls[0].get("title", "")))
-    body = ['<article style="--c:%s">' % COL[m],
-            '<p class="kicker"><i></i>%s</p>' % e(" · ".join(x for x in [info.get("group", "Critical raw material"), spec_txt(info.get("spec"))] if x)),
-            '<h1>%s</h1>' % e(name),
-            '<p class="lede">%s</p>' % e(lede_fact + (" " + info["uses"] if info.get("uses") else "")),
-            '<dl class="figs">' + "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(a), e(b)) for a, b in figs) + '</dl>',
-            '<section><h2>Where it is made</h2>%s<p class="small">Share of world output held by the leading country at each stage. Sources: %s.</p><button type="button" class="dl" hidden>Download chart (SVG)</button></section>' % (
-                stage_chart(m, stages), e(", ".join(sorted({(stages.get(k) or {}).get("note", "") for k in ("mine", "refine", "part") if stages.get(k)} - {""})) or "USGS, IEA"))]
+    lab = (trade_rows[0].get("label") or "").lower() if trade_rows else ""
+    nxt = (day(dls[0]["date"]), dls[0].get("title", "")) if dls else None
+    body = ['<article class="mv" style="--c:%s">' % COL[m],
+            mat_hero(m, ref, live, name, info.get("uses") or lede_fact, nxt)]
+    st = [(STAGE_NAME[k], stages.get(k), stages.get(k + "Note")) for k in ("mine", "refine", "part") if stages.get(k) or stages.get(k + "Note")]
+    if len(st) > 1:
+        body.append('<section><h2>Where it is made</h2>%s<p class="small">Share of world output held by the leading country at each stage. Sources: %s.</p></section>' % (
+            mat_bars([(a, float(x.get("pct") or 0) if x else None, "%s %s" % (pct_txt(x), x.get("who", "")) if x else (n or "No public figure")) for a, x, n in st]),
+            e(", ".join(sorted({(x or {}).get("note", "") for _, x, _n in st} - {""})) or "USGS, IEA")))
     if t_svg:
+        if t_meta[3] is not None:
+            say = "In the 12 months to %s, China supplied %d%% of EU imports of %s from outside the EU." % (t_meta[1], round(t_meta[3] * 100), lab)
+        else:
+            say = "In %s, China supplied %d%% of EU imports of %s from outside the EU." % (t_meta[1], round((t_meta[0] or 0) * 100), lab)
         body.append('<section><h2>What Europe imports</h2><p>%s</p>%s<p class="small"><span class="key" style="--k:%s"></span>China <span class="key k-rest"></span>everywhere else outside the EU. Monthly value of EU imports, %s. Source: Eurostat Comext.</p><button type="button" class="dl" hidden>Download chart (SVG)</button></section>' % (
-            e("In %s, the EU imported %s of %s from outside the EU, %d%% of it from China." % (t_meta[1], eur(t_meta[2]), (trade_rows[0].get("label") or "").lower(), round((t_meta[0] or 0) * 100))), t_svg, COL[m], e(trade_rows[0].get("label") or "")))
+            e(say), t_svg, COL[m], e(trade_rows[0].get("label") or "")))
+    if sites:
+        body.append('<section><h2>Sites on the atlas</h2><ul class="sites">%s</ul></section>' % "".join(
+            '<li><a href="%s.html">%s</a><span>%s, %s</span></li>' % (e(s["id"]), e(s["name"]), e(SITE_STAGE.get(s.get("stage"), s.get("stage", "")).capitalize()), e(s.get("country", ""))) for s in sites))
+    more = len(body)
     if info.get("europe"):
         body.append('<section><h2>Why it matters for Europe</h2><p>%s</p></section>' % e(info["europe"]))
     if info.get("stats"):
         body.append('<section><h2>Key figures</h2><ul class="stats">%s</ul></section>' % "".join(
             '<li><b>%s</b> %s <span class="src">%s</span></li>' % (e(s.get("num")), e(s.get("what")), e(s.get("src"))) for s in info["stats"]))
-    if sites:
-        body.append('<section><h2>Sites on the atlas</h2><ul class="sites">%s</ul></section>' % "".join(
-            '<li><a href="%s.html">%s</a><span>%s, %s</span></li>' % (e(s["id"]), e(s["name"]), e(SITE_STAGE.get(s.get("stage"), s.get("stage", "")).capitalize()), e(s.get("country", ""))) for s in sites))
     if dls:
         body.append('<section><h2>Coming up</h2><ul class="dates">%s</ul></section>' % "".join(
             '<li><time>%s</time><span>%s%s</span></li>' % (e(day(d["date"])), e(d.get("title", "")),
@@ -326,7 +388,8 @@ def material_page(m, ref, live, today):
     qas.append(("How can a manufacturer check its exposure to %s?" % name.lower(),
                 "OreOrbit's free quick check shows which critical minerals a product type depends on (bohemiadefense.com/atlas/#check). A readiness review by Bohemia Defense maps one product line's actual parts in two to three weeks."))
     body.append(qa_section(qas))
-    body.append(cite_box(title, path, today))
+    folded = [re.sub(r'^<section[^>]*><h2>(.*?)</h2>(.*)</section>$', r'<details><summary><h2>\1</h2></summary>\2</details>', x, flags=re.S) for x in body[more:]]
+    body[more:] = ['<section class="mv-more"><h2>More.</h2>%s</section>' % "".join(folded), cite_box(title, path, today)]
     body.append('<p class="open"><a class="cta" href="../">See %s on the live atlas</a></p></article>' % e(name.lower()))
     ld = [{"@type": "Article", "@id": BASE + path + "#article", "headline": title, "description": desc, "dateModified": today, "inLanguage": "en",
            "author": {"@id": PERSON["@id"]}, "publisher": {"@id": ORG["@id"]}, "mainEntityOfPage": BASE + path,
@@ -346,34 +409,35 @@ def material_page_cs(m, ref, live, today):
     uses, europe = C.TEXTS.get(info.get("uses"), ""), C.TEXTS.get(info.get("europe"), "")
     lede = " ".join(x for x in (fact, uses) if x)
     desc = lede[:300] or title
-    body = ['<article style="--c:%s">' % COL[m], '<p class="kicker"><i></i>Kritická surovina</p>',
-            '<h1>%s</h1>' % e(name), '<p class="lede">%s</p>' % e(lede)]
-    rows = []
-    for k in ("mine", "refine", "part"):
-        x = stages.get(k)
-        if x:
-            who = C.COUNTRY.get(x.get("who"), x.get("who", ""))
-            rows.append("<li><b>%s</b> %s: %s</li>" % (e(C.STAGE[k]), e((x.get("txt") or pct_txt(x)).replace("%", "\u00a0%")), e(who)))
-    if rows:
-        body.append('<section><h2>Kde vzniká</h2><ul class="stats">%s</ul><p class="small">Podíl vedoucí země na světové produkci v dané fázi.</p></section>' % "".join(rows))
+    dls = [d for d in (R.get("deadlines") or []) if str(d.get("date", "")) >= today and d.get("title_cs")]
+    nxt = (day_cs(dls[0]["date"]), dls[0]["title_cs"]) if dls else None
+    body = ['<article class="mv" style="--c:%s">' % COL[m], mat_hero(m, ref, live, name, uses or fact, nxt, cs=True)]
+    st = [(C.STAGE[k], stages.get(k)) for k in ("mine", "refine", "part") if stages.get(k)]
+    if len(st) > 1:
+        body.append('<section><h2>Kde vzniká</h2>%s<p class="small">Podíl vedoucí země na světové produkci v dané fázi.</p></section>' % mat_bars(
+            [(a, float(x.get("pct") or 0), "%s %s" % ((x.get("txt") or pct_txt(x)).replace("%", "\u00a0%"), C.COUNTRY.get(x.get("who"), x.get("who", "")))) for a, x in st]))
     ser = dependency_series(live.get("trade"))
     share = ""
     if ser and m in ser[-1]["per"]:
         share = "Za %s dodala Čína %d\u00a0%% hodnoty dovozu %s do EU ze zemí mimo EU, u položek zahrnutých do Indexu závislosti OreOrbit (Eurostat Comext)." % (
             window_txt(ser[-1], cs=True, m=m), round(ser[-1]["per"][m] * 100), gen)
-        body.append('<section><h2>Co Evropa dováží</h2><p>%s</p><p><a href="dependency-index-cs.html">Index závislosti OreOrbit</a></p></section>' % e(share))
+    trade_rows = (live.get("trade") or {}).get("materials", {}).get(m) or []
+    t_svg = trade_chart(m, trade_rows[0], cs=True)[0] if trade_rows else ""
+    if share or t_svg:
+        chart = ('%s<p class="small"><span class="key" style="--k:%s"></span>Čína <span class="key k-rest"></span>ostatní země mimo EU. Graf: měsíční hodnota dovozu hlavní sledované položky do\u00a0EU. Zdroj: Eurostat Comext.</p><button type="button" class="dl" hidden>Stáhnout graf (SVG)</button>' % (t_svg, COL[m])) if t_svg else ""
+        body.append('<section><h2>Co Evropa dováží</h2><p>%s</p>%s<p><a href="dependency-index-cs.html">Index závislosti OreOrbit</a></p></section>' % (e(share), chart))
+    sites = [s for s in ref["sites"] if s.get("m") == m]
+    if sites:
+        body.append('<section><h2>Lokality v atlasu</h2><ul class="sites">%s</ul></section>' % "".join(
+            '<li><a href="%s.html" hreflang="en">%s</a><span>%s, %s</span></li>' % (
+                e(s["id"]), e(s["name"]), e(C.SITE_STAGE.get(s.get("stage"), "")), e(C.COUNTRY.get(s.get("country"), s.get("country", "")))) for s in sites))
+    more = len(body)
     if europe:
         body.append('<section><h2>Proč na %s Evropě záleží</h2><p>%s</p></section>' % ("nich" if plural else "něm", e(europe)))
     stats = [(s, C.TEXTS.get(s.get("what"))) for s in info.get("stats") or []]
     if any(t for _, t in stats):
         body.append('<section><h2>Hlavní čísla</h2><ul class="stats">%s</ul></section>' % "".join(
             '<li><b>%s</b> %s <span class="src">%s</span></li>' % (e(_num_cs(s.get("num"))), e(t), e(_src_cs(s.get("src")))) for s, t in stats if t))
-    sites = [s for s in ref["sites"] if s.get("m") == m]
-    if sites:
-        body.append('<section><h2>Lokality v atlasu</h2><ul class="sites">%s</ul></section>' % "".join(
-            '<li><a href="%s.html" hreflang="en">%s</a><span>%s, %s</span></li>' % (
-                e(s["id"]), e(s["name"]), e(C.SITE_STAGE.get(s.get("stage"), "")), e(C.COUNTRY.get(s.get("country"), s.get("country", "")))) for s in sites))
-    dls = [d for d in (R.get("deadlines") or []) if str(d.get("date", "")) >= today and d.get("title_cs")]
     if dls:
         body.append('<section><h2>Co se blíží</h2><ul class="dates">%s</ul></section>' % "".join(
             '<li><time>%s</time><span>%s%s</span></li>' % (e(day_cs(d["date"])), e(d["title_cs"]),
@@ -398,7 +462,8 @@ def material_page_cs(m, ref, live, today):
         qas.append(("Jak je na tom Evropa u %s?" % gen, europe))
     if qas:
         body.append(qa_section(qas, "Časté otázky"))
-    body.append(cite_box_cs(title, path, today))
+    folded = [re.sub(r'^<section[^>]*><h2>(.*?)</h2>(.*)</section>$', r'<details><summary><h2>\1</h2></summary>\2</details>', x, flags=re.S) for x in body[more:]]
+    body[more:] = ['<section class="mv-more"><h2>Více.</h2>%s</section>' % "".join(folded), cite_box_cs(title, path, today)]
     body.append('<p class="open"><a class="cta" href="../?lang=cs">Otevřít atlas</a></p></article>')
     ld = [{"@type": "Article", "@id": BASE + path + "#article", "headline": title, "description": desc, "dateModified": today, "inLanguage": "cs",
            "author": {"@id": PERSON["@id"]}, "publisher": {"@id": ORG["@id"]}, "mainEntityOfPage": BASE + path,
