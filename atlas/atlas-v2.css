@@ -1235,3 +1235,7 @@ html[lang="cs"] .toplinks .l-cs { display: inline; }
   .qc-pick::after { content: "\25BE"; position: absolute; right: 2px; bottom: 12px; pointer-events: none; color: #eceee9; font-size: 20px; }
   .qc-pick select { -webkit-appearance: none; appearance: none; width: 100%; height: 52px; padding: 0 32px 0 0; border: 0; border-radius: 0; background: #050607; color: #eceee9; font: 400 24px "Hanken Grotesk", system-ui, sans-serif; }
 }
+/* the open (or asked-for) evidence tile stands out: full line under it, the others step back */
+.sig-tile[aria-expanded="true"], .sig-tile.sig-want { border-bottom: 2px solid #eceee9 !important; }
+.sig-tiles:has(.sig-tile[aria-expanded="true"], .sig-tile.sig-want) .sig-tile:not([aria-expanded="true"]):not(.sig-want) { opacity: .45; }
+.sig-tiles .sig-tile:hover { opacity: 1 !important; }

@@ -1584,7 +1584,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       grid.addEventListener("click", (ev) => {
         const tile = ev.target.closest(".sig-tile"); if (!tile || unlocked()) return;
         ev.stopPropagation(); ev.preventDefault();
-        want = tile; gate.hidden = false; gate.scrollIntoView({ behavior: "smooth", block: "center" });
+        want = tile; grid.querySelectorAll(".sig-tile").forEach((x) => x.classList.toggle("sig-want", x === tile)); gate.hidden = false; gate.scrollIntoView({ behavior: "smooth", block: "center" });
         const em = gate.querySelector('input[type="email"]'); if (em) setTimeout(() => em.focus({ preventScroll: true }), 350);
         ooHit("act:gate"); snd();
       }, true);
@@ -1883,7 +1883,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 114"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 115"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
