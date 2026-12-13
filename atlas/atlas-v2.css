@@ -1225,3 +1225,13 @@ html[lang="cs"] .toplinks .l-cs { display: inline; }
 
 /* build 107: the name in the footer leads to the main site */
 #oo-who a { color: inherit; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 8px 0; }
+
+/* build 108: quick check product select on phones */
+.qc-pick { display: none; }
+@media (max-width: 640px) {
+  #check .qc-prods { display: none; }
+  #check .qc-pick { display: block; position: relative; margin: 8px 0 24px; text-align: left; border-bottom: 1px solid rgba(236,238,233,.3); }
+  .qc-pick span { display: block; font-size: 13px; color: #8a8f8a; }
+  .qc-pick::after { content: "\25BE"; position: absolute; right: 2px; bottom: 12px; pointer-events: none; color: #eceee9; font-size: 20px; }
+  .qc-pick select { -webkit-appearance: none; appearance: none; width: 100%; height: 52px; padding: 0 32px 0 0; border: 0; border-radius: 0; background: #050607; color: #eceee9; font: 400 24px "Hanken Grotesk", system-ui, sans-serif; }
+}
