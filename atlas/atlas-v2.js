@@ -1883,7 +1883,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 133"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 134"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -2450,7 +2450,11 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       }
       /* build 121: the plans show three lines each, the rest on request */
       const tm = document.getElementById("teams"), pl = tm && tm.querySelector(".pl3");
-      if (pl && !tm.querySelector(".pl-more")) pl.after(btn("pl-more", T("Everything included", "Vše, co je v ceně")));
+      /* build 134: fewer things to click. The invoice sentence goes; managing a subscription lives in the footer */
+      const pv = tm && tm.querySelector('.pl3-paynote a[href$="#privacy"]');
+      while (pv && pv.nextSibling) pv.nextSibling.remove();
+      const fl = document.querySelector("footer .foot-links");
+      if (fl && !fl.querySelector('a[href="manage.php"]')) { const m = document.createElement("a"); m.href = "manage.php"; m.setAttribute("data-notr", ""); m.textContent = T("Manage subscription", "Správa předplatného"); fl.appendChild(m); }
     };
     /* build 133: on phones live data opens from its menu or footer link */
     document.addEventListener("click", (e) => {
