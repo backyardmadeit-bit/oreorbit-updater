@@ -1398,6 +1398,21 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     window.ooWeekRender = render;
     render();
   }
+  /* build 138: on phones the opening keeps its height while the browser bar slides in and out, so the globe is not rebuilt
+     mid-scroll (it grew and blinked). Measured again only when the width changes (rotation) */
+  try {
+    if (window.matchMedia && matchMedia("(pointer: coarse) and (max-width: 1023px)").matches) {
+      const root = document.documentElement; let w = 0;
+      const lock = () => {
+        const pl = document.getElementById("plate");
+        if (!pl || innerWidth === w || document.body.classList.contains("exploring") || document.body.classList.contains("presenting")) return;
+        root.style.removeProperty("--hero-h");
+        const h = Math.round(pl.getBoundingClientRect().height);
+        if (h > 300) { w = innerWidth; root.style.setProperty("--hero-h", h + "px"); }
+      };
+      lock(); setTimeout(lock, 400); addEventListener("resize", lock);
+    }
+  } catch (e) { /* the opening then follows the window, as before */ }
   try { v23(); } catch (e) { /* the atlas works without it */ }
 
 
@@ -1883,7 +1898,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 137"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 138"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
