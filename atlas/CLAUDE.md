@@ -206,3 +206,4 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - Build 118 (14 Dec 2026): every small font size in atlas-v2.css and index.html raised by about 1.5 px (floor 12.5 px); the Monday brief signup is larger and now shows on phones too; the index badge is gone from the opening and sits in the menu; no decorative dots; phone globe further out; image comparison drags by finger. Keep new text at 13 px or more.
 - Build 119 (14 Dec 2026): the loading screen counts the twelve squares in (CSS only, inline in index.html), then the wordmark; it stays at least 1.4 s from page start.
 - Build 120 (14 Dec 2026): the square .oo-live mark before labels removed (it was missed in 118).
+- Build 121 (14 Dec 2026): much less text (David). Subheads gone; quick check shows three minerals; This week folds chips and later items; live data shows three numbers; plans show three lines; each with a button for the rest. Do not add text back to the home page.

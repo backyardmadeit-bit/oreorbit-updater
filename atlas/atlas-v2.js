@@ -1883,7 +1883,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 120"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 121"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -2181,7 +2181,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       ooHit(on ? "act:pick-open" : "act:pick-done");
     });
     pickT();
-    setInterval(() => { if (PH()) pickT(); }, 1200);
+    setInterval(pickT, 1200);
   }
   try { v60(); } catch (e) { window.ooErrs && window.ooErrs.push("v60: " + e.message); }
 
@@ -2433,29 +2433,33 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const btn = (cls, text) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.setAttribute("data-notr", ""); b.textContent = text; return b; };
     let qcAll = false;
     const ensure = () => {
-      if (!mq.matches) return;
+      
       const out = document.querySelector(".qc-out"), rows = out && out.querySelector(".qc-rows");
       if (rows) {
         const n = rows.querySelectorAll(".qc-row").length;
         if (qcAll && !out.classList.contains("qc-all")) out.classList.add("qc-all");
         const old = out.querySelector(".qc-more");
         const want = T("Show all " + n, "Zobrazit všech " + n);
-        if (n > 5 && (!old || old.textContent !== want)) { if (old) old.remove(); rows.after(btn("qc-more", want)); }
-        else if (n <= 5 && old) old.remove();
+        if (n > 3 && (!old || old.textContent !== want)) { if (old) old.remove(); rows.after(btn("qc-more", want)); }
+        else if (n <= 3 && old) old.remove();
       }
       const mon = document.getElementById("monday"), grid = mon && mon.querySelector(".wk2-grid");
       if (grid && !mon.querySelector(".wk-more")) grid.after(btn("wk-more", T("More news", "Další zprávy")));
       const sig = document.getElementById("signals"), tiles = sig && sig.querySelector(".sig-tiles");
       if (tiles && !sig.querySelector(".sig-more")) {
         const n = tiles.querySelectorAll(".sig-tile").length;
-        if (n) tiles.before(btn("sig-more", T("Show all " + n, "Zobrazit vše (" + n + ")")));
+        if (n) tiles.after(btn("sig-more", T("Show all " + n, "Zobrazit vše (" + n + ")")));
       }
+      /* build 121: the plans show three lines each, the rest on request */
+      const tm = document.getElementById("teams"), pl = tm && tm.querySelector(".pl3");
+      if (pl && !tm.querySelector(".pl-more")) pl.after(btn("pl-more", T("Everything included", "Vše, co je v ceně")));
     };
     document.addEventListener("click", (e) => {
-      const b = e.target.closest(".qc-more, .wk-more, .sig-more");
+      const b = e.target.closest(".qc-more, .wk-more, .sig-more, .pl-more");
       if (!b) return;
       if (b.classList.contains("qc-more")) { qcAll = true; const o = b.closest(".qc-out"); if (o) o.classList.add("qc-all"); }
       else if (b.classList.contains("wk-more")) { const m = document.getElementById("monday"); if (m) m.classList.add("wk-all"); }
+      else if (b.classList.contains("pl-more")) { const m = document.getElementById("teams"); if (m) m.classList.add("pl-all"); }
       else { const g = document.getElementById("signals"); if (g) g.classList.add("sig-open"); }
     });
     ensure();
