@@ -1293,3 +1293,7 @@ html:not(.oo-pick-open) #monday .wk2-pickrow { display: none !important; }
 @media (min-width: 900px) { #signals:not(.sig-open) .sig-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
 /* build 125: no bare percentages on the mineral chips (nobody could tell what they meant, and the chip jumped) */
 #mon-pick .chip2[data-share]::after { content: none !important; }
+/* build 126: a short footer */
+.oo-build { display: none !important; }
+/* build 126: centred actions under the quick check, rows on the same edges */
+@media (min-width: 641px) { #check .qc-keyb { display: block; margin: 14px auto 0; } #check .qc-ctas { justify-content: center; } #check .qc-key { margin-left: auto; margin-right: auto; text-align: center; } #check .qc-row { margin: 0; } }

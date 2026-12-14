@@ -158,7 +158,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <link rel="canonical" href="%(url)s">
 %(alt)s
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../library.css?v=126">
+<link rel="stylesheet" href="../library.css?v=128">
 <meta property="og:type" content="article">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -181,7 +181,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <footer class="foot">
   %(foot)s
 </footer>
-<script src="../library.js" defer></script>
+<script src="../library.js?v=128" defer></script>
 </body>
 </html>
 """ % {"title": e(title), "desc": e(desc), "desc_meta": e(meta_desc(desc)), "url": e(url), "ld": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
@@ -810,8 +810,8 @@ def services_body(lang, subj):
     way = lambda x, href: ('<div><p class="sv-big">%s</p><h3>%s</h3><p>%s</p><a href="%s">%s</a></div>' % (x[0], x[2], x[3], href, x[4]))
     return ('<div class="sv"><div class="sv-hero"><div><h1>%s</h1><p class="lede">%s</p>'
             '<p class="open"><a class="cta" href="%s">%s</a> &nbsp; <a href="../oreorbit-sample-assessment.pdf">%s</a></p></div>'
-            '<figure class="sv-fig"><figcaption>%s</figcaption><p class="sv-head"><span class="sv-a">%s</span><span class="sv-b">%s</span></p>'
-            '<ul>%s</ul><div class="sv-sw" hidden><button type="button" aria-pressed="true">%s</button><button type="button" aria-pressed="false">%s</button></div></figure></div>'
+            '<figure class="sv-fig"><input type="radio" name="sv" id="sv-1" checked><input type="radio" name="sv" id="sv-2"><figcaption>%s</figcaption><p class="sv-head"><span class="sv-a">%s</span><span class="sv-b">%s</span></p>'
+            '<ul>%s</ul><div class="sv-sw"><label for="sv-1">%s</label><label for="sv-2">%s</label></div></figure></div>'
             % (t["h1"], t["lede"], s, t["call"], t["sample"], t["cap"], t["h_a"], t["h_b"], bars, t["sw"][0], t["sw"][1])
             + '<section><h2>%s</h2><div class="sv-ways">%s%s%s</div><p class="small">%s</p></section>'
             % (t["ways"], way(t["free"], t["free"][5]), way(t["mon"], t["mon"][5]), way(t["rev"], s), t["small"])
@@ -1925,7 +1925,7 @@ def embed_page(live, today):
 <style>body{margin:0;padding:18px 20px 14px;background:#050607}.e-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.e-n{font-weight:300;font-size:44px;letter-spacing:-.04em;line-height:1}.e-t{color:#a3aaae;font-size:14px;max-width:46ch}.e-s{margin-top:6px;font-size:12px;color:#697176}.e-s a{color:#a3aaae}</style></head>
 <body><div class="e-top"><div class="e-n">%(v)d%%</div><div class="e-t">China's share of EU imports of the twelve critical minerals behind Europe's defence, %(month)s</div></div>
 %(chart)s
-<div class="e-s">OreOrbit Dependency Index · Eurostat Comext · <a href="%(base)sp/dependency-index.html" target="_blank" rel="noopener">OreOrbit by Bohemia Defense</a></div><script src="../library.js" defer></script></body></html>
+<div class="e-s">OreOrbit Dependency Index · Eurostat Comext · <a href="%(base)sp/dependency-index.html" target="_blank" rel="noopener">OreOrbit by Bohemia Defense</a></div><script src="../library.js?v=128" defer></script></body></html>
 """ % {"base": BASE, "v": v, "month": e(window_txt(last)), "chart": index_chart(series)}
     return path, html
 
