@@ -1883,7 +1883,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 116"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 117"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -2295,7 +2295,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       const longer = w.filter(([, n]) => n > lo).map(([m, n]) => IDX_NAMES[m][cs ? 1 : 0] + " " + n);
       badge.title = (cs ? "Okno: " : "Window: ") + win + (longer.length ? " \u00b7 " : "") + (longer.length ? (cs ? "Každá surovina nejméně za " + lo + "\u00a0" + (lo < 5 ? "měsíce" : "měsíců") + ", déle tam, kde je dovoz slabý: " + longer.join(", ") + "."
         : "Each mineral over at least " + lo + " months, longer where imports are thin: " + longer.join(", ") + ".") : "");
-      badge.innerHTML = `<b class="idx-v">${v}${cs ? "\u00a0%" : "%"}</b><span class="idx-t"><strong>${T("Dependency Index", "Index závislosti")}</strong><span>${esc(T("China's share of EU critical-mineral imports", "podíl Číny na dovozu kritických surovin do\u00a0EU"))}</span></span>${spark()}`;
+      badge.innerHTML = `<b class="idx-v">${v}</b><span class="idx-t"><span>${esc(T("of every 100 euros Europe spends on a typical defence metal from abroad go to China.", "ze\u00a0100 eur, které Evropa dá za typický obranný kov ze zahraničí, jde do\u00a0Číny."))}</span><strong>${T("Dependency Index", "Index závislosti")}</strong></span>${spark()}`;
       badge.setAttribute("data-notr", ""); badge.classList.add("idx-92");
       badge.hidden = false; badge.classList.remove("idx-wait"); badge.removeAttribute("aria-hidden"); badge.removeAttribute("tabindex"); return true;
     };
