@@ -1366,7 +1366,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       const html = `<div class="wk2-status">${status}</div>` +
         `<div class="wk2-grid"><div class="wk2-dl">${nx ? `<p class="wk2-k">${esc(T("Next deadline", "Nejbližší termín"))}</p><p class="wk2-big">${esc(nx.cd || nx.d)}</p><a class="wk2-dlt" href="${esc(nx.href)}" target="_blank" rel="noopener">${esc(nx.t)}</a><p class="wk2-date">${esc(nx.d.trim())}</p>` +
           (later.length ? `<ul class="wk2-later">${later.map((x) => `<li><span>${esc(x.d.trim())}</span><a href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`).join("")}</ul>` : "") : ""}</div>` +
-        `<div class="wk2-feed"><p class="wk2-k">${esc(T("What moved this week", "Co se tento týden změnilo"))}</p><ul>${feed.map((x, k) => `<li><span class="wk2-d">${dot(x.ms)}</span>${x.href ? `<a href="${esc(x.href)}" target="_blank" rel="noopener"${x.en ? ' lang="en"' : ""}>${esc(x.t)}</a>` : `<button type="button" data-k="${k}"${x.en ? ' lang="en"' : ""}>${esc(x.t)}</button>`}<small>${esc(x.meta)}</small></li>`).join("") || `<li class="wk2-none">${esc(T("Nothing new for these minerals this week.", "Pro tyto suroviny tento týden nic nového."))}</li>`}</ul></div></div>` +
+        `<div class="wk2-feed"><p class="wk2-k">${esc(T("Latest news", "Nejnovější zprávy"))}</p><ul>${feed.map((x, k) => `<li><span class="wk2-d">${dot(x.ms)}</span>${x.href ? `<a href="${esc(x.href)}" target="_blank" rel="noopener"${x.en ? ' lang="en"' : ""}>${esc(x.t)}</a>` : `<button type="button" data-k="${k}"${x.en ? ' lang="en"' : ""}>${esc(x.t)}</button>`}<small>${esc(x.meta)}</small></li>`).join("") || `<li class="wk2-none">${esc(T("Nothing new for these minerals this week.", "Pro tyto suroviny tento týden nic nového."))}</li>`}</ul></div></div>` +
         `<div class="wk2-foot"><button type="button" class="btn small" data-act="pack">${esc(T("Board pack · 7 slides", "Podklady pro vedení · 7 snímků"))}</button><a class="wk2-arch" href="p/briefs.html">${esc(T("All weekly briefs", "Všechny týdenní přehledy"))}</a></div>`;
       if (html !== sig || boxE.innerHTML.length < 20) { sig = html; boxE.innerHTML = html; }
       lastFeed = feed;
@@ -1567,7 +1567,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       const mineFeed = uniq.filter((x) => x.ms && x.ms.length && x.ms.some((m) => sel.includes(m)));
       const general = uniq.filter((x) => !x.ms || !x.ms.length);
       const feed = all10 ? uniq.slice(0, 5) : mineFeed.slice(0, 5).concat(general.slice(0, mineFeed.length >= 5 ? 0 : 1)).slice(0, 5);
-      return { nx: mine[0], later: mine.slice(1, 3), feed, week: BRIEF && BRIEF.week };
+      return { nx: mine[0], later: mine.slice(1, 3), feed: feed.length ? feed : uniq.slice(0, 3), week: BRIEF && BRIEF.week };
     };
     /* the free brief and monitoring, told apart in one line */
     const sub = document.querySelector(".wk2-sub > div:first-child");
@@ -1883,7 +1883,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 131"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 132"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 

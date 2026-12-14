@@ -217,3 +217,4 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - Build 129 (14 Dec 2026): no euro figure in This week (picture only); library page titles large and left.
 - Build 130 (14 Dec 2026): one look with the home pages: headings huge and left, square flat controls, no eyebrows (David: European defence and space sites).
 - Build 131 (14 Dec 2026): the weekly euro figure and its hundred squares are back next to the picture (David: the picture alone says nothing).
+- Build 132 (14 Dec 2026): news leads This week; phones keep live data before plans, plans show one line until asked; section menu without a dot, one line per item; Explore the globe left-aligned.
