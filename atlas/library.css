@@ -331,3 +331,16 @@ details.method.faq>summary{padding:18px 0}details.method.faq>summary h2{font-siz
 /* build 129: page titles like the home pages: large, left, calm */
 h1 { font-weight: 400 !important; font-size: clamp(34px, 4.2vw, 64px) !important; line-height: 1.06 !important; letter-spacing: -.03em !important; max-width: 16em; }
 h2 { font-weight: 400; letter-spacing: -.02em; }
+
+/* 14 Dec 2026, audit: the same look as the home pages: one left edge, square controls, no boxes, no decorative dots */
+.bar { padding-left: clamp(20px, 4vw, 56px) !important; padding-right: clamp(16px, 4vw, 56px) !important; }
+.doc, .foot { margin-left: 0 !important; margin-right: 0 !important; padding-left: clamp(20px, 4vw, 56px) !important; }
+.foot { max-width: none !important; }
+a.cta, button.dl, button.copy, .ix-chips button, .sv button, .sv label, .open a, p.open a { border-radius: 0 !important; }
+.cite { border: 0 !important; border-top: 1px solid var(--rule) !important; border-radius: 0 !important; background: none !important; padding: 22px 0 0 !important; }
+.cite-text { overflow-wrap: anywhere; }
+.kicker i { display: none !important; }
+.kicker:has(a) i { display: inline-block !important; }
+.tbl td:first-child { white-space: nowrap; }
+.sat img, .figs, .person img { border-radius: 0 !important; }
+@media (max-width: 640px) { .bar nav a.lang { display: inline !important; } }

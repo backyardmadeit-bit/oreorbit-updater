@@ -122,6 +122,11 @@ def pct_txt(x):
     return (">" if x.get("approx") == ">" else "") + "%s%%" % x.get("pct")
 
 
+def _short(t, n):
+    """Cut at a word, with an ellipsis."""
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;:.") + "\u2026"
+
+
 def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=None):
     url = BASE + path
     ld = {"@context": "https://schema.org", "@graph": [
@@ -158,7 +163,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <link rel="canonical" href="%(url)s">
 %(alt)s
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../library.css?v=129">
+<link rel="stylesheet" href="../library.css?v=131">
 <meta property="og:type" content="article">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -1970,7 +1975,7 @@ def brief_pages(live, today):
             e(day(wk)), e(title), e(b.get("lede") or ""), items, ('<section><h2>What to watch</h2><ul class="plain">%s</ul></section>' % watch) if watch else "", cite_box(title, path, today))
         desc = ("%s: %s" % (title, b.get("lede") or ""))[:300]
         out[path] = page(path, title, desc, body, [article_ld(path, title, desc, today, wk)], today, [("Atlas", ""), ("Library", "p/index.html"), ("Weekly briefs", "p/briefs.html"), (day(wk), path)])
-        rows.append('<li><a href="brief-%s.html">%s</a><span>%s</span></li>' % (wk, e(title), e((b.get("lede") or "")[:160])))
+        rows.append('<li><a href="brief-%s.html">%s</a><span>%s</span></li>' % (wk, e(title), e(_short(b.get("lede") or "", 160))))
     if rows:
         path = "p/briefs.html"
         title = "Weekly briefs: the week in critical minerals and Europe's defence supply chain"
