@@ -163,7 +163,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <link rel="canonical" href="%(url)s">
 %(alt)s
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../library.css?v=132">
+<link rel="stylesheet" href="../library.css?v=140">
 <meta property="og:type" content="article">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -345,6 +345,7 @@ def material_page(m, ref, live, today):
     nxt = (day(dls[0]["date"]), dls[0].get("title", "")) if dls else None
     body = ['<article class="mv" style="--c:%s">' % COL[m],
             mat_hero(m, ref, live, name, info.get("uses") or lede_fact, nxt)]
+    body.insert(1, '<p class="mv-back"><a href="index.html">&larr; Back to Library</a></p>')
     st = [(STAGE_NAME[k], stages.get(k), stages.get(k + "Note")) for k in ("mine", "refine", "part") if stages.get(k) or stages.get(k + "Note")]
     if len(st) > 1:
         body.append('<section><h2>Where it is made</h2>%s<p class="small">Share of world output held by the leading country at each stage. Sources: %s.</p>%s</section>' % (
@@ -424,7 +425,7 @@ def material_page_cs(m, ref, live, today):
     desc = lede[:300] or title
     dls = [d for d in (R.get("deadlines") or []) if str(d.get("date", "")) >= today and d.get("title_cs")]
     nxt = (day_cs(dls[0]["date"]), dls[0]["title_cs"]) if dls else None
-    body = ['<article class="mv" style="--c:%s">' % COL[m], mat_hero(m, ref, live, name, uses or fact, nxt, cs=True)]
+    body = ['<article class="mv" style="--c:%s">' % COL[m], '<p class="mv-back"><a href="index-cs.html">&larr; Zpět do knihovny</a></p>', mat_hero(m, ref, live, name, uses or fact, nxt, cs=True)]
     st = [(C.STAGE[k], stages.get(k)) for k in ("mine", "refine", "part") if stages.get(k)]
     if len(st) > 1:
         body.append('<section><h2>Kde vzniká</h2>%s<p class="small">Podíl vedoucí země na světové produkci v dané fázi.</p>%s</section>' % (mat_bars(
@@ -2320,7 +2321,7 @@ def faq_qas(ref, live, cfg, today, cs=False):
                       "Z %d lokalit, které OreOrbit sleduje, jsou v Česku tyto: %s. Surovinovou politiku státu má na starosti Ministerstvo průmyslu a obchodu (MPO). Čeští výrobci munice, obrněných vozidel, radarů a optiky závisí na stejných surovinách jako zbytek evropského obranného průmyslu, hlavně na wolframu, antimonu, manganové oceli, galiu a germaniu." % (
                           nsite, "; ".join(parts)), [(s.get("name"), s["id"] + ".html") for s in cz]))
         q.append(("posouzeni", "Jak může výrobce posoudit svou expozici, například kvůli článku 24?",
-                  "Prvním krokem je bezplatná rychlá kontrola v atlasu: zvolíte typ výrobku a za minutu uvidíte, na kterých surovinách závisí a kde jsou rizika. Monitoring za %s € měsíčně hlídá vámi zvolené suroviny, jejich lokality a termíny, posílá upozornění týž den, osobní pondělní vydání s datovým souborem a jednou měsíčně odpoví na vaši otázku člověk do dvou pracovních dnů. Posouzení připravenosti jedné výrobní řady pro vedení firmy (registr dílů s kritickými surovinami, zátěžové testy proti platným vývozním kontrolám a podklad pro článek 24) je na míru: rozsah a cenu domluvíme na úvodním 30minutovém hovoru zdarma." % price,
+                  "Prvním krokem je bezplatná rychlá kontrola v atlasu: zvolíte typ výrobku a za minutu uvidíte, na kterých surovinách závisí a kde jsou rizika. Monitoring za %s € měsíčně hlídá vámi zvolené suroviny, jejich lokality a termíny, posílá upozornění týž den, osobní pondělní vydání s datovým souborem a jednou měsíčně odpoví na vaši otázku člověk do dvou pracovních dnů. Posouzení připravenosti jedné výrobní řady pro vedení firmy (registr dílů s kritickými surovinami, zátěžové testy proti platným vývozním kontrolám a podklad pro článek 24) se skládá podle vašeho výrobku: rozsah a cenu domluvíme na úvodním 30minutovém hovoru zdarma." % price,
                   [("Služby", "services-cs.html"), ("Rychlá kontrola", "../?lang=cs#check")]))
         q.append(("david-madali", "Kdo je David Madali?",
                   "David Madali je pražský analytik obranného průmyslu, kritických surovin a kosmické ekonomiky. V roce 2024 založil Bohemia Defense a v roce 2026 vytvořil OreOrbit. Jako analytika ho v červenci 2025 citovala čínská služba BBC News. Má zkušenosti z ekonomie, ekonomické diplomacie na Ministerstvu zahraničních věcí ČR a exportního poradenství v CzechTrade, kde založil klastr 12 firem z bezpečnostního průmyslu. Osobní stránka je madali.cz.",
@@ -2366,7 +2367,7 @@ def faq_qas(ref, live, cfg, today, cs=False):
                   "Of the %d sites OreOrbit watches, these are in Czechia: %s. The Czech Ministry of Industry and Trade (MPO) is responsible for the country's raw-materials policy. Czech makers of ammunition, armoured vehicles, radar and optics depend on the same minerals as the rest of Europe's defence industry, above all tungsten, antimony, manganese steel, gallium and germanium." % (
                       nsite, ". ".join(parts)), [(s.get("name"), s["id"] + ".html") for s in cz]))
     q.append(("exposure", "How can a manufacturer check its exposure, for example for Article 24?",
-              "Start with the free quick check on the atlas: choose a product type and see in a minute which minerals it depends on and where the risks are. Monitoring (€%s a month) watches the minerals you choose, their sites and deadlines, and sends same-day alerts, a personal Monday edition with a data file, and one question a month answered by a person within two working days. A readiness review of one product line for your board (a register of every part with a critical raw material, stress tests against current export controls, and documentation for Article 24) is tailored: scope and price are agreed in a free 30-minute intro call." % price,
+              "Start with the free quick check on the atlas: choose a product type and see in a minute which minerals it depends on and where the risks are. Monitoring (€%s a month) watches the minerals you choose, their sites and deadlines, and sends same-day alerts, a personal Monday edition with a data file, and one question a month answered by a person within two working days. A readiness review of one product line for your board (a register of every part with a critical raw material, stress tests against current export controls, and documentation for Article 24) is scoped around your product: scope and price are agreed in a free 30-minute intro call." % price,
               [("Services", "services.html"), ("Quick check", "../#check")]))
     q.append(("david-madali", "Who is David Madali?",
               "David Madali is a Prague-based analyst of the defence industry, critical raw materials and the space economy. He founded Bohemia Defense in 2024 and built OreOrbit in 2026. BBC News Chinese quoted him as an analyst in July 2025. His background is in economics, economic diplomacy at the Czech Ministry of Foreign Affairs and export consulting at CzechTrade, where he set up a cluster of 12 security-industry companies. His personal site is madali.cz.",

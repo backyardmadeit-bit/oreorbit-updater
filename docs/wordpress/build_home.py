@@ -28,7 +28,7 @@ L = {
         note="Cancel anytime. Money back within the first month.",
         call="Book a free 30-minute intro call", start="Start monitoring", full="Services in detail",
         bk_h="The Quiet War", bk_p="A book on who controls Europe’s critical raw materials. Free to read.", bk_a="Read the book",
-        an_h="Latest analysis",
+        an_h="Latest analysis", mon_alt="A sample Monday e-mail from OreOrbit", mon_cap="A sample Monday e-mail.",
         fd_h="David Madali", fd_p="Prague-based analyst of the defence industry and critical raw materials. Founded Bohemia Defense in 2024 and built OreOrbit.",
         fd_a="Founder page", copy="Copy email", copied="Copied", li="LinkedIn", intro="Book a 30-minute intro call",
         foot="Bohemia Defense, defence-industry analysis from Prague", ft=("Legal", "OreOrbit", "OreOrbit library", "Data licences"),
@@ -50,7 +50,7 @@ L = {
         note="Zrušíte kdykoli. Do měsíce vrátíme peníze.",
         call="Domluvit úvodní 30minutový hovor", start="Spustit monitoring", full="Služby podrobně",
         bk_h="Na čem stojí evropská obrana", bk_p="Kniha o&nbsp;tom, kdo ovládá kritické suroviny pro Evropu. Zdarma ke čtení.", bk_a="Číst knihu",
-        an_h="Nejnovější analýzy",
+        an_h="Nejnovější analýzy", mon_alt="Ukázka pondělního e-mailu OreOrbit", mon_cap="Ukázka pondělního e-mailu.",
         fd_h="David Madali", fd_p="Analytik obranného průmyslu a&nbsp;kritických surovin z&nbsp;Prahy. V&nbsp;roce 2024 založil Bohemia Defense a&nbsp;postavil OreOrbit.",
         fd_a="Stránka zakladatele", copy="Zkopírovat e-mail", copied="Zkopírováno", li="LinkedIn", intro="Domluvit 30minutový hovor",
         foot="Bohemia Defense, analýzy obranného průmyslu z&nbsp;Prahy", ft=("Právní informace", "OreOrbit", "Knihovna OreOrbit", "Licence dat"),
@@ -115,7 +115,7 @@ html,body{background:#050607!important;overflow-x:hidden}
 .bdl ul.posts{list-style:none;margin-top:56px}
 .bdl ul.posts li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;align-items:baseline;padding:26px 0;border-top:1px solid rgba(236,238,233,.14)}
 .bdl ul.posts time{font-size:15px;color:#6f777c}
-.bdl ul.posts a{font-size:clamp(20px,2vw,30px);line-height:1.3}
+.bdl ul.posts li.pic{grid-template-columns:200px 140px minmax(0,1fr);align-items:center}.bdl ul.posts a.th img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:left}.bdl figure.mon{margin:clamp(48px,6vw,80px) 0 0;max-width:390px}.bdl figure.mon img{display:block;width:100%;height:auto;border:1px solid rgba(236,238,233,.14)}.bdl figure.mon figcaption{margin-top:12px;font-size:15px;color:#6f777c}.bdl h2{text-wrap:balance}.bdl ul.posts a{font-size:clamp(20px,2vw,30px);line-height:1.3}
 .bdl .who{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
 .bdl .who img{display:block;width:100%;height:auto}
 .bdl .who p{margin-top:18px;max-width:30em;color:#a3aaae}
@@ -130,7 +130,7 @@ html,body{background:#050607!important;overflow-x:hidden}
 .bdl h1{font-size:11.4vw}
 .bdl .sat,.bdl .plan,.bdl .who{grid-template-columns:minmax(0,1fr)}
 .bdl .plan{gap:8px}
-.bdl ul.posts li{grid-template-columns:minmax(0,1fr);gap:4px}
+.bdl ul.posts li{grid-template-columns:minmax(0,1fr);gap:4px}.bdl ul.posts li.pic{grid-template-columns:minmax(0,1fr)}.bdl ul.posts a.th{margin-bottom:12px}
 .bdl .who img{max-width:240px}
 }
 """
@@ -146,7 +146,7 @@ JS = """<script>
     if (a.tagName === "BUTTON" && navigator.clipboard) navigator.clipboard.writeText(a.dataset.addr).then(function () { var t = a.textContent; a.textContent = a.dataset.done; setTimeout(function () { a.textContent = t; }, 2200); });
   });
   var list = root.querySelector(".posts"), cs = root.getAttribute("lang") === "cs";
-  fetch("/wp-json/wp/v2/posts?per_page=30&_fields=link,title,date,excerpt").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (posts) {
+  fetch("/wp-json/wp/v2/posts?per_page=30&_embed=wp:featuredmedia&_fields=link,title,date,excerpt,_links,_embedded").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (posts) {
     var tmp = document.createElement("div"), txt = function (h) { tmp.innerHTML = h || ""; return (tmp.textContent || "").trim(); };
     posts = posts.filter(function (p) { return ((txt(p.title.rendered + " " + p.excerpt.rendered).match(/[áčďěéíňřšťůúýž]/gi) || []).length >= 5) === cs; }).slice(0, 4);
     if (!posts.length) return;
@@ -154,7 +154,10 @@ JS = """<script>
     posts.forEach(function (p) {
       var li = document.createElement("li"), t = document.createElement("time"), a = document.createElement("a");
       t.textContent = new Date(p.date).toLocaleDateString(root.dataset.locale, { day: "numeric", month: "short", year: "numeric" });
-      a.href = p.link; a.textContent = txt(p.title.rendered); li.appendChild(t); li.appendChild(a); list.appendChild(li);
+      a.href = p.link; a.textContent = txt(p.title.rendered);
+      var m = ((p._embedded || {})["wp:featuredmedia"] || [])[0], z = ((m || {}).media_details || {}).sizes || {}, src = (z.medium_large || z.medium || {}).source_url || (m || {}).source_url;
+      if (src) { var f = document.createElement("a"), im = document.createElement("img"); f.href = p.link; f.tabIndex = -1; f.className = "th"; f.setAttribute("aria-hidden", "true"); im.src = src; im.alt = ""; im.loading = "lazy"; f.appendChild(im); li.appendChild(f); li.className = "pic"; }
+      li.appendChild(t); li.appendChild(a); list.appendChild(li);
     });
   }).catch(function () {});
 })();
@@ -177,7 +180,7 @@ def page(lang):
 <section id="about"><div class="sat">{sat}</div><p class="cred">{cred}</p></section>
 <section class="w" id="oreorbit"><h2>{oo_h}</h2><p class="lead">{oo_p}</p><div class="row"><a class="u" href="{atlas}">{open}</a><a class="u" href="{lib}">{lib_t}</a></div>
 <div class="mines"><span style="padding:8px 0">{mines_t}</span>{mines}</div></section>
-<section class="w" id="services"><h2>{sv_h}</h2><div class="plans">{plans}</div><p class="note">{note}</p>
+<section class="w" id="services"><h2>{sv_h}</h2><div class="plans">{plans}</div><figure class="mon"><img src="{img}monday-{lang}-2026-12.jpg" alt="{mon_alt}" width="780" height="976" loading="lazy" decoding="async"><figcaption>{mon_cap}</figcaption></figure><p class="note">{note}</p>
 <div class="row"><a class="u" href="{cal}"{ext}>{call}</a><a class="u" href="{teams}">{start}</a><a class="u" href="{svc}">{full}</a></div></section>
 <section class="w" id="book"><div class="bk"><div><h2>{bk_h}</h2><p class="lead">{bk_p}</p><div class="row"><a class="u" href="{book}">{bk_a}</a></div></div><a class="cov" href="{book}"><img src="{book}img/cover.jpg" alt="{bk_h}" width="1600" height="2400" loading="lazy" decoding="async"></a></div></section>
 <section class="w" id="publications"><h2>{an_h}</h2><ul class="posts"></ul></section>
@@ -191,7 +194,7 @@ def page(lang):
            n0=nav[0], n1=nav[1], n2=nav[2], n3=nav[3], o0=c["other"][0], o1=c["other"][1], o2=c["other"][2],
            h0=c["h1"][0], h1=c["h1"][1], f0=c["ft"][0], f1=c["ft"][1], f2=c["ft"][2], f3=c["ft"][3],
            **{k: c[k] for k in ("locale", "atlas", "lib", "svc", "teams", "book", "legal", "founder", "lede", "open", "cred", "oo_h", "oo_p", "lib_t",
-                                "sv_h", "note", "call", "start", "full", "bk_h", "bk_p", "bk_a", "an_h", "fd_h", "fd_p", "fd_a", "copied", "copy", "intro", "li", "foot")})
+                                "sv_h", "note", "call", "start", "full", "bk_h", "bk_p", "bk_a", "an_h", "mon_alt", "mon_cap", "fd_h", "fd_p", "fd_a", "copied", "copy", "intro", "li", "foot")})
     return "<style>" + CSS + "</style>\n" + body + JS + "\n"
 
 
