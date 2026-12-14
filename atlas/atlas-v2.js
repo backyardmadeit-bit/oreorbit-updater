@@ -1288,7 +1288,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
         const mo = +last.month.slice(5, 7), yr = +last.month.slice(0, 4), a = (mo + 9) % 12;
         const names = CS ? MON_CS : MON_EN;
         const span = names[a] + (mo >= 3 ? "" : " " + (yr - 1)) + (CS ? " až " : " to ") + names[mo - 1] + " " + yr;
-        const head = CS ? "Z každých 100 € dovozu " + OF[m] + " ze zemí mimo EU je " + v + " € z Číny." : "Of every €100 of " + EN[m] + " the EU imports from outside, €" + v + " comes from China.";
+        const head = CS ? "z každých 100 € za dovoz " + OF[m] + " do EU jde do Číny." : "of every €100 the EU spends importing " + EN[m] + " goes to China.";   // reads on from the big figure above
         const sub = CS ? "Dovoz do EU podle hodnoty, " + span + "." : "EU imports by value, " + span + ".";
         const mine = ok.filter((id) => byId[id].m === m), pick = mine.length ? mine : ok, sid = pick.length ? pick[wk % pick.length] : null;
         let fig = "";
@@ -1883,7 +1883,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 124"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 125"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -2431,13 +2431,11 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     label();
     if (mq.addEventListener) mq.addEventListener("change", label);
     const btn = (cls, text) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.setAttribute("data-notr", ""); b.textContent = text; return b; };
-    let qcAll = false;
     const ensure = () => {
       
       const out = document.querySelector(".qc-out"), rows = out && out.querySelector(".qc-rows");
       if (rows) {
         const n = rows.querySelectorAll(".qc-row").length;
-        if (qcAll && !out.classList.contains("qc-all")) out.classList.add("qc-all");
         const old = out.querySelector(".qc-more");
         const want = T("Show all " + n, "Zobrazit všech " + n);
         if (n > 3 && (!old || old.textContent !== want)) { if (old) old.remove(); rows.after(btn("qc-more", want)); }
@@ -2457,13 +2455,15 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     document.addEventListener("click", (e) => {
       const b = e.target.closest(".qc-more, .wk-more, .sig-more, .pl-more");
       if (!b) return;
-      if (b.classList.contains("qc-more")) { qcAll = true; const o = b.closest(".qc-out"); if (o) o.classList.add("qc-all"); }
+      if (b.classList.contains("qc-more")) { const c = document.getElementById("check"); if (c) c.classList.add("qc-all"); }   // on the section, which is never rebuilt
       else if (b.classList.contains("wk-more")) { const m = document.getElementById("monday"); if (m) m.classList.add("wk-all"); }
       else if (b.classList.contains("pl-more")) { const m = document.getElementById("teams"); if (m) m.classList.add("pl-all"); }
       else { const g = document.getElementById("signals"); if (g) g.classList.add("sig-open"); }
     });
     ensure();
     setInterval(ensure, 800);
+    const chk = document.getElementById("check");   // the result is redrawn often: put the button back in the same frame, so nothing jumps
+    if (chk) new MutationObserver(ensure).observe(chk, { childList: true, subtree: true });
   }
   try { v84(); } catch (e) { window.ooErrs && window.ooErrs.push("v84: " + e.message); }
 
