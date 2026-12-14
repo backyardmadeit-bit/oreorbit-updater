@@ -1469,7 +1469,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       setMinerals(q.mins);
       if (cin) {
         if (!follow) { follow = document.createElement("a"); follow.className = "qc-follow"; follow.href = "#monday"; cin.appendChild(follow); follow.addEventListener("click", () => ooHit("act:qc-follow")); }
-        follow.innerHTML = `<i></i><span>${esc(T("This week now follows the " + q.mins.length + " minerals in " + q.name.toLowerCase() + ".", "Sekce Tento týden teď sleduje " + q.mins.length + " " + O.csPlural(q.mins.length, "surovinu", "suroviny", "surovin") + ", na kterých stojí " + q.name.toLowerCase() + "."))}</span><b>${esc(T("See what is moving", "Co se mění"))} →</b>`;
+        follow.innerHTML = `<i></i><span>${esc(T("This week now follows the " + q.mins.length + " minerals in " + q.name.toLowerCase() + ".", "Sekce Tento týden teď sleduje " + q.mins.length + " " + O.csPlural(q.mins.length, "surovinu", "suroviny", "surovin") + ", na kterých stojí " + q.name.toLowerCase() + "."))}</span><b>${esc(T("See what is moving", "Co se mění"))}</b>`;
       }
     });
     // the sign-up forms: the free Monday brief and paid monitoring
@@ -1883,7 +1883,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 127"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 128"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
