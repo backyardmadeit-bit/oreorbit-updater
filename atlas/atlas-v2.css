@@ -1388,3 +1388,9 @@ body #plate .hero-copy .hero-cta #cta-explore { align-self: flex-start !importan
 @media (max-width: 640px) { #teams .wx-cal { display: inline-block; margin-left: 0; align-self: flex-start; } #teams .wx-mail { align-self: flex-start; } }
 /* build 138: the locked opening height (set by atlas-v2.js on phones and tablets) */
 @media (pointer: coarse) and (max-width: 1023px) { html[style*="--hero-h"] body:not(.exploring):not(.presenting) #plate.hero { height: var(--hero-h) !important; min-height: 0 !important; } }
+/* build 139: Explore tiles show the whole mineral name; no bold last words, risk pills or green dot */
+html[lang] body .el:not(.sys) { height: auto; min-height: 104px; width: auto; min-width: 96px; }
+html[lang] body .el .el-name { font-size: 12.5px; line-height: 17px; min-height: 17px; flex: none; }
+body .wk3-h b, body .wx-big b { font-weight: inherit; }
+body .qc-lv em { background: none; border-radius: 0; padding: 0; }
+body #live-btn .live-dot { display: none; }
