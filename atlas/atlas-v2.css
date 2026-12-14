@@ -1284,7 +1284,7 @@ html:not(.oo-pick-open) #monday .wk2-pickrow { display: none !important; }
 @media (min-width: 768px) {
   #signals:not(.sig-open) .sig-tile:not(.has-num), #signals:not(.sig-open) .sig-tile.has-num ~ .sig-tile.has-num ~ .sig-tile.has-num ~ .sig-tile.has-num { display: none !important; }
 }
-#teams:not(.pl-all) .pl3 li:nth-child(n+4), #teams:not(.pl-all) .pl3-fine, #teams:not(.pl-all) .pl3-guar p:not(.pl3-man) { display: none !important; }
+#teams:not(.pl-all) .pl3 li:nth-child(n+4), #teams:not(.pl-all) .pl3-fine { display: none !important; }
 .oo-pickt { display: flex; width: max-content; }
 /* build 122: this week is the picture, the figure and the sign-up; the list opens with More news. Three figures sit in the middle. */
 #monday:not(.wk-all) .wk2-grid, #monday:not(.wk-all) .oo-pickt { display: none !important; }

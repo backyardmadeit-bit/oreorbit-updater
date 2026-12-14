@@ -208,3 +208,4 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - Build 120 (14 Dec 2026): the square .oo-live mark before labels removed (it was missed in 118).
 - Build 121 (14 Dec 2026): much less text (David). Subheads gone; quick check shows three minerals; This week folds chips and later items; live data shows three numbers; plans show three lines; each with a button for the rest. Do not add text back to the home page.
 - Build 122 (14 Dec 2026): the news list and deadline of This week open with More news; the three live figures are centred.
+- Build 123 (14 Dec 2026): the 30-day money-back line stays visible under the prices (David).
