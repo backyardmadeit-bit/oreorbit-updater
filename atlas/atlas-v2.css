@@ -1386,3 +1386,5 @@ body #plate .hero-copy .hero-cta #cta-explore { align-self: flex-start !importan
 /* build 137: the calendar link next to the e-mail, phones only (the desktop has it in the text) */
 #teams .wx-cal { display: none; }
 @media (max-width: 640px) { #teams .wx-cal { display: inline-block; margin-left: 0; align-self: flex-start; } #teams .wx-mail { align-self: flex-start; } }
+/* build 138: the locked opening height (set by atlas-v2.js on phones and tablets) */
+@media (pointer: coarse) and (max-width: 1023px) { html[style*="--hero-h"] body:not(.exploring):not(.presenting) #plate.hero { height: var(--hero-h) !important; min-height: 0 !important; } }

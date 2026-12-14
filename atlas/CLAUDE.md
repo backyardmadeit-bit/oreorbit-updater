@@ -223,3 +223,4 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - Build 135 (14 Dec 2026): payment block on phones is one sentence, the button and one line of small print.
 - Build 136 (14 Dec 2026): e-mail link next to the founder name.
 - Build 137 (14 Dec 2026): calendar link next to the e-mail on phones.
+- Build 138 (14 Dec 2026): phones lock the opening height, so the address bar no longer resizes the globe mid-scroll.
