@@ -21,6 +21,19 @@
 .dm-founder .dm-cta a:hover{border-color:currentColor}
 .dm-founder .dm-cta a.on,.dm-founder .dm-cta a.on:visited,.dm-founder .dm-cta a.on:hover{background:#eceee9 !important;color:#050607 !important;-webkit-text-fill-color:#050607 !important;border-color:#eceee9 !important}
 @media (max-width:720px){.dm-founder .dm-head,.dm-founder .dm-row{grid-template-columns:minmax(0,1fr)}.dm-founder .dm-head img{width:160px}}
+/* 14 Dec 2026: the look of the home pages: dark, huge left type, square controls */
+html,body,#page,.site,.site-content,.ast-container,.ast-separate-container,.ast-separate-container .ast-article-single,.entry-content{background:#050607 !important}
+body .entry-title,body .entry-header{display:none !important}
+.dm-founder{position:relative;width:100vw;left:50%;margin-left:-50vw;max-width:none;padding:0 clamp(20px,4vw,56px) 72px;background:#050607;color:#eceee9;text-align:left;font-size:18px}
+.dm-founder h1,.dm-founder h2,.dm-founder p,.dm-founder li,.dm-founder a{color:#eceee9}
+.dm-founder .dm-head{grid-template-columns:minmax(0,320px) minmax(0,1fr);padding:clamp(48px,7vw,112px) 0}
+.dm-founder .dm-head img{width:100%;border-radius:0}
+.dm-founder h1{font-size:clamp(52px,8.4vw,136px);line-height:.98;font-weight:400;letter-spacing:-.032em}
+.dm-founder .dm-row{grid-template-columns:minmax(0,4fr) minmax(0,8fr);padding:clamp(48px,7vw,104px) 0}
+.dm-founder h2{font-size:clamp(28px,3.2vw,48px);font-weight:400;opacity:1;letter-spacing:-.02em;line-height:1.1}
+.dm-founder .dm-cta{gap:10px 28px}
+.dm-founder .dm-cta a,.dm-founder .dm-cta a.on,.dm-founder .dm-cta a.on:visited,.dm-founder .dm-cta a.on:hover{background:none !important;color:#eceee9 !important;-webkit-text-fill-color:#eceee9 !important;border:0 !important;border-radius:0 !important;padding:0;text-decoration:underline;text-underline-offset:6px}
+@media (max-width:720px){.dm-founder .dm-head,.dm-founder .dm-row{grid-template-columns:minmax(0,1fr)}.dm-founder .dm-head img{width:220px}}
 </style>
 <div class="dm-founder" lang="en">
   <div class="dm-head">
