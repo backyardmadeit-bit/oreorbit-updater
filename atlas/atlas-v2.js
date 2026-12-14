@@ -1883,7 +1883,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 134"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 135"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -2453,6 +2453,10 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       /* build 134: fewer things to click. The invoice sentence goes; managing a subscription lives in the footer */
       const pv = tm && tm.querySelector('.pl3-paynote a[href$="#privacy"]');
       while (pv && pv.nextSibling) pv.nextSibling.remove();
+      /* build 135: phones get the plan in one sentence and one line of small print */
+      const note = tm && tm.querySelector(".pl3-y .pl3-paynote"), list = tm && tm.querySelector(".pl3-b .pl3-list");
+      if (list && !tm.querySelector(".pl3-one")) { const q = document.createElement("p"); q.className = "pl3-one"; q.setAttribute("data-notr", ""); q.textContent = T("Alerts when something changes, a brief every Monday and one question a month.", "Upozornění při změně, v\u00a0pondělí přehled a\u00a0jedna otázka měsíčně."); list.before(q); }
+      if (note && !tm.querySelector(".pl3-mini")) { const q = document.createElement("p"); q.className = "pl3-mini"; q.setAttribute("data-notr", ""); const u = "https://bohemiadefense.com/" + (CS ? "pravni-informace/" : "legal/"); q.innerHTML = `${T("Cancel anytime.", "Zrušíte kdykoli.")} <a href="${u}#monitoring" target="_blank" rel="noopener">${T("Terms", "Podmínky")}</a> · <a href="${u}#privacy" target="_blank" rel="noopener">${T("Privacy", "Soukromí")}</a>`; note.after(q); }
       const fl = document.querySelector("footer .foot-links");
       if (fl && !fl.querySelector('a[href="manage.php"]')) { const m = document.createElement("a"); m.href = "manage.php"; m.setAttribute("data-notr", ""); m.textContent = T("Manage subscription", "Správa předplatného"); fl.appendChild(m); }
     };

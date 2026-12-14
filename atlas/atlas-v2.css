@@ -1372,3 +1372,12 @@ body #plate .hero-copy .hero-cta #cta-explore { align-self: flex-start !importan
 /* build 134: one button and at most two links in each section */
 #check .qc-keyb, #check .qc-ctas a.ghost, #teams .pl3-x, #teams .pl-more, #teams .pl3-man, #teams .wx-btns a:nth-child(n+3) { display: none !important; }
 @media (min-width: 641px) { #teams:not(.pl-all) .pl3 li:nth-child(n+4) { display: list-item !important; } #teams:not(.pl-all) .pl3-fine { display: block !important; } }
+
+/* build 135: the payment block on phones */
+.pl3-one, .pl3-mini { display: none; }
+@media (max-width: 640px) {
+  #teams .pl3-b .pl3-sub, #teams .pl3-b .pl3-list, #teams .pl3-b .pl3-fine, #teams .pl3-y .pl3-paynote { display: none !important; }
+  #teams .pl3-one { display: block; margin: 12px 0 14px; font-size: 16.5px; line-height: 1.45; color: #d6dad7; }
+  #teams .pl3-mini { display: block; margin: 10px 0 0; font-size: 13px; color: var(--dim, #a3aaae); }
+  #teams .pl3-mini a { color: inherit; }
+}
