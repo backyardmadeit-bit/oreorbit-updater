@@ -1287,5 +1287,7 @@ html:not(.oo-pick-open) #monday .wk2-pickrow { display: none !important; }
 #teams:not(.pl-all) .pl3 li:nth-child(n+4), #teams:not(.pl-all) .pl3-fine { display: none !important; }
 .oo-pickt { display: flex; width: max-content; }
 /* build 122: this week is the picture, the figure and the sign-up; the list opens with More news. Three figures sit in the middle. */
-#monday:not(.wk-all) .wk2-grid, #monday:not(.wk-all) .oo-pickt { display: none !important; }
+#monday:not(.wk-all) .oo-pickt { display: none !important; }
+/* build 124: the next deadline and three news items stay in view (David) */
+#monday:not(.wk-all) .wk2-feed ul > li:nth-child(n+4) { display: none !important; }
 @media (min-width: 900px) { #signals:not(.sig-open) .sig-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
