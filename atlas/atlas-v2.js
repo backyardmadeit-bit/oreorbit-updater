@@ -2264,6 +2264,19 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
         list.appendChild(li);
       }
     }
+    /* build 118: the Dependency Index sits in the menu (top links on a computer, Sections on a phone), in the page language */
+    const ixHref = () => O.LANG === "cs" ? "p/dependency-index-cs.html" : "p/dependency-index.html";
+    const ixTop = document.querySelector(".toplinks a[data-ix]"); if (ixTop) ixTop.href = ixHref();
+    const ixList = document.getElementById("sec-list");
+    const ixAdd = () => {
+      const tpl = ixList.querySelector("li"); if (!tpl || ixList.querySelector("a[data-ix]")) return;
+      const li = tpl.cloneNode(true), x = li.querySelector("a"), sp = x.querySelectorAll("span");
+      x.href = ixHref(); x.setAttribute("data-ix", "1"); x.removeAttribute("data-sec"); x.setAttribute("aria-current", "false");
+      if (sp[0]) sp[0].textContent = "";
+      if (sp[1]) sp[1].textContent = T("Dependency Index", "Index závislosti");
+      ixList.appendChild(li);
+    };
+    if (ixList) { ixAdd(); new MutationObserver(ixAdd).observe(ixList, { childList: true }); }
     const copy = document.getElementById("hero-copy");
     if (!copy) return;
     /* the page carries an invisible badge (.idx-wait) that keeps its place, so filling it moves nothing */

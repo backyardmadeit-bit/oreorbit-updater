@@ -1245,14 +1245,6 @@ html[lang="cs"] .toplinks .l-cs { display: inline; }
 #nav .brand span { font-size: 15px !important; }
 #nav .btn { font-size: 14px !important; }
 body:not(.exploring) #plate .hero-copy > p { font-family: "Hanken Grotesk", system-ui, sans-serif !important; font-size: 19px !important; line-height: 1.5 !important; color: #d6dad7 !important; }
-body .hero-copy .idx-badge .idx-t { font-size: 15px; gap: 4px; }
-body .hero-copy .idx-badge .idx-t > span { display: block; color: var(--text, #eceee9); font-size: 15px; line-height: 1.4; max-width: 30em; }
-body .hero-copy .idx-badge .idx-t strong { font-size: 13px; font-weight: 500; color: var(--dim, #a3aaae); text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 600px) { body:not(.exploring) #plate .hero-copy > p { font-size: 17px !important; } body .hero-copy .idx-badge .idx-t > span { font-size: 14px; max-width: 20em; } #nav .btn { font-size: 13.5px !important; } }
-/* the badge keeps its final height until the number arrives, so the opening does not move */
-body .hero-copy .idx-badge { min-height: 64px; }
-@media (max-width: 600px) { body .hero-copy .idx-badge { min-height: 94px; } }
-body .hero-copy .idx-badge .idx-t, body .hero-copy .idx-badge .idx-v { text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.9); }
 
 /* build 118: the free Monday brief is the one thing we ask of a visitor, so it is the largest thing in its section */
 #monday .wk3 .wk3-k { font-size: 17px !important; }
@@ -1269,12 +1261,7 @@ html[lang] .el .el-name, html[lang] .el-name { font-size: 11.5px; }   /* the Exp
 @media (max-width: 640px) { html[lang] #nav .sec-cur { max-width: 14ch; font-size: 13.5px; } }
 @media (max-width: 380px) { html[lang] #nav .sec-cur { max-width: 9ch; } }
 @media (max-width: 640px) { html[lang] #nav .btn { padding-left: 11px !important; padding-right: 11px !important; font-size: 12.5px !important; } html[lang] #nav .sec-cur { font-size: 12.5px; } html[lang] #nav .secmenu button { padding-left: 10px; padding-right: 8px; gap: 4px; } html[lang] #nav .nav-inner, html[lang] #nav { column-gap: 6px; } }
-/* build 118: the index is one column on one left edge: figure, sentence, name. No sparkline here (the index page has the chart) */
-body .hero-copy a.idx-badge { flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; text-align: left; min-height: 150px; }
-body .hero-copy .idx-badge .idx-v { font-size: 56px; }
-body .hero-copy .idx-badge .idx-t { gap: 8px; align-items: flex-start; }
-body .hero-copy .idx-badge .idx-t > span { max-width: 21em; }
-body .hero-copy .idx-badge .idx-spark { display: none; }
-@media (min-width: 1024px) { body:not(.exploring) #plate .hero-copy a.idx-badge::before { content: ""; position: absolute; inset: -70px -110px -30px -60px; background: radial-gradient(closest-side, rgba(5,6,7,.92), rgba(5,6,7,.7) 60%, transparent); z-index: -1; pointer-events: none; } }
-@media (max-width: 600px) { body .hero-copy a.idx-badge { min-height: 160px; } body .hero-copy .idx-badge .idx-v { font-size: 44px; } }
-@media (min-width: 1024px) { body:not(.exploring) #plate .hero-copy a.idx-badge { left: max(24px, calc((100% - 1320px) / 2)) !important; bottom: 32px !important; } }
+/* build 118: the index moved from the corner of the opening to the menu */
+body .hero-copy .idx-badge { display: none !important; }
+/* build 118: no decorative dots before labels */
+.wk3-k i, .wx-free i, .wx-badge i, .tm2-tag i, .pl-badge i, .qc-follow i, .oo-paid i { display: none !important; }
