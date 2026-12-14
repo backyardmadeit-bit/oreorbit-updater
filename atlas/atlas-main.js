@@ -6823,7 +6823,7 @@ const SND = (() => {
   if (!el) return;
   const bar = document.getElementById("ld-bar");
   let done = false;
-  const finish = () => { if (done) return; done = true; el.classList.add("out"); setTimeout(() => el.remove(), 900); };
+  const finish = () => { if (done) return; done = true; setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 900); }, Math.max(0, 1400 - performance.now())); };   /* build 119: let the mark finish counting */
   if (!globe) { finish(); return; }
   addEventListener("globe-tex", (e) => { const n = e.detail || 0; if (bar) bar.style.transform = `scaleX(${Math.min(1, n / 3)})`; if (n >= 3) setTimeout(finish, 350); });
   setTimeout(finish, 9000);
