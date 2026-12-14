@@ -1883,7 +1883,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 132"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 133"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -2442,16 +2442,24 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
         else if (n <= 3 && old) old.remove();
       }
       const mon = document.getElementById("monday"), grid = mon && mon.querySelector(".wk2-grid");
-      if (grid && !mon.querySelector(".wk-more")) grid.after(btn("wk-more", T("More news", "Další zprávy")));
+      if (grid && !mon.querySelector(".wk-more")) grid.after(btn("wk-more", T("More", "Více")));
       const sig = document.getElementById("signals"), tiles = sig && sig.querySelector(".sig-tiles");
       if (tiles && !sig.querySelector(".sig-more")) {
         const n = tiles.querySelectorAll(".sig-tile").length;
-        if (n) tiles.after(btn("sig-more", T("Show all " + n, "Zobrazit vše (" + n + ")")));
+        if (n) tiles.after(btn("sig-more", T("Live data: show all " + n, "Živá data: zobrazit vše (" + n + ")")));
       }
       /* build 121: the plans show three lines each, the rest on request */
       const tm = document.getElementById("teams"), pl = tm && tm.querySelector(".pl3");
       if (pl && !tm.querySelector(".pl-more")) pl.after(btn("pl-more", T("Everything included", "Vše, co je v ceně")));
     };
+    /* build 133: on phones live data opens from its menu or footer link */
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href="#signals"]'), g = document.getElementById("signals");
+      if (!a || !g) return;
+      g.classList.add("sig-open");
+      setTimeout(() => g.scrollIntoView({ block: "start" }), 60);
+    }, true);
+    if (location.hash === "#signals") { const g = document.getElementById("signals"); if (g) g.classList.add("sig-open"); }
     document.addEventListener("click", (e) => {
       const b = e.target.closest(".qc-more, .wk-more, .sig-more, .pl-more");
       if (!b) return;

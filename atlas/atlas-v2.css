@@ -1352,3 +1352,19 @@ body #plate .hero-copy .hero-cta #cta-explore { align-self: flex-start !importan
   main > #signals { order: 0 !important; }
   #teams:not(.pl-all) .pl3-b .pl3-list li:nth-child(n+2), #teams:not(.pl-all) .wx-band .wx-who p:not(:first-of-type) { display: none !important; }
 }
+
+/* build 133: the phone page does three things: the check, this week, Monitoring */
+@media (max-width: 640px) {
+  #monday:not(.wk-all) .one .one-f, #monday:not(.wk-all) .wk2-dl, #monday .wk3-m { display: none !important; }
+  main > #signals:not(.sig-open) { padding-top: 8px !important; padding-bottom: 8px !important; min-height: 0 !important; }
+  #signals:not(.sig-open) .sec-head, #signals:not(.sig-open) .oo-tex { display: none !important; }
+  #teams:not(.pl-all) .pl3-a .pl3-sub, #teams:not(.pl-all) .pl3-c .pl3-sub { display: none !important; }
+  #teams:not(.pl-all) .pl3-a, #teams:not(.pl-all) .pl3-c { padding-top: 14px !important; padding-bottom: 14px !important; }
+  #teams:not(.pl-all) .wx-band p:first-of-type { display: none !important; }
+  main > #check, main > #monday, main > #teams { padding-top: 36px !important; padding-bottom: 36px !important; }
+  #monday .sec-head h2, #teams .sec-head h2 { font-size: 30px !important; }
+  #teams:not(.pl-all) .wx-band, #teams:not(.pl-all) .pl3-guar { margin-top: 12px !important; padding-top: 14px !important; }
+  #teams:not(.pl-all) .pl-more { margin-top: 6px !important; }
+  #monday .one-n b { font-size: 112px !important; }
+  footer .foot-links { row-gap: 0 !important; }
+}
