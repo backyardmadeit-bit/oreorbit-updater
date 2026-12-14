@@ -1265,3 +1265,5 @@ html[lang] .el .el-name, html[lang] .el-name { font-size: 11.5px; }   /* the Exp
 body .hero-copy .idx-badge { display: none !important; }
 /* build 118: no decorative dots before labels */
 .wk3-k i, .wx-free i, .wx-badge i, .tm2-tag i, .pl-badge i, .qc-follow i, .oo-paid i { display: none !important; }
+/* build 120: the green square before "This week" goes too */
+.oo-live::before { display: none !important; }
