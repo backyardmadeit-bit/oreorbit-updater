@@ -79,7 +79,7 @@ html,body{background:#050607!important;overflow-x:hidden}
 .bdl .row{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:28px}
 .bdl .hero{position:relative;height:100vh;height:100svh;min-height:620px}
 .bdl .hero picture img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%}
-.bdl nav.top{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;align-items:center;gap:clamp(18px,3vw,40px);padding:24px 88px 24px clamp(20px,4vw,56px);font-size:15px}
+.bdl nav.top{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;align-items:center;gap:clamp(18px,3vw,40px);padding:13px 88px 24px clamp(20px,4vw,56px);font-size:15px}
 .bdl nav.top b{margin-right:auto;font-size:18px;font-weight:600}
 .bdl .hero .t{position:relative;z-index:1;padding:clamp(104px,15vh,180px) clamp(20px,4vw,56px) 0}
 .bdl .hero p{margin-top:22px;max-width:30em;color:#c3c9cc}
@@ -112,7 +112,8 @@ html,body{background:#050607!important;overflow-x:hidden}
 @media(max-width:760px){
 .bdl nav.top span{display:none}
 .bdl .hero picture img{transform:translateY(46%)}
-.bdl nav.top{gap:18px}
+.bdl nav.top{gap:18px;padding-top:4px}
+.bdl h1{font-size:11.4vw}
 .bdl .sat,.bdl .plan,.bdl .who{grid-template-columns:minmax(0,1fr)}
 .bdl .plan{gap:8px}
 .bdl ul.posts li{grid-template-columns:minmax(0,1fr);gap:4px}
