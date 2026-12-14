@@ -158,7 +158,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <link rel="canonical" href="%(url)s">
 %(alt)s
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../library.css?v=125">
+<link rel="stylesheet" href="../library.css?v=126">
 <meta property="og:type" content="article">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -615,6 +615,7 @@ def index_page(ref, today, cs=False):
                   ("faq-cs.html", "Otázky a odpovědi", "Závislosti, úzká místa a pravidla jednoduše."),
                   ("china-export-controls.html", "Čínské kontroly vývozu (anglicky)", "Co platí, co je pozastavené a do kdy."),
                   ("crma-article-24.html", "Článek 24 aktu o kritických surovinách (anglicky)", "Co musí velcí výrobci ověřit."),
+                  ("ammunition-cs.html", "Suroviny v munici a raketách", "Kovy uvnitř a kdo je drží."),
                   ("space.html", "Suroviny pro kosmický průmysl (anglicky)", "Družice, nosiče a co potřebují."),
                   ("briefs.html", "Týdenní přehledy (anglicky)", "Každé pondělí týden v datech.")]
     else:
@@ -622,6 +623,7 @@ def index_page(ref, today, cs=False):
                   ("faq.html", "Questions and answers", "Dependencies, chokepoints and the rules, in plain words."),
                   ("china-export-controls.html", "China's export controls", "What is in force, what is paused and until when."),
                   ("crma-article-24.html", "Article 24 of the Critical Raw Materials Act", "What large manufacturers have to check."),
+                  ("ammunition.html", "Minerals in ammunition and missiles", "The metals inside, and who holds them."),
                   ("space.html", "Minerals for the space industry", "Satellites, launchers and what they need."),
                   ("briefs.html", "Weekly briefs", "Every Monday, the week in data.")]
     body = ('<article class="lb"><h1>%s</h1><p class="lede">%s</p><ul class="lb-m">%s</ul><h2>%s</h2><ul class="lb-g">%s</ul>'
@@ -2046,6 +2048,56 @@ SPACE = [("ga", "gallium arsenide solar cells"), ("ge", "substrates for multi-ju
          ("ti", "structures, fuel tanks and engines"), ("ni", "superalloys for rocket engines"), ("co", "superalloys for rocket engines"), ("li", "satellite batteries")]
 
 
+AMMO = [("w", "armour-piercing penetrators, hard-metal tooling", "průbojná jádra, nástroje z tvrdokovu"),
+        ("sb", "primers, hardened bullet alloys, tracers", "zápalky, tvrzené slitiny střel, svítící střely"),
+        ("mn", "shell and armour steel", "ocel na granáty a pancíře"),
+        ("mg", "infrared decoy flares, titanium production", "infračervené klamné cíle, výroba titanu"),
+        ("ree", "magnets in fin and guidance actuators", "magnety v servopohonech kormidel a navádění"),
+        ("ti", "missile and aircraft structures", "konstrukce raket a letadel"),
+        ("ga", "gallium nitride chips in radar and seekers", "čipy z nitridu galia v radarech a hledačích"),
+        ("ge", "infrared optics in sights and seekers", "infračervená optika zaměřovačů a hledačů"),
+        ("li", "batteries in guided weapons and soldier systems", "baterie řízených zbraní a výstroje vojáka"),
+        ("gr", "battery anodes, nozzles", "anody baterií, trysky")]
+
+
+def ammo_page(ref, live, today, cs=False):
+    """Which minerals ammunition and missiles depend on: every share comes from reference.json and the live trade data."""
+    path = "p/ammunition-cs.html" if cs else "p/ammunition.html"
+    title = "Které suroviny potřebuje munice a rakety" if cs else "Which critical minerals ammunition and missiles depend on"
+    mats = ref["materials"]
+    name = (lambda m: MAT_CS.get(m, m)) if cs else (lambda m: (mats[m].get("info") or {}).get("name", m))
+    ser = dependency_series(live.get("trade")) if live else []
+    last = ser[-1] if ser else None
+    rows = "".join('<tr><td><i style="background:%s"></i><a href="%s%s.html">%s</a></td><td>%s</td><td><b>%s</b></td><td data-l="%s">%s</td></tr>' % (
+        COL.get(m, "#eee"), SLUG[m], "-cs" if cs else "", e(name(m)), e(ucs if cs else uen), e(_tight(mats[m], m, cs)), "Dovoz z Číny" if cs else "Imports from China",
+        ("%d %%" % round(last["per"][m] * 100)) if last and m in last["per"] else "–") for m, uen, ucs in AMMO)
+    w, sb = _tight(mats["w"], "w", cs), _tight(mats["sb"], "sb", cs)
+    if cs:
+        lede = "Suroviny v munici, raketách a jejich elektronice: kdo u každé drží nejužší fázi výroby a kolik z dovozu EU pochází z Číny."
+        qas = [("Které suroviny potřebuje munice?", "Hlavně wolfram (%s), antimon (%s) a mangan. Rakety k tomu potřebují vzácné zeminy, titan, galium a germanium." % (w, sb)),
+               ("Proč je u munice problém antimon?", "Je v zápalkách a ve slitinách střel. Nejužší fáze: %s. Čína od září 2024 vyžaduje na jeho vývoz licenci." % sb),
+               ("Jak si ověřím vlastní výrobek?", "V atlasu OreOrbit je rychlá kontrola zdarma: vyberete typ výrobku a uvidíte suroviny a rizika.")]
+        head = ("Surovina", "K čemu je", "Nejužší fáze, vedoucí země", "Podíl Číny na dovozu EU")
+        kicker, h2, note, cta, href = "Obrana · kritické suroviny", "Surovina po surovině", "Světové podíly: USGS a IEA přes OreOrbit. Dovoz EU: hodnota dovozu ze zemí mimo EU, Eurostat Comext. Typické použití; konkrétní konstrukce se liší.", "Zkontrolovat svůj výrobek", "../?lang=cs#check"
+    else:
+        lede = "The minerals inside ammunition, missiles and their electronics: who holds the tightest stage of each, and how much of the EU's imports come from China."
+        qas = [("Which minerals does ammunition depend on?", "Mainly tungsten (%s), antimony (%s) and manganese. Missiles add rare earths, titanium, gallium and germanium." % (w, sb)),
+               ("Why is antimony a problem for ammunition?", "It is in primers and bullet alloys. Tightest stage: %s. China has required an export licence for it since September 2024." % sb),
+               ("How can a manufacturer check its own product?", "The OreOrbit atlas has a free quick check: pick a product type and see its minerals and risks.")]
+        head = ("Mineral", "Use", "Leading country, tightest stage", "China's share of EU imports")
+        kicker, h2, note, cta, href = "Defence · critical raw materials", "Mineral by mineral", "World shares: USGS and IEA via OreOrbit. EU imports: value of imports from outside the EU, Eurostat Comext. Typical uses; individual designs differ.", "Check your product", "../#check"
+    body = ('<article style="--c:#3ddc97"><p class="kicker"><i></i>%s</p><h1>%s</h1><p class="lede">%s</p><section><h2>%s</h2><table class="tbl tbl-stack"><tr>%s</tr>%s</table><p class="small">%s</p></section>%s%s'
+            '<p class="open"><a class="cta" href="%s">%s</a></p></article>') % (
+        e(kicker), e(title), e(lede), e(h2), "".join("<th>%s</th>" % e(x) for x in head), rows, e(note), qa_section(qas), (cite_box_cs if cs else cite_box)(title, path, today), href, e(cta))
+    art = article_ld(path, title, lede, today, about="Critical raw materials in ammunition and missiles")
+    faq = faq_ld(path, qas)
+    if cs:
+        art, faq = dict(art, inLanguage="cs"), dict(faq, inLanguage="cs")
+    return path, page(path, title, lede, body, [art, faq], today,
+                      [("Atlas", ""), ("Knihovna" if cs else "Library", "p/index-cs.html" if cs else "p/index.html"), ("Munice" if cs else "Ammunition", path)],
+                      lang="cs" if cs else "en", alt="p/ammunition.html" if cs else "p/ammunition-cs.html")
+
+
 def space_page(ref, live, today):
     path = "p/space.html"
     title = "Critical minerals for the space industry: who controls them, and what Europe imports"
@@ -2283,7 +2335,7 @@ def faq_qas(ref, live, cfg, today, cs=False):
     q.append(("ammunition", "Which minerals do European ammunition, missiles and military electronics depend on?",
               "Ammunition and armour: tungsten for armour-piercing penetrators (%s), antimony for primers and tracers (%s), manganese for armour and shell steel (%s), and magnesium for infrared decoy flares and for making titanium (%s). Missiles and aircraft: rare-earth magnets for fins and guidance actuators (%s), titanium for airframes and engines (%s), and cobalt and nickel superalloys for jet engines (%s; %s). Sensors and electronics: gallium nitride chips for radar and electronic warfare (%s) and germanium infrared optics for thermal sights and missile seekers (%s). Batteries for drones, vehicles and soldiers: lithium (%s) and graphite anodes (%s). Figures in brackets are the largest single-country share at the tightest stage of supply." % (
                   T("w"), T("sb"), T("mn"), T("mg"), T("ree"), T("ti"), T("co"), T("ni"), T("ga"), T("ge"), T("li"), T("gr")),
-              [("Tungsten", "tungsten.html"), ("Antimony", "antimony.html"), ("Gallium", "gallium.html")]))
+              [("Ammunition and missiles, mineral by mineral", "ammunition.html"), ("Tungsten", "tungsten.html"), ("Antimony", "antimony.html")]))
     q.append(("monitoring", "How does OreOrbit monitor supply-chain bottlenecks?",
               "OreOrbit watches %d mines, refineries and magnet plants and the %s that carry the %s minerals towards Europe. Every site is photographed by satellite every week: Copernicus Sentinel-2 pictures, Sentinel-1 radar that sees through cloud, and Landsat heat maps. Every three hours an automatic updater checks heat at the plants, ships at the chokepoints, earthquakes and disaster alerts near the sites, and armed conflict near the supply chain. Every month it reads EU import statistics (Eurostat Comext) for each mineral, and it keeps a dated calendar of export-control and policy deadlines. A change, such as a plant stopping production, a new deadline or a jump in China's share of imports, shows on the atlas and in the Monday brief; monitoring clients hear about it the same day." % (
                   nsite, "%s trade routes" % w_en(nroute), w_en(c["minerals"])), [("Open the atlas", "../"), ("About OreOrbit", "about.html")]))
@@ -2419,7 +2471,7 @@ def build(ref, live, cfg, today):
     if ser and "p/dependency-index.html" in out:
         months = " · ".join('<a href="dependency-index-%s.html">%s: %d%%</a>' % (x["month"], e(month_txt(x["month"])), round(x["value"] * 100)) for x in reversed(ser))
         out["p/dependency-index.html"] = out["p/dependency-index.html"].replace('<aside class="cite"', '<details id="months" class="method"><summary><h2>Every month</h2></summary><p class="monthnav">%s</p></details><aside class="cite"' % months, 1)
-    for fn in (lambda: space_page(ref, live, today), lambda: crma_page(today), lambda: china_controls_page(today), lambda: faq_page(ref, live, cfg, today), lambda: faq_page_cs(ref, live, cfg, today)):
+    for fn in (lambda: space_page(ref, live, today), lambda: ammo_page(ref, live, today), lambda: ammo_page(ref, live, today, True), lambda: crma_page(today), lambda: china_controls_page(today), lambda: faq_page(ref, live, cfg, today), lambda: faq_page_cs(ref, live, cfg, today)):
         try:
             pth, html = fn()
             out[pth] = html
