@@ -158,7 +158,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <link rel="canonical" href="%(url)s">
 %(alt)s
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../library.css?v=113">
+<link rel="stylesheet" href="../library.css?v=125">
 <meta property="og:type" content="article">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -2323,12 +2323,11 @@ def faq_qas(ref, live, cfg, today, cs=False):
 
 
 def _faq_body(qs, cs, title, lede, kicker):
-    toc = "".join('<li><a href="#%s">%s</a></li>' % (a, e(qq)) for a, qq, _, _ in qs)
-    secs = "".join('<section class="faq" id="%s" style="scroll-margin-top:76px"><h2>%s</h2><p>%s</p>%s</section>' % (
+    """Each question is a closed row; the answer stays in the page (search engines and assistants read it) and a link with #anchor opens it."""
+    secs = "".join('<details class="method faq" id="%s" style="scroll-margin-top:76px"><summary><h2>%s</h2></summary><p>%s</p>%s</details>' % (
         a, e(qq), e(aa), ('<p class="small">%s</p>' % " · ".join('<a href="%s">%s</a>' % (e(h), e(t)) for t, h in links)) if links else "")
         for a, qq, aa, links in qs)
-    return ('<article style="--c:#3ddc97"><p class="kicker"><i></i>%s</p><h1>%s</h1><p class="lede">%s</p>'
-            '<nav aria-label="%s"><ul class="plain">%s</ul></nav>%s') % (e(kicker), e(title), e(lede), "Otázky" if cs else "Questions", toc, secs)
+    return ('<article style="--c:#3ddc97"><p class="kicker"><i></i>%s</p><h1>%s</h1><p class="lede">%s</p>%s') % (e(kicker), e(title), e(lede), secs)
 
 
 def faq_page(ref, live, cfg, today):
