@@ -89,6 +89,7 @@
     function panel(m) {
       if (!mx) return;
       var li = m ? document.querySelector('ul.idx li[data-m="' + m + '"]') : null, p = li ? +li.getAttribute("data-p") : +mx.getAttribute("data-all");
+      if (m) mx.style.setProperty("--ix-c", d.col[m]); else mx.style.removeProperty("--ix-c");
       mx.querySelectorAll(".g100 i").forEach(function (q, k) { q.classList.toggle("on", k < p); });
       var nm = li ? li.querySelector(".nm").firstChild.textContent.trim() : "", u = li ? li.getAttribute("data-u") : "", w = li ? li.getAttribute("data-w") : "";
       mx.querySelector(".mx-t").textContent = mx.getAttribute(li ? "data-to" : "data-ta").replace("{n}", nm).replace(/\{p\}/g, p);
