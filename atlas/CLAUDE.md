@@ -211,3 +211,4 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - Build 123 (14 Dec 2026): the 30-day money-back line stays visible under the prices (David).
 - Build 124 (14 Dec 2026): This week shows the next deadline and three news items again; the rest stays behind More news.
 - Build 125 (14 Dec 2026): Show all no longer stalls (state sits on #check, the button returns in the same frame); the This week sentence reads on from the big figure; no percentages on mineral chips.
+- Build 126 (14 Dec 2026): short footer (credits and one link; no privacy paragraph or build number on screen); the services stock toggle works without script.

@@ -1739,7 +1739,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       const fl = document.querySelector(".foot-links");
       if (fl) { const L = ["Atlas", "Rychlá kontrola", "Tento týden", "Živá data", "Monitoring", "Knihovna", "Služby", "Zdroje dat a podmínky", "Kniha"]; fl.querySelectorAll("a").forEach((x, k) => { if (L[k]) x.textContent = L[k]; }); const sv = fl.querySelector('a[href="p/services.html"]'); if (sv) sv.href = "p/services-cs.html"; const bk = fl.querySelector('a[href$="/book/"]'); if (bk) bk.href = "https://bohemiadefense.com/kniha/"; const hm = document.querySelector("#oo-who a"); if (hm) hm.href = "https://bohemiadefense.com/cs/"; }
       const pv = $i("oo-priv-2"); if (pv) pv.textContent = "Žádné cookies, sledování ani reklama. Vaše nastavení (jazyk, zvuk, vybrané suroviny) zůstávají ve vašem prohlížeči. Odesílá se jen váš e-mail, a to jen když se přihlásíte k pondělnímu přehledu nebo k monitoringu.";
-      const cr = $i("oo-cred"); if (cr) cr.innerHTML = 'Ostatní otevřená data uvádíme na stránce <a href="p/legal.html">zdroje dat a podmínky</a>; každá lokalita, trasa a zpráva odkazuje na svůj zdroj.';
+      const cr = $i("oo-cred"); if (cr) cr.innerHTML = '<a href="p/legal.html">Všechny zdroje dat, soukromí a podmínky</a>';
     }
     try { if (O.renderSecList) O.renderSecList(); } catch (e) {}
   }
@@ -1883,7 +1883,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 125"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 126"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
