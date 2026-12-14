@@ -345,3 +345,4 @@ a.cta, button.dl, button.copy, .ix-chips button, .sv button, .sv label, .open a,
 .sat img, .figs, .person img { border-radius: 0 !important; }
 @media (max-width: 640px) { .bar nav a.lang { display: inline !important; } }
 @media (max-width: 640px) { #concentration, #supply { overflow-x: auto; } #concentration .tbl { font-size: 13px; } }
+figcaption, figcaption b { font-size: 13px !important; }
