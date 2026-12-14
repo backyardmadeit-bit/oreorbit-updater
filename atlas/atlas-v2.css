@@ -1267,3 +1267,22 @@ body .hero-copy .idx-badge { display: none !important; }
 .wk3-k i, .wx-free i, .wx-badge i, .tm2-tag i, .pl-badge i, .qc-follow i, .oo-paid i { display: none !important; }
 /* build 120: the green square before "This week" goes too */
 .oo-live::before { display: none !important; }
+
+/* build 121: far less text on every screen (David: a customer would get lost). One headline, one thing to look at, one button; the rest is one tap away. */
+#check .sec-head p, #signals .sec-head p, #teams .sec-head p { display: none !important; }
+#check .qc-sum, #check .qc-note, #check .qc-pdf, #check .qc-cta-note, #check .qc-bar, #check .qc-imp, #check .qc-name small { display: none !important; }
+#check .qc-out:not(.qc-all) .qc-rows > .qc-row:nth-child(n+4) { display: none !important; }
+#check .qc-out.qc-all .qc-more { display: none; }
+.qc-more, .wk-more, .sig-more, .pl-more { display: block; margin: 14px auto 0; padding: 8px 0; border: 0; background: none; color: var(--text, #eceee9); font: 500 16px var(--font, inherit); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.qc-keyb { display: inline-flex; margin: 12px 0 0; padding: 4px 0; border: 0; background: none; color: var(--dim, #a3aaae); font: 400 14.5px var(--font, inherit); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#check .qc-out:not(.key-on) .qc-key { display: none; }
+.oo-pickt { display: inline-flex; align-items: center; gap: 8px; margin: 2px auto 4px; padding: 8px 15px; border: 1px solid var(--line-2, rgba(236,238,233,.24)); border-radius: 999px; background: none; color: var(--text, #eceee9); font: 500 15px var(--font, inherit); cursor: pointer; }
+html:not(.oo-pick-open) #monday .wk2-pickrow { display: none !important; }
+#monday .wk2-status, #monday .wk3-d { display: none !important; }
+#monday:not(.wk-all) .wk2-later, #monday:not(.wk-all) .wk2-foot { display: none !important; }
+#monday.wk-all .wk-more, #signals.sig-open .sig-more, #teams.pl-all .pl-more { display: none; }
+@media (min-width: 768px) {
+  #signals:not(.sig-open) .sig-tile:not(.has-num), #signals:not(.sig-open) .sig-tile.has-num ~ .sig-tile.has-num ~ .sig-tile.has-num ~ .sig-tile.has-num { display: none !important; }
+}
+#teams:not(.pl-all) .pl3 li:nth-child(n+4), #teams:not(.pl-all) .pl3-fine, #teams:not(.pl-all) .pl3-guar p:not(.pl3-man) { display: none !important; }
+.oo-pickt { display: flex; width: max-content; }
