@@ -1883,7 +1883,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 117"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 118"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -1908,7 +1908,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       head("monday", T("This week", "Tento týden"), T("What's moving<br><b>this week.</b>", "Co se tento týden<br><b>děje.</b>"), null);
       head("signals", T("Live evidence", "Živá data"), T("What the open data<br><b>says now.</b>", "Co říkají otevřená data<br><b>právě teď.</b>"), T("Seven live signals from open data and satellites. Open any of them for the full data.", "Sedm průběžně aktualizovaných ukazatelů z otevřených dat a družic. Kliknutím zobrazíte plná data."));
       head("teams", T("Plans", "Ceník"), T("Start free,<br><b>then add alerts or a review.</b>", "Začněte zdarma,<br><b>pak přidejte upozornění nebo posouzení.</b>"), T("Three levels: the free atlas, monitoring for your minerals, and a readiness review for your board.", "Tři úrovně: atlas zdarma, monitoring vašich surovin a posouzení připravenosti pro vaše vedení."));
-      pin(q(".wk3-h"), CS ? "Každé pondělí do e-mailu, <b>zdarma.</b>" : "Get this every Monday, <b>free.</b>");
+      pin(q(".wk3-h"), CS ? 'Každé pondělí do <span style="white-space: nowrap;">e-mailu</span>, <b>zdarma.</b>' : "Get this every Monday, <b>free.</b>");
       const d = q(".wk3-d"); if (d) pin(d, CS ? 'Chcete o změnách vědět hned? Monitoring vás upozorní ještě týž den. <a href="#teams">Ceník</a>' : 'Want to know the same day? Monitoring alerts you when something changes for your minerals. <a href="#teams">See plans</a>');
       if (CS) {
         const TT = [[/dovoz|import/i, "Dovoz do EU: odkud pochází"], [/lod|ship/i, "Lodní doprava úžinami"], [/konflikt|conflict/i, "Konflikty u dodavatelských řetězců"], [/poptáv|demand/i, "Poptávka evropské obrany"], [/výzkum|research/i, "Výzkum náhrad"], [/tepl|heat/i, "Provoz závodů z družic"], [/síř|sulph/i, "Oxid siřičitý nad hutěmi"]];
@@ -2264,6 +2264,19 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
         list.appendChild(li);
       }
     }
+    /* build 118: the Dependency Index sits in the menu (top links on a computer, Sections on a phone), in the page language */
+    const ixHref = () => O.LANG === "cs" ? "p/dependency-index-cs.html" : "p/dependency-index.html";
+    const ixTop = document.querySelector(".toplinks a[data-ix]"); if (ixTop) ixTop.href = ixHref();
+    const ixList = document.getElementById("sec-list");
+    const ixAdd = () => {
+      const tpl = ixList.querySelector("li"); if (!tpl || ixList.querySelector("a[data-ix]")) return;
+      const li = tpl.cloneNode(true), x = li.querySelector("a"), sp = x.querySelectorAll("span");
+      x.href = ixHref(); x.setAttribute("data-ix", "1"); x.removeAttribute("data-sec"); x.setAttribute("aria-current", "false");
+      if (sp[0]) sp[0].textContent = "";
+      if (sp[1]) sp[1].textContent = T("Dependency Index", "Index závislosti");
+      ixList.appendChild(li);
+    };
+    if (ixList) { ixAdd(); new MutationObserver(ixAdd).observe(ixList, { childList: true }); }
     const copy = document.getElementById("hero-copy");
     if (!copy) return;
     /* the page carries an invisible badge (.idx-wait) that keeps its place, so filling it moves nothing */
