@@ -1931,6 +1931,7 @@ const globe = (function initGlobe() {
       ox = 0; oy = H / 2 - (top + radius);
     }
     if (!ex && W < 1024) oy = H * 0.2;
+    if (!ex && W < 600) zoom = 0.66;   /* build 118: on a phone the whole planet, not a close-up */
     /* v20: the globe glides to its new place (explore, panel, resize) instead of jumping */
     offT.x = ox; offT.y = oy; offT.z = zoom;
     if (!offInit || (typeof reduceMotion !== "undefined" && reduceMotion)) { offC.x = ox; offC.y = oy; offC.z = zoom; offInit = true; }
@@ -3657,6 +3658,15 @@ function setCompare(v) {
   $("#cmp-line").style.left = `${v}%`;
 }
 $("#cmp-range").addEventListener("input", (e) => setCompare(+e.target.value));
+/* build 118: the finger moves the divider from anywhere on the picture (iOS lets a range input be dragged only by its hidden thumb) */
+(() => {
+  const box = $("#cmp-range").closest(".cmp"); let on = false;
+  const move = (e) => { const r = box.getBoundingClientRect(), v = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); $("#cmp-range").value = v; setCompare(v); };
+  box.addEventListener("pointerdown", (e) => { if ($("#cmp-range").hidden) return; on = true; box.setPointerCapture(e.pointerId); move(e); });
+  box.addEventListener("pointermove", (e) => { if (on) move(e); });
+  ["pointerup", "pointercancel"].forEach((ev) => box.addEventListener(ev, () => { on = false; }));
+  box.addEventListener("dragstart", (e) => e.preventDefault());
+})();
 let changeOn = true;
 $("#cmp-change-btn").addEventListener("click", () => {
   changeOn = !changeOn;
