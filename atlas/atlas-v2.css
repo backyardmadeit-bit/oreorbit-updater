@@ -1249,3 +1249,7 @@ body .hero-copy .idx-badge .idx-t { font-size: 15px; gap: 4px; }
 body .hero-copy .idx-badge .idx-t > span { display: block; color: var(--text, #eceee9); font-size: 15px; line-height: 1.4; max-width: 30em; }
 body .hero-copy .idx-badge .idx-t strong { font-size: 13px; font-weight: 500; color: var(--dim, #a3aaae); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 600px) { body:not(.exploring) #plate .hero-copy > p { font-size: 17px !important; } body .hero-copy .idx-badge .idx-t > span { font-size: 14px; max-width: 20em; } #nav .btn { font-size: 13.5px !important; } }
+/* the badge keeps its final height until the number arrives, so the opening does not move */
+body .hero-copy .idx-badge { min-height: 64px; }
+@media (max-width: 600px) { body .hero-copy .idx-badge { min-height: 94px; } }
+body .hero-copy .idx-badge .idx-t, body .hero-copy .idx-badge .idx-v { text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.9); }
