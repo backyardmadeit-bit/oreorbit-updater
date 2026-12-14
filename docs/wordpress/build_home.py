@@ -89,6 +89,20 @@ html,body{background:#050607!important;overflow-x:hidden}
 .bdl .sat img{display:block;width:100%;height:auto;aspect-ratio:1}
 .bdl .sat figcaption{position:absolute;left:0;right:0;bottom:0;padding:64px 24px 20px;background:linear-gradient(transparent,rgba(5,6,7,.85));font-size:clamp(19px,1.8vw,26px);line-height:1.25;color:#eceee9}
 .bdl .sat figcaption span{display:block;font-size:15px;color:#c3c9cc}
+.bdl .bk{display:flex;gap:clamp(20px,5vw,72px);align-items:flex-start;justify-content:space-between}
+.bdl .bk .cov{flex:none;width:clamp(110px,22vw,260px)}
+.bdl .bk img{display:block;width:100%;height:auto}
+@media(max-width:760px){
+.bdl .sat{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.bdl .sat figure{flex:0 0 78%;scroll-snap-align:start}
+.bdl .hero{height:auto!important;min-height:0!important}
+.bdl .hero picture{display:block;position:relative;height:112vw;overflow:hidden;margin-top:12px}
+.bdl .hero picture img{position:absolute!important;inset:0!important;width:100%;height:100%!important;margin:0!important;transform:none!important;object-fit:cover;object-position:50% 8%}
+.bdl .hero .t{padding-top:96px!important}
+.bdl .hero{display:flex;flex-direction:column}
+.bdl .hero picture{order:2}
+.bdl .hero .t{order:1}
+}
 .bdl .cred{padding:10px clamp(20px,4vw,56px) 14px;font-size:13px;color:#6f777c;text-align:right}
 .bdl .lead{margin-top:20px;font-size:clamp(19px,1.6vw,23px);color:#a3aaae}
 .bdl .mines{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:40px;font-size:15px;color:#6f777c}
@@ -165,7 +179,7 @@ def page(lang):
 <div class="mines"><span style="padding:8px 0">{mines_t}</span>{mines}</div></section>
 <section class="w" id="services"><h2>{sv_h}</h2><div class="plans">{plans}</div><p class="note">{note}</p>
 <div class="row"><a class="u" href="{cal}"{ext}>{call}</a><a class="u" href="{teams}">{start}</a><a class="u" href="{svc}">{full}</a></div></section>
-<section class="w" id="book"><h2>{bk_h}</h2><p class="lead">{bk_p}</p><div class="row"><a class="u" href="{book}">{bk_a}</a></div></section>
+<section class="w" id="book"><div class="bk"><div><h2>{bk_h}</h2><p class="lead">{bk_p}</p><div class="row"><a class="u" href="{book}">{bk_a}</a></div></div><a class="cov" href="{book}"><img src="{book}img/cover.jpg" alt="{bk_h}" width="1600" height="2400" loading="lazy" decoding="async"></a></div></section>
 <section class="w" id="publications"><h2>{an_h}</h2><ul class="posts"></ul></section>
 <section class="w" id="founder"><div class="who"><img src="{a}img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy" decoding="async">
 <div><h2>{fd_h}</h2><p>{fd_p}</p><div class="row"><a class="u" href="{founder}">{fd_a}</a><a class="u" href="https://madali.cz/"{ext}>madali.cz</a><a class="u" href="https://www.bbc.com/zhongwen/articles/cy8gjpe7xp8o/trad"{ext}>BBC News</a></div></div></div></section>

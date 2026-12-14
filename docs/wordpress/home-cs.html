@@ -25,6 +25,20 @@ html,body{background:#050607!important;overflow-x:hidden}
 .bdl .sat img{display:block;width:100%;height:auto;aspect-ratio:1}
 .bdl .sat figcaption{position:absolute;left:0;right:0;bottom:0;padding:64px 24px 20px;background:linear-gradient(transparent,rgba(5,6,7,.85));font-size:clamp(19px,1.8vw,26px);line-height:1.25;color:#eceee9}
 .bdl .sat figcaption span{display:block;font-size:15px;color:#c3c9cc}
+.bdl .bk{display:flex;gap:clamp(20px,5vw,72px);align-items:flex-start;justify-content:space-between}
+.bdl .bk .cov{flex:none;width:clamp(110px,22vw,260px)}
+.bdl .bk img{display:block;width:100%;height:auto}
+@media(max-width:760px){
+.bdl .sat{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.bdl .sat figure{flex:0 0 78%;scroll-snap-align:start}
+.bdl .hero{height:auto!important;min-height:0!important}
+.bdl .hero picture{display:block;position:relative;height:112vw;overflow:hidden;margin-top:12px}
+.bdl .hero picture img{position:absolute!important;inset:0!important;width:100%;height:100%!important;margin:0!important;transform:none!important;object-fit:cover;object-position:50% 8%}
+.bdl .hero .t{padding-top:96px!important}
+.bdl .hero{display:flex;flex-direction:column}
+.bdl .hero picture{order:2}
+.bdl .hero .t{order:1}
+}
 .bdl .cred{padding:10px clamp(20px,4vw,56px) 14px;font-size:13px;color:#6f777c;text-align:right}
 .bdl .lead{margin-top:20px;font-size:clamp(19px,1.6vw,23px);color:#a3aaae}
 .bdl .mines{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:40px;font-size:15px;color:#6f777c}
@@ -67,7 +81,7 @@ html,body{background:#050607!important;overflow-x:hidden}
 <div class="mines"><span style="padding:8px 0">V&nbsp;Evropě:</span><a href="https://bohemiadefense.com/atlas/p/cinovec.html">Cínovec</a><a href="https://bohemiadefense.com/atlas/p/chvaletice-mn.html">Chvaletice</a><a href="https://bohemiadefense.com/atlas/p/mittersill.html">Mittersill</a><a href="https://bohemiadefense.com/atlas/p/panasqueira.html">Panasqueira</a><a href="https://bohemiadefense.com/atlas/p/tellnes.html">Tellnes</a><a href="https://bohemiadefense.com/atlas/p/kokkola.html">Kokkola</a><a href="https://bohemiadefense.com/atlas/p/terrafame.html">Terrafame</a><a href="https://bohemiadefense.com/atlas/p/umicore-olen.html">Olen</a><a href="https://bohemiadefense.com/atlas/p/metlen-gallium.html">Metlen</a><a href="https://bohemiadefense.com/atlas/p/narva.html">Narva</a><a href="https://bohemiadefense.com/atlas/p/sillamae.html">Sillamäe</a><a href="https://bohemiadefense.com/atlas/p/jadar.html">Jadar</a><a href="https://bohemiadefense.com/atlas/p/irshansk.html">Irshansk</a><a href="https://bohemiadefense.com/atlas/p/vilnohirsk.html">Vilnohirsk</a></div></section>
 <section class="w" id="services"><h2>Vězte, co se zastaví první.</h2><div class="plans"><div class="plan"><h3>Atlas</h3><div class="pr">0 €</div><p>Atlas a&nbsp;pondělní přehled.</p></div><div class="plan"><h3>Monitoring</h3><div class="pr">49 € měsíčně</div><p>Hlídáme vaše suroviny a&nbsp;dáme vědět, když se něco změní. Asi 1 200 Kč.</p></div><div class="plan"><h3>Posouzení připravenosti</h3><div class="pr">Pro vaše vedení</div><p>Jedna produktová řada, prověřená za dva až tři týdny.</p></div></div><p class="note">Zrušíte kdykoli. Do měsíce vrátíme peníze.</p>
 <div class="row"><a class="u" href="https://calendly.com/david-madali/30min" target="_blank" rel="noopener">Domluvit úvodní 30minutový hovor</a><a class="u" href="https://bohemiadefense.com/atlas/?lang=cs#teams">Spustit monitoring</a><a class="u" href="https://bohemiadefense.com/atlas/p/services-cs.html">Služby podrobně</a></div></section>
-<section class="w" id="book"><h2>Na čem stojí evropská obrana</h2><p class="lead">Kniha o&nbsp;tom, kdo ovládá kritické suroviny pro Evropu. Zdarma ke čtení.</p><div class="row"><a class="u" href="https://bohemiadefense.com/kniha/">Číst knihu</a></div></section>
+<section class="w" id="book"><div class="bk"><div><h2>Na čem stojí evropská obrana</h2><p class="lead">Kniha o&nbsp;tom, kdo ovládá kritické suroviny pro Evropu. Zdarma ke čtení.</p><div class="row"><a class="u" href="https://bohemiadefense.com/kniha/">Číst knihu</a></div></div><a class="cov" href="https://bohemiadefense.com/kniha/"><img src="https://bohemiadefense.com/kniha/img/cover.jpg" alt="Na čem stojí evropská obrana" width="1600" height="2400" loading="lazy" decoding="async"></a></div></section>
 <section class="w" id="publications"><h2>Nejnovější analýzy</h2><ul class="posts"></ul></section>
 <section class="w" id="founder"><div class="who"><img src="https://bohemiadefense.com/atlas/img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy" decoding="async">
 <div><h2>David Madali</h2><p>Analytik obranného průmyslu a&nbsp;kritických surovin z&nbsp;Prahy. V&nbsp;roce 2024 založil Bohemia Defense a&nbsp;postavil OreOrbit.</p><div class="row"><a class="u" href="/david-madali-cz/">Stránka zakladatele</a><a class="u" href="https://madali.cz/" target="_blank" rel="noopener">madali.cz</a><a class="u" href="https://www.bbc.com/zhongwen/articles/cy8gjpe7xp8o/trad" target="_blank" rel="noopener">BBC News</a></div></div></div></section>
