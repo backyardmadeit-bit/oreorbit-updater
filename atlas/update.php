@@ -185,7 +185,7 @@ if ($ext === 'json') {
     if (strncmp(ltrim($low), '<!doctype html', 14) !== 0) {
         reply(400, ['ok' => false, 'error' => 'not an HTML page']);
     }
-    $clean = str_replace('<script src="../library.js" defer></script>', '', (string)preg_replace('#<script type="application/ld\+json">.*?</script>#s', '', $low));
+    $clean = (string)preg_replace('#<script src="\.\./library\.js(?:\?v=[0-9]{1,6})?" defer></script>#', '', (string)preg_replace('#<script type="application/ld\+json">.*?</script>#s', '', $low));
     if (strpos($clean, '<script') !== false || strpos($low, '<?') !== false || strpos($low, 'javascript:') !== false
         || preg_match('#<(?:iframe|object|embed|frame|base|meta\s+http-equiv)\b#', $low) || preg_match('#\son[a-z]+\s*=#', $low)) {
         reply(400, ['ok' => false, 'error' => 'page contains something not allowed']);
