@@ -347,3 +347,4 @@ a.cta, button.dl, button.copy, .ix-chips button, .sv button, .sv label, .open a,
 @media (max-width: 640px) { #concentration, #supply { overflow-x: auto; } #concentration .tbl { font-size: 13px; } }
 figcaption, figcaption b { font-size: 13px !important; }
 .ixp .mx .g100 i.on { background: var(--ix-c, #3ddc97); }
+.mv-back{margin:0 0 18px}.mv-back a{display:inline-block;padding:10px 0;font-size:15px;color:var(--dim);text-decoration:underline;text-underline-offset:4px}

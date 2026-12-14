@@ -225,3 +225,4 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - Build 137 (14 Dec 2026): calendar link next to the e-mail on phones.
 - Build 138 (14 Dec 2026): phones lock the opening height, so the address bar no longer resizes the globe mid-scroll.
 - Build 139 (14 Dec 2026): Explore tile names no longer clipped; no bold last words, risk pills or green dot.
+- Build 140 (14 Dec 2026): no "Tailored"; three short lines per plan; e-mail button says it subscribes; Back to Library on mineral pages; balanced headings.

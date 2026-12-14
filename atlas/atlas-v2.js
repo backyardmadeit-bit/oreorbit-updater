@@ -516,7 +516,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
           <dd>${T("Everything on this page, from public data that is dated and linked, updated every day. The assessment runs in your browser and your register never leaves it.", "Vše na této stránce z veřejných, datovaných a odkazovaných dat, aktualizované každý den. Posouzení běží ve vašem prohlížeči a registr ho nikdy neopustí.")}</dd>
           <dd><a href="p/index.html">${T("Browse the library: every material and site as a page you can read and cite", "Projděte knihovnu: každá surovina a lokalita jako stránka k citaci")}</a></dd>
           ${sign ? `<dd><a class="btn ghost small" href="${esc(sign)}" target="_blank" rel="noopener">${T("Get the Monday brief by email", "Pondělní přehled e-mailem")}</a></dd>` : ""}</div>
-        <div class="tm-o"><dt><span class="tm-n">${T("Tailored", "Na míru")}</span>${T("Article 24 readiness review", "Připravenost na článek 24")}</dt>
+        <div class="tm-o"><dt><span class="tm-n">${T("After a call", "Po hovoru")}</span>${T("Article 24 readiness review", "Připravenost na článek 24")}</dt>
           <dd>${T("One product line, worked through with your engineers and buyers: the parts and suppliers behind it, where their materials are mined and refined, the stock you hold and what each export control would do to it. You get an assessment your board can sign, and a named analyst checks every figure in it.", "Jednu produktovou řadu projdeme s vašimi konstruktéry a nákupčími: díly a dodavatelé, kde se jejich suroviny těží a zpracovávají, jaké máte zásoby a co by s nimi udělala každá vývozní kontrola. Dostanete posouzení, které může vedení podepsat, a každý údaj v něm zkontroluje jmenovaný analytik.")}</dd>
           <dd><a href="oreorbit-sample-assessment.pdf">${T("Read a sample review (PDF, 7 pages)", "Ukázkové posouzení (PDF, 7 stran, anglicky)")}</a> · <a href="${O.LANG === "cs" ? "p/services-cs.html" : "p/services.html"}">${T("Services and prices", "Služby a ceny")}</a></dd></div>
         <div class="tm-o"><dt><span class="tm-n">${T("€" + MP + " a month", MP + " € měsíčně")}</span>${T("Monitoring for your register", "Sledování pro váš registr")}</dt>
@@ -1076,7 +1076,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
         let mean = (h.textContent.split(/What it means|Co to znamená/i)[1] || "").trim();
         if (mean.length > 150) { const cut = mean.slice(0, 150); mean = cut.slice(0, Math.max(cut.lastIndexOf(". ") + 1, cut.lastIndexOf(" "))) + (cut.lastIndexOf(". ") > 60 ? "" : "…"); }
         const b = document.createElement("button"); b.type = "button"; b.className = "sig-tile"; b.style.setProperty("--c", COLS[k % COLS.length]); b.setAttribute("aria-expanded", "false");
-        b.innerHTML = `<span class="st-dot"></span><b>${esc(title)}</b><span>${esc(mean)}</span><em>${esc(T("Open the data", "Otevřít data"))}</em>`;
+        b.innerHTML = `<span class="st-dot"></span><b>${esc(title)}</b><span>${esc(mean)}</span><em>${esc(T("Unlock and get the Monday brief", "Odemknout a dostávat přehled"))}</em>`;
         b.addEventListener("click", () => {
           const ps = live(), cur = ps[k]; if (!cur) return;
           const open = openK !== k;
@@ -1135,14 +1135,14 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.innerHTML =
         `<p class="wx-free"><i></i><b>${esc(T("Free", "Zdarma"))}</b> · ${esc(T("the atlas · the quick check · the weekly brief · your parts list · no login", "atlas · rychlá kontrola · týdenní přehled · váš seznam dílů · bez přihlášení"))}</p>` +
         `<div class="wx-row">` +
-        card(true, T("Readiness review", "Posouzení připravenosti"), esc(T("Tailored", "Na míru")), T("Scope and price after a free 30-minute call", "Rozsah a cenu domluvíme na hovoru zdarma"),
+        card(true, T("Readiness review", "Posouzení připravenosti"), esc(T("After a call", "Po hovoru")), T("Scope and price after a free 30-minute call", "Rozsah a cenu domluvíme na hovoru zdarma"),
              T("One product line: its parts, suppliers, origins and stock, tested against every export control that could hit it.", "Jedna produktová řada: díly, dodavatelé, původ a zásoby, prověřené proti každé vývozní kontrole, která ji může zasáhnout."),
              [T("Two to three weeks", "Dva až tři týdny"), T("Two working sessions of your time", "Dvě pracovní schůzky"), T("Ready for your board and CRMA Article 24", "Pro vedení i pro čl. 24 CRMA")],
              ask(T("OreOrbit readiness review", "OreOrbit: posouzení připravenosti")), T("Ask about a review", "Zeptat se na posouzení")) +
         card(false, T("Monitoring", "Monitoring"), esc(T("€" + MP, MP + " €")) + `<small>${esc(T(" / month", " / měsíc"))}</small>`, "",
              T("Alerts on your materials, sites and deadlines, and one question a month answered within two working days.", "Upozornění na vaše suroviny, lokality a termíny a jednou měsíčně odpověď na vaši otázku do dvou pracovních dnů."), null,
              ask(T("OreOrbit monitoring", "OreOrbit: monitoring")), T("Ask about monitoring", "Zeptat se na monitoring")) +
-        card(false, T("Briefings", "Briefingy"), esc(T("Tailored", "Na míru")), "",
+        card(false, T("Briefings", "Briefingy"), esc(T("After a call", "Po hovoru")), "",
              T("For boards, associations and ministries: what is moving, and what it means for you.", "Pro vedení, asociace a ministerstva: co se mění a co to pro vás znamená."), null,
              ask(T("OreOrbit briefing", "OreOrbit: briefing")), T("Ask about a briefing", "Zeptat se na briefing")) +
         `</div>` +
@@ -1672,7 +1672,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       `<article class="pl-card pl-feat"><span class="pl-badge"><i></i>${esc(T("For your minerals", "Pro vaše suroviny"))}</span><p class="pl-k">02 · ${esc(T("Monitoring", "Monitoring"))}</p><p class="pl-price">${esc(T("€" + MP, MP + " €"))}<small>${esc(T(" / month", " / měsíc"))}</small></p><p class="pl-sub">${esc(T("Cancel anytime", "Zrušíte kdykoli"))}</p>` +
         list([T("A same-day alert when something changes for your minerals", "Upozornění ještě v den, kdy se u vašich surovin něco změní"), T("Export controls, plant outages, prices and news", "Vývozní kontroly, výpadky závodů, ceny a zprávy"), T("Deadline reminders 30, 14 and 7 days ahead", "Připomínky termínů 30, 14 a 7 dní předem"), T("One question a month, answered by a person within two working days", "Jednou měsíčně odpověď na vaši otázku, od člověka do dvou pracovních dnů")]) +
         `<button type="button" class="btn pl-cta" data-go="mon">${esc(T("Start monitoring", "Spustit monitoring"))}</button></article>` +
-      `<article class="pl-card"><p class="pl-k">03 · ${esc(T("Readiness review", "Posouzení připravenosti"))}</p><p class="pl-price pl-price-t">${esc(T("Tailored", "Na míru"))}</p><p class="pl-sub">${esc(T("Scope and price after a free 30-minute call", "Rozsah a cena po bezplatném 30minutovém hovoru"))}</p>` +
+      `<article class="pl-card"><p class="pl-k">03 · ${esc(T("Readiness review", "Posouzení připravenosti"))}</p><p class="pl-price pl-price-t">${esc(T("After a call", "Po hovoru"))}</p><p class="pl-sub">${esc(T("Scope and price after a free 30-minute call", "Rozsah a cena po bezplatném 30minutovém hovoru"))}</p>` +
         list([T("One product line in two to three weeks", "Jedna produktová řada za dva až tři týdny"), T("Your parts register and stress tests", "Registr dílů a zátěžové testy"), T("The rules that decide who can supply you", "Pravidla, která rozhodují, kdo vám smí dodávat"), T("Slides for your board, CRMA Article 24", "Podklady pro vedení a pro čl. 24 CRMA")]) +
         `<a class="btn ghost pl-cta" href="${esc(BOOK)}"${/^https?:/.test(BOOK) ? ' target="_blank" rel="noopener"' : ""}>${esc(T("Book a 30-minute intro call", "Domluvit 30minutový hovor"))}</a></article>`;
     const panel = document.createElement("div"); panel.className = "pl-form"; panel.hidden = true;
@@ -1709,11 +1709,11 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       row.className = "pl3";
       row.innerHTML =
         `<div class="pl3-col pl3-a"><p class="pl3-k"><span class="pl3-n">01 · </span>${esc(T("Free", "Zdarma"))}</p><p class="pl3-price">${CS ? "0 €" : "€0"}</p><p class="pl3-sub">${esc(T("Open to everyone, no login.", "Pro každého, bez přihlášení."))}</p>` +
-          li([T("The interactive atlas", "Interaktivní atlas"), T("The quick check for your product", "Rychlá kontrola vašeho výrobku"), T("This week's headlines", "Zprávy tohoto týdne"), T("The Monday brief by email", "Pondělní přehled e-mailem")]) + `</div>` +
+          li([T("The interactive atlas", "Interaktivní atlas"), T("Quick check for your product", "Rychlá kontrola výrobku"), T("The Monday brief by email", "Pondělní přehled e-mailem")]) + `</div>` +
         `<div class="pl3-col pl3-b"><p class="pl3-k"><span class="pl3-n">02 · </span>${esc(T("Monitoring", "Monitoring"))}</p><p class="pl3-price">${esc(CS ? PRICE + " €" : "€" + PRICE)}<small>${esc(T(" / month", " / měsíc"))}${CS && C.monitoringPriceCzk ? esc(" · asi " + C.monitoringPriceCzk + " Kč") : ""}</small></p><p class="pl3-sub">${esc(T("Pay by card. Cancel anytime.", "Platba kartou. Zrušíte kdykoli.")) }</p>` +
-          li([T("We watch your minerals, their sites and deadlines around the clock.", "Nepřetržitě hlídáme vaše suroviny, jejich lokality a termíny."), T("You hear from us when something changes, and every Monday.", "Ozveme se, jakmile se něco změní, a pak každé pondělí."), T("Ask us one question a month. A person answers within two working days.", "Jednou měsíčně se nás můžete na cokoli zeptat. Odpoví člověk do dvou pracovních dnů.")]) + `<p class="pl3-fine">${esc(T("Includes a weekly data file for your minerals.", "Součástí je týdenní datový soubor pro vaše suroviny."))}</p></div>` +
-        `<div class="pl3-col pl3-c"><p class="pl3-k"><span class="pl3-n">03 · </span>${esc(T("Readiness review", "Posouzení připravenosti"))}</p><p class="pl3-price">${esc(T("Tailored", "Na míru"))}</p><p class="pl3-sub">${esc(T("Scope and price after a free 30-minute call.", "Rozsah a cena po bezplatném 30minutovém hovoru."))}</p>` +
-          li([T("One product line in two to three weeks", "Jedna produktová řada za dva až tři týdny"), T("Your parts register and stress tests", "Registr dílů a zátěžové testy"), T("The rules that decide who can supply you", "Pravidla, která rozhodují, kdo vám smí dodávat"), T("Slides for your board, CRMA Article 24", "Podklady pro vedení a pro čl. 24 CRMA")]) + `</div>` +
+          li([T("Your minerals watched around the clock", "Vaše suroviny hlídáme nepřetržitě"), T("An alert on change, a brief every Monday", "Upozornění při změně, v\u00a0pondělí přehled"), T("One question a month, answered by a person", "Jedna otázka měsíčně, odpoví člověk")]) + `</div>` +
+        `<div class="pl3-col pl3-c"><p class="pl3-k"><span class="pl3-n">03 · </span>${esc(T("Readiness review", "Posouzení připravenosti"))}</p><p class="pl3-price">${esc(T("After a call", "Po hovoru"))}</p><p class="pl3-sub">${esc(T("Scope and price after a free 30-minute call.", "Rozsah a cena po bezplatném 30minutovém hovoru."))}</p>` +
+          li([T("One product line in two to three weeks", "Jedna produktová řada za 2–3 týdny"), T("Parts register and stress tests", "Registr dílů a zátěžové testy"), T("Slides for your board, CRMA Article 24", "Podklady pro vedení, čl.\u00a024 CRMA")]) + `</div>` +
         `<div class="pl3-act pl3-x"><button type="button" class="btn ghost" data-go="brief">${esc(T("Get the free Monday brief", "Pondělní přehled zdarma"))}</button></div>` +
         `<div class="pl3-act pl3-y">${form("monitoring", T("Start monitoring", "Spustit monitoring"), T("We'll use this address for your alerts and the payment.", "Tuto adresu použijeme pro vaše upozornění a platbu."))}</div>` +
         `<div class="pl3-act pl3-z"><a class="btn ghost" href="${esc(BOOK)}"${ext}>${esc(T("Book a 30-minute intro call", "Domluvit 30minutový hovor"))}</a></div>`;
@@ -1898,7 +1898,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 139"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 140"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 

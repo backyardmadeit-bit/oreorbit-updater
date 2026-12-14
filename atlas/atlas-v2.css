@@ -1394,3 +1394,5 @@ html[lang] body .el .el-name { font-size: 12.5px; line-height: 17px; min-height:
 body .wk3-h b, body .wx-big b { font-weight: inherit; }
 body .qc-lv em { background: none; border-radius: 0; padding: 0; }
 body #live-btn .live-dot { display: none; }
+/* build 140: no word left alone on a line in the opening and section heads */
+body #plate .hero-copy h1 + p, body main h2 { text-wrap: balance; }
