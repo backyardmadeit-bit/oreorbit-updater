@@ -219,3 +219,4 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - Build 131 (14 Dec 2026): the weekly euro figure and its hundred squares are back next to the picture (David: the picture alone says nothing).
 - Build 132 (14 Dec 2026): news leads This week; phones keep live data before plans, plans show one line until asked; section menu without a dot, one line per item; Explore the globe left-aligned.
 - Build 133 (14 Dec 2026, David yes): phone page shortened: This week picture and deadline behind More; live data one line until opened; Free and Review one line each. Desktop unchanged.
+- Build 134 (14 Dec 2026, David yes): one button and at most two links per section; all plan bullets visible on desktop; manage subscription in the footer.
