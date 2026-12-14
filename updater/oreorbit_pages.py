@@ -158,7 +158,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <link rel="canonical" href="%(url)s">
 %(alt)s
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../library.css?v=128">
+<link rel="stylesheet" href="../library.css?v=129">
 <meta property="og:type" content="article">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">

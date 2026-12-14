@@ -214,3 +214,4 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - Build 126 (14 Dec 2026): short footer (credits and one link; no privacy paragraph or build number on screen); the services stock toggle works without script.
 - Build 127 (14 Dec 2026): the portrait carries the twelve squares, no green ring or dot (David).
 - Build 128 (14 Dec 2026): the follow note under the quick check is a plain centred line.
+- Build 129 (14 Dec 2026): no euro figure in This week (picture only); library page titles large and left.

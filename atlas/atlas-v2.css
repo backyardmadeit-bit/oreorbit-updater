@@ -1304,3 +1304,7 @@ html:not(.oo-pick-open) #monday .wk2-pickrow { display: none !important; }
 /* build 128: the "This week now follows" note is a plain centred line, no box, no arrow */
 #check .qc-follow { display: block !important; width: auto !important; max-width: none !important; margin: 22px auto 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; text-align: center; color: #a3aaae; font-size: 15px; }
 #check .qc-follow b { color: var(--text, #eceee9) !important; text-decoration: underline; text-underline-offset: 3px; margin-left: 8px; }
+/* build 129: the weekly block shows the picture only; the euro figure lives in the Index (David) */
+#monday .one .one-l, .one > .one-l { display: none !important; }
+.one { display: block !important; }
+.one .one-f { max-width: 860px; margin: 0 auto !important; }
