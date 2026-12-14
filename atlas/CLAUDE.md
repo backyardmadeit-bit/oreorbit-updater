@@ -220,3 +220,4 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - Build 132 (14 Dec 2026): news leads This week; phones keep live data before plans, plans show one line until asked; section menu without a dot, one line per item; Explore the globe left-aligned.
 - Build 133 (14 Dec 2026, David yes): phone page shortened: This week picture and deadline behind More; live data one line until opened; Free and Review one line each. Desktop unchanged.
 - Build 134 (14 Dec 2026, David yes): one button and at most two links per section; all plan bullets visible on desktop; manage subscription in the footer.
+- Build 135 (14 Dec 2026): payment block on phones is one sentence, the button and one line of small print.
