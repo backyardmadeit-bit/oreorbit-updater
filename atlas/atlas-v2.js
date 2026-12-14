@@ -1883,7 +1883,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 136"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 137"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -2459,7 +2459,9 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       if (note && !tm.querySelector(".pl3-mini")) { const q = document.createElement("p"); q.className = "pl3-mini"; q.setAttribute("data-notr", ""); const u = "https://bohemiadefense.com/" + (CS ? "pravni-informace/" : "legal/"); q.innerHTML = `${T("Cancel anytime.", "Zrušíte kdykoli.")} <a href="${u}#monitoring" target="_blank" rel="noopener">${T("Terms", "Podmínky")}</a> · <a href="${u}#privacy" target="_blank" rel="noopener">${T("Privacy", "Soukromí")}</a>`; note.after(q); }
       /* build 136: an e-mail next to the name */
       const who = tm && tm.querySelector(".wx-band .wx-btns");
-      if (who && !tm.querySelector(".wx-mail")) { const m = document.createElement("a"); m.className = "wx-mail"; m.href = "mailto:david@madali.cz"; m.setAttribute("data-notr", ""); m.textContent = "david@madali.cz"; who.before(m); }
+      if (who && !tm.querySelector(".wx-mail")) { const m = document.createElement("a"); m.className = "wx-mail"; m.href = "mailto:david@madali.cz"; m.setAttribute("data-notr", ""); m.textContent = "david@madali.cz"; who.before(m);
+        const u = (window.ATLAS_CONFIG || {}).bookingUrl;
+        if (u) { const c = document.createElement("a"); c.className = "wx-mail wx-cal"; c.href = u; c.target = "_blank"; c.rel = "noopener"; c.setAttribute("data-notr", ""); c.textContent = T("Pick a date", "Vybrat termín"); m.after(c); } }
       const fl = document.querySelector("footer .foot-links");
       if (fl && !fl.querySelector('a[href="manage.php"]')) { const m = document.createElement("a"); m.href = "manage.php"; m.setAttribute("data-notr", ""); m.textContent = T("Manage subscription", "Správa předplatného"); fl.appendChild(m); }
     };
