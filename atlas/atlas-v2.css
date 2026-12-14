@@ -1383,3 +1383,6 @@ body #plate .hero-copy .hero-cta #cta-explore { align-self: flex-start !importan
 }
 /* build 136 */
 #teams .wx-mail { display: inline-block; padding: 8px 0; font-size: 16px; color: var(--text, #eceee9); text-decoration: underline; text-underline-offset: 4px; }
+/* build 137: the calendar link next to the e-mail, phones only (the desktop has it in the text) */
+#teams .wx-cal { display: none; }
+@media (max-width: 640px) { #teams .wx-cal { display: inline-block; margin-left: 22px; } }

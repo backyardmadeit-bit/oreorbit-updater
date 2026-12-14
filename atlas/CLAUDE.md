@@ -222,3 +222,4 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - Build 134 (14 Dec 2026, David yes): one button and at most two links per section; all plan bullets visible on desktop; manage subscription in the footer.
 - Build 135 (14 Dec 2026): payment block on phones is one sentence, the button and one line of small print.
 - Build 136 (14 Dec 2026): e-mail link next to the founder name.
+- Build 137 (14 Dec 2026): calendar link next to the e-mail on phones.
