@@ -102,12 +102,14 @@ $checks = [ // file => [label, hours before amber, hours before red]
      generic 12 / 48 hours would show them as stale when they are on time */
   'live-data/live/traffic.json' => ['Ship traffic at chokepoints', 200, 400], 'live-data/live/tenders.json' => ['EU tenders', 200, 400],
   'live-data/live/prices.json' => ['Prices', 30, 72],
+  /* rebuilt with the library pages, at most every 20 h */
+  'live-data/live/depindex.json' => ['Dependency Index', 30, 72],
 ];
-foreach (glob(__DIR__ . '/live-data/live/*.json') ?: [] as $f) { $k = 'live-data/live/' . basename($f); if (!isset($checks[$k])) { $checks[$k] = [ucfirst(str_replace(['-', '_'], ' ', basename($f, '.json'))), 12, 48]; } }
+foreach (glob(__DIR__ . '/live-data/live/*.json') ?: [] as $f) { $k = 'live-data/live/' . basename($f); if ($k === 'live-data/live/depindex3.json') { continue; /* archive of version 3, written once */ } if (!isset($checks[$k])) { $checks[$k] = [ucfirst(str_replace(['-', '_'], ' ', basename($f, '.json'))), 12, 48]; } }
 echo '<h2>Data freshness</h2><p class="dim">Robot last run: ' . htmlspecialchars((string) ($rs['run'] ?? '–')) . '</p><table><tr><th>Feed</th><th class="n">Last update</th><th class="n">Age</th><th>Status</th></tr>';
 $rs = is_file(__DIR__ . '/live-data/live/runstatus.json') ? (json_decode((string) file_get_contents(__DIR__ . '/live-data/live/runstatus.json'), true) ?: []) : [];
 $src = is_array($rs['sources'] ?? null) ? $rs['sources'] : [];
-$feedOf = ['live-data/news.json' => 'news', 'live-data/briefs.json' => 'brief', 'live-data/live/hotspots.json' => 'hotspots', 'live-data/live/conflict.json' => 'conflict', 'live-data/live/trade.json' => 'trade', 'live-data/live/so2.json' => 'so2', 'data/imagery.json' => 'imagery', 'p/index.html' => 'pages'];
+$feedOf = ['live-data/news.json' => 'news', 'live-data/briefs.json' => 'brief', 'live-data/live/hotspots.json' => 'hotspots', 'live-data/live/conflict.json' => 'conflict', 'live-data/live/trade.json' => 'trade', 'live-data/live/so2.json' => 'so2', 'data/imagery.json' => 'imagery', 'p/index.html' => 'pages', 'live-data/live/depindex.json' => 'pages'];
 foreach ($checks as $f => [$lab, $amber, $red]) {
   $path = __DIR__ . '/' . $f;
   /* the robot skips uploading a file that did not change, so its last good fetch is the true age */
