@@ -23,8 +23,8 @@ Reply to David in Czech unless he writes in English. Be technical and brief.
 ## The three sites
 | Site | Stack | Hosting / deploy |
 |---|---|---|
-| `bohemiadefense.com/atlas` (OreOrbit) | static HTML/JS (three.js globe) + small PHP endpoints | WEDOS shared hosting, folder `/www/domains/bohemiadefense.com/atlas`. Source is `atlas/` in this repo, auto-deployed over FTPS after merge (see Atlas deploy). |
-| `bohemiadefense.com` | WordPress (Elementor, Rank Math, W3 Total Cache) | WEDOS. HTML is pasted by hand into the home pages (EN/CS) and the founder pages `david-madali` and `david-madali-cz`. Root files (`llms.txt`) go up via WebFTP. See `docs/wordpress/`. |
+| `bohemiadefense.com/atlas` (OreOrbit) | static HTML/JS (three.js globe) + small PHP endpoints | VEDOS.hosting (moved from WEDOS shared hosting on 17 Dec 2026), folder `/www/domains/bohemiadefense.com/atlas`. Source is `atlas/` in this repo, auto-deployed over SFTP after merge (see Atlas deploy). |
+| `bohemiadefense.com` | WordPress (Elementor, Rank Math, W3 Total Cache) | VEDOS.hosting. HTML is pasted by hand into the home pages (EN/CS) and the founder pages `david-madali` and `david-madali-cz`. Root files (`llms.txt`) go up via the file manager or SFTP in `client.vedos.hosting`. See `docs/wordpress/`. |
 | `madali.cz` | static HTML (EN `index.html`, CS `cs/index.html`) | GitHub Pages, repo `backyardmadeit-bit/madali.cz` |
 
 Robot:
@@ -33,14 +33,15 @@ Robot:
 - If the website does not answer (`remote_listing()`), the run is skipped with a warning and counted in `.github/site-down.txt` (committed with the heartbeat). From the third run in a row it fails, so GitHub emails David; the first run that reaches the site deletes the file.
 
 ## Atlas deploy (since 2026-11-04)
-- The source of truth for hand-written atlas files is `atlas/` in this repo. **Do not edit the atlas via WebFTP any more**: the next deploy overwrites server files with the repo version.
-- Workflow `.github/workflows/deploy-atlas.yml` + `.github/scripts/deploy-atlas.sh` (lftp over FTPS, certificate verified, temp file + rename):
+- The source of truth for hand-written atlas files is `atlas/` in this repo. **Do not edit the atlas on the server any more**: the next deploy overwrites server files with the repo version.
+- Workflow `.github/workflows/deploy-atlas.yml` + `.github/scripts/deploy-atlas.sh` (lftp over SFTP since 18 Dec 2026, FTPS before; temp file + rename):
   - **PR:** read-only check. It logs in, verifies that `index.html`, `atlas-main.js` and `update.php` exist (the login must land in the atlas folder), and lists what the merge would upload.
   - **Push to `main`:** uploads only the atlas files changed in that push. **It never deletes** on the server: files removed in git are reported as a notice and must be removed by hand.
   - **Manual run** (Actions → Deploy atlas → Run workflow, `full`): uploads every tracked atlas file.
 - A dedicated FTP account is chrooted to the atlas folder, so remote paths are relative to `atlas/`.
-  - Credentials: GitHub Secrets `FTP_HOST`, `FTP_USER`, `FTP_PASS`.
-  - Optional repo variable `FTP_VERIFY_CERT=no`, if the certificate ever stops matching.
+  - Credentials: GitHub Secrets `FTP_HOST` (`sftp.vedos.hosting`), `FTP_USER`, `FTP_PASS`, `SFTP_KEY` (private SSH key; the VEDOS account needs key and password) and repo variable `FTP_PROTOCOL=sftp`. Without the variable the script falls back to FTPS.
+  - FTPS only: optional repo variable `FTP_VERIFY_CERT=no`. SFTP trusts the host key on first use (the runner is fresh each run).
+  - Credentials and SFTP accounts are created by David in `client.vedos.hosting` (Soubory / SFTP); Claude never enters secrets.
 - **Never deployed** (skipped by the script's `PROTECTED` regex):
   - Also git-ignored:
     - server-only configs (the `*.example.php` templates are in the repo)
@@ -98,7 +99,7 @@ Mg and Mn were added in Nov 2026. Sources: USGS MCS 2026 for Mg (China 86 % of p
 ## Cross-site pitfalls
 - Text inside **images** is invisible to text scans. Re-render OG images when counts change (`og-oreorbit-v3.png` is rendered from HTML over a screenshot of the globe; it states no counts).
 - Social platforms cache OG images by URL. Change the filename, then re-scrape (LinkedIn Post Inspector, Facebook Sharing Debugger).
-- WEDOS SMTP from PHP can be slow or blocked. Always reply to the browser or Stripe first (`oo_reply_now`), then send mail. The robot re-sends welcome emails that did not go out.
+- SMTP from PHP on the host can be slow or blocked. Always reply to the browser or Stripe first (`oo_reply_now`), then send mail. The robot re-sends welcome emails that did not go out.
 
 ## Checks before merge
 0. **Atlas changes:** the PR's "Deploy atlas" check must pass (it also runs `node --check` on `atlas/*.js`). After merge, confirm that the deploy run succeeded and that the live files match the repo (md5 of a few changed files).

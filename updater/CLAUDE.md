@@ -77,7 +77,7 @@ The root `CLAUDE.md` covers the rules, minerals, business model, brand and check
     - The anchors are stable (such as `#dependencies`, `#monitoring` / `#zavislosti`) because `llms.txt` links to them: do not rename them.
   - **Structured data:** `person_full()`, `org_full()` and `knows_ld()` (`KNOWS`: Wikidata and Wikipedia ids) feed the About and FAQ pages.
   - **Copied by hand:** the same `knowsAbout` is copied into `atlas/index.html`, `docs/wordpress/jsonld-sitewide.html` and madali.cz.
-  - **The BD root `llms.txt`** lives in `docs/wordpress/llms.txt` and is uploaded by hand via WebFTP.
+  - **The BD root `llms.txt`** lives in `docs/wordpress/llms.txt` and is uploaded by hand via the VEDOS file manager or SFTP (`client.vedos.hosting`).
   - **Readiness review:** scoped and priced in a free 30-minute intro call everywhere, the sales guide PDF included (David, 12 Nov 2026).
   - **No degree or school** in public copy or JSON-LD (no `alumniOf`).
 
@@ -90,5 +90,5 @@ The root `CLAUDE.md` covers the rules, minerals, business model, brand and check
 
 ## Secrets (GitHub)
 - Robot: `ATLAS_KEY`, `FIRMS_MAP_KEY`, `FRED_API_KEY`, `AISSTREAM_KEY`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`.
-- Atlas deploy: `FTP_HOST`, `FTP_USER`, `FTP_PASS`.
+- Atlas deploy: `FTP_HOST`, `FTP_USER`, `FTP_PASS`, `SFTP_KEY` (+ variable `FTP_PROTOCOL=sftp`).
 - Never print their values.
