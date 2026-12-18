@@ -3,7 +3,7 @@
 The root `CLAUDE.md` covers the rules, deploy, minerals, business model, brand and checks. This file is atlas detail.
 This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex skips it.
 
-## Files (repo `atlas/` → WEDOS `atlas/`)
+## Files (repo `atlas/` → server `atlas/`)
 - **`index.html`**: page shell, CSS variables (mineral colours `--ree … --mn`), static SEO copy, JSON-LD. Script tags carry `?v=` cache-busters: **bump them on every change**.
 - **`index.php`**: serves `index.html` with a server-rendered news/brief block for crawlers and sends `Cache-Control: no-store`. For Czech it swaps the title, meta and hero texts (see builds 49 and 52).
 - **`atlas-main.js`**: the core.

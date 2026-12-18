@@ -163,7 +163,7 @@ Run everything in `atlas-release` §4. Then also:
 3. The new mineral's news, trade and imagery appear after the next robot run. Ask David before a forced run, because a run can send email.
 4. Hand David the WordPress steps:
    - which page, widget and block each piece of HTML goes into
-   - `llms.txt` via WebFTP
+   - `llms.txt` via the VEDOS file manager / SFTP
    - then W3TC → Purge All Caches, and Elementor → "Regenerovat soubory a data"
 5. After his paste and the madali.cz merge, run `tools/consistency_scan.py --remote`.
 
