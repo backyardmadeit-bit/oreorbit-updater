@@ -33,6 +33,11 @@ PROTO="${FTP_PROTOCOL:-ftps}"
   if [ "$PROTO" = "sftp" ]; then
     # Password login over SSH; the runner is fresh each run, so the host key is trusted on first use.
     echo "set sftp:auto-confirm yes"
+    # Optional SSH key (secret SFTP_KEY). VEDOS accounts use a key and, if set, a password too.
+    if [ -n "${SFTP_KEY:-}" ]; then
+      umask 077; printf '%s\n' "$SFTP_KEY" > /tmp/sftp_key
+      echo "set sftp:connect-program \"ssh -a -x -i /tmp/sftp_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new\""
+    fi
     TARGET="sftp://$FTP_HOST${FTP_PORT:+:$FTP_PORT}"
   else
     echo "set ftp:ssl-force yes"

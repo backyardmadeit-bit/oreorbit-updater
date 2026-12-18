@@ -86,7 +86,9 @@ jobs:
           FTP_VERIFY_CERT: ${{ vars.FTP_VERIFY_CERT || 'yes' }}
           FTP_PROTOCOL: ${{ vars.FTP_PROTOCOL || 'ftps' }}
           FTP_PORT: ${{ vars.FTP_PORT }}
+          SFTP_KEY: ${{ secrets.SFTP_KEY }}
         run: |
+          [ "${FTP_PROTOCOL:-ftps}" = "sftp" ] && [ -n "$SFTP_KEY" ] && LFTP_PASSWORD="${LFTP_PASSWORD:-x}"
           for v in FTP_HOST FTP_USER LFTP_PASSWORD; do
             [ -n "${!v}" ] || { echo "::error::Secret for $v is missing"; exit 1; }
           done
