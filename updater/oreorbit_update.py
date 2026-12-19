@@ -3125,7 +3125,7 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url, pics=None):
     dl = [d for d in dls if _mins_ok(d.get("materials"), mins)][:1]
     body = ""
     every = [m for m, s, c in MAIL_COL]
-    site = _pick_site(pics or {}, show, wk, num[0] if num else None) or _pick_site(pics or {}, every, wk)
+    site = _pick_site(pics or {}, show, wk, num[0] if num else None) or (None if mins else _pick_site(pics or {}, every, wk))
     if site:
         body += _picture(site, cs)
     if dl:
@@ -3371,9 +3371,9 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
     elif rest_news:
         n = rest_news.pop(0)
         lead_m = mine(n.get("materials"))
-        who = _cap(_names(lead_m[:3], cs).lower()) if lead_m else ("Vaše suroviny" if cs else "Your minerals")
-        title = "%s · %s%s." % (who, "nová zpráva" if cs else "new report", (" (%s)" % n["source"]) if n.get("source") else "")
-        report = _news_row(n, mins, cs)
+        title = (((cs and n.get("title_cs")) or n.get("title") or "").strip().rstrip(".") + ".")
+        h1 = title
+        lede = ""
         check = "Zeptejte se dodavatele, zda se to týká materiálu, který od něj berete." if cs else "Ask your supplier whether this touches the material you buy from them."
         source = str(n.get("url") or "")
     elif rest_se:
