@@ -56,6 +56,7 @@ def time_left():
     return BUDGET - (time.time() - START)
 NOW = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
 TODAY = NOW.date()
+SEND_FROM_UTC = 5      # Monday emails leave from 05:00 UTC (06:00 or 07:00 in Prague), not at 01:17 in the night
 
 
 def iso(t=None):
@@ -3406,6 +3407,19 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
     return title.rstrip("."), _mail_html(cs, ("Upozornění · " if cs else "Alert · ") + _day(TODAY.isoformat(), cs), h1 or title, lede, [], unsub_url, body=body, foot_extra=foot, pre=check, hero=hero)
 
 
+def _plain(html):
+    """A readable text version of an HTML email, so the plain-text part is not an empty stub."""
+    import html as _h
+    s = re.sub(r"(?is)<(style|script|head)[^>]*>.*?</\1>", "", html)
+    s = re.sub(r'(?is)<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', lambda m: "%s (%s)" % (re.sub(r"<[^>]+>", "", m.group(2)).strip(), m.group(1)) if m.group(1).startswith("http") and "unsubscribe" not in m.group(1) else re.sub(r"<[^>]+>", "", m.group(2)), s)
+    s = re.sub(r"(?i)</td>", " ", s)
+    s = re.sub(r"(?i)<br\s*/?>|</(p|div|tr|h[1-6]|li|table)>", "\n", s)
+    s = re.sub(r"<[^>]+>", "", s)
+    s = _h.unescape(s).replace("\xa0", " ")
+    s = "\n".join(x.strip() for x in s.splitlines())
+    return re.sub(r"\n{3,}", "\n\n", s).strip() + "\n"
+
+
 def send_mail():
     host, user, pw = os.environ.get("SMTP_HOST", "").strip(), os.environ.get("SMTP_USER", "").strip(), os.environ.get("SMTP_PASS", "")
     if not (host and user and pw):
@@ -3436,6 +3450,7 @@ def send_mail():
     sev = _site_events()   # unusual states at the sites now (heat, SO2), for the paid data pack
     pics = _site_pics()
     unsub = lambda s: BASE + "unsubscribe.php?e=" + up.quote(s["email"]) + "&t=" + s.get("token", "")
+    tokens = {(x.get("email") or "").lower(): x.get("token", "") for x in subs if x.get("token")}
     out = []
     # 0. welcome emails the website could not send (or anyone not yet welcomed): sent here, once
     done = set(x.lower() for x in (data.get("welcomed") or [])) | set(state.setdefault("welcomed", []))
@@ -3476,7 +3491,7 @@ def send_mail():
     except Exception:
         ser = []
     ref = current("data/reference.json") or {}
-    if latest and latest.get("week") and latest["week"] != state.get("brief_week") and TODAY.weekday() in (0, 1, 2):
+    if latest and latest.get("week") and latest["week"] != state.get("brief_week") and TODAY.weekday() in (0, 1, 2) and NOW.hour >= SEND_FROM_UTC:
         # a paying client gets the brief's points inside the paid Monday edition (2a), so no free brief on top
         for sb in [x for x in subs if x.get("plan") == "brief" and (x.get("email") or "").lower() not in active]:
             subj, html = _mail_free(sb, latest, dls, ser, ref, unsub(sb), pics=pics)
@@ -3484,7 +3499,7 @@ def send_mail():
         state["brief_week"] = latest["week"]
     edition = set()   # clients who got the Monday edition in this run: it already carries the news, so no alert on top
     # 2a. paid clients: a personal Monday edition (in short, status, what it means, deadlines, what moved, data), once a week
-    if latest and latest.get("week") and latest["week"] != state.get("paid_week") and TODAY.weekday() in (0, 1, 2) and active:
+    if latest and latest.get("week") and latest["week"] != state.get("paid_week") and TODAY.weekday() in (0, 1, 2) and NOW.hour >= SEND_FROM_UTC and active:
         pbudget = [8]
         for e in sorted(active):
             edition.add(e)
@@ -3569,8 +3584,13 @@ def send_mail():
             try:
                 m = EmailMessage()
                 m["From"], m["To"], m["Subject"] = sender, to, subj
-                m["List-Unsubscribe"] = "<%s>" % (BASE + "unsubscribe.php")
-                m.set_content("Open this email in an HTML-capable mail app, or read the brief at " + BASE)
+                tk = tokens.get(to.lower())
+                if tk:      # one-click unsubscribe (RFC 8058) for this very address
+                    m["List-Unsubscribe"] = "<%s>, <mailto:david@madali.cz?subject=unsubscribe>" % (BASE + "unsubscribe.php?e=" + up.quote(to) + "&t=" + tk)
+                    m["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
+                else:       # internal emails: no list header needed
+                    m["List-Unsubscribe"] = "<mailto:david@madali.cz?subject=unsubscribe>"
+                m.set_content(_plain(html))
                 html, shots = _inline_pictures(html)
                 m.add_alternative(html, subtype="html")
                 part = m.get_payload()[-1]

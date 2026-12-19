@@ -48,6 +48,7 @@ The root `CLAUDE.md` covers the rules, minerals, business model, brand and check
   - other-mineral news via GDELT, once a day, at most 8 queries per run (`_other_terms`, `_other_news`). Quiet terms show "nothing new".
 - **Welcome fallback** (`_welcome`) for anyone the website did not welcome.
 - **Delivery log** in `state["log"]`, plus a Monday delivery report to David that lists quiet other-mineral terms (`state.other[term].first/hit`).
+- **Mail timing and hygiene:** Monday emails leave from 05:00 UTC (`SEND_FROM_UTC`, i.e. the 06:17 run, 07:17 in Prague), not at 00:17; the brief itself is still built in the first Monday run. Every email carries a real plain-text part (`_plain`) and a per-recipient `List-Unsubscribe` with `List-Unsubscribe-Post` (RFC 8058). `unsubscribe.php`: GET only shows a button, POST unsubscribes (link scanners must not do it).
 - **Mail safety net** (`_mail_step`):
   - The mail step's state goes into `runstatus.json` as source `mail`; `stats.php` shows it as an Emails row.
   - A run counts as a failure when `send_mail()` raises, the SMTP secrets are missing, or none of the emails went out.
