@@ -751,6 +751,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
   function ooHit(e){try{if(navigator.doNotTrack==="1"||navigator.globalPrivacyControl)return;var u="https://bohemiadefense.com/atlas/count.php?e="+encodeURIComponent(e);if(navigator.sendBeacon)navigator.sendBeacon(u);else fetch(u,{method:"POST",mode:"no-cors",keepalive:true});}catch(x){}}
   document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a,button");if(!a)return;var h=a.getAttribute("href")||"";if(/^mailto:/.test(h))ooHit("act:mail");else if(/sample-assessment/.test(h))ooHit("act:sample");else if(/services(-cs)?\.html/.test(h))ooHit("act:services");else if(/linkedin\.com/.test(h))ooHit("act:linkedin");else if(a.id==="nav-tour")ooHit("act:tour");},true);
   ooHit(O.LANG === "cs" ? "atlas:cs" : "atlas:en");
+  try{var q=new URLSearchParams(location.search);if(q.get("utm_source")==="email"){var c=String(q.get("utm_campaign")||"").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,20);if(c)ooHit("act:m-"+c);}}catch(x){}
   try { quickCheck(); } catch (e) { /* the atlas works without it */ }
 
 
