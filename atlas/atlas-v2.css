@@ -56,7 +56,7 @@
 /* risk badges */
 .as-lv { display: inline-flex; align-items: baseline; gap: 6px; font-size: 13.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: var(--lvc, var(--none)); }
 .as-lv::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; align-self: center; }
-.as-lv b { font: 500 12.5px var(--mono); color: var(--faint); letter-spacing: 0; }
+.as-lv b { font: 500 13px var(--mono); color: var(--faint); letter-spacing: 0; }
 .lv-high { --lvc: var(--hi); } .lv-med { --lvc: var(--md); } .lv-low { --lvc: var(--lo); } .lv-none { --lvc: var(--none); }
 
 /* summary */
@@ -135,7 +135,7 @@
 .as-site { display: grid; gap: 1px; text-align: left; border: 0; background: none; padding: 0; cursor: pointer; color: var(--text); }
 .as-site:hover .as-tn { text-decoration: underline; text-underline-offset: 3px; }
 .as-site .as-tn { font-size: 15.5px; }
-.as-sig { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 12.5px var(--mono); color: var(--faint); }
+.as-sig { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 13px var(--mono); color: var(--faint); }
 .as-sig .on { color: var(--hi); }
 .as-opt { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; color: var(--dim); }
 
@@ -758,7 +758,7 @@ html #sec-pop .sec-act #nav-present, #nav-present { display: none !important; }
 .qc-other { border-style: dashed !important; }
 .qc-else { padding: 4px 0; } .qc-else p { margin: 0 0 10px; color: #d6dad7; } .qc-else-h { font-size: 19px; font-weight: 600; color: var(--text, #eceee9) !important; }
 .qc-else-b { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-.oo-build { display: block; padding: 0 0 18px; text-align: center; font: 400 12.5px "DM Mono", ui-monospace, monospace; color: rgba(236,238,233,.28); }
+.oo-build { display: block; padding: 0 0 18px; text-align: center; font: 400 13px "DM Mono", ui-monospace, monospace; color: rgba(236,238,233,.28); }
 
 /* ================= v32 ================= */
 .site-foot .legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -1260,7 +1260,7 @@ body:not(.exploring) #plate .hero-copy > p { font-family: "Hanken Grotesk", syst
 html[lang] .el .el-name, html[lang] .el-name { font-size: 11.5px; }   /* the Explore tiles have no room for more */
 @media (max-width: 640px) { html[lang] #nav .sec-cur { max-width: 14ch; font-size: 13.5px; } }
 @media (max-width: 380px) { html[lang] #nav .sec-cur { max-width: 9ch; } }
-@media (max-width: 640px) { html[lang] #nav .btn { padding-left: 11px !important; padding-right: 11px !important; font-size: 12.5px !important; } html[lang] #nav .sec-cur { font-size: 12.5px; } html[lang] #nav .secmenu button { padding-left: 10px; padding-right: 8px; gap: 4px; } html[lang] #nav .nav-inner, html[lang] #nav { column-gap: 6px; } }
+@media (max-width: 640px) { html[lang] #nav .btn { padding-left: 11px !important; padding-right: 11px !important; font-size: 13px !important; } html[lang] #nav .sec-cur { font-size: 13px; } html[lang] #nav .secmenu button { padding-left: 10px; padding-right: 8px; gap: 4px; } html[lang] #nav .nav-inner, html[lang] #nav { column-gap: 6px; } }
 /* build 118: the index moved from the corner of the opening to the menu */
 body .hero-copy .idx-badge { display: none !important; }
 /* build 118: no decorative dots before labels */
@@ -1390,7 +1390,7 @@ body #plate .hero-copy .hero-cta #cta-explore { align-self: flex-start !importan
 @media (pointer: coarse) and (max-width: 1023px) { html[style*="--hero-h"] body:not(.exploring):not(.presenting) #plate.hero { height: var(--hero-h) !important; min-height: 0 !important; } }
 /* build 139: Explore tiles show the whole mineral name; no bold last words, risk pills or green dot */
 html[lang] body .el:not(.sys) { height: auto; min-height: 104px; width: auto; min-width: 96px; }
-html[lang] body .el .el-name { font-size: 12.5px; line-height: 17px; min-height: 17px; flex: none; }
+html[lang] body .el .el-name { font-size: 13px; line-height: 17px; min-height: 17px; flex: none; }
 body .wk3-h b, body .wx-big b { font-weight: inherit; }
 body .qc-lv em { background: none; border-radius: 0; padding: 0; }
 body #live-btn .live-dot { display: none; }
