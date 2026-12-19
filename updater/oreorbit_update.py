@@ -3087,9 +3087,11 @@ def _outlet(url):
     return m.group(1) if m and "bohemiadefense.com" not in m.group(1) else ""
 
 
-def _line(chips, text, url, cs, source=""):
-    """A piece of news on one line: its minerals, the headline as the link."""
+def _line(chips, text, url, cs, source="", en=False):
+    """A piece of news on one line: its minerals, the headline as the link. en: a headline left in English inside a Czech mail."""
     t = '<a href="%s" style="color:%s">%s</a>' % (_esc(url), _INK, _esc(text)) if str(url or "").startswith("http") else _esc(text)
+    if en and cs:
+        t += ' <span style="font-size:13px;color:%s;white-space:nowrap">(anglicky)</span>' % _MUTE
     if source:
         # a bare domain would be auto-linked in blue by Gmail on iPhone: make it our own link with our colour
         t += ' <span style="font-size:13px;white-space:nowrap"><a href="%s" style="color:%s;text-decoration:none">%s</a></span>' % (_esc(url), _MUTE, _esc(source))
@@ -3276,14 +3278,14 @@ def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url, 
         body += _forward("Změna v dovozu surovin" if cs else "A shift in material imports", note_, cs)
     # news: two lines, what names the client's minerals
     allp = _points(latest, mydl[:1], mins, 8)
-    items = [(_chips(x.get("materials"), mins), (cs and x.get("text_cs")) or x.get("text"), x.get("url")) for x in allp if x.get("materials")]
-    seen_u = {u for _c, _t, u in items}
+    items = [(_chips(x.get("materials"), mins), (cs and x.get("text_cs")) or x.get("text"), x.get("url"), bool(cs and not x.get("text_cs"))) for x in allp if x.get("materials")]
+    seen_u = {i[2] for i in items}
     since = (TODAY - dt.timedelta(days=7)).isoformat()
-    items += [(_chips(n.get("materials"), mins), (cs and n.get("title_cs")) or n.get("title"), n.get("url")) for n in news
+    items += [(_chips(n.get("materials"), mins), (cs and n.get("title_cs")) or n.get("title"), n.get("url"), bool(cs and not n.get("title_cs"))) for n in news
               if str(n.get("date") or n.get("addedAt") or "") >= since and n.get("materials") and _mins_ok(n.get("materials"), mins) and n.get("url") not in seen_u]
     if items:
         body += _mhead("Co se stalo" if cs else "What happened")
-        body += "".join(_line(c_, t_, u_, cs, _outlet(u_)) for c_, t_, u_ in items[:1])
+        body += "".join(_line(c_, t_, u_, cs, _outlet(u_), e_) for c_, t_, u_, e_ in items[:1])
     # other minerals
     terms = [] if sample else _other_terms(sb)
     if terms:
@@ -3318,7 +3320,7 @@ def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url, 
     return subj, html, att
 
 
-_DECISIVE = re.compile(r"export (control|ban|licen[cs]|restriction|quota)|\bban(s|ned)?\b|sanction|embargo|\bquota|\btariff|DFARS|force majeure|\bsuspend|\bcurb|\bhalts?\b|nationali[sz]|\bstrike\b|shutdown|\bshut down", re.I)
+_DECISIVE = re.compile(r"export (control|ban|licen[cs]|restriction|quota)|\bban(s|ned)?\b|sanction|embargo|\bquota|(?:impos|rais|hik|slap|announc|introduc|new)\w*\s+(?:\w+\s+){0,2}tariff|tariffs? (?:on|hike|increase)|DFARS|force majeure|\bsuspend|\bcurb|\bhalts?\b|nationali[sz]|\bstrike\b|shutdown|\bshut down", re.I)
 
 
 def _decisive(n):
@@ -3357,6 +3359,7 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
     cs = sb.get("lang") == "cs"
     mine = lambda ms: [m for m in (ms or []) if m in MAT_NAME and (not mins or m in mins)]
     lead_m, title, check, source, report, shot, hero, h1 = [], "", "", "", "", None, "", ""
+    en_note = False
     rest_due, rest_news, rest_oth, rest_se, rest_riv = list(due), sorted(fresh, key=lambda n: str(n.get("date") or n.get("addedAt") or ""), reverse=True), list(oth), [v for v in se_new if v.get("m") in _SYM], list(riv)
     rest_px = list(px)
     if rest_due:
@@ -3374,6 +3377,7 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
         title = (((cs and n.get("title_cs")) or n.get("title") or "").strip().rstrip(".") + ".")
         h1 = title
         lede = ""
+        en_note = bool(cs and not n.get("title_cs"))
         if lead_m:
             nm = MAT_NAME[lead_m[0]][1 if cs else 0].lower()
             check = ("Zeptejte se dodavatele, odkud pochází %s v dílech, které od něj berete, a zda se zpráva týká jeho zdroje." % nm) if cs else \
@@ -3385,8 +3389,9 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
         v = rest_se.pop(0)
         lead_m = [v["m"]]
         shot = (pics or {}).get(v.get("sid"))
-        title = v["cs" if cs else "en"].rstrip(".") + "."
-        check = "Zda dodávky z této lokality jdou podle plánu." if cs else "Whether deliveries from this site are on schedule."
+        head, _sep, tail = v["cs" if cs else "en"].strip().partition(". ")      # the event text is a few sentences: the first is the headline
+        title = head.rstrip(".") + "."
+        check = ((tail.strip() + " ") if tail else "") + ("Zda dodávky z této lokality jdou podle plánu." if cs else "Whether deliveries from this site are on schedule.")
     elif rest_px:
         x = rest_px.pop(0)
         lead_m = [x["m"]]
@@ -3420,7 +3425,7 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
     body += _mrow("%s%s" % (_esc(check),
                   ('<div style="padding-top:10px">' + _link(source, "Zdroj" if cs else "Source") + "</div>") if source.startswith("http") else ""))
     more = [_line("", "%s · %s" % (_cap(_in_days(l_, cs)), (cs and d.get("title_cs")) or d.get("title")), d.get("url"), cs) for d, l_ in rest_due]
-    more += [_line(_chips(n.get("materials"), mins), (cs and n.get("title_cs")) or n.get("title"), n.get("url"), cs, _outlet(n.get("url"))) for n in rest_news]
+    more += [_line(_chips(n.get("materials"), mins), (cs and n.get("title_cs")) or n.get("title"), n.get("url"), cs, _outlet(n.get("url")), not n.get("title_cs")) for n in rest_news]
     more += [_line("", "%s: %s" % (_other_label(t_, cs), it.get("t")), it.get("u"), cs) for t_, it in rest_oth]
     more += [_mrow(_chip(v["m"]) + " " + _esc(v["cs" if cs else "en"])) for v in rest_se]
     more += [_mrow(_chip(x["m"]) + " " + _esc(("cena %+d\u00a0%% za měsíc" if cs else "price %+d%% in a month") % x["pct"])) for x in rest_px]
@@ -3432,7 +3437,17 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
         body += _mhead("Také nové" if cs else "Also new") + also
     foot = '<a href="%s" style="color:#868c90">%s</a><br>' % (MANAGE, "Spravovat nebo zrušit předplatné" if cs else "Manage or cancel your subscription")
     lede = _cap(_names(lead_m[:3], cs).lower()) if (lead_m and not report) else ""
+    if en_note:
+        lede = (lede + " · " if lede else "") + "zpráva je anglicky"
     return title.rstrip("."), _mail_html(cs, ("Upozornění · " if cs else "Alert · ") + _day(TODAY.isoformat(), cs), h1 or title, lede, [], unsub_url, body=body, foot_extra=foot, pre=check, hero=hero)
+
+
+def _cut_subject(s, n=70):
+    """A subject a phone list can show: at most n characters, cut at a word."""
+    s = " ".join(str(s).split())
+    if len(s) <= n:
+        return s
+    return s[:n].rsplit(" ", 1)[0].rstrip(" ,;:·-") + "…"
 
 
 def _utm(html, kind):
@@ -3651,7 +3666,7 @@ def send_mail():
             kind = item[4] if len(item) > 4 else _kind(subj)
             try:
                 m = EmailMessage()
-                m["From"], m["To"], m["Subject"] = sender, to, subj
+                m["From"], m["To"], m["Subject"] = sender, to, _cut_subject(subj)
                 tk = tokens.get(to.lower())
                 if tk:      # one-click unsubscribe (RFC 8058) for this very address
                     m["List-Unsubscribe"] = "<%s>, <mailto:david@madali.cz?subject=unsubscribe>" % (BASE + "unsubscribe.php?e=" + up.quote(to) + "&t=" + tk)
