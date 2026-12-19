@@ -664,13 +664,8 @@ async def ais_listen(key, seconds):
     return pos, static
 
 
-def feed_ships(prev):
-    key = os.environ.get("AISSTREAM_KEY", "").strip()
-    if not key:
-        return None, "skipped: no AISSTREAM_KEY"
-    secs = int(os.environ.get("AIS_SECONDS", "90"))
-    pos, static = asyncio.run(ais_listen(key, secs))
-    boxes = CFG["shipBoxes"]
+def ais_pick(pos, static, boxes):
+    """Keep cargo vessels (AIS types 70-79) that are inside one of the boxes; count them per box."""
     ships, counts = [], {b["id"]: [0, 0] for b in boxes}
     for mmsi, s in pos.items():
         b = next((b for b in boxes if in_box(b, s["lat"], s["lng"])), None)
@@ -696,6 +691,24 @@ def feed_ships(prev):
         if isinstance(s.get("sog"), (int, float)) and s["sog"] >= 0.5:
             counts[b["id"]][1] += 1
         ships.append(s)
+    return ships, counts
+
+
+def feed_ships(prev):
+    key = os.environ.get("AISSTREAM_KEY", "").strip()
+    if not key:
+        return None, "skipped: no AISSTREAM_KEY"
+    secs = int(os.environ.get("AIS_SECONDS", "90"))
+    boxes = CFG["shipBoxes"]
+    ships, counts = [], {}
+    # The free AIS stream is thin: 2 to 6 cargo vessels in 90 s is normal and some windows hear none.
+    # An empty first window gets one more, longer one before the feed counts as failed.
+    for window in (secs, secs + 90):
+        pos, static = asyncio.run(ais_listen(key, window))
+        ships, counts = ais_pick(pos, static, boxes)
+        if ships:
+            break
+    secs = window
     if not ships:
         raise RuntimeError("no vessels heard in %d s" % secs)
     # a fair share for every area: the largest ships of each, ports of critical minerals first
