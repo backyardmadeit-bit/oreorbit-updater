@@ -3076,7 +3076,7 @@ def _points(latest, dl_shown, mins, n):
 def _date_block(d, cs):
     """One date, large: the days left, then what happens."""
     left = (dt.date.fromisoformat(d["date"]) - TODAY).days
-    return ('<tr><td style="padding:12px 0;border-top:1px solid %s"><div style="font:300 52px/1.05 %s;color:#eceee9">%s</div>'
+    return ('<tr><td style="padding:12px 0;border-top:1px solid %s"><div style="font:300 40px/1.05 %s;color:#eceee9">%s</div>'
             '<div style="margin-top:6px;font:15px/1.5 %s;color:%s">%s <span style="color:%s;white-space:nowrap">%s.</span></div></td></tr>') % (
         _LINE, _HEAD, _esc(_cap(_in_days(left, cs))), _FONT, _INK, _esc(((cs and d.get("title_cs")) or d.get("title") or "").rstrip(".") + "."), _MUTE, _esc(_day(d["date"], cs)))
 
@@ -3130,7 +3130,7 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url, pics=None):
         body += _picture(site, cs)
     if dl:
         body += _mhead("Co se blíží" if cs else "What is coming") + _date_block(dl[0], cs)
-    body += _mrow(("Která surovina vás zajímá nejvíc? Odpovězte jedním slovem, každou odpověď čteme." if cs else
+    body += _mrow(("Která surovina vás zajímá nejvíc? Odpovězte jedním slovem, každou odpověď\u00a0čteme." if cs else
                    "Which mineral matters most to you? Reply with one word. We read every reply."))
     if dt.date.fromisoformat(wk).day <= 7:      # the paid offer once a month, never every week
         body += _mbox(_link(atlas + "#teams", "Monitoring: stejné suroviny, ale dozvíte se to ten den a víte, co udělat." if cs else
@@ -3417,8 +3417,8 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
         body += _picture(shot, cs)
     if report:
         body += report
-    body += _mhead("Co ověřit" if cs else "What to check") + _mrow("%s%s" % (_esc(check),
-                  ("<br>" + _link(source, "Zdroj" if cs else "Source")) if source.startswith("http") else ""))
+    body += _mrow("%s%s" % (_esc(check),
+                  ('<div style="padding-top:10px">' + _link(source, "Zdroj" if cs else "Source") + "</div>") if source.startswith("http") else ""))
     more = [_line("", "%s · %s" % (_cap(_in_days(l_, cs)), (cs and d.get("title_cs")) or d.get("title")), d.get("url"), cs) for d, l_ in rest_due]
     more += [_line(_chips(n.get("materials"), mins), (cs and n.get("title_cs")) or n.get("title"), n.get("url"), cs, _outlet(n.get("url"))) for n in rest_news]
     more += [_line("", "%s: %s" % (_other_label(t_, cs), it.get("t")), it.get("u"), cs) for t_, it in rest_oth]
