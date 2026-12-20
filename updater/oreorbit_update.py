@@ -743,10 +743,17 @@ def feed_ships(prev):
     for b in boxes:
         (la1, lo1), (la2, lo2) = b["bbox"]
         q = "bbox=%s,%s,%s,%s&max_age=30m" % (min(la1, la2), min(lo1, lo2), max(la1, la2), max(lo1, lo2))
-        try:
-            fc = jget("https://ais.openwaters.io/v1/vessels?" + q, headers=hdr, timeout=40)
-        except Exception as e:
-            failed.append(b["id"]); log("  AIS %s: %s" % (b["id"], str(e)[:100])); continue
+        fc = None
+        for attempt in range(3):   # the keyless tier answers 429 after a burst: wait between boxes, back off and retry
+            time.sleep(1.5 if attempt == 0 else 20 * attempt)
+            try:
+                fc = jget("https://ais.openwaters.io/v1/vessels?" + q, headers=hdr, timeout=40)
+                break
+            except Exception as e:
+                if "429" not in str(e) or attempt == 2:
+                    failed.append(b["id"]); log("  AIS %s: %s" % (b["id"], str(e)[:100])); break
+        if fc is None:
+            continue
         ok += 1
         for f in fc.get("features") or []:
             pr, g = f.get("properties") or {}, (f.get("geometry") or {}).get("coordinates") or []

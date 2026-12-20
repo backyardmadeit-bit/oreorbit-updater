@@ -2564,8 +2564,8 @@ const globe = (function initGlobe() {
     shipsAt = now;
     const k = Math.max(0.3, Math.min(1.6, (cam.dist - 1) / 1.6));
     if (shipHalo) {   // v45: the marker grows as the camera pulls back (the 3D ship gets too small to see) and fades out close in
-      const px = Math.max(0, Math.min(9, (cam.dist - 1.3) * 7));
-      shipHalo.visible = px >= 2;
+      const px = Math.max(6, Math.min(11, (cam.dist - 1.2) * 9));   // build 144: never smaller than 6 px, so a ship stays visible at strait zoom
+      shipHalo.visible = cam.dist > 1.2;
       shipHalo.material.size = px * Math.min(2, window.devicePixelRatio || 1);
     }
     const tNow = Date.now();
