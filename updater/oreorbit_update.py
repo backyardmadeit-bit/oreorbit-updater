@@ -1021,7 +1021,7 @@ TRADE_BASKET = {
 TRADE_FROM = "2022-01"      # monthly history kept from here on, so old months never roll off (index archive, vintages)
 # Czech names of the trade items for Czech text (the same wording as the atlas's CS dictionary)
 TRADE_CS = {"Cobalt mattes and unwrought cobalt": "kobaltové kamínky a surový kobalt", "Cobalt oxides and hydroxides": "oxidy a hydroxidy kobaltu",
-            "Unwrought gallium": "surové galium", "Unwrought germanium": "surové germanium", "Artificial graphite": "syntetický grafit",
+            "Unwrought gallium": "surové gallium", "Unwrought germanium": "surové germanium", "Artificial graphite": "syntetický grafit",
             "Natural flake graphite": "přírodní vločkový grafit", "Lithium carbonate": "uhličitan lithný", "Lithium oxide and hydroxide": "oxid a hydroxid lithný",
             "Unwrought nickel": "surový nikl", "Nickel mattes": "niklové kamínky", "Permanent magnets of metal": "kovové permanentní magnety",
             "Rare-earth compounds": "sloučeniny vzácných zemin", "Rare-earth metals": "kovy vzácných zemin", "Unwrought antimony": "surový antimon",
@@ -1791,7 +1791,7 @@ def _w_cs_gen(n):
 
 
 MAT_NAME = {"ree": ("Rare earths", "Vzácné zeminy"), "ti": ("Titanium", "Titan"), "w": ("Tungsten", "Wolfram"), "sb": ("Antimony", "Antimon"),
-            "ga": ("Gallium", "Galium"), "ge": ("Germanium", "Germanium"), "li": ("Lithium", "Lithium"), "co": ("Cobalt", "Kobalt"),
+            "ga": ("Gallium", "Gallium"), "ge": ("Germanium", "Germanium"), "li": ("Lithium", "Lithium"), "co": ("Cobalt", "Kobalt"),
             "ni": ("Nickel", "Nikl"), "gr": ("Graphite", "Grafit"), "mg": ("Magnesium", "Hořčík"), "mn": ("Manganese", "Mangan")}
 NEWS_Q = {"ree": '("rare earth" OR "rare earths" OR neodymium OR dysprosium)', "ti": '("titanium sponge" OR "titanium supply" OR "titanium mine" OR "titanium export")',
           "w": "tungsten", "sb": "antimony", "ga": "gallium", "ge": "germanium",
@@ -2925,7 +2925,7 @@ def _lower_name(m, cs):
 
 
 _CS_OF = {"ree": "vzácných zemin", "ti": "titanu", "w": "wolframu", "sb": "antimonu", "mg": "hořčíku", "mn": "manganu",
-          "ga": "galia", "ge": "germania", "li": "lithia", "co": "kobaltu", "ni": "niklu", "gr": "grafitu"}
+          "ga": "gallia", "ge": "germania", "li": "lithia", "co": "kobaltu", "ni": "niklu", "gr": "grafitu"}
 
 
 # ---- the site of the week: a dated satellite picture of a real mine or plant. Only places where the works are easy to

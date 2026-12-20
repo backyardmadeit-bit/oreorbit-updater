@@ -86,7 +86,7 @@ function oo_notify(string $subject, string $text): bool {
     return oo_send('david@madali.cz', $subject, '<pre style="font:14px/1.5 Menlo,Consolas,monospace">' . oo_h($text) . '</pre>', 'david@madali.cz');
 }
 function oo_min_names(array $mins, bool $cs): string {
-    $n = ['ree' => ['Rare earths', 'Vzácné zeminy'], 'ti' => ['Titanium', 'Titan'], 'w' => ['Tungsten', 'Wolfram'], 'sb' => ['Antimony', 'Antimon'], 'ga' => ['Gallium', 'Galium'],
+    $n = ['ree' => ['Rare earths', 'Vzácné zeminy'], 'ti' => ['Titanium', 'Titan'], 'w' => ['Tungsten', 'Wolfram'], 'sb' => ['Antimony', 'Antimon'], 'ga' => ['Gallium', 'Gallium'],
           'ge' => ['Germanium', 'Germanium'], 'li' => ['Lithium', 'Lithium'], 'co' => ['Cobalt', 'Kobalt'], 'ni' => ['Nickel', 'Nikl'], 'gr' => ['Graphite', 'Grafit'], 'mg' => ['Magnesium', 'Hořčík'], 'mn' => ['Manganese', 'Mangan']];
     $out = [];
     foreach ($mins as $m) { if (isset($n[$m])) { $out[] = $n[$m][$cs ? 1 : 0]; } }

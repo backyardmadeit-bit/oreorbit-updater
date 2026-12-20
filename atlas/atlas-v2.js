@@ -38,7 +38,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     set("#cta-assess", "Posoudit dodavatelský řetězec");
     set("#oo-priv", "Registr posouzení zůstává jen v tomto prohlížeči a nikam se neposílá.");
     const hp = $("#hero-copy p");
-    if (hp) hp.textContent = "U devíti z nich vyrábí Čína v některé fázi víc než 65 % světové produkce a u primárního galia je to 99 %. Sledujte je od dolu přes rafinerii až do továrny, podívejte se, co se tento týden změnilo, a vyzkoušejte proti nim vlastní seznam dílů přímo v prohlížeči.";
+    if (hp) hp.textContent = "U devíti z nich vyrábí Čína v některé fázi víc než 65 % světové produkce a u primárního gallia je to 99 %. Sledujte je od dolu přes rafinerii až do továrny, podívejte se, co se tento týden změnilo, a vyzkoušejte proti nim vlastní seznam dílů přímo v prohlížeči.";
     document.querySelectorAll('.foot-links a[href="#assess"]').forEach((a) => { a.textContent = "Posouzení"; });
     document.querySelectorAll('.foot-links a[href="#teams"]').forEach((a) => { a.textContent = "Pro týmy"; });
     const cl = $(".changelog li span");
@@ -49,7 +49,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
   const KEYS = [
     [/ndfeb|nd-?fe-?b|neodym|dyspros|terbium|praseodym|rare.?earth|vzácn|\bree\b|magnet|actuator|aktu[aá]tor|servo|bldc|brushless|motor|yttri|\bysz\b|thermal.?barrier/i, ["ree"]],
     [/smco|sm2co17|samari/i, ["ree", "co"]],
-    [/\bgan\b|gallium|galium|gaas|mmic|\bt\/r\b|\btrm\b|transmit.?receive|aesa|radar|power amplifier|\bhpa\b|\bsspa\b/i, ["ga"]],
+    [/\bgan\b|gallium|gallium|gaas|mmic|\bt\/r\b|\btrm\b|transmit.?receive|aesa|radar|power amplifier|\bhpa\b|\bsspa\b/i, ["ga"]],
     [/german|infrared|infračerv|\bir\b|mwir|lwir|thermal (?:sight|camera|imager)|termoviz|lens|čočk|ir (?:dome|window)|seeker|night.?vision|noční vid|flir|fib(?:re|er) optic/i, ["ge"]],
     [/solar (?:cell|array|panel)|soláru|solární|triple.?junction/i, ["ga", "ge"]],
     [/tungsten|wolfram|penetrator|carbide|karbid|wc-?co|heavy alloy|těžká slitina|apfsds|fragment/i, ["w"]],
@@ -1259,7 +1259,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     (() => {
       const SITES = ["mountain-pass", "mutanda", "greenbushes", "bayan-obo", "terrafame", "mount-weld", "panzhihua", "irshansk"];
       const ORDER = ["ree", "ti", "w", "sb", "mg", "mn", "ga", "ge", "li", "co", "ni", "gr"];
-      const OF = { ree: "vzácných zemin", ti: "titanu", w: "wolframu", sb: "antimonu", mg: "hořčíku", mn: "manganu", ga: "galia", ge: "germania", li: "lithia", co: "kobaltu", ni: "niklu", gr: "grafitu" };
+      const OF = { ree: "vzácných zemin", ti: "titanu", w: "wolframu", sb: "antimonu", mg: "hořčíku", mn: "manganu", ga: "gallia", ge: "germania", li: "lithia", co: "kobaltu", ni: "niklu", gr: "grafitu" };
       const EN = { ree: "rare earths", ti: "titanium", w: "tungsten", sb: "antimony", mg: "magnesium", mn: "manganese", ga: "gallium", ge: "germanium", li: "lithium", co: "cobalt", ni: "nickel", gr: "graphite" };
       const ENDS = { ree: ["Rare earths end up in magnets for drone motors and missile fins.", "Vzácné zeminy končí v magnetech pro motory dronů a kormidla raket."],
         li: ["Lithium ends up in batteries for drones and soldiers' equipment.", "Lithium končí v bateriích pro drony a výstroj vojáků."],
@@ -1309,7 +1309,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       }).catch(() => {});
     })();
     const NAMES = { ree: [T("Rare earths", "Vzácné zeminy"), /rare.?earth|magnet|neodym|dyspros|terbium|yttrium/i], ti: [T("Titanium", "Titan"), /titan/i], w: [T("Tungsten", "Wolfram"), /tungsten|wolfram/i],
-                    sb: [T("Antimony", "Antimon"), /antimon/i], ga: [T("Gallium", "Galium"), /gallium|galium/i], ge: [T("Germanium", "Germanium"), /germanium/i], li: [T("Lithium", "Lithium"), /lithium/i],
+                    sb: [T("Antimony", "Antimon"), /antimon/i], ga: [T("Gallium", "Gallium"), /gallium|gallium/i], ge: [T("Germanium", "Germanium"), /germanium/i], li: [T("Lithium", "Lithium"), /lithium/i],
                     co: [T("Cobalt", "Kobalt"), /cobalt|kobalt/i], ni: [T("Nickel", "Nikl"), /nickel|nikl/i], gr: [T("Graphite", "Grafit"), /graphite|grafit/i] };
     const guess = (t) => Object.keys(NAMES).filter((k) => NAMES[k][1].test(t || ""));
     const first = (t) => { const s = (t || "").replace(/\s+/g, " ").trim(); const k = s.search(/\.\s+[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]/); let o = k > 40 && k < 170 ? s.slice(0, k + 1) : s; if (o.length > 170) o = o.slice(0, o.lastIndexOf(" ", 165)) + "…"; return o; };
@@ -1899,7 +1899,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 142"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 143"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -2304,7 +2304,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     /* build 75: the window line says what the index really used. Version 3 gives each mineral at least three months and up
        to twelve where imports are thin (gallium), so the badge reads "3–12 months" and its tooltip names the longer windows */
     const IDX_NAMES = { ree: ["rare earths", "vzácné zeminy"], ti: ["titanium", "titan"], w: ["tungsten", "wolfram"], sb: ["antimony", "antimon"],
-      ga: ["gallium", "galium"], ge: ["germanium", "germanium"], li: ["lithium", "lithium"], co: ["cobalt", "kobalt"], ni: ["nickel", "nikl"], gr: ["graphite", "grafit"],
+      ga: ["gallium", "gallium"], ge: ["germanium", "germanium"], li: ["lithium", "lithium"], co: ["cobalt", "kobalt"], ni: ["nickel", "nikl"], gr: ["graphite", "grafit"],
       mg: ["magnesium", "hořčík"], mn: ["manganese", "mangan"] };
     let hist = [];
     const spark = () => {

@@ -74,10 +74,10 @@ function oo_static(bool $cs): string
     $h[] = '<h2 class="oo-h1">' . oo_e($T("Europe's defence runs on twelve minerals.", 'Obrana Evropy stojí na dvanácti surovinách.')) . '</h2>';
     $h[] = '<p class="oo-lede">' . oo_e($T(
         "For nine of them, China makes more than 65% of world output at one stage or another, and it makes 99% of the world's primary gallium (USGS, 2026).",
-        'U devíti z nich vyrábí Čína v některé fázi víc než 65 % světové produkce a u primárního galia je to 99 % (USGS, 2026).')) . '</p>';
+        'U devíti z nich vyrábí Čína v některé fázi víc než 65 % světové produkce a u primárního gallia je to 99 % (USGS, 2026).')) . '</p>';
     $h[] = '<p class="oo-ten">' . oo_e($T(
         'Rare earths · Titanium · Tungsten · Antimony · Magnesium · Manganese · Gallium · Germanium · Lithium · Cobalt · Nickel · Graphite',
-        'Vzácné zeminy · Titan · Wolfram · Antimon · Hořčík · Mangan · Galium · Germanium · Lithium · Kobalt · Nikl · Grafit')) . '</p>';
+        'Vzácné zeminy · Titan · Wolfram · Antimon · Hořčík · Mangan · Gallium · Germanium · Lithium · Kobalt · Nikl · Grafit')) . '</p>';
     $h[] = '<p class="oo-note">' . oo_e($T(
         'OreOrbit is a free atlas of the mines, refineries, sea routes and chokepoints behind these materials, with a Monday brief and an in-browser supply-chain assessment for strategy and supply-chain teams in European defence and space. The interactive globe needs JavaScript and WebGL; the latest brief and stories are below as plain text.',
         'OreOrbit je bezplatný atlas dolů, rafinerií, námořních tras a úzkých míst, na kterých tyto suroviny stojí, s pondělním přehledem a posouzením dodavatelského řetězce v prohlížeči pro strategické týmy a týmy dodavatelských řetězců v evropské obraně a kosmonautice. Interaktivní glóbus potřebuje JavaScript a WebGL; nejnovější přehled a zprávy jsou níže jako prostý text.')) . '</p>';
@@ -156,7 +156,7 @@ function oo_static(bool $cs): string
             'manganese' => 'Manganese', 'gallium' => 'Gallium', 'germanium' => 'Germanium', 'lithium' => 'Lithium', 'cobalt' => 'Cobalt', 'nickel' => 'Nickel',
             'graphite' => 'Graphite'];
     $labels_cs = ['rare-earths' => 'Vzácné zeminy', 'titanium' => 'Titan', 'tungsten' => 'Wolfram', 'antimony' => 'Antimon', 'magnesium' => 'Hořčík',
-            'manganese' => 'Mangan', 'gallium' => 'Galium', 'germanium' => 'Germanium', 'lithium' => 'Lithium', 'cobalt' => 'Kobalt', 'nickel' => 'Nikl',
+            'manganese' => 'Mangan', 'gallium' => 'Gallium', 'germanium' => 'Germanium', 'lithium' => 'Lithium', 'cobalt' => 'Kobalt', 'nickel' => 'Nikl',
             'graphite' => 'Grafit'];
     $links = [];
     foreach ($lib as $slug => $label) {
@@ -224,7 +224,7 @@ try {
         }
         // The description and image text are matched by tag, not by their English wording, so they keep
         // switching to Czech however the build writes the English text (e.g. ' or &apos;).
-        $desc_cs = oo_e('Živý atlas dolů, rafinerií, námořních tras a úzkých míst za dvanácti surovinami, na kterých stojí obrana Evropy, s pondělním přehledem. Čína vyrábí 99 % světového primárního galia.');
+        $desc_cs = oo_e('Živý atlas dolů, rafinerií, námořních tras a úzkých míst za dvanácti surovinami, na kterých stojí obrana Evropy, s pondělním přehledem. Čína vyrábí 99 % světového primárního gallia.');
         $alt_cs = oo_e('OreOrbit: Každá raketa začíná v dole. Doly a závody na kritické suroviny na glóbu.');
         $tags = [
             '#<meta name="description" content="[^"]*">#' => '<meta name="description" content="' . $desc_cs . '">',

@@ -269,7 +269,7 @@ H1 = {("ree", "part"): ("{p} of the world’s rare-earth magnets are made in {w}
       ("sb", "mine"): ("{p} of the world’s antimony is mined in {w}.", "{p} světového antimonu se vytěží {w}."),
       ("mg", "refine"): ("{p} of the world’s magnesium metal is made in {w}.", "{p} světového kovového hořčíku se vyrábí {w}."),
       ("mn", "refine"): ("{p} of the world’s manganese metal is made in {w}.", "{p} světového kovového manganu se vyrábí {w}."),
-      ("ga", "refine"): ("{p} of the world’s primary gallium is made in {w}.", "{p} světového primárního galia se vyrábí {w}."),
+      ("ga", "refine"): ("{p} of the world’s primary gallium is made in {w}.", "{p} světového primárního gallia se vyrábí {w}."),
       ("li", "refine"): ("{p} of the world’s lithium is refined in {w}.", "{p} světového lithia se zpracuje {w}."),
       ("co", "refine"): ("{p} of the world’s cobalt is refined in {w}.", "{p} světového kobaltu se rafinuje {w}."),
       ("ni", "mine"): ("{p} of the world’s nickel is mined in {w}.", "{p} světového niklu se vytěží {w}."),
@@ -808,7 +808,7 @@ SV = {
               ("Týden 2", "Zátěžové testy proti vývozním kontrolám, úzkým místům a lokalitám."),
               ("Týden 3", "Zpráva a prezentace pro vedení. Registr zůstává vám.")),
         q="Otázky.",
-        who=("Pro koho to je", '<ul class="plain"><li>Výrobci a dodavatelé munice, obrněných vozidel, dronů, optiky, radarů a elektroniky, jejichž díly závisejí na surovinách zpracovávaných převážně v Číně.</li><li>Kosmické firmy s galiem a germaniem v solárních článcích a elektronice.</li><li>Velké firmy, které mají podle článku 24 nařízení EU o kritických surovinách posuzovat svůj dodavatelský řetězec, a dodavatelé, na které se teď obracejí jejich hlavní zákazníci.</li></ul>'),
+        who=("Pro koho to je", '<ul class="plain"><li>Výrobci a dodavatelé munice, obrněných vozidel, dronů, optiky, radarů a elektroniky, jejichž díly závisejí na surovinách zpracovávaných převážně v Číně.</li><li>Kosmické firmy s galliem a germaniem v solárních článcích a elektronice.</li><li>Velké firmy, které mají podle článku 24 nařízení EU o kritických surovinách posuzovat svůj dodavatelský řetězec, a dodavatelé, na které se teď obracejí jejich hlavní zákazníci.</li></ul>'),
         data=("Co bude s našimi daty", "<p>Váš registr patří vám. Na požádání podepíšeme dohodu o mlčenlivosti, registr lze vyplnit přímo ve vašem prohlížeči, takže neopustí vaši firmu, a nic o vaší firmě nikdy nezveřejníme. Anonymizované souhrnné údaje použijeme jen s vaším písemným souhlasem.</p>"),
         legal=("Je to právní rada nebo certifikace?", "<p>Ne. Posouzení je nezávislá analýza rizik dodavatelského řetězce z veřejných dat a informací, které nám poskytnete. Slouží jako podklad pro dokumentaci podle nařízení o kritických surovinách, není ale právní radou ani certifikací; své právní povinnosti si ověřte s právníkem.</p>"),
         person=("Kdo za tím stojí", '<div class="person"><img src="../img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy"><div><p><a href="https://madali.cz/cs/"><b>David Madali</b></a>, zakladatel <a href="https://bohemiadefense.com/cs/">Bohemia Defense</a> a autor OreOrbit. Analytik obranného průmyslu, kritických surovin a kosmické ekonomiky, citovaný čínskou službou BBC News, se zkušenostmi z ekonomické diplomacie na Ministerstvu zahraničních věcí ČR a z exportního poradenství v CzechTrade.</p></div></div>'),
@@ -1374,7 +1374,7 @@ def _ix_qas(ref, last, yago, win, cs=False):
              "Index sleduje celní původ toho, co do EU skutečně dorazí. Surovina rafinovaná ve Vietnamu, Turecku, Norsku nebo Indonésii se počítá těmto zemím, i když ruda nebo majitel závodu jsou čínští. "
              "Podíl Číny na světové těžbě a rafinaci je proto u většiny těchto surovin vyšší."),
             ("Které suroviny index zahrnuje?",
-             "%s. Každá má stejnou váhu, takže malý, ale kritický trh jako galium váží stejně jako lithium. Hotové výrobky jako motory, baterie a elektronika v indexu nejsou." % _ix_list(ref, True).capitalize()),
+             "%s. Každá má stejnou váhu, takže malý, ale kritický trh jako gallium váží stejně jako lithium. Hotové výrobky jako motory, baterie a elektronika v indexu nejsou." % _ix_list(ref, True).capitalize()),
             ("Jak často se index obnovuje a odkud jsou data?",
              "Každý měsíc, jakmile Eurostat zveřejní nová celní data (Comext), obvykle zhruba šest týdnů po konci měsíce. Celá měsíční řada od ledna 2022 je zdarma ke stažení jako CSV."),
             ("Mohu index citovat nebo převzít graf?",
@@ -1628,7 +1628,7 @@ def dependency_page(ref, live, today):
 MON_CS = ["ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince"]
 MONTH_CS_NOM = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"]
 MONTH_CS_LOC = ["lednu", "únoru", "březnu", "dubnu", "květnu", "červnu", "červenci", "srpnu", "září", "říjnu", "listopadu", "prosinci"]
-MAT_CS = {"ree": "Vzácné zeminy", "ti": "Titan", "w": "Wolfram", "sb": "Antimon", "ga": "Galium", "ge": "Germanium", "li": "Lithium", "co": "Kobalt", "ni": "Nikl", "gr": "Grafit", "mg": "Hořčík", "mn": "Mangan"}
+MAT_CS = {"ree": "Vzácné zeminy", "ti": "Titan", "w": "Wolfram", "sb": "Antimon", "ga": "Gallium", "ge": "Germanium", "li": "Lithium", "co": "Kobalt", "ni": "Nikl", "gr": "Grafit", "mg": "Hořčík", "mn": "Mangan"}
 
 
 def day_cs(d):
@@ -1723,7 +1723,7 @@ def dependency_page_cs(ref, live, today):
     rev_p = ('<p class="small">Poprvé zveřejněno %s jako %d %%; od té doby upraveno podle novějších dat Eurostatu.</p>' % (e(day_cs(rv[1])), round(rv[0] * 100))) if rv else ""
     swx, p90 = _swing_stats(series)
     f1 = lambda x: ("%.1f" % x).replace(".", ",")
-    checks = ['<li>Váženo hodnotou dovozu místo stejné váhy: %d %%. Převáží pak velké trhy jako nikl a lithium; stejná váha drží na očích i malou, ale kritickou surovinu jako galium.</li>' % round(last["w_value"] * 100)]
+    checks = ['<li>Váženo hodnotou dovozu místo stejné váhy: %d %%. Převáží pak velké trhy jako nikl a lithium; stejná váha drží na očích i malou, ale kritickou surovinu jako gallium.</li>' % round(last["w_value"] * 100)]
     if last.get("t_value") is not None:
         checks.insert(0, '<li>Podle tun místo hodnoty: %d %%.</li>' % round(last["t_value"] * 100))
     if last.get("ten_value") is not None:
@@ -1775,14 +1775,14 @@ def dependency_page_cs(ref, live, today):
 <li>Nezahrnuje to, co EU sama vytěží, zpracuje a recykluje, ani obchod mezi zeměmi EU a zásoby.</li>
 <li>Neukazuje, kdo vytěžil rudu nebo vlastní závod. Magnet vyrobený v Japonsku ze vzácných zemin rafinovaných v Číně se počítá jako japonský, nikl rafinovaný v Norsku z dovezené rudy jako norský a nikl z indonéských závodů, z nichž mnohé vlastní čínské firmy, jako indonéský. Vliv Číny na těžbu a rafinaci bývá větší než její podíl na dovozu do EU.</li>
 <li>Podíly jsou podle hodnoty, takže se hýbou s cenami: když jednomu dodavateli vyskočí cena, podíl se změní, i když nepřibude ani tuna. Kontrolou je verze podle tun.</li>
-<li>Stejná váha je volba. Drží na očích malé, ale kritické trhy jako galium a germanium, jenže trh za pár milionů eur měsíčně pak pohne indexem stejně jako nikl. Když se verze se stejnými vahami, podle tun a vážená hodnotou pohnou opačným směrem, stránka to řekne a uvede surovinu, která pohyb táhne.</li>
+<li>Stejná váha je volba. Drží na očích malé, ale kritické trhy jako gallium a germanium, jenže trh za pár milionů eur měsíčně pak pohne indexem stejně jako nikl. Když se verze se stejnými vahami, podle tun a vážená hodnotou pohnou opačným směrem, stránka to řekne a uvede surovinu, která pohyb táhne.</li>
 <li>Koš zahrnuje suroviny, meziprodukty a některé díly (magnety, karbid, slitiny), ne hotové výrobky jako motory, baterie nebo elektroniku, v nichž suroviny jsou.</li>
 <li>Kdo ovládá jednotlivé fáze od dolu přes rafinerii po hotový díl, ukazuje <a href="../?lang=cs">živý atlas</a> a <a href="index-cs.html">stránky surovin</a>.</li></ul></section>
 <section><h2>Jak index vzniká</h2><ul class="plain">
 <li>Co sleduje: podíl Číny na hodnotě dovozu do EU ze zemí mimo EU u těchto surovin: %(list)s.</li>
 <li>U každé z dvanácti surovin OreOrbit sečte hodnotu dovozu pevného koše produktů do EU ze zemí mimo EU (u vzácných zemin permanentní magnety, sloučeniny a kovy, u wolframu rudy, parawolframan amonný, oxidy, karbid, prášek, kov a výrobky) a spočítá podíl Číny.</li>
 <li>Okno končí posledním měsícem, který Eurostat zveřejnil. Má nejméně tři měsíce a prodlužuje se po jednom měsíci, nejvýš na dvanáct, dokud dovoz suroviny nedosáhne %(minv)s, aby se i trh s málo zásilkami měřil na dostatku dodávek. Měsíc s málo zásilkami váží jen tolik, kolik v něm skutečně dorazilo.</li>
-<li>Index je prostý průměr dvanácti podílů, takže malá, ale kritická surovina jako galium váží stejně jako lithium.</li>
+<li>Index je prostý průměr dvanácti podílů, takže malá, ale kritická surovina jako gallium váží stejně jako lithium.</li>
 <li>Hořčík a mangan, přidané do atlasu v listopadu 2026, jsou v indexu od 22. listopadu 2026; celá řada je přepočítaná se všemi dvanácti a průměr původních deseti ukazujeme jako kontrolu.</li>
 <li>Počítá se z hodnoty a jen z dovozu ze zemí mimo EU; verzi podle tun a verzi váženou hodnotou ukazujeme jako kontrolu. Obnovuje se automaticky, jakmile Eurostat zveřejní nový měsíc, obvykle zhruba šest týdnů po jeho konci. Eurostat poslední měsíce zpřesňuje; první zveřejněnou hodnotu každého měsíce uchováváme vedle současné.</li></ul></section>
 <section id="versions"><h2>Verze 4, od 22. listopadu 2026</h2><p>Verze 4 přidává hořčík (surový kov) a mangan (kov a rudu), takže index pokrývá všech dvanáct surovin atlasu. Každý měsíc od ledna 2022 je přepočítaný, takže řada zůstává srovnatelná; hodnoty zveřejněné podle verze 3 se už jako revize neukazují.</p><ul class="plain">%(log)s</ul></section>
@@ -1864,7 +1864,7 @@ def social_cards(ref, live, today):
         cards.append({"slug": "index", "title": "Dependency Index, %s" % month_txt(last["month"]), "html": card_doc((inner, "The monthly number, with the method")),
                       "en": "China supplied %d%% of the EU's imports of the twelve critical minerals behind Europe's defence industry in the %s%s.\n\nThat's the OreOrbit Dependency Index: each mineral counts equally, so gallium matters as much as lithium. Full breakdown and method in the first comment.\n\n#CriticalRawMaterials #DefenceIndustry #SupplyChain #Europe" % (
                           v, window_txt(last), (", %s from %d%% a year earlier" % ("up" if dy > 0 else "down" if dy < 0 else "unchanged", round(yago["value"] * 100))) if yago else ""),
-                      "cs": "Čína za %s dodala do EU %d %% dovozu dvanácti kritických surovin, na kterých stojí evropský obranný průmysl%s.\n\nTo je Index závislosti OreOrbit: každá surovina má stejnou váhu, takže galium se počítá stejně jako lithium. Rozpad a metodiku najdete v prvním komentáři." % (
+                      "cs": "Čína za %s dodala do EU %d %% dovozu dvanácti kritických surovin, na kterých stojí evropský obranný průmysl%s.\n\nTo je Index závislosti OreOrbit: každá surovina má stejnou váhu, takže gallium se počítá stejně jako lithium. Rozpad a metodiku najdete v prvním komentáři." % (
                           window_txt(last, cs=True), v, ("; před rokem to bylo %d %%" % round(yago["value"] * 100)) if yago else ""),
                       "link": BASE + "p/dependency-index.html"})
     # Biggest move: year to date against the same months a year earlier, never one month against one month.
@@ -2071,7 +2071,7 @@ AMMO = [("w", "armour-piercing penetrators, hard-metal tooling", "průbojná já
         ("mg", "infrared decoy flares, titanium production", "infračervené klamné cíle, výroba titanu"),
         ("ree", "magnets in fin and guidance actuators", "magnety v servopohonech kormidel a navádění"),
         ("ti", "missile and aircraft structures", "konstrukce raket a letadel"),
-        ("ga", "gallium nitride chips in radar and seekers", "čipy z nitridu galia v radarech a hledačích"),
+        ("ga", "gallium nitride chips in radar and seekers", "čipy z nitridu gallia v radarech a hledačích"),
         ("ge", "infrared optics in sights and seekers", "infračervená optika zaměřovačů a hledačů"),
         ("li", "batteries in guided weapons and soldier systems", "baterie řízených zbraní a výstroje vojáka"),
         ("gr", "battery anodes, nozzles", "anody baterií, trysky")]
@@ -2091,7 +2091,7 @@ def ammo_page(ref, live, today, cs=False):
     w, sb = _tight(mats["w"], "w", cs), _tight(mats["sb"], "sb", cs)
     if cs:
         lede = "Suroviny v munici, raketách a jejich elektronice: kdo u každé drží nejužší fázi výroby a kolik z dovozu EU pochází z Číny."
-        qas = [("Které suroviny potřebuje munice?", "Hlavně wolfram (%s), antimon (%s) a mangan. Rakety k tomu potřebují vzácné zeminy, titan, galium a germanium." % (w, sb)),
+        qas = [("Které suroviny potřebuje munice?", "Hlavně wolfram (%s), antimon (%s) a mangan. Rakety k tomu potřebují vzácné zeminy, titan, gallium a germanium." % (w, sb)),
                ("Proč je u munice problém antimon?", "Je v zápalkách a ve slitinách střel. Nejužší fáze: %s. Čína od září 2024 vyžaduje na jeho vývoz licenci." % sb),
                ("Jak si ověřím vlastní výrobek?", "V atlasu OreOrbit je rychlá kontrola zdarma: vyberete typ výrobku a uvidíte suroviny a rizika.")]
         head = ("Surovina", "K čemu je", "Nejužší fáze, vedoucí země", "Podíl Číny na dovozu EU")
@@ -2248,7 +2248,7 @@ def org_full(cs=False):
 
 WHO_CS = {"China": "Čína", "Indonesia": "Indonésie", "DR Congo": "DR Kongo", "South Africa": "Jihoafrická republika", "Australia": "Austrálie", "Chile": "Chile"}
 WHAT_CS = {"Sintered magnets": "výroby slinutých magnetů", "Titanium sponge": "výroby titanové houby", "Primary magnesium metal": "výroby primárního hořčíku",
-           "Electrolytic manganese metal": "kapacit elektrolytického manganu", "Primary gallium": "výroby primárního galia", "Lithium chemicals": "výroby lithných chemikálií",
+           "Electrolytic manganese metal": "kapacit elektrolytického manganu", "Primary gallium": "výroby primárního gallia", "Lithium chemicals": "výroby lithných chemikálií",
            "Refined cobalt": "rafinace kobaltu", "Battery-grade graphite": "výroby bateriového grafitu", "Separation and refining": "separace a rafinace"}
 STAGE_CS_GEN = {"mine": "těžby", "refine": "rafinace", "part": "výroby součástek"}
 
@@ -2306,7 +2306,7 @@ def faq_qas(ref, live, cfg, today, cs=False):
                       "".join(" U suroviny %s chybí veřejný světový údaj o rafinaci; vede Čína." % nm(m) for m in none)),
                   [("Index závislosti OreOrbit", "dependency-index-cs.html")]))
         q.append(("munice", "Na jakých surovinách závisí evropská výroba munice, raket a vojenské elektroniky?",
-                  "Munice a pancéřování: wolfram pro průbojná jádra (%s), antimon pro zápalky a svítící střely (%s), mangan pro pancéřovou a dělostřeleckou ocel (%s) a hořčík pro infračervené klamné cíle a výrobu titanu (%s). Rakety a letadla: magnety ze vzácných zemin pro kormidla a akční členy navádění (%s), titan pro draky a motory (%s) a superslitiny kobaltu a niklu pro proudové motory (%s; %s). Senzory a elektronika: čipy z nitridu galia pro radary a elektronický boj (%s) a germaniová infračervená optika pro termovize a hlavice raket (%s). Baterie pro drony, vozidla a vojáky: lithium (%s) a grafitové anody (%s). V závorce je největší podíl jedné země v nejužší fázi dodávek." % (
+                  "Munice a pancéřování: wolfram pro průbojná jádra (%s), antimon pro zápalky a svítící střely (%s), mangan pro pancéřovou a dělostřeleckou ocel (%s) a hořčík pro infračervené klamné cíle a výrobu titanu (%s). Rakety a letadla: magnety ze vzácných zemin pro kormidla a akční členy navádění (%s), titan pro draky a motory (%s) a superslitiny kobaltu a niklu pro proudové motory (%s; %s). Senzory a elektronika: čipy z nitridu gallia pro radary a elektronický boj (%s) a germaniová infračervená optika pro termovize a hlavice raket (%s). Baterie pro drony, vozidla a vojáky: lithium (%s) a grafitové anody (%s). V závorce je největší podíl jedné země v nejužší fázi dodávek." % (
                       T("w"), T("sb"), T("mn"), T("mg"), T("ree"), T("ti"), T("co"), T("ni"), T("ga"), T("ge"), T("li"), T("gr")), []))
         q.append(("monitoring", "Jak OreOrbit monitoruje úzká hrdla dodavatelských řetězců?",
                   "OreOrbit sleduje %d dolů, rafinerií a továren na magnety a %s, po kterých se %s surovin dostává do Evropy. Družice každou lokalitu snímají každý týden: snímky Copernicus Sentinel-2, radar Sentinel-1, který vidí i přes mraky, a tepelné mapy Landsat. Automatická aktualizace každé tři hodiny kontroluje teplo v závodech, lodě v úžinách, zemětřesení a výstrahy před katastrofami u lokalit a ozbrojené konflikty u dodavatelského řetězce. Jednou měsíčně čte statistiky dovozu do EU (Eurostat Comext) pro každou surovinu a vede datovaný kalendář vývozních kontrol a regulačních termínů. Změna, například závod, u kterého zmizí tepelný signál, nový termín nebo skok podílu Číny na dovozu, se objeví v atlasu a v pondělním přehledu; klienti monitoringu ji dostanou týž den." % (
@@ -2316,20 +2316,20 @@ def faq_qas(ref, live, cfg, today, cs=False):
                       "%s obchodních tras" % w_cs(nroute),), [("Otevřít atlas", "../?lang=cs")]))
         q.append(("crma", "Co požaduje nařízení EU o kritických surovinách (CRMA) a jaké má cíle pro rok 2030?",
                   "Nařízení (EU) 2024/1252 platí od 23. května 2024 a uvádí 34 kritických surovin, z toho 17 strategických. Do roku 2030 má EU těžit alespoň 10 %, zpracovávat alespoň 40 % a recyklovat alespoň 25 % své roční spotřeby strategických surovin a žádnou strategickou surovinu nemá v žádné fázi zpracování odebírat z víc než 65 % od jedné třetí země. Všechny suroviny OreOrbit kromě antimonu jsou na seznamu strategických surovin (v jakostech, které nařízení uvádí, například lithium pro baterie nebo vzácné zeminy pro magnety); antimon je kritický. Článek 24 ukládá velkým výrobcům strategických technologií alespoň jednou za tři roky posoudit rizika svého dodavatelského řetězce surovin. EU vybrala prvních 47 strategických projektů 25. března 2025, 13 projektů mimo EU 4. června 2025, dalších 46 strategických projektů ve druhé výzvě 9. října 2026 a dalších 19 projektů mimo EU 8. prosince 2026.", [("Článek 24 (anglicky)", "crma-article-24.html")]))
-        cn = "Čína od roku 2023 vyžaduje vývozní licence na galium a germanium (srpen 2023), antimon (září 2024), wolfram a čtyři další kovy (únor 2025) a sedm těžkých vzácných zemin včetně dysprosia a terbia (duben 2025, nikdy nepozastaveno). Širší balík z října 2025 (další vzácné zeminy, zařízení a technologie pro jejich zpracování, lithiové baterie, grafitové anody a pravidlo 0,1 % pro výrobky vyrobené mimo Čínu) Čína v listopadu 2025 pozastavila a 9. listopadu 2026 pauzu prodloužila do 10. ledna 2027. O licencích se rozhoduje případ od případu, i pro evropské odběratele."
+        cn = "Čína od roku 2023 vyžaduje vývozní licence na gallium a germanium (srpen 2023), antimon (září 2024), wolfram a čtyři další kovy (únor 2025) a sedm těžkých vzácných zemin včetně dysprosia a terbia (duben 2025, nikdy nepozastaveno). Širší balík z října 2025 (další vzácné zeminy, zařízení a technologie pro jejich zpracování, lithiové baterie, grafitové anody a pravidlo 0,1 % pro výrobky vyrobené mimo Čínu) Čína v listopadu 2025 pozastavila a 9. listopadu 2026 pauzu prodloužila do 10. ledna 2027. O licencích se rozhoduje případ od případu, i pro evropské odběratele."
         if up:
             cn += " Nejbližší termíny v kalendáři OreOrbit: " + "; ".join("%s: %s" % (a, t) for a, t in up) + "."
         q.append(("cina", "Které čínské vývozní kontroly dopadají na Evropu a co je pozastaveno?", cn, [("Časová osa (anglicky)", "china-export-controls.html")]))
         if last:
             q.append(("index", "Co je Index závislosti OreOrbit?",
-                      "Index závislosti OreOrbit je podíl Číny na hodnotě dovozu dvanácti kritických surovin do EU ze zemí mimo EU (vzácné zeminy, titan, wolfram, antimon, hořčík, mangan, galium, germanium, lithium, kobalt, nikl a grafit) za poslední tři měsíce (u surovin s tenkým obchodem až dvanáct), každá surovina má stejnou váhu. Počítá se každý měsíc z dat Eurostatu (Comext). Za %s byl %d %%. Měří celní původ dovozu, ne to, kdo surovinu vytěžil." % (
+                      "Index závislosti OreOrbit je podíl Číny na hodnotě dovozu dvanácti kritických surovin do EU ze zemí mimo EU (vzácné zeminy, titan, wolfram, antimon, hořčík, mangan, gallium, germanium, lithium, kobalt, nikl a grafit) za poslední tři měsíce (u surovin s tenkým obchodem až dvanáct), každá surovina má stejnou váhu. Počítá se každý měsíc z dat Eurostatu (Comext). Za %s byl %d %%. Měří celní původ dovozu, ne to, kdo surovinu vytěžil." % (
                           window_txt(last, cs=True), round(last["value"] * 100)), [("Index závislosti", "dependency-index-cs.html")]))
         if cz:
             czs = {"cinovec": "Cínovec v Krušných horách (lithium; Geomet, skupina ČEZ 51 %, European Metals 49 %) je popisován jako největší evropské ložisko lithia, v březnu 2025 se stal strategickým projektem EU a má ročně vyrábět asi 37 500 t ekvivalentu uhličitanu lithného pro baterie se zpracováním v Prunéřově",
                    "chvaletice-mn": "Chvaletice (mangan; Euro Manganese) chtějí vyrábět bateriový mangan ze starých odkališť, jsou strategickým projektem EU a studie proveditelnosti má být hotová v první polovině roku 2027"}
             parts = [czs.get(s["id"]) or "%s (%s)" % (s.get("name"), nm(s.get("m"))) for s in cz]
             q.append(("cesko", "Jakou roli má Česko v evropských kritických surovinách?",
-                      "Z %d lokalit, které OreOrbit sleduje, jsou v Česku tyto: %s. Surovinovou politiku státu má na starosti Ministerstvo průmyslu a obchodu (MPO). Čeští výrobci munice, obrněných vozidel, radarů a optiky závisí na stejných surovinách jako zbytek evropského obranného průmyslu, hlavně na wolframu, antimonu, manganové oceli, galiu a germaniu." % (
+                      "Z %d lokalit, které OreOrbit sleduje, jsou v Česku tyto: %s. Surovinovou politiku státu má na starosti Ministerstvo průmyslu a obchodu (MPO). Čeští výrobci munice, obrněných vozidel, radarů a optiky závisí na stejných surovinách jako zbytek evropského obranného průmyslu, hlavně na wolframu, antimonu, manganové oceli, galliu a germaniu." % (
                           nsite, "; ".join(parts)), [(s.get("name"), s["id"] + ".html") for s in cz]))
         q.append(("posouzeni", "Jak může výrobce posoudit svou expozici, například kvůli článku 24?",
                   "Prvním krokem je bezplatná rychlá kontrola v atlasu: zvolíte typ výrobku a za minutu uvidíte, na kterých surovinách závisí a kde jsou rizika. Monitoring za %s € měsíčně hlídá vámi zvolené suroviny, jejich lokality a termíny, upozornění posílá týž den, každé pondělí přidává osobní vydání s datovým souborem a jednou měsíčně na vaši otázku odpoví člověk do dvou pracovních dnů. Posouzení připravenosti jedné výrobní řady pro vedení firmy (registr dílů s kritickými surovinami, zátěžové testy proti platným vývozním kontrolám a podklad pro článek 24) se skládá podle vašeho výrobku: rozsah a cenu domluvíme na úvodním 30minutovém hovoru zdarma." % price,
