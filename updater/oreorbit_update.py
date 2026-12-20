@@ -3468,7 +3468,7 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
         en_note = bool(cs and not n.get("title_cs"))
         if lead_m:
             nm = MAT_NAME[lead_m[0]][1 if cs else 0].lower()
-            check = ("Zeptejte se dodavatele, odkud pochází %s v dílech, která od něj odebíráte, a jestli se zpráva týká tohoto zdroje." % nm) if cs else \
+            check = ("Zeptejte se dodavatele, odkud pochází %s v dílech, které od něj odebíráte, a jestli se zpráva týká tohoto zdroje." % nm) if cs else \
                     ("Ask your supplier where the %s in your parts comes from, and whether this reaches that source." % nm)
         else:
             check = "Zeptejte se dodavatele, jestli se to týká materiálu, který od něj odebíráte." if cs else "Ask your supplier whether this touches the material you buy from them."
