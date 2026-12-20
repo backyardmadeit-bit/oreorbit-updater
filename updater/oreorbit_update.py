@@ -3548,6 +3548,10 @@ def send_mail():
     from email.message import EmailMessage
     port = int(os.environ.get("SMTP_PORT", "465") or 465)
     sender = os.environ.get("MAIL_FROM", "").strip() or ("OreOrbit <%s>" % user)
+    from email.utils import formataddr, parseaddr
+    _nm, _ad = parseaddr(sender)
+    if _ad:     # the mail comes from a person: his name first, the product after it
+        sender = formataddr(("David Madali · OreOrbit", _ad))
     data = _subs_api()
     subs, state = data.get("subs") or [], data.get("state") or {}
     if isinstance(state, list):
