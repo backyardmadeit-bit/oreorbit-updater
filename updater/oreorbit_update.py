@@ -2616,8 +2616,8 @@ def _other_clean(term, items):
 
 def _button(url, label, bg, fg):
     # class: Outlook's dark mode repaints the button, so [data-ogsb]/[data-ogsc] rules in the head put its colours back
-    return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="%s" bgcolor="%s" style="background:%s;padding:13px 22px">'
-            '<a href="%s" style="color:%s;text-decoration:none;font:600 14px %s">%s</a></td></tr></table>') % ("bt1" if bg == "#eceee9" else "bt2", bg, bg, _esc(url), fg, _FONT, _esc(label))
+    return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="%s" bgcolor="%s" style="background:%s;background-image:linear-gradient(%s,%s);padding:13px 22px">'
+            '<a href="%s" style="color:%s;text-decoration:none;font:600 14px %s">%s</a></td></tr></table>') % ("bt1" if bg == "#eceee9" else "bt2", bg, bg, bg, bg, _esc(url), fg, _FONT, _esc(label))
 
 
 def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot_extra="", pre="", hero=""):
@@ -3193,8 +3193,8 @@ def _forward(subject, text, cs):
     """A few sentences ready to pass on, on a light sheet, with a button that opens them in a new email."""
     import urllib.parse as up
     href = "mailto:?subject=%s&body=%s" % (up.quote(subject), up.quote(text + ("\n\nZdroj: OreOrbit, bohemiadefense.com/atlas" if cs else "\n\nSource: OreOrbit, bohemiadefense.com/atlas")))
-    return ('<tr><td style="padding:40px 0 0"><table role="presentation" class="sheet" width="100%%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eceee9" style="background:#eceee9">'
-            '<tr><td bgcolor="#eceee9" style="background-color:#eceee9;padding:22px 22px 24px"><div class="fl" style="font:13px %s;color:#5d656a">%s</div>'
+    return ('<tr><td style="padding:40px 0 0"><table role="presentation" class="sheet" width="100%%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eceee9" style="background:#eceee9;background-image:linear-gradient(#eceee9,#eceee9)">'
+            '<tr><td bgcolor="#eceee9" style="background-color:#eceee9;background-image:linear-gradient(#eceee9,#eceee9);padding:22px 22px 24px"><div class="fl" style="font:13px %s;color:#5d656a">%s</div>'
             '<div style="margin-top:10px;font:17px/1.55 %s;color:#000000">%s</div>'
             '<div style="margin-top:18px">%s</div>'
             '</td></tr></table></td></tr>') % (_MONO, _esc("Text pro vedení firmy" if cs else "Ready to forward to your management"),
