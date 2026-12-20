@@ -3506,7 +3506,7 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
     lede = _cap(_names(lead_m[:3], cs).lower()) if (lead_m and not report) else ""
     if en_note:
         lede = (lede + " · " if lede else "") + "zpráva je anglicky"
-    return title.rstrip("."), _mail_html(cs, ("Upozornění · " if cs else "Alert · ") + _day(TODAY.isoformat(), cs), h1 or title, lede, [], unsub_url, body=body + _signoff(cs, "Týká se to vašich dodavatelů? Odpovězte na tento e-mail, čtu ho osobně." if cs else "Does this reach your suppliers? Reply to this email. I read it myself."), foot_extra=foot, pre=check, hero=hero)
+    return title.rstrip("."), _mail_html(cs, ("Upozornění · " if cs else "Alert · ") + _day(TODAY.isoformat(), cs), h1 or title, lede, [], unsub_url, body=body + _signoff(cs, "Potřebujete poradit? Odpovězte na tento e-mail, čtu ho osobně." if cs else "Want to talk it through? Reply to this email. I read it myself."), foot_extra=foot, pre=check, hero=hero)
 
 
 def _cut_subject(s, n=70):
