@@ -14,7 +14,7 @@ panel shows its age.
 | Satellite orbits | CelesTrak | every 3 h | no |
 | Earthquakes and disaster alerts | USGS, GDACS | every 3 h | no |
 | Newest Sentinel-2 passes | Earth Search | every 3 h | no |
-| Ships near chokepoints | AISStream.io | every 3 h | `AISSTREAM_KEY` |
+| Ships near chokepoints | Open Waters AIS (openwaters.io; AISHub and public feeds) | every 3 h | optional `OPENWATERS_TOKEN` |
 | Heat at the plants + daily history | NASA FIRMS | twice a day | `FIRMS_MAP_KEY` |
 | Prices | FRED | daily | `FRED_API_KEY` |
 | Chokepoint and port traffic | IMF PortWatch | weekly | no |

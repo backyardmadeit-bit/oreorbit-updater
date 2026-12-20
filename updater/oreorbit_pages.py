@@ -10,6 +10,7 @@ import html
 import hashlib
 import json
 import re
+import urllib.parse as _up
 
 import minerals_cs as C
 
@@ -194,12 +195,22 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
        "foot": foot or ('<p>OreOrbit is built and run by <a href="https://madali.cz/">David Madali</a> at <a href="https://bohemiadefense.com/">Bohemia Defense</a>, Prague. Public data, updated automatically every day. Data as of %s.</p>\n  <p><a href="faq.html">Questions and answers</a> <a href="services.html">Services</a> <a href="about.html">About</a> <a href="legal.html">Imprint, privacy and data licences</a> <a href="https://madali.cz/">madali.cz</a> <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a></p>\n  <p>David Madali · Bohemia Defense · IČO 22229957</p>' % e(day(today)))}
 
 
+def share_bar(url, text, cs=False):
+    """Plain share links, no script and no tracker: the page is opened on the network's own share form. A `rel` keeps the
+    referrer out. Underlined links, like the rest of the library."""
+    u, x = _up.quote(url, safe=""), _up.quote(text, safe="")
+    a = 'target="_blank" rel="noopener noreferrer"'
+    return ('<p class="share small">%s <a href="https://www.linkedin.com/sharing/share-offsite/?url=%s" %s>LinkedIn</a> · '
+            '<a href="https://x.com/intent/post?url=%s&amp;text=%s" %s>X</a> · <a href="mailto:?subject=%s&amp;body=%s">%s</a></p>') % (
+        "Sdílet:" if cs else "Share:", u, a, u, x, a, x, _up.quote(text + "\n" + url, safe=""), "e-mail" if cs else "email")
+
+
 def cite_box(title, path, today):
     year = today[:4]
     text = "Madali, D. (%s). %s. OreOrbit, Bohemia Defense. %s%s (data as of %s)." % (year, title, BASE, path, day(today))
     return ('<aside class="cite" aria-labelledby="cite-h"><h2 id="cite-h">Cite this page</h2><p class="cite-text">%s</p>'
-            '<button type="button" class="copy" data-copy="%s" hidden>Copy citation</button>'
-            '<p class="small">Figures and charts may be quoted and reused with credit to “OreOrbit (Bohemia Defense)” and a link to this page.</p></aside>') % (e(text), e(text))
+            '<button type="button" class="copy" data-copy="%s" hidden>Copy citation</button>%s'
+            '<p class="small">Figures and charts may be quoted and reused with credit to “OreOrbit (Bohemia Defense)” and a link to this page.</p></aside>') % (e(text), e(text), share_bar(BASE + path, title))
 
 
 def stage_chart(m, stages, cs=False):
@@ -736,7 +747,7 @@ def legal_page(cfg, today):
            ("WRI Aqueduct 4.0", "World Resources Institute; CC BY 4.0."),
            ("Global Forest Change", "Hansen/UMD/Google/USGS/NASA; CC BY 4.0."),
            ("CelesTrak orbit data", "CelesTrak; public orbital elements."),
-           ("AIS ship positions", "AISStream.io."),
+           ("AIS ship positions", "Open Waters AIS (openwaters.io), which combines AISHub (aishub.net) and public receiver feeds. Each source keeps its own terms; positions are shown with attribution."),
            ("Research counts", "Semantic Scholar; ODC-BY."),
            ]
     body = """<h1>Imprint, privacy and data licences</h1>
@@ -1574,7 +1585,7 @@ def dependency_page(ref, live, today):
 <details id="questions" class="method"><summary><h2>Questions and answers</h2></summary>%(faq)s</details>
 <details id="method" class="method"><summary><h2>Method and checks</h2></summary><p class="small">For analysts who want to check the number: how robust it is, how concentrated supply is, what it leaves out, how it is made and how it has changed.</p>
 %(rev)s%(drivers)s<p class="small">Change of the index from a month earlier: %(dm)s.</p>
-<section><h2>Quote it</h2><p class="cite-text">%(quote)s</p><button type="button" class="copy" data-copy="%(quote)s" hidden>Copy the sentence</button><p class="small">Journalists and analysts may quote the index and reuse the chart with credit to “OreOrbit Dependency Index (Bohemia Defense)” and a link to this page.</p></section>
+<section><h2>Quote it</h2><p class="cite-text">%(quote)s</p><button type="button" class="copy" data-copy="%(quote)s" hidden>Copy the sentence</button>%(sharebar)s<p class="small">Journalists and analysts may quote the index and reuse the chart with credit to “OreOrbit Dependency Index (Bohemia Defense)” and a link to this page.</p></section>
 <!--method-->%(robust)s
 %(supply)s
 %(conc)s
@@ -1603,7 +1614,7 @@ def dependency_page(ref, live, today):
 <p class="open"><a class="cta" href="../">See the minerals on the live atlas</a></p></article>""" % {
         "embed": e('<iframe src="' + BASE + 'p/embed-index.html" width="100%" height="420" style="border:0;max-width:760px" title="OreOrbit Dependency Index" loading="lazy"></iframe>'),
         "month": e(month_txt(last["month"])), "win": e(win), "v": v, "dm": e(chg(d_m)), "dy": e(chg(d_y)), "over": last["over50"], "n": last["n"],
-        "chart": index_chart(series, single=True), "quote": e(quote), "trs": trs, "thin": e(thin_note), "supply": supply, "outside": outside,
+        "sharebar": share_bar(BASE + "p/dependency-index.html", quote), "chart": index_chart(series, single=True), "quote": e(quote), "trs": trs, "thin": e(thin_note), "supply": supply, "outside": outside,
         "v2": INDEX_V2_FROM, "v3": INDEX_V3_FROM, "v4": INDEX_V4_FROM, "swing": _max_swing(series), "minv": e(_eur_txt(INDEX_MIN_EUR)), "log": _changelog(),
         "rev": rev_p, "drivers": drivers_p, "robust": robust, "conc": conc_s,
         "topp": round(rows[0][1] * 100), "topn": e(names[rows[0][0]].lower()), "g100": _g100(v), "winp": e(window_plain(last)),
@@ -1631,8 +1642,8 @@ def day_cs(d):
 def cite_box_cs(title, path, today):
     text = "Madali, D. (%s). %s. OreOrbit, Bohemia Defense. %s%s (data k %s)." % (today[:4], title, BASE, path, day_cs(today))
     return ('<aside class="cite" aria-labelledby="cite-h"><h2 id="cite-h">Citujte tuto stránku</h2><p class="cite-text">%s</p>'
-            '<button type="button" class="copy" data-copy="%s" data-label="Zkopírovat citaci" data-done="Citace zkopírována" hidden>Zkopírovat citaci</button>'
-            '<p class="small">Údaje a grafy lze citovat a dále použít s uvedením „OreOrbit (Bohemia Defense)“ a odkazem na tuto stránku.</p></aside>') % (e(text), e(text))
+            '<button type="button" class="copy" data-copy="%s" data-label="Zkopírovat citaci" data-done="Citace zkopírována" hidden>Zkopírovat citaci</button>%s'
+            '<p class="small">Údaje a grafy lze citovat a dále použít s uvedením „OreOrbit (Bohemia Defense)“ a odkazem na tuto stránku.</p></aside>') % (e(text), e(text), share_bar(BASE + path, title, True))
 
 
 def services_page_cs(cfg, today):
@@ -1755,7 +1766,7 @@ def dependency_page_cs(ref, live, today):
 <details id="questions" class="method"><summary><h2>Otázky a odpovědi</h2></summary>%(faq)s</details>
 <details id="method" class="method"><summary><h2>Metodika a kontroly</h2></summary><p class="small">Pro analytiky, kteří chtějí číslo ověřit: jak je spolehlivé, jak koncentrované jsou dodávky, co nezahrnuje, jak vzniká a jak se měnil.</p>
 %(rev)s%(drivers)s<p class="small">Změna indexu proti předchozímu měsíci: %(dm)s.</p>
-<section><h2>K citaci</h2><p class="cite-text">%(quote)s</p><button type="button" class="copy" data-copy="%(quote)s" data-label="Zkopírovat větu" data-done="Věta zkopírována" hidden>Zkopírovat větu</button><p class="small">Novináři a analytici mohou index citovat a graf dále použít s uvedením „Index závislosti OreOrbit (Bohemia Defense)“ a odkazem na tuto stránku.</p></section>
+<section><h2>K citaci</h2><p class="cite-text">%(quote)s</p><button type="button" class="copy" data-copy="%(quote)s" data-label="Zkopírovat větu" data-done="Věta zkopírována" hidden>Zkopírovat větu</button>%(sharebar)s<p class="small">Novináři a analytici mohou index citovat a graf dále použít s uvedením „Index závislosti OreOrbit (Bohemia Defense)“ a odkazem na tuto stránku.</p></section>
 <!--method-->%(robust)s
 %(supply)s
 %(conc)s
@@ -1781,7 +1792,7 @@ def dependency_page_cs(ref, live, today):
 %(cite)s
 <p class="open"><a class="cta" href="../?lang=cs">Suroviny na živém atlasu</a></p></article>""" % {
         "gen": e(mon_gen), "win": e(win), "v": v, "dm": e(chg(d_m)), "dy": e(chg(d_y)), "over": last["over50"], "n": last["n"],
-        "chart": index_chart(series, single=True), "quote": e(quote), "trs": trs, "thin": e(thin_note), "supply": supply, "outside": outside,
+        "sharebar": share_bar(BASE + "p/dependency-index-cs.html", quote, True), "chart": index_chart(series, single=True), "quote": e(quote), "trs": trs, "thin": e(thin_note), "supply": supply, "outside": outside,
         "sw": sw, "swb": _body_cs(sw), "minv": e(_eur_txt(INDEX_MIN_EUR, cs=True)), "log": _changelog(cs=True),
         "rev": rev_p, "drivers": drivers_p, "robust": robust, "conc": conc_s,
         "topp": round(rows[0][1] * 100), "topn": e(MAT_CS.get(rows[0][0], rows[0][0]).lower()), "g100": _g100(v, True), "winp": e(window_plain(last, True)),
