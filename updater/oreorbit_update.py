@@ -2616,9 +2616,9 @@ def _other_clean(term, items):
     return out
 
 
-def _button(url, label, bg, fg):
-    return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="%s" style="background:%s;padding:13px 22px">'
-            '<a href="%s" style="color:%s;text-decoration:none;font:600 14px %s">%s</a></td></tr></table>') % (bg, bg, _esc(url), fg, _FONT, _esc(label))
+def _button(url, label, bg="", fg=""):
+    """The one call to action as a plain bold underlined link: no fixed colours, so every mail app paints it for its own mode."""
+    return '<a href="%s" style="font:600 15px %s;text-decoration:underline">%s</a>' % (_esc(url), _FONT, _esc(label))
 
 
 def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot_extra="", pre="", hero=""):
@@ -2634,9 +2634,7 @@ def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot
     mark = _art("signet", lambda M: M.signet(), "png")
     mark = ('<td width="33" style="padding-right:9px;line-height:0"><img src="%s" width="24" height="24" alt="" style="display:block;border:0"></td>' % mark) if mark else ""
     line = "Každá raketa začíná v\u00a0dole." if cs else "Every rocket was once a rock."
-    claim = _art("claim-cs" if cs else "claim", lambda M: M.claim(cs), "png")
-    claim = (_img(claim, line, 400) if claim else
-             '<div style="padding:0 24px;font:300 28px/1.1 %s;color:%s">%s</div>' % (_HEAD, _INK, line))
+    claim = '<div style="padding:0 24px;font:300 30px/1.15 %s;color:%s">%s</div>' % (_HEAD, _INK, line)
     table = '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0"'
     _h = ('<!doctype html><html lang="%(lang)s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
           '<title>%(title)s</title></head>'
@@ -2650,14 +2648,14 @@ def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot
           '<tr><td style="padding:24px 24px 0"><h1 style="margin:0;font:300 27px/1.22 %(head)s;color:#0b0d0e">%(h1)s</h1>%(lede)s</td></tr>'
           '<tr><td style="padding:0 24px">%(t)s>%(rows)s</table></td></tr>'
           '<tr><td style="padding:34px 24px 0">%(button)s</td></tr>'
-          '<tr><td style="padding:40px 0 0 9px">%(claim)s</td></tr>'
+          '<tr><td style="padding:40px 0 0">%(claim)s</td></tr>'
           '<tr><td style="padding:18px 24px 30px;font:13px/1.8 %(font)s;color:#5d656a">%(extra)s%(who)s<br><a href="%(unsub)s" style="color:#5d656a">%(unsub_l)s</a></td></tr>'
           '</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>') % {
         "lang": "cs" if cs else "en", "title": _esc(title), "t": table % (), "mark": mark, "head": _HEAD, "mono": _MONO, "font": _FONT,
         "pre": ("<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">%s</div>" % _esc(pre)) if pre else "",
         "kicker": _esc(kicker), "hero": hero, "h1": _esc(title),
         "lede": ('<p style="margin:12px 0 0;font:16px/1.55 %s;color:#2b3135">%s</p>' % (_FONT, _esc(lede))) if lede else "",
-        "rows": rows, "button": _button(url, label, "#0b0d0e", "#eceee9"), "claim": claim, "extra": foot_extra,
+        "rows": rows, "button": _button(url, label), "claim": claim, "extra": foot_extra,
         "who": _esc("Bohemia Defense · David Madali · IČO 22229957 · ") + '<a href="https://bohemiadefense.com/atlas" style="color:#5d656a;text-decoration:none">bohemiadefense.com/atlas</a>', "unsub": _esc(unsub),
         "unsub_l": _esc("Odhlásit odběr" if cs else "Unsubscribe")}
     return _nb_cs(_h) if cs else _h
@@ -3191,16 +3189,25 @@ def _forward(subject, text, cs):
     """A few sentences ready to pass on, on a light sheet, with a button that opens them in a new email."""
     import urllib.parse as up
     href = "mailto:?subject=%s&body=%s" % (up.quote(subject), up.quote(text + ("\n\nZdroj: OreOrbit, bohemiadefense.com/atlas" if cs else "\n\nSource: OreOrbit, bohemiadefense.com/atlas")))
-    return ('<tr><td style="padding:40px 0 0"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f8f9f6" style="background:#f8f9f6;border:1px solid #c9cdc6">'
-            '<tr><td bgcolor="#f8f9f6" style="background-color:#f8f9f6;padding:22px 22px 24px"><div style="font:13px %s;color:#5d656a">%s</div>'
-            '<div style="margin-top:10px;font:17px/1.55 %s;color:#0b0d0e">%s</div>'
+    return ('<tr><td style="padding:40px 0 0"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #8a9096">'
+            '<tr><td style="padding:22px 22px 24px"><div style="font:13px %s;opacity:.75">%s</div>'
+            '<div style="margin-top:10px;font:17px/1.55 %s">%s</div>'
             '<div style="margin-top:18px">%s</div>'
             '</td></tr></table></td></tr>') % (_MONO, _esc("Text pro vedení firmy" if cs else "Ready to forward to your management"),
-                                              _FONT, _esc(text), _button(href, "Přeposlat" if cs else "Forward", "#0b0d0e", "#eceee9"))
+                                              _FONT, _esc(text), _button(href, "Přeposlat" if cs else "Forward"))
 
 
 def _more(url, label):
     return '<tr><td style="padding:10px 0 0;font:14px %s">%s</td></tr>' % (_FONT, _link(url, label))
+
+
+def _figure_html(n, unit, colour, before=""):
+    """The number of the week as plain text and a hundred squares as table cells, so every mail app repaints it for its light or dark mode."""
+    rows = ""
+    for r in range(5):
+        rows += "<tr>" + "".join('<td width="5%%" height="14" bgcolor="%s" style="background:%s;font-size:0;line-height:0">&nbsp;</td>' % ((colour if r * 20 + c < n else "#c9cdc6",) * 2) for c in range(20)) + "</tr>"
+    return ('<tr><td style="padding:10px 24px 0;font:200 110px/1 %s;color:%s">%s%d<span style="font-size:30px;font-weight:300"> %s</span></td></tr>'
+            '<tr><td style="padding:18px 24px 0"><table role="presentation" width="100%%" cellpadding="0" cellspacing="3" border="0">%s</table></td></tr>') % (_HEAD, _INK, before, n, unit, rows)
 
 
 def _mail_free(sb, latest, dls, ser, ref, unsub_url, pics=None):
@@ -3231,9 +3238,7 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url, pics=None):
     if num:
         title, lede = num[1], num[2]
         share = round(_share(ser[-1], num[0]) * 100)
-        big = _art("figure", lambda M: M.figure(share, "€" if cs else "", _CLR[num[0]], "" if cs else "€"), "png")
-        if big:
-            hero = '<tr><td style="padding:0;line-height:0">%s</td></tr>' % _img(big, ("%d € ze 100 €" if cs else "€%d of every €100") % share)
+        hero = _figure_html(share, "€" if cs else "", _CLR[num[0]], "" if cs else "€")
         subj = "%s · %s" % (title.rstrip("."), _short_day(wk, cs))
     else:
         title = "Váš týden v kritických surovinách." if cs else "Your week in critical minerals."
