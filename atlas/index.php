@@ -185,6 +185,13 @@ if ($page === false) {
     exit;
 }
 header('Content-Type: text/html; charset=utf-8');
+// Content-Security-Policy and friends (set here, not in .htaccess: the host's LiteSpeed ignores env= on Header, so an
+// .htaccess rule would hit every file in the folder, including the library pages in p/ that other sites may frame).
+// Tested in Chrome with zero violations: everything the page loads comes from its own origin. Inline scripts and styles stay
+// allowed on purpose (hashes would change every build). A new outside host (tiles, analytics, fonts) must be added here.
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests");
+header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()');
+header('Referrer-Policy: strict-origin-when-cross-origin');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Pragma: no-cache');
 header('Expires: 0');
