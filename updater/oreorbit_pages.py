@@ -350,7 +350,7 @@ def material_page(m, ref, live, today):
     t_svg, t_meta = trade_chart(m, trade_rows[0]) if trade_rows else ("", None)
     dls = [d for d in (R.get("deadlines") or []) if str(d.get("date", "")) >= today]
     news = [x for x in (live.get("news") or []) if isinstance(x, dict) and m in (x.get("materials") or [])][:6]
-    title = "%s: who makes %s, and what it means for Europe's defence" % (name, "them" if m == "ree" else "it")   # "Rare earths" is plural
+    title = "Who supplies %s to Europe? Country shares and Europe's dependence" % name.lower()
     desc = ("%s %s" % (lede_fact, info.get("uses") or "")).strip()[:300]
     lab = (trade_rows[0].get("label") or "").lower() if trade_rows else ""
     nxt = (day(dls[0]["date"]), dls[0].get("title", "")) if dls else None
@@ -400,6 +400,11 @@ def material_page(m, ref, live, today):
                                                                               "found automatically" if x.get("auto") else "checked against the source") for x in news))
     qas = []
     src0 = ((info.get("stats") or [{}])[0] or {}).get("src")
+    ser0 = dependency_series(live.get("trade"))
+    if lede_fact and ser0 and m in ser0[-1]["per"]:      # the question people type into a search engine
+        qas.append(("Who supplies %s to Europe?" % name.lower(),
+                    "%s In the %s, China supplied %d%% of the value of the EU's imports of %s from outside the EU (Eurostat Comext)." % (
+                        lede_fact, window_txt(ser0[-1], m=m), round(ser0[-1]["per"][m] * 100), name.lower())))
     if lede_fact:
         qas.append(("Which country controls %s?" % name.lower(), lede_fact + (" Source: %s." % src0 if src0 else "")))
     if info.get("uses"):
@@ -428,7 +433,7 @@ def material_page_cs(m, ref, live, today):
     info, stages, worst = R.get("info") or {}, R.get("stages") or {}, R.get("worst") or {}
     name, gen, plural = MAT_CS[m], C.GEN[m], m == "ree"
     path, en_path = "p/%s-cs.html" % SLUG[m], "p/%s.html" % SLUG[m]
-    title = "%s: kdo %s vyrábí a co to znamená pro evropskou obranu" % (name, "je" if plural else "ho")
+    title = "Kdo dodává %s do Evropy? Podíly zemí a závislost Evropy" % name.lower()
     tight = _tight(R, m, True) if (worst.get("x") or {}) else ""
     fact = "Nejužší místo řetězce: %s." % tight if tight else ""
     uses, europe = C.TEXTS.get(info.get("uses"), ""), C.TEXTS.get(info.get("europe"), "")
@@ -477,6 +482,8 @@ def material_page_cs(m, ref, live, today):
     if opts:
         body.append('<section><h2>Možnosti pro Evropu</h2><ul class="plain">%s</ul></section>' % "".join("<li>%s</li>" % e(o) for o in opts))
     qas = []
+    if fact and share:
+        qas.append(("Kdo dodává %s do Evropy?" % name.lower(), "%s %s" % (fact, share)))
     if fact:
         qas.append(("Kde je u %s nejužší místo?" % gen, fact))
     if uses:
@@ -521,8 +528,12 @@ def site_page(s, ref, live, today):
     m = s.get("m")
     mname = ((ref["materials"].get(m) or {}).get("info") or {}).get("name", m)
     stage = SITE_STAGE.get(s.get("stage"), (s.get("stage") or "").lower())
-    title = "%s, %s: %s %s seen from orbit" % (s["name"], s.get("country", ""), mname.lower(), stage)
-    desc = "%s %s in %s, %s. %s" % (mname, stage, s.get("place", ""), s.get("country", ""), s.get("why", ""))
+    where = ", ".join(x for x in (s.get("place"), s.get("country")) if x)
+    if s.get("stage") == "Mine":      # people search "greenbushes mine": say so in the title (Search Console, Dec 2026)
+        title = "%s %s mine, %s: %s and satellite view" % (s["name"], mname.lower(), s.get("country", ""), "owner, key facts" if s.get("operator") else "key facts")
+    else:
+        title = "%s, %s: %s %s seen from orbit" % (s["name"], s.get("country", ""), mname.lower(), stage)
+    desc = ("%s: %s %s in %s%s. %s" % (s["name"], mname.lower(), stage, where, (", operated by %s" % s["operator"]) if s.get("operator") else "", s.get("why", ""))).strip()
     im = ((live.get("imagery") or {}).get("sites") or {}).get(s["id"]) or {}
     ox = ((live.get("extras") or {}).get("sites") or {}).get(s["id"]) or {}
     hs = ((live.get("hotspots") or {}).get("sites") or {}).get(s["id"]) or {}
@@ -568,6 +579,12 @@ def site_page(s, ref, live, today):
             '<div><dt>%s</dt><dd>%s</dd></div>' % (e(a), e(b)) for a, b in sig))
     if s.get("facts"):
         body.append('<section><h2>Facts</h2><ul class="plain">%s</ul></section>' % "".join("<li>%s</li>" % e(f) for f in s["facts"]))
+    qas = [("Where is %s?" % s["name"], "%s is in %s (%s). On the atlas it is a %s: %s." % (s["name"], where, coords, stage, mname.lower()))]
+    if s.get("operator"):
+        qas.append(("Who owns or operates %s?" % s["name"], "%s." % s["operator"].rstrip(".")))
+    if s.get("why"):
+        qas.append(("Why does %s matter for Europe?" % s["name"], " ".join([s["why"]] + ["%s." % f.rstrip(".") for f in (s.get("facts") or [])[:2]])))
+    body.append(qa_section(qas))
     body.append(cite_box(title, path, today))
     body.append('<p class="open"><a class="cta" href="../#%s">Open %s on the globe</a></p></article>' % (e(s["id"]), e(s["name"])))
     ld = [{"@type": "Article", "@id": BASE + path + "#article", "headline": title, "description": desc[:300], "dateModified": today, "inLanguage": "en",
@@ -576,6 +593,7 @@ def site_page(s, ref, live, today):
                      "geo": {"@type": "GeoCoordinates", "latitude": lat, "longitude": lng}}}]
     if im.get("now"):
         ld[0]["image"] = BASE + im["now"]
+    ld.append(faq_ld(path, qas))
     return path, page(path, title, desc[:300], "\n".join(body), ld, today, [("Atlas", ""), ("Library", "p/index.html"), (mname, "p/%s.html" % SLUG.get(m, m)), (s["name"], path)])
 
 
@@ -2172,7 +2190,7 @@ def crma_page(today):
 
 def china_controls_page(today):
     path = "p/china-export-controls.html"
-    title = "China's export controls on critical minerals: a timeline, and what is paused until when"
+    title = "China's critical-mineral export controls: timeline and pause dates"
     tl = [("Aug 2023", "Gallium and germanium need a Chinese export licence."), ("Sep 2024", "Antimony follows."),
           ("Dec 2024", "China bans exports of gallium, germanium and antimony to the United States."),
           ("Feb 2025", "Tungsten, tellurium, bismuth, molybdenum and indium need export licences."),
@@ -2190,7 +2208,7 @@ def china_controls_page(today):
             "Among others gallium, germanium, antimony, tungsten and seven heavy rare earths including dysprosium and terbium. Licences are decided case by case, for every destination including Europe."),
            ("What happens on 10 January 2027?",
             "China's pause on its October 2025 rare-earth package is due to end. The pause was first set to run until 10 November 2026; on 9 November 2026 China extended it by two months. The wider US–China trade truce runs to the same date. Check OreOrbit's deadline calendar for the latest status.")]
-    body = ('<article style="--c:#f5c45c"><p class="kicker"><i></i>Explainer · export controls · as of 10 November 2026</p><h1>China\'s export controls on critical minerals</h1>'
+    body = ('<article style="--c:#f5c45c"><p class="kicker"><i></i>Explainer · export controls · as of 24 November 2026</p><h1>China\'s export controls on critical minerals</h1>'
             '<p class="lede">Since 2023, China has put a growing list of critical minerals under export licensing. Here is the timeline, what is paused, and the dates to watch.</p>'
             '<section><h2>Timeline</h2><ul class="dates">%s</ul></section>%s'
             '<section><h2>Sources</h2><ul class="plain"><li>China Ministry of Commerce announcements, including No. 46 (2024), Nos. 55–58, 61, 62 and 70 (2025) and the extension announced on 9 November 2026</li><li>Reporting by Reuters, Bloomberg Government, Fastmarkets, CNBC and Shanghai Metals Market</li></ul>'
