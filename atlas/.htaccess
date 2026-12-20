@@ -63,3 +63,16 @@ AddCharset utf-8 .js .css .json .csv
     Header always set Referrer-Policy "no-referrer"
   </FilesMatch>
 </IfModule>
+
+# Content-Security-Policy for the atlas page. The host serves /atlas/ from the static index.html (index.php only runs as a
+# fallback and sets the same headers itself). Only index.html is matched: LiteSpeed ignores env= on Header, so a
+# condition on the URL does not work here. p/index.html (library index) has the same name and gets the policy too; tested
+# in Chrome with no violations. No frame-ancestors: library pages are meant to be framed, and the host already sends
+# X-Frame-Options SAMEORIGIN. A new outside host (tiles, analytics, fonts) must be added to this policy.
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.html$">
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  </FilesMatch>
+</IfModule>
