@@ -2438,13 +2438,15 @@ MAIL_COL = [("ree", "Nd", "#a78bfa"), ("ti", "Ti", "#fb923c"), ("w", "W", "#facc
             ("ni", "Ni", "#a3e635"), ("gr", "C", "#e4e4e7")]
 _SYM = {m: s for m, s, c in MAIL_COL}
 _CLR = {m: c for m, s, c in MAIL_COL}
+# the same colours a shade darker, for symbols set as text on the paper ground (the pictures keep the bright ones)
+_TXT = dict(_CLR, w="#a97f00", gr="#52525b", sb="#5f6f86", ni="#5f8a10", ge="#1f9a52", ti="#d4600a", ga="#0e9bb5", mg="#12a594", li="#d6307f", ree="#7c5cdb", mn="#c13fd6", co="#2f6fd0")
 _BG, _INK, _MUTE, _LINE, _GREEN = "#eceee9", "#0b0d0e", "#5d656a", "#c9cdc6", "#0f6b46"
 _FONT, _MONO = "Arial,Helvetica,sans-serif", "Menlo,Consolas,monospace"
 _HEAD = "'Helvetica Neue',Helvetica,Arial,sans-serif"
 
 
 def _chip(m):
-    return '<span style="font:13px %s;color:%s;white-space:nowrap;margin-right:9px">%s&nbsp;</span>' % (_MONO, _CLR[m], _SYM[m])
+    return '<span style="font:13px %s;color:%s;white-space:nowrap;margin-right:9px">%s&nbsp;</span>' % (_MONO, _TXT[m], _SYM[m])
 
 
 def _chips(ms, mins=None):
@@ -3693,7 +3695,7 @@ def send_mail():
                                   ("Kupujete, zpracováváte, nebo se bojíte o některou z dvanácti surovin? Odpovězte na tento e-mail jejím názvem. Každou odpověď čtu osobně a podle ní upravuji, co posíláme." if cs else
                                    "Do you buy, process or worry about one of the twelve minerals? Reply to this email with its name. We read every reply and shape what we send by it."),
                                   [], unsub(sb),
-                                  body='<tr><td style="height:20px;font-size:0;line-height:0">&nbsp;</td></tr>' + _mrow("".join('<span style="font:20px %s;color:%s;white-space:nowrap;margin-right:14px;line-height:2">%s</span>' % (_MONO, _CLR[m], _SYM[m]) for m in _SYM)))
+                                  body='<tr><td style="height:20px;font-size:0;line-height:0">&nbsp;</td></tr>' + _mrow("".join('<span style="font:20px %s;color:%s;white-space:nowrap;margin-right:14px;line-height:2">%s</span>' % (_MONO, _TXT[m], _SYM[m]) for m in _SYM)))
                 out.append((e, "Jedna otázka k vašim surovinám" if cs else "One question about your minerals", html, [], "question")); lf.append(e + "|d14"); gone.add(e)
         state["life"] = lf[-2000:]
     edition = set()   # clients who got the Monday edition in this run: it already carries the news, so no alert on top
