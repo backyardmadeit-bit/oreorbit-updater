@@ -4,10 +4,12 @@
 Exit 0  = nothing to check, or all checks passed.
 Exit 2  = a check failed; the message on stderr is sent back to Claude, which keeps working.
 
+Wired in the user-level ~/.claude/settings.json (the project-level settings.json did not fire in the app).
 Only looks at files changed against HEAD (modified, staged, untracked). No changes in atlas/,
 updater/ or tools/ means exit 0 at once, so a plain Q&A turn costs nothing.
 Fast, local checks only: no network, no deploy, no robot run. The full list is the atlas-release skill.
 """
+import json
 import os
 import re
 import shutil
@@ -28,7 +30,16 @@ def run(cmd, cwd, timeout=LIMIT):
 
 
 def main():
+    # The app starts the hook with the main checkout as process cwd, but passes the session's real
+    # folder (a worktree, usually) as "cwd" in the JSON on stdin. Use that one.
     here = os.getcwd()
+    try:
+        if not sys.stdin.isatty():
+            payload = json.loads(sys.stdin.read() or "{}")
+            if isinstance(payload, dict) and os.path.isdir(str(payload.get("cwd", ""))):
+                here = payload["cwd"]
+    except (ValueError, OSError):
+        pass
     rc, top = run(["git", "rev-parse", "--show-toplevel"], here, 10)
     if rc != 0:
         return 0  # not a git repo: nothing to check
@@ -80,7 +91,6 @@ def main():
             if rc:
                 add("PHP brackets unbalanced (php not on PATH)", o)
 
-    import json
     for p in json_files:
         try:
             with open(os.path.join(root, p), encoding="utf-8") as f:
