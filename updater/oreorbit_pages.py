@@ -2202,19 +2202,27 @@ def china_controls_page(today):
           ("24 Nov 2026", "China extends the suspension of its ban on gallium, germanium and antimony exports to the US by two months, to 27 January 2027."),
           ("10 Jan 2027", "The extended pause on the October 2025 package is due to end, on the same day as the wider US–China trade truce."),
           ("27 Jan 2027", "The extended suspension of the US ban on gallium, germanium and antimony is due to end.")]
+    past = []
+    for d, _ in tl:
+        try:
+            past.append(dt.datetime.strptime(d, "%d %b %Y").date())
+        except ValueError:
+            continue
+    past = [d for d in past if d.isoformat() <= today]
+    as_of = "%d %s %d" % (max(past).day, max(past).strftime("%B"), max(past).year) if past else day(today)
     qas = [("What is China's 0.1% rule?",
             "A rule announced in October 2025 under which products made anywhere in the world that contain at least 0.1% Chinese-origin rare earths by value would need a Chinese export licence. It is paused until 10 January 2027."),
            ("Which minerals need a Chinese export licence today?",
             "Among others gallium, germanium, antimony, tungsten and seven heavy rare earths including dysprosium and terbium. Licences are decided case by case, for every destination including Europe."),
            ("What happens on 10 January 2027?",
             "China's pause on its October 2025 rare-earth package is due to end. The pause was first set to run until 10 November 2026; on 9 November 2026 China extended it by two months. The wider US–China trade truce runs to the same date. Check OreOrbit's deadline calendar for the latest status.")]
-    body = ('<article style="--c:#f5c45c"><p class="kicker"><i></i>Explainer · export controls · as of 24 November 2026</p><h1>China\'s export controls on critical minerals</h1>'
+    body = ('<article style="--c:#f5c45c"><p class="kicker"><i></i>Explainer · export controls · as of %s</p><h1>China\'s export controls on critical minerals</h1>'
             '<p class="lede">Since 2023, China has put a growing list of critical minerals under export licensing. Here is the timeline, what is paused, and the dates to watch.</p>'
             '<section><h2>Timeline</h2><ul class="dates">%s</ul></section>%s'
             '<section><h2>Sources</h2><ul class="plain"><li>China Ministry of Commerce announcements, including No. 46 (2024), Nos. 55–58, 61, 62 and 70 (2025) and the extension announced on 9 November 2026</li><li>Reporting by Reuters, Bloomberg Government, Fastmarkets, CNBC and Shanghai Metals Market</li></ul>'
             '<p class="small">Export-control decisions change at short notice. This page is updated when they do; dates on the live atlas update automatically.</p></section>%s'
             '<p class="open"><a class="cta" href="../">See the deadlines on the live atlas</a></p></article>') % (
-        "".join('<li><time>%s</time><span>%s</span></li>' % (e(d), e(t)) for d, t in tl), qa_section(qas), cite_box(title, path, today))
+        e(as_of), "".join('<li><time>%s</time><span>%s</span></li>' % (e(d), e(t)) for d, t in tl), qa_section(qas), cite_box(title, path, today))
     desc = "A timeline of China's export controls on gallium, germanium, antimony, tungsten and rare earths, the 0.1% rule, and what is paused until January 2027."
     return path, page(path, title, desc, body, [article_ld(path, title, desc, today, about="China's export controls on critical minerals"), faq_ld(path, qas)], today,
                       [("Atlas", ""), ("Library", "p/index.html"), ("China's export controls", path)])
