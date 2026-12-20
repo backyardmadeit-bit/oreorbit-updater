@@ -23,7 +23,7 @@ TEXTS = {
     "Armour-piercing penetrators, hard-metal cutting tools for the arms industry, and heat-resistant alloys.":
         "Průbojné penetrátory, nástroje ze slinutých karbidů pro zbrojní výrobu a žáruvzdorné slitiny.",
     "Europe mines some tungsten in Austria, Portugal and Spain, far less than it uses. China has required export licences for tungsten since February 2025.":
-        "Něco wolframu Evropa těží v Rakousku, Portugalsku a Španělsku, ale mnohem méně, než spotřebuje. Čína vyžaduje od února 2025 vývozní licence na wolfram.",
+        "Evropa wolfram trochu těží v Rakousku, Portugalsku a Španělsku, ale mnohem méně, než spotřebuje. Čína vyžaduje od února 2025 vývozní licence na wolfram.",
     "of world tungsten mine output came from China in 2025 (67,000 of 85,000 t)":
         "světové těžby wolframu pocházelo v roce 2025 z Číny (67 000 z 85 000 t)",
     "from this date, tungsten in US defence contracts may not be mined or refined in China, Russia, North Korea or Iran":
@@ -39,7 +39,7 @@ TEXTS = {
     "Titanium production (the Kroll process), infrared decoy flares, pyrotechnics and light alloys for airframes and armour.":
         "Výroba titanu (Krollův proces), infračervené klamné cíle, pyrotechnika a lehké slitiny pro letadla a pancéřování.",
     "The EU has no primary magnesium smelter. The Critical Raw Materials Act lists magnesium as strategic and aims to keep any single supplier below 65% by 2030.":
-        "EU nemá žádnou huť na primární hořčík. Nařízení o kritických surovinách řadí hořčík mezi strategické suroviny a do roku 2030 chce, aby žádný dodavatel nepřesáhl 65 %.",
+        "EU nemá žádnou huť na primární hořčík. Nařízení o kritických surovinách řadí hořčík mezi strategické suroviny a do roku 2030 chce, aby podíl žádného dodavatele nepřesáhl 65 %.",
     "of world primary magnesium was made in China in 2025 (950 of about 1,100 kt)":
         "světového primárního hořčíku vyrobila v roce 2025 Čína (950 z asi 1 100 kt)",
     "of the EU's primary magnesium comes from China; the EU has no smelter of its own":
@@ -67,7 +67,7 @@ TEXTS = {
     "change in China's germanium metal exports in January–September 2025 against a year earlier (7,520 against 18,787 kg)":
         "změna čínského vývozu kovového germania v lednu až září 2025 proti předchozímu roku (7 520 proti 18 787 kg)",
     "of Umicore's germanium supply comes from recycled material":
-        "germania pro Umicore pochází z recyklovaného materiálu",
+        "dodávek germania společnosti Umicore pochází z recyklovaného materiálu",
     "Lithium-ion batteries for vehicles, drones, soldier systems and grid storage.":
         "Lithium-iontové baterie pro vozidla, drony, výstroj vojáků a úložiště energie pro elektrické sítě.",
     "Europe has large deposits in Czechia, Serbia, Portugal and Germany but little production so far, and most of the world's lithium chemicals are refined in China.":
@@ -75,7 +75,7 @@ TEXTS = {
     "of world lithium mine output came from Australia in 2025 (92,000 of about 290,000 t, US excluded)":
         "světové těžby lithia pocházelo v roce 2025 z Austrálie (92 000 z asi 290 000 t, bez USA)",
     "Chinese lithium carbonate futures on 12 October 2026 were about half their May 2026 peak":
-        "Čínské futures na uhličitan lithný stály 12. října 2026 zhruba na polovině květnového maxima",
+        "Čínské termínové kontrakty na uhličitan lithný stály 12. října 2026 zhruba na polovině květnového maxima",
     "Superalloys for jet engines, samarium-cobalt magnets for missiles and satellites, and battery cathodes.":
         "Superslitiny pro proudové motory, samarium-kobaltové magnety pro rakety a satelity a katody baterií.",
     "Finland is Europe's cobalt hub: Umicore refines it at Kokkola and Terrafame makes cobalt sulphate from its own ore at Sotkamo. China is the world's leading cobalt refiner.":
@@ -83,7 +83,7 @@ TEXTS = {
     "of world cobalt mine output came from the DR Congo in 2025 (230,000 of 310,000 t)":
         "světové těžby kobaltu pocházelo v roce 2025 z DR Konga (230 000 z 310 000 t)",
     "is the DR Congo's 2026 cobalt export quota, plus up to 9,600 t of strategic quota":
-        "je vývozní kvóta kobaltu DR Kongo na rok 2026, plus až 9 600 t strategické kvóty",
+        "je vývozní kvóta kobaltu DR Konga na rok 2026, plus až 9 600 t strategické kvóty",
     "Superalloys for jet engines and turbines, stainless and armour steels, and battery cathodes.":
         "Superslitiny pro proudové motory a turbíny, nerezové a pancéřové oceli a katody baterií.",
     "Finland mines and processes nickel for batteries. In October 2026 the EU signed a raw-materials partnership with New Caledonia, a French territory and a major nickel producer.":
