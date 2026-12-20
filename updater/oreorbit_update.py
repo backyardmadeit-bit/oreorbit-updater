@@ -3581,7 +3581,7 @@ def send_mail():
         names = ", ".join(MAT_NAME[m][1 if cs else 0] for m in mins) or (("všech %s surovin" % _w_cs(len(MAT_NAME))) if cs else ("all %s minerals" % _w_en(len(MAT_NAME))))
         top = _top_site(mins, TODAY.isoformat(), cs, mins[0] if mins else None)
         n_sites = len(CFG["sites"])
-        w_hero = _hero(str(n_sites), "lokalit" if cs else "sites", "%d %s" % (n_sites, "lokalit sledujeme z oběžné dráhy" if cs else "sites we watch from orbit"), top, cs) if top else ""
+        w_hero = _hero(str(n_sites), _cs_pl(n_sites, "lokalita", "lokality", "lokalit") if cs else ("site" if n_sites == 1 else "sites"), "%d %s" % (n_sites, "lokalit sledujeme z oběžné dráhy" if cs else "sites we watch from orbit"), top, cs) if top else ""
         if paid:
             subj = "Vítejte v OreOrbit, jsme rádi, že jste s námi" if cs else "Welcome to OreOrbit, we're glad you're here"
             html = _mail_html(cs, "Vítejte v OreOrbit" if cs else "Welcome to OreOrbit",
