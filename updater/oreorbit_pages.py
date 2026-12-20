@@ -89,6 +89,17 @@ def e(x):
     return html.escape(str(x if x is not None else ""), quote=True)
 
 
+TITLE_FIT = 49          # the layout adds " · OreOrbit" (11 characters); Google shows about 60
+
+
+def fit_title(*options):
+    """The first title that fits the length Google shows, longest wording first; the shortest if none does."""
+    for t in options:
+        if len(t) <= TITLE_FIT:
+            return t
+    return options[-1]
+
+
 def day(d):
     d = str(d or "")[:10]
     try:
@@ -350,7 +361,8 @@ def material_page(m, ref, live, today):
     t_svg, t_meta = trade_chart(m, trade_rows[0]) if trade_rows else ("", None)
     dls = [d for d in (R.get("deadlines") or []) if str(d.get("date", "")) >= today]
     news = [x for x in (live.get("news") or []) if isinstance(x, dict) and m in (x.get("materials") or [])][:6]
-    title = "Who supplies %s to Europe? Country shares and Europe's dependence" % name.lower()
+    q = "Who supplies %s to Europe?" % name.lower()
+    title = fit_title(q + " Shares and dependence", q + " Country shares", q)
     desc = ("%s %s" % (lede_fact, info.get("uses") or "")).strip()[:300]
     lab = (trade_rows[0].get("label") or "").lower() if trade_rows else ""
     nxt = (day(dls[0]["date"]), dls[0].get("title", "")) if dls else None
@@ -433,7 +445,8 @@ def material_page_cs(m, ref, live, today):
     info, stages, worst = R.get("info") or {}, R.get("stages") or {}, R.get("worst") or {}
     name, gen, plural = MAT_CS[m], C.GEN[m], m == "ree"
     path, en_path = "p/%s-cs.html" % SLUG[m], "p/%s.html" % SLUG[m]
-    title = "Kdo dodává %s do Evropy? Podíly zemí a závislost Evropy" % name.lower()
+    q = "Kdo dodává %s do Evropy?" % name.lower()
+    title = fit_title(q + " Podíly a závislost", q + " Podíly zemí", q)
     tight = _tight(R, m, True) if (worst.get("x") or {}) else ""
     fact = "Nejužší místo řetězce: %s." % tight if tight else ""
     uses, europe = C.TEXTS.get(info.get("uses"), ""), C.TEXTS.get(info.get("europe"), "")
@@ -530,9 +543,16 @@ def site_page(s, ref, live, today):
     stage = SITE_STAGE.get(s.get("stage"), (s.get("stage") or "").lower())
     where = ", ".join(x for x in (s.get("place"), s.get("country")) if x)
     if s.get("stage") == "Mine":      # people search "greenbushes mine": say so in the title (Search Console, Dec 2026)
-        title = "%s %s mine, %s: %s and satellite view" % (s["name"], mname.lower(), s.get("country", ""), "owner, key facts" if s.get("operator") else "key facts")
+        nm = s["name"]          # add the mineral and "mine" only where the name does not already say so
+        if mname.lower() not in nm.lower():
+            nm += " " + mname.lower()
+        if not nm.lower().endswith("mine"):
+            nm += " mine"
+        nm += ", " + s.get("country", "")
+        title = fit_title(nm + ": key facts and satellite view", nm + ": key facts, satellite view", nm + ": key facts", nm)
     else:
-        title = "%s, %s: %s %s seen from orbit" % (s["name"], s.get("country", ""), mname.lower(), stage)
+        nm = "%s, %s" % (s["name"], s.get("country", ""))
+        title = fit_title("%s: %s %s seen from orbit" % (nm, mname.lower(), stage), "%s: %s %s" % (nm, mname.lower(), stage), nm)
     desc = ("%s: %s %s in %s%s. %s" % (s["name"], mname.lower(), stage, where, (", operated by %s" % s["operator"]) if s.get("operator") else "", s.get("why", ""))).strip()
     im = ((live.get("imagery") or {}).get("sites") or {}).get(s["id"]) or {}
     ox = ((live.get("extras") or {}).get("sites") or {}).get(s["id"]) or {}
@@ -858,7 +878,7 @@ def services_body(lang, subj):
 
 def services_page(cfg, today):
     path = "p/services.html"
-    title = "Services: critical raw materials risk review for defence and space manufacturers"
+    title = "Raw materials risk review for defence and space"
     desc = "Know which of your products stop when a border closes. Free atlas, monitoring of your minerals, and a two-to-three-week readiness review of one product line, by Bohemia Defense with OreOrbit data."
     mail = cfg.get("contactEmail") or "david@madali.cz"
     subj = cfg.get("bookingUrl") or ("mailto:%s?subject=%s" % (mail, "Intro%20call%20about%20a%20raw%20materials%20review"))
@@ -1666,7 +1686,7 @@ def cite_box_cs(title, path, today):
 
 def services_page_cs(cfg, today):
     path = "p/services-cs.html"
-    title = "Služby: posouzení rizik kritických surovin pro výrobce obranné a kosmické techniky"
+    title = "Posouzení rizik surovin pro obranu a kosmonautiku"
     desc = "Zjistěte, které vaše výrobky se zastaví, když se zavře hranice. Atlas zdarma, monitoring vašich surovin a posouzení připravenosti jedné výrobní řady za dva až tři týdny, od Bohemia Defense s daty OreOrbit."
     mail = cfg.get("contactEmail") or "david@madali.cz"
     subj = cfg.get("bookingUrl") or ("mailto:%s?subject=%s" % (mail, "%C3%9Avodn%C3%AD%20hovor%20k%20posouzen%C3%AD%20surovin"))
@@ -2008,7 +2028,7 @@ def brief_pages(live, today):
         rows.append('<li><a href="brief-%s.html">%s</a><span>%s</span></li>' % (wk, e(title), e(_short(b.get("lede") or "", 160))))
     if rows:
         path = "p/briefs.html"
-        title = "Weekly briefs: the week in critical minerals and Europe's defence supply chain"
+        title = "Weekly briefs on critical minerals and defence"
         body = ('<h1>Weekly briefs</h1><p class="lede">Every Monday OreOrbit assembles a short, dated summary of the week from its own data: deadlines, heat at the plants, conflict near the supply chain, tenders, imports and the top stories.</p>'
                 '<ul class="lib">%s</ul>') % "".join(rows)
         out[path] = page(path, title, "Dated weekly summaries of critical minerals and Europe's defence supply chain, from OreOrbit's data.", body,
@@ -2135,7 +2155,7 @@ def ammo_page(ref, live, today, cs=False):
 
 def space_page(ref, live, today):
     path = "p/space.html"
-    title = "Critical minerals for the space industry: who controls them, and what Europe imports"
+    title = "Critical minerals for the space industry"
     ser = dependency_series(live.get("trade")); last = ser[-1] if ser else None
     names = {m: ((ref["materials"].get(m) or {}).get("info") or {}).get("name", m) for m in ref["order"]}
     rows = []
@@ -2168,7 +2188,7 @@ def space_page(ref, live, today):
 
 def crma_page(today):
     path = "p/crma-article-24.html"
-    title = "Article 24 of the EU Critical Raw Materials Act: what large manufacturers must do"
+    title = "Article 24 of the EU Critical Raw Materials Act"
     qas = [("What does Article 24 of the Critical Raw Materials Act require?",
             "Large companies that manufacture strategic technologies using strategic raw materials must, at least every three years, carry out a risk assessment of their supply chain: map where the strategic raw materials they use are extracted, processed and recycled, analyse the factors that could affect supply, and assess their vulnerability. If they find significant vulnerabilities, they should work to reduce them, for example by diversifying or substituting."),
            ("Who has to comply?",
