@@ -20,8 +20,12 @@ if ($ok && $post) {
     $h = 'You are unsubscribed. · Odhlášení proběhlo.';
     $p = 'You will not get any more emails from OreOrbit. You can sign up again on the atlas any time.<br>Od OreOrbit už vám nepřijdou žádné e-maily. Kdykoli se můžete znovu přihlásit v atlasu.';
 } elseif ($ok) {
-    $h = 'Unsubscribe from OreOrbit? · Odhlásit z OreOrbit?';
-    $p = '<form method="post" action="unsubscribe.php?e=' . rawurlencode($e) . '&amp;t=' . rawurlencode($t) . '"><button type="submit" style="font:inherit;font-weight:600;padding:12px 22px;border:0;background:#eceee9;color:#050607;cursor:pointer">Unsubscribe · Odhlásit</button></form>';
+    // name the address (masked) and the action, not "are you sure"
+    [$loc, $dom] = explode('@', $e, 2);
+    $mask = htmlspecialchars(substr($loc, 0, 1) . str_repeat('•', max(2, min(6, strlen($loc) - 1))) . '@' . $dom, ENT_QUOTES, 'UTF-8');
+    $h = 'Stop all OreOrbit emails to ' . $mask . '? · Přestat posílat e-maily OreOrbit na ' . $mask . '?';
+    $p = 'This ends the Monday brief and any monitoring alerts.<br>Skončí pondělní přehled i upozornění z monitoringu.'
+       . '<form method="post" action="unsubscribe.php?e=' . rawurlencode($e) . '&amp;t=' . rawurlencode($t) . '" style="margin-top:24px"><button type="submit" style="font:inherit;font-weight:600;padding:12px 22px;border:0;background:#eceee9;color:#050607;cursor:pointer">Unsubscribe · Odhlásit odběr</button> <a href="./" style="margin-left:16px">Keep receiving · Ponechat odběr</a></form>';
 } else {
     $h = 'This link does not work. · Tento odkaz nefunguje.';
     $p = 'Please write to david@madali.cz and we will unsubscribe you by hand.<br>Napište prosím na david@madali.cz a odhlásíme vás ručně.';
