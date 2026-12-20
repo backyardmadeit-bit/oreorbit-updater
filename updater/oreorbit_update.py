@@ -3217,7 +3217,7 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url, pics=None):
     if dl:
         body += _mhead("Co se blíží" if cs else "What is coming") + _date_block(dl[0], cs)
     body += _mrow(("Která surovina vás zajímá nejvíc? Odpovězte jedním slovem, každou odpověď čtu osobně." if cs else
-                   "Which mineral matters most to you? Reply with one word. We read every reply."))
+                   "Which mineral matters most to you? Reply with one word. I read every reply."))
     if dt.date.fromisoformat(wk).day <= 7:      # the paid offer once a month, never every week
         body += _mbox(_link(atlas + "#teams", "Monitoring: stejné suroviny, ale dozvíte se to ten den a víte, co udělat." if cs else
                             "Monitoring: the same minerals, but you hear the same day and know what to do."), soft=True)
@@ -3235,7 +3235,7 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url, pics=None):
         lede = ""
         subj = ("OreOrbit · pondělní přehled · " if cs else "OreOrbit · Monday brief · ") + _day(wk, cs)
     pre = " · ".join(((cs and d.get("title_cs")) or d.get("title") or "").rstrip(".") for d in dl) or lede
-    body += _signoff(cs, "Chybí vám surovina, nebo něco nesedí? Odpovězte na tento e-mail, čtu ho osobně." if cs else "Missing a mineral, or something off? Reply to this email. I read it myself.")
+    body += _signoff(cs, "Chybí vám surovina, nebo něco nesedí? Stačí odpovědět." if cs else "Missing a mineral, or something off? Just reply.")
     return subj, _mail_html(cs, kicker, title, lede, [], unsub_url, body=body, pre=pre, hero=hero)
 
 
