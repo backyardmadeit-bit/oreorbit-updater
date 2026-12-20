@@ -3792,7 +3792,7 @@ def send_mail():
                 m.add_alternative(html, subtype="html")
                 part = m.get_payload()[-1]
                 for cid, img_kind, data in shots:
-                    part.add_related(data, "image", img_kind, cid="<%s>" % cid, disposition="inline")
+                    part.add_related(data, "image", img_kind, cid="<%s>" % cid, disposition="inline", filename="%s.%s" % (cid.split("@")[0], "png" if img_kind == "png" else "jpg"))
                 for fname, data in (item[3] if len(item) > 3 else []) or []:
                     if not data or len(data) > 5_000_000:
                         continue
