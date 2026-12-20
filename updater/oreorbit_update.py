@@ -2640,9 +2640,9 @@ def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot
     _h = ('<!doctype html><html lang="%(lang)s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
           '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>%(title)s</title><style>:root{color-scheme:dark;supported-color-schemes:dark}[data-ogsb] .bg{background-color:#000000!important}[data-ogsb] td.bt1{background-color:#eceee9!important}[data-ogsc] td.bt1 a{color:#000000!important}[data-ogsb] td.bt2{background-color:#000000!important}[data-ogsc] td.bt2 a{color:#eceee9!important}[data-ogsb] .sheet{background-color:#eceee9!important}[data-ogsc] .sheet div{color:#000000!important}[data-ogsc] .sheet div.fl{color:#5d656a!important}</style></head>'
           '<body bgcolor="#000000" style="margin:0;padding:0;background:#000000;color:#eceee9">%(pre)s'
-          '%(t)s class="bg" bgcolor="#000000" style="background:#000000"><tr><td align="center">'
+          '%(t)s class="bg" bgcolor="#000000" style="background:#000000;background-image:linear-gradient(#000000,#000000);"><tr><td align="center">'
           '<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->'
-          '%(t)s class="bg" bgcolor="#000000" style="max-width:600px;background:#000000">'
+          '%(t)s class="bg" bgcolor="#000000" style="max-width:600px;background:#000000;background-image:linear-gradient(#000000,#000000);">'
           '<tr><td style="padding:20px 24px 18px">%(t)s><tr>%(mark)s<td style="font:500 17px %(head)s;color:#eceee9">OreOrbit</td>'
           '<td align="right" style="font:13px %(mono)s;color:#8b9397">%(kicker)s</td></tr></table></td></tr>'
           '%(hero)s'
@@ -2660,8 +2660,8 @@ def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot
         "who": _esc("Bohemia Defense · David Madali · IČO 22229957 · ") + '<a href="https://bohemiadefense.com/atlas" style="color:#8b9397;text-decoration:none">bohemiadefense.com/atlas</a>', "unsub": _esc(unsub),
         "unsub_l": _esc("Odhlásit odběr" if cs else "Unsubscribe")}
     # every cell carries the black itself: Gmail on iPhone and Outlook drop the ground of a wrapper and repaint the cells
-    _h = re.sub(r"<td(?![^>]*(?:bgcolor|background))([^>]*?)style=\"", '<td bgcolor="#000000"\\1style="background-color:#000000;', _h)
-    _h = re.sub(r"<td(?![^>]*(?:bgcolor|background))((?:\s[^>]*)?)>", r'<td bgcolor="#000000" style="background-color:#000000"\1>', _h)
+    _h = re.sub(r"<td(?![^>]*(?:bgcolor|background))([^>]*?)style=\"", '<td bgcolor="#000000"\\1style="background-color:#000000;background-image:linear-gradient(#000000,#000000);', _h)
+    _h = re.sub(r"<td(?![^>]*(?:bgcolor|background))((?:\s[^>]*)?)>", r'<td bgcolor="#000000" style="background-color:#000000;background-image:linear-gradient(#000000,#000000);"\1>', _h)
     return _nb_cs(_h) if cs else _h
 
 
