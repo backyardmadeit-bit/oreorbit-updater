@@ -63,3 +63,18 @@ AddCharset utf-8 .js .css .json .csv
     Header always set Referrer-Policy "no-referrer"
   </FilesMatch>
 </IfModule>
+
+# Content-Security-Policy for the atlas page itself and the unsubscribe page (David 20 Dec 2026, "vse stoprocentne zabezpecene").
+# Tested in Chrome against the live page: zero violations. Everything the atlas loads comes from its own origin, so only
+# 'self' is allowed. Inline scripts and styles stay allowed on purpose (the page is built with inline blocks and the hashes
+# would change on every build); the policy still blocks loading any script, frame, form target or plugin from another site.
+# Not set for the library pages in p/ (embeds, other rules) and not for manage.php (it only redirects to Stripe).
+# Adding a new outside host (map tiles, analytics, a font CDN) means adding it here too, or the browser blocks it.
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/atlas/?(index\.(html|php)|unsubscribe\.php)?$" OO_CSP=1
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests" env=OO_CSP
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" env=OO_CSP
+  Header always set Referrer-Policy "strict-origin-when-cross-origin" env=OO_CSP
+</IfModule>
