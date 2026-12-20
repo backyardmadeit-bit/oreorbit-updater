@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3.12 \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-stop-check.py\"",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}
