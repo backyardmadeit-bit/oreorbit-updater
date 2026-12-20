@@ -1021,7 +1021,7 @@ TRADE_BASKET = {
 TRADE_FROM = "2022-01"      # monthly history kept from here on, so old months never roll off (index archive, vintages)
 # Czech names of the trade items for Czech text (the same wording as the atlas's CS dictionary)
 TRADE_CS = {"Cobalt mattes and unwrought cobalt": "kobaltové kamínky a surový kobalt", "Cobalt oxides and hydroxides": "oxidy a hydroxidy kobaltu",
-            "Unwrought gallium": "surové galium", "Unwrought germanium": "surové germanium", "Artificial graphite": "syntetický grafit",
+            "Unwrought gallium": "surové gallium", "Unwrought germanium": "surové germanium", "Artificial graphite": "syntetický grafit",
             "Natural flake graphite": "přírodní vločkový grafit", "Lithium carbonate": "uhličitan lithný", "Lithium oxide and hydroxide": "oxid a hydroxid lithný",
             "Unwrought nickel": "surový nikl", "Nickel mattes": "niklové kamínky", "Permanent magnets of metal": "kovové permanentní magnety",
             "Rare-earth compounds": "sloučeniny vzácných zemin", "Rare-earth metals": "kovy vzácných zemin", "Unwrought antimony": "surový antimon",
@@ -1791,7 +1791,7 @@ def _w_cs_gen(n):
 
 
 MAT_NAME = {"ree": ("Rare earths", "Vzácné zeminy"), "ti": ("Titanium", "Titan"), "w": ("Tungsten", "Wolfram"), "sb": ("Antimony", "Antimon"),
-            "ga": ("Gallium", "Galium"), "ge": ("Germanium", "Germanium"), "li": ("Lithium", "Lithium"), "co": ("Cobalt", "Kobalt"),
+            "ga": ("Gallium", "Gallium"), "ge": ("Germanium", "Germanium"), "li": ("Lithium", "Lithium"), "co": ("Cobalt", "Kobalt"),
             "ni": ("Nickel", "Nikl"), "gr": ("Graphite", "Grafit"), "mg": ("Magnesium", "Hořčík"), "mn": ("Manganese", "Mangan")}
 NEWS_Q = {"ree": '("rare earth" OR "rare earths" OR neodymium OR dysprosium)', "ti": '("titanium sponge" OR "titanium supply" OR "titanium mine" OR "titanium export")',
           "w": "tungsten", "sb": "antimony", "ga": "gallium", "ge": "germanium",
@@ -2925,7 +2925,7 @@ def _lower_name(m, cs):
 
 
 _CS_OF = {"ree": "vzácných zemin", "ti": "titanu", "w": "wolframu", "sb": "antimonu", "mg": "hořčíku", "mn": "manganu",
-          "ga": "galia", "ge": "germania", "li": "lithia", "co": "kobaltu", "ni": "niklu", "gr": "grafitu"}
+          "ga": "gallia", "ge": "germania", "li": "lithia", "co": "kobaltu", "ni": "niklu", "gr": "grafitu"}
 
 
 # ---- the site of the week: a dated satellite picture of a real mine or plant. Only places where the works are easy to
@@ -3217,7 +3217,7 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url, pics=None):
     if dl:
         body += _mhead("Co se blíží" if cs else "What is coming") + _date_block(dl[0], cs)
     body += _mrow(("Která surovina vás zajímá nejvíc? Odpovězte jedním slovem, každou odpověď čtu osobně." if cs else
-                   "Which mineral matters most to you? Reply with one word. We read every reply."))
+                   "Which mineral matters most to you? Reply with one word. I read every reply."))
     if dt.date.fromisoformat(wk).day <= 7:      # the paid offer once a month, never every week
         body += _mbox(_link(atlas + "#teams", "Monitoring: stejné suroviny, ale dozvíte se to ten den a víte, co udělat." if cs else
                             "Monitoring: the same minerals, but you hear the same day and know what to do."), soft=True)
@@ -3235,7 +3235,7 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url, pics=None):
         lede = ""
         subj = ("OreOrbit · pondělní přehled · " if cs else "OreOrbit · Monday brief · ") + _day(wk, cs)
     pre = " · ".join(((cs and d.get("title_cs")) or d.get("title") or "").rstrip(".") for d in dl) or lede
-    body += _signoff(cs, "Chybí vám surovina, nebo něco nesedí? Odpovězte na tento e-mail, čtu ho osobně." if cs else "Missing a mineral, or something off? Reply to this email. I read it myself.")
+    body += _signoff(cs, "Chybí vám surovina, nebo něco nesedí? Stačí odpovědět." if cs else "Missing a mineral, or something off? Just reply.")
     return subj, _mail_html(cs, kicker, title, lede, [], unsub_url, body=body, pre=pre, hero=hero)
 
 

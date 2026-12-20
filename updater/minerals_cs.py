@@ -53,13 +53,13 @@ TEXTS = {
     "of world manganese ore came from South Africa in 2025 (7.6 of 20 Mt manganese content)":
         "světové manganové rudy pocházelo v roce 2025 z Jižní Afriky (7,6 z 20 Mt obsahu manganu)",
     "Gallium nitride chips for radar and electronic warfare, and gallium arsenide solar cells for satellites.":
-        "Čipy z nitridu galia pro radary a elektronický boj a solární články z arsenidu galia pro satelity.",
+        "Čipy z nitridu gallia pro radary a elektronický boj a solární články z arsenidu gallia pro satelity.",
     "Gallium is recovered as a by-product of alumina refining. Metlen's plant in Greece is described by the EIB as Europe's first gallium production investment.":
-        "Galium se získává jako vedlejší produkt rafinace oxidu hlinitého. Závod společnosti Metlen v Řecku označuje EIB za první evropskou investici do výroby galia.",
+        "Gallium se získává jako vedlejší produkt rafinace oxidu hlinitého. Závod společnosti Metlen v Řecku označuje EIB za první evropskou investici do výroby gallia.",
     "of world primary gallium was produced in China in 2025":
-        "světového primárního galia se v roce 2025 vyrobilo v Číně",
+        "světového primárního gallia se v roce 2025 vyrobilo v Číně",
     "of EU gallium imports came from China in 2025":
-        "dovozu galia do EU pocházelo v roce 2025 z Číny",
+        "dovozu gallia do EU pocházelo v roce 2025 z Číny",
     "Infrared optics for thermal sights and missile seekers, fibre optics, and substrates for satellite solar cells.":
         "Infračervená optika pro termovizní zaměřovače a naváděcí hlavice raket, optická vlákna a podložky solárních článků družic.",
     "Belgium's Umicore is one of the largest germanium producers and recyclers outside China. China banned germanium exports to the US in December 2024; that ban is now suspended until 27 January 2027.":
@@ -103,7 +103,7 @@ TEXTS = {
 }
 
 GEN = {"ree": "vzácných zemin", "ti": "titanu", "w": "wolframu", "sb": "antimonu", "mg": "hořčíku", "mn": "manganu",
-       "ga": "galia", "ge": "germania", "li": "lithia", "co": "kobaltu", "ni": "niklu", "gr": "grafitu"}
+       "ga": "gallia", "ge": "germania", "li": "lithia", "co": "kobaltu", "ni": "niklu", "gr": "grafitu"}
 STAGE = {"mine": "Těžba", "refine": "Rafinace", "part": "Součástky"}
 SITE_STAGE = {"Mine": "Důl", "Processing": "Zpracovatelský závod", "Magnets": "Továrna na magnety", "Planned": "Plánovaný projekt"}
 COUNTRY = {"China": "Čína", "United States": "USA", "Australia": "Austrálie", "Malaysia": "Malajsie", "Estonia": "Estonsko",

@@ -48,7 +48,7 @@ WHO_CS = {"China": "Čína", "DR Congo": "DR Kongo", "Indonesia": "Indonésie", 
           "South Africa": "Jižní Afrika", "Chile": "Chile", "Gabon": "Gabon", "Brazil": "Brazílie"}
 WHAT_CS = {"Sintered magnets": "slinuté magnety", "Titanium sponge": "titanová houba",
            "Primary magnesium metal": "primární hořčík", "Electrolytic manganese metal": "elektrolytický mangan",
-           "Primary gallium": "primární galium", "Lithium chemicals": "lithiové chemikálie",
+           "Primary gallium": "primární gallium", "Lithium chemicals": "lithiové chemikálie",
            "Battery-grade graphite": "bateriový grafit",
            "Refined cobalt": "rafinovaný kobalt"}
 KIND = {"mine": ("mining", "těžba"), "refine": ("refining", "zpracování"), "part": ("parts", "díly")}
@@ -263,7 +263,7 @@ def copy(lang, c, r):
         "p3_k": "02 · Glóbus",
         "p3_h": "Každá lokalita a trasa,<br><b>viděná z oběžné dráhy.</b>",
         "p3_cap": "Mittersill v Rakousku, jedna ze %d lokalit: provozovatel, souřadnice, zdroje a satelitní snímky z různých let vedle sebe." % n_sites,
-        "p3_zoom": "Galium vybrané z lišty: nejužší místo a zdroj.",
+        "p3_zoom": "Gallium vybrané z lišty: nejužší místo a zdroj.",
         "p3_cols": [("Lokality", "Doly, rafinerie a závody, každý s provozovatelem, zdroji a posledním jasným satelitním snímkem."),
                     ("Trasy a řeky", "Lodě v úzkých hrdlech, hladiny Rýna a Labe a ozbrojené konflikty poblíž dodavatelského řetězce."),
                     ("Suroviny", "%s surovin je ve spodní liště glóbu. Vyberete jednu a uvidíte jen její lokality a nejužší místo." % twelve.capitalize())],

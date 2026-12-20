@@ -9,7 +9,7 @@ The root `CLAUDE.md` covers the rules, minerals, business model, brand and check
   - orbits
   - hazards: GDACS, USGS quakes, and **river gauges** from PEGELONLINE (Kaub, Duisburg, Dresden)
   - scenes
-  - ships: AISStream, cargo types 70–79 only, fair share per box; an empty 90 s window gets one more 180 s window before the feed counts as failed (the free stream is thin, 2 to 6 vessels is normal)
+  - ships: Open Waters AIS (REST, one request per box, 30 min window), cargo types 70–79 only, fair share per box; an empty result keeps the last datas as failed (the free stream is thin, 2 to 6 vessels is normal)
   - hotspots (FIRMS)
   - prices
   - traffic (PortWatch)
