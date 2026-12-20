@@ -24,3 +24,7 @@ atlas/data/orbit-extras.json
 atlas/data/timelapse.json
 atlas/data/landsat.json
 atlas/data/emit.json
+
+# Python bytecode
+__pycache__/
+*.pyc
