@@ -2438,13 +2438,15 @@ MAIL_COL = [("ree", "Nd", "#a78bfa"), ("ti", "Ti", "#fb923c"), ("w", "W", "#facc
             ("ni", "Ni", "#a3e635"), ("gr", "C", "#e4e4e7")]
 _SYM = {m: s for m, s, c in MAIL_COL}
 _CLR = {m: c for m, s, c in MAIL_COL}
-_BG, _INK, _MUTE, _LINE, _GREEN = "#000000", "#eceee9", "#8b9397", "#1d2224", "#3ddc97"
+# the same colours a shade darker, for symbols set as text on the paper ground (the pictures keep the bright ones)
+_TXT = dict(_CLR, w="#a97f00", gr="#52525b", sb="#5f6f86", ni="#5f8a10", ge="#1f9a52", ti="#d4600a", ga="#0e9bb5", mg="#12a594", li="#d6307f", ree="#7c5cdb", mn="#c13fd6", co="#2f6fd0")
+_BG, _INK, _MUTE, _LINE, _GREEN = "#eceee9", "#0b0d0e", "#5d656a", "#c9cdc6", "#0f6b46"
 _FONT, _MONO = "Arial,Helvetica,sans-serif", "Menlo,Consolas,monospace"
 _HEAD = "'Helvetica Neue',Helvetica,Arial,sans-serif"
 
 
 def _chip(m):
-    return '<span style="font:13px %s;color:%s;white-space:nowrap;margin-right:9px">%s&nbsp;</span>' % (_MONO, _CLR[m], _SYM[m])
+    return '<span style="font:13px %s;color:%s;white-space:nowrap;margin-right:9px">%s&nbsp;</span>' % (_MONO, _TXT[m], _SYM[m])
 
 
 def _chips(ms, mins=None):
@@ -2469,14 +2471,14 @@ def _mbar(pct, w=110):
     pct = max(0, min(100, pct or 0))
     on = max(1, round(w * pct / 100)) if pct else 0
     cells = ('<td width="%d" style="width:%dpx;height:6px;background:%s;border-radius:3px 0 0 3px;font-size:0;line-height:0">&nbsp;</td>' % (on, on, _INK)) if on else ""
-    cells += '<td style="height:6px;background:#1d2224;font-size:0;line-height:0">&nbsp;</td>'
+    cells += '<td style="height:6px;background:#c9cdc6;font-size:0;line-height:0">&nbsp;</td>'
     return '<table role="presentation" cellpadding="0" cellspacing="0" width="%d" style="width:%dpx;margin-top:6px"><tr>%s</tr></table>' % (w, w, cells)
 
 
 def _mbox(html, soft=False):
     """A block set apart by one rule above it: dark ink for what matters, a hairline for the rest."""
     return ('<tr><td style="padding:22px 0 0"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0"><tr><td style="border-top:%s;'
-            'padding:14px 0 0;font:15px/1.55 %s;color:%s">%s</td></tr></table></td></tr>') % ("1px solid " + _LINE if soft else "1px solid #3b4448", _FONT, _INK, html)
+            'padding:14px 0 0;font:15px/1.55 %s;color:%s">%s</td></tr></table></td></tr>') % ("1px solid " + _LINE if soft else "1px solid #aeb3ab", _FONT, _INK, html)
 
 
 def _pill(n, cs):
@@ -2615,9 +2617,8 @@ def _other_clean(term, items):
 
 
 def _button(url, label, bg, fg):
-    # class: Outlook's dark mode repaints the button, so [data-ogsb]/[data-ogsc] rules in the head put its colours back
-    return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="%s" bgcolor="%s" style="background:%s;padding:13px 22px">'
-            '<a href="%s" style="color:%s;text-decoration:none;font:600 14px %s">%s</a></td></tr></table>') % ("bt1" if bg == "#eceee9" else "bt2", bg, bg, _esc(url), fg, _FONT, _esc(label))
+    return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="%s" style="background:%s;padding:13px 22px">'
+            '<a href="%s" style="color:%s;text-decoration:none;font:600 14px %s">%s</a></td></tr></table>') % (bg, bg, _esc(url), fg, _FONT, _esc(label))
 
 
 def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot_extra="", pre="", hero=""):
@@ -2638,30 +2639,27 @@ def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot
              '<div style="padding:0 24px;font:300 28px/1.1 %s;color:%s">%s</div>' % (_HEAD, _INK, line))
     table = '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0"'
     _h = ('<!doctype html><html lang="%(lang)s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-          '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>%(title)s</title><style>:root{color-scheme:dark;supported-color-schemes:dark}[data-ogsb] .bg{background-color:#000000!important}[data-ogsb] td.bt1{background-color:#eceee9!important}[data-ogsc] td.bt1 a{color:#000000!important}[data-ogsb] td.bt2{background-color:#000000!important}[data-ogsc] td.bt2 a{color:#eceee9!important}[data-ogsb] .sheet{background-color:#eceee9!important}[data-ogsc] .sheet div{color:#000000!important}[data-ogsc] .sheet div.fl{color:#5d656a!important}</style></head>'
-          '<body bgcolor="#000000" style="margin:0;padding:0;background:#000000;color:#eceee9">%(pre)s'
-          '%(t)s class="bg" bgcolor="#000000" style="background:#000000"><tr><td align="center">'
+          '<title>%(title)s</title></head>'
+          '<body bgcolor="#eceee9" style="margin:0;padding:0;background:#eceee9;color:#0b0d0e">%(pre)s'
+          '%(t)s bgcolor="#eceee9" style="background:#eceee9"><tr><td align="center">'
           '<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->'
-          '%(t)s class="bg" bgcolor="#000000" style="max-width:600px;background:#000000">'
-          '<tr><td style="padding:20px 24px 18px">%(t)s><tr>%(mark)s<td style="font:500 17px %(head)s;color:#eceee9">OreOrbit</td>'
-          '<td align="right" style="font:13px %(mono)s;color:#8b9397">%(kicker)s</td></tr></table></td></tr>'
+          '%(t)s bgcolor="#eceee9" style="max-width:600px;background:#eceee9">'
+          '<tr><td style="padding:20px 24px 18px">%(t)s><tr>%(mark)s<td style="font:500 17px %(head)s;color:#0b0d0e">OreOrbit</td>'
+          '<td align="right" style="font:13px %(mono)s;color:#5d656a">%(kicker)s</td></tr></table></td></tr>'
           '%(hero)s'
-          '<tr><td style="padding:24px 24px 0"><h1 style="margin:0;font:300 27px/1.22 %(head)s;color:#eceee9">%(h1)s</h1>%(lede)s</td></tr>'
+          '<tr><td style="padding:24px 24px 0"><h1 style="margin:0;font:300 27px/1.22 %(head)s;color:#0b0d0e">%(h1)s</h1>%(lede)s</td></tr>'
           '<tr><td style="padding:0 24px">%(t)s>%(rows)s</table></td></tr>'
           '<tr><td style="padding:34px 24px 0">%(button)s</td></tr>'
           '<tr><td style="padding:40px 0 0 9px">%(claim)s</td></tr>'
-          '<tr><td style="padding:18px 24px 30px;font:13px/1.8 %(font)s;color:#8b9397">%(extra)s%(who)s<br><a href="%(unsub)s" style="color:#8b9397">%(unsub_l)s</a></td></tr>'
+          '<tr><td style="padding:18px 24px 30px;font:13px/1.8 %(font)s;color:#5d656a">%(extra)s%(who)s<br><a href="%(unsub)s" style="color:#5d656a">%(unsub_l)s</a></td></tr>'
           '</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>') % {
         "lang": "cs" if cs else "en", "title": _esc(title), "t": table % (), "mark": mark, "head": _HEAD, "mono": _MONO, "font": _FONT,
         "pre": ("<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">%s</div>" % _esc(pre)) if pre else "",
         "kicker": _esc(kicker), "hero": hero, "h1": _esc(title),
-        "lede": ('<p style="margin:12px 0 0;font:16px/1.55 %s;color:#b9c0c3">%s</p>' % (_FONT, _esc(lede))) if lede else "",
-        "rows": rows, "button": _button(url, label, "#eceee9", "#000000"), "claim": claim, "extra": foot_extra,
-        "who": _esc("Bohemia Defense · David Madali · IČO 22229957 · ") + '<a href="https://bohemiadefense.com/atlas" style="color:#8b9397;text-decoration:none">bohemiadefense.com/atlas</a>', "unsub": _esc(unsub),
+        "lede": ('<p style="margin:12px 0 0;font:16px/1.55 %s;color:#2b3135">%s</p>' % (_FONT, _esc(lede))) if lede else "",
+        "rows": rows, "button": _button(url, label, "#0b0d0e", "#eceee9"), "claim": claim, "extra": foot_extra,
+        "who": _esc("Bohemia Defense · David Madali · IČO 22229957 · ") + '<a href="https://bohemiadefense.com/atlas" style="color:#5d656a;text-decoration:none">bohemiadefense.com/atlas</a>', "unsub": _esc(unsub),
         "unsub_l": _esc("Odhlásit odběr" if cs else "Unsubscribe")}
-    # every cell carries the black itself: Gmail on iPhone and Outlook drop the ground of a wrapper and repaint the cells
-    _h = re.sub(r"<td(?![^>]*(?:bgcolor|background))([^>]*?)style=\"", '<td bgcolor="#000000"\\1style="background-color:#000000;', _h)
-    _h = re.sub(r"<td(?![^>]*(?:bgcolor|background))((?:\s[^>]*)?)>", r'<td bgcolor="#000000" style="background-color:#000000"\1>', _h)
     return _nb_cs(_h) if cs else _h
 
 
@@ -2972,7 +2970,7 @@ def _art(key, draw, ext="jpg"):
 
 
 def _img(src, alt, width=600):
-    return '<img src="%s" width="%d" alt="%s" style="display:block;width:100%%;max-width:%dpx;height:auto;border:0;color:#8b9397;font:14px %s">' % (src, width, _esc(alt), width, _FONT)
+    return '<img src="%s" width="%d" alt="%s" style="display:block;width:100%%;max-width:%dpx;height:auto;border:0;color:#5d656a;font:14px %s">' % (src, width, _esc(alt), width, _FONT)
 
 
 _JPG = {}
@@ -3000,7 +2998,7 @@ def _place(s, cs):
 
 def _credit(s, cs):
     """The caption under a picture: where, when, and the licence credit."""
-    return '<tr><td style="padding:10px 24px 0;font:13px/1.7 %s;color:#8b9397">%s, %s. Contains modified Copernicus Sentinel data %s</td></tr>' % (
+    return '<tr><td style="padding:10px 24px 0;font:13px/1.7 %s;color:#5d656a">%s, %s. Contains modified Copernicus Sentinel data %s</td></tr>' % (
         _MONO, _esc(_place(s, cs)), _esc(_day(s["date"], cs)), s["date"][:4])
 
 
@@ -3013,7 +3011,7 @@ def _hero(big, unit, alt, s=None, cs=False):
     if not src:
         src = _art("hero", lambda M: M.hero(None, big, unit))
     if not src:
-        return '<tr><td style="padding:10px 24px 0;font:300 80px/1 %s;color:#eceee9">%s <span style="font-size:28px">%s</span></td></tr>' % (_HEAD, _esc(big), _esc(unit))
+        return '<tr><td style="padding:10px 24px 0;font:300 80px/1 %s;color:#0b0d0e">%s <span style="font-size:28px">%s</span></td></tr>' % (_HEAD, _esc(big), _esc(unit))
     return '<tr><td style="padding:0;line-height:0">%s</td></tr>%s' % (_img(src, "%s %s: %s" % (big, unit, alt)), credit)
 
 
@@ -3053,11 +3051,11 @@ def _picture(s, cs, status=""):
     img = ('<tr><td style="padding:36px 0 0;line-height:0">%s</td></tr>' % _img(src, "%s · %s" % (_place(s, cs), mname), 552)) if src else ""
     out = img + '<tr><td style="padding:%s 0 0;font:300 24px/1.2 %s;color:%s">%s</td></tr>' % ("18px" if src else "36px", _HEAD, _INK, _esc(_place(s, cs) + "."))
     if ends:
-        out += '<tr><td style="padding:8px 0 0;font:16px/1.55 %s;color:#b9c0c3">%s</td></tr>' % (_FONT, _esc(ends[1 if cs else 0]))
+        out += '<tr><td style="padding:8px 0 0;font:16px/1.55 %s;color:#2b3135">%s</td></tr>' % (_FONT, _esc(ends[1 if cs else 0]))
     if status:
         out += '<tr><td style="padding:6px 0 0;font:15px/1.55 %s;color:%s">%s</td></tr>' % (_FONT, _GREEN, _esc(status))
     if src:
-        out += '<tr><td style="padding:10px 0 0;font:13px %s;color:#8b9397">Contains modified Copernicus Sentinel data %s</td></tr>' % (_MONO, s["date"][:4])
+        out += '<tr><td style="padding:10px 0 0;font:13px %s;color:#5d656a">Contains modified Copernicus Sentinel data %s</td></tr>' % (_MONO, s["date"][:4])
     return out
 
 
@@ -3167,7 +3165,7 @@ def _points(latest, dl_shown, mins, n):
 def _date_block(d, cs):
     """One date, large: the days left, then what happens."""
     left = (dt.date.fromisoformat(d["date"]) - TODAY).days
-    return ('<tr><td style="padding:12px 0;border-top:1px solid %s"><div style="font:300 40px/1.05 %s;color:#eceee9">%s</div>'
+    return ('<tr><td style="padding:12px 0;border-top:1px solid %s"><div style="font:300 40px/1.05 %s;color:#0b0d0e">%s</div>'
             '<div style="margin-top:6px;font:15px/1.5 %s;color:%s">%s <span style="color:%s;white-space:nowrap">%s.</span></div></td></tr>') % (
         _LINE, _HEAD, _esc(_cap(_in_days(left, cs))), _FONT, _INK, _esc(((cs and d.get("title_cs")) or d.get("title") or "").rstrip(".") + "."), _MUTE, _esc(_day(d["date"], cs)))
 
@@ -3193,12 +3191,12 @@ def _forward(subject, text, cs):
     """A few sentences ready to pass on, on a light sheet, with a button that opens them in a new email."""
     import urllib.parse as up
     href = "mailto:?subject=%s&body=%s" % (up.quote(subject), up.quote(text + ("\n\nZdroj: OreOrbit, bohemiadefense.com/atlas" if cs else "\n\nSource: OreOrbit, bohemiadefense.com/atlas")))
-    return ('<tr><td style="padding:40px 0 0"><table role="presentation" class="sheet" width="100%%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eceee9" style="background:#eceee9">'
-            '<tr><td bgcolor="#eceee9" style="background-color:#eceee9;padding:22px 22px 24px"><div class="fl" style="font:13px %s;color:#5d656a">%s</div>'
-            '<div style="margin-top:10px;font:17px/1.55 %s;color:#000000">%s</div>'
+    return ('<tr><td style="padding:40px 0 0"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f8f9f6" style="background:#f8f9f6;border:1px solid #c9cdc6">'
+            '<tr><td bgcolor="#f8f9f6" style="background-color:#f8f9f6;padding:22px 22px 24px"><div style="font:13px %s;color:#5d656a">%s</div>'
+            '<div style="margin-top:10px;font:17px/1.55 %s;color:#0b0d0e">%s</div>'
             '<div style="margin-top:18px">%s</div>'
             '</td></tr></table></td></tr>') % (_MONO, _esc("Text pro vedení firmy" if cs else "Ready to forward to your management"),
-                                              _FONT, _esc(text), _button(href, "Přeposlat" if cs else "Forward", "#000000", "#eceee9"))
+                                              _FONT, _esc(text), _button(href, "Přeposlat" if cs else "Forward", "#0b0d0e", "#eceee9"))
 
 
 def _more(url, label):
@@ -3402,7 +3400,7 @@ def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url, 
     else:
         tail_.append(("Data najdete v příloze. Máte otázku? Stačí odpovědět na tento e-mail." if cs else "Data attached. A question? Reply to this email."))
     body += _mbox("<br>".join(tail_), soft=True)
-    foot = '<a href="%s" style="color:#868c90">%s</a> · %s<br>' % (MANAGE, "Spravovat nebo zrušit předplatné" if cs else "Manage or cancel your subscription",
+    foot = '<a href="%s" style="color:#5d656a">%s</a> · %s<br>' % (MANAGE, "Spravovat nebo zrušit předplatné" if cs else "Manage or cancel your subscription",
                                                                  _esc("Chcete jiné suroviny? Stačí odpovědět na tento e-mail." if cs else "To change your minerals, reply to this email."))
     subj = ("Ukázka: vaše pondělí · " if cs and sample else "A sample: your Monday · " if sample else "Vaše pondělí · " if cs else "Your Monday · ") + title.rstrip(".")
     if sample:
@@ -3495,7 +3493,7 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
                        ("%s: %s %s, as of %s." % (_esc(MAT_NAME[x["m"]][0]), "{:,.0f}".format(x["price"]), _esc(x["unit"]), _day(x["asOf"], False))))
         check = "Ověřte, jestli se změna promítne do nabídek a smluv vašich dodavatelů." if cs else "Whether the change reaches your suppliers' quotes and contracts."
         if x.get("series"):
-            src_ = _art("pxchart", lambda M: M.chart(x["series"], "%+d" % x["pct"], "% / měsíc" if cs else "% / month", _CLR.get(x["m"], "#eceee9"), MAT_NAME[x["m"]][1 if cs else 0], _day(x["asOf"], cs)))
+            src_ = _art("pxchart", lambda M: M.chart(x["series"], "%+d" % x["pct"], "% / měsíc" if cs else "% / month", _CLR.get(x["m"], "#0b0d0e"), MAT_NAME[x["m"]][1 if cs else 0], _day(x["asOf"], cs)))
             px_hero = ('<tr><td style="padding:0;line-height:0">%s</td></tr>' % _img(src_, title)) if src_ else ""
     elif rest_riv:
         r = rest_riv.pop(0)
@@ -3546,7 +3544,7 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
         also += _more(BASE + ("?lang=cs" if cs else "") + "#monday", ("Další v atlasu (%d)" if cs else "And more in the atlas (%d)") % (len(more) - 1))
     if also:
         body += _mhead("Další novinky" if cs else "Also new") + also
-    foot = '<a href="%s" style="color:#868c90">%s</a><br>' % (MANAGE, "Spravovat nebo zrušit předplatné" if cs else "Manage or cancel your subscription")
+    foot = '<a href="%s" style="color:#5d656a">%s</a><br>' % (MANAGE, "Spravovat nebo zrušit předplatné" if cs else "Manage or cancel your subscription")
     lede = _cap(_names(lead_m[:3], cs).lower()) if (lead_m and not report) else ""
     if en_note:
         lede = (lede + " · " if lede else "") + "zpráva je anglicky"
@@ -3697,7 +3695,7 @@ def send_mail():
                                   ("Kupujete, zpracováváte, nebo se bojíte o některou z dvanácti surovin? Odpovězte na tento e-mail jejím názvem. Každou odpověď čtu osobně a podle ní upravuji, co posíláme." if cs else
                                    "Do you buy, process or worry about one of the twelve minerals? Reply to this email with its name. We read every reply and shape what we send by it."),
                                   [], unsub(sb),
-                                  body='<tr><td style="height:20px;font-size:0;line-height:0">&nbsp;</td></tr>' + _mrow("".join('<span style="font:20px %s;color:%s;white-space:nowrap;margin-right:14px;line-height:2">%s</span>' % (_MONO, _CLR[m], _SYM[m]) for m in _SYM)))
+                                  body='<tr><td style="height:20px;font-size:0;line-height:0">&nbsp;</td></tr>' + _mrow("".join('<span style="font:20px %s;color:%s;white-space:nowrap;margin-right:14px;line-height:2">%s</span>' % (_MONO, _TXT[m], _SYM[m]) for m in _SYM)))
                 out.append((e, "Jedna otázka k vašim surovinám" if cs else "One question about your minerals", html, [], "question")); lf.append(e + "|d14"); gone.add(e)
         state["life"] = lf[-2000:]
     edition = set()   # clients who got the Monday edition in this run: it already carries the news, so no alert on top
@@ -3796,7 +3794,7 @@ def send_mail():
                 m.add_alternative(html, subtype="html")
                 part = m.get_payload()[-1]
                 for cid, img_kind, data in shots:
-                    part.add_related(data, "image", img_kind, cid="<%s>" % cid, disposition="inline")
+                    part.add_related(data, "image", img_kind, cid="<%s>" % cid, disposition="inline", filename="%s.%s" % (cid.split("@")[0], "png" if img_kind == "png" else "jpg"))
                 for fname, data in (item[3] if len(item) > 3 else []) or []:
                     if not data or len(data) > 5_000_000:
                         continue

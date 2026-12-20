@@ -11,7 +11,7 @@ import io
 import pathlib
 
 FONTS = pathlib.Path(__file__).resolve().parent.parent / "atlas" / "fonts"
-BG, PAPER, GREEN, DIM, OFF = (0, 0, 0), (236, 238, 233), (61, 220, 151), (139, 147, 151), (35, 41, 44)
+BG, PAPER, GREEN, DIM, OFF = (11, 13, 14), (236, 238, 233), (61, 220, 151), (139, 147, 151), (35, 41, 44)
 W = 1200
 LOGO = pathlib.Path(__file__).resolve().parent / "assets" / "logo-oreorbit-360.png"
 PORTRAIT = pathlib.Path(__file__).resolve().parent / "assets" / "david-144.jpg"
@@ -183,8 +183,9 @@ def signet():
     from PIL import Image
     mark = Image.open(SIGNET_PNG).convert("RGBA")
     mark.thumbnail((64, 64), Image.LANCZOS)
-    im = Image.new("RGB", (64, 64), BG)
-    im.paste(mark, ((64 - mark.width) // 2, (64 - mark.height) // 2), mark)
+    im = Image.new("RGB", (64, 64), (236, 238, 233))
+    ink = Image.new("RGB", mark.size, (11, 13, 14))
+    im.paste(ink, ((64 - mark.width) // 2, (64 - mark.height) // 2), mark.getchannel("A"))
     return _png(im)
 
 
