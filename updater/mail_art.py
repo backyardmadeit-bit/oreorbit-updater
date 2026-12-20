@@ -11,7 +11,7 @@ import io
 import pathlib
 
 FONTS = pathlib.Path(__file__).resolve().parent.parent / "atlas" / "fonts"
-BG, PAPER, GREEN, DIM, OFF = (0, 0, 0), (236, 238, 233), (61, 220, 151), (139, 147, 151), (35, 41, 44)
+BG, PAPER, GREEN, DIM, OFF = (236, 238, 233), (11, 13, 14), (15, 107, 70), (93, 101, 106), (201, 205, 198)
 W = 1200
 LOGO = pathlib.Path(__file__).resolve().parent / "assets" / "logo-oreorbit-360.png"
 PORTRAIT = pathlib.Path(__file__).resolve().parent / "assets" / "david-144.jpg"
@@ -116,7 +116,7 @@ def hero(jpg, big, unit, left="", right=""):
     from PIL import Image, ImageDraw
     if jpg:
         h = 780
-        im = _shade(_photo(jpg, W, h), [(0, .55), (.22, 0), (.45, .05), (1, 1)])
+        im = _shade(_photo(jpg, W, h), [(0, .85), (.22, 0), (.45, .05), (1, 1)])
     else:
         h = 400
         im = Image.new("RGB", (W, h), BG)
@@ -143,7 +143,7 @@ def figure(n, unit, colour, before=""):
 
 def site(jpg, left="", right=""):
     from PIL import ImageDraw
-    im = _shade(_photo(jpg, W, 900), [(0, .6), (.2, 0), (1, 0)])
+    im = _shade(_photo(jpg, W, 900), [(0, .88), (.2, 0), (1, 0)])
     _meta(ImageDraw.Draw(im), left, right)
     return _jpg(im)
 
@@ -184,7 +184,8 @@ def signet():
     mark = Image.open(SIGNET_PNG).convert("RGBA")
     mark.thumbnail((64, 64), Image.LANCZOS)
     im = Image.new("RGB", (64, 64), BG)
-    im.paste(mark, ((64 - mark.width) // 2, (64 - mark.height) // 2), mark)
+    ink = Image.new("RGB", mark.size, PAPER)
+    im.paste(ink, ((64 - mark.width) // 2, (64 - mark.height) // 2), mark.getchannel("A"))
     return _png(im)
 
 
