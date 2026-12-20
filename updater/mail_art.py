@@ -14,6 +14,7 @@ FONTS = pathlib.Path(__file__).resolve().parent.parent / "atlas" / "fonts"
 BG, PAPER, GREEN, DIM, OFF = (0, 0, 0), (236, 238, 233), (61, 220, 151), (139, 147, 151), (35, 41, 44)
 W = 1200
 LOGO = pathlib.Path(__file__).resolve().parent / "assets" / "logo-oreorbit-360.png"
+PORTRAIT = pathlib.Path(__file__).resolve().parent / "assets" / "david-144.jpg"
 SIGNET_PNG = pathlib.Path(__file__).resolve().parent / "assets" / "signet-128.png"
 _CACHE = {}
 
@@ -145,6 +146,36 @@ def site(jpg, left="", right=""):
     im = _shade(_photo(jpg, W, 900), [(0, .6), (.2, 0), (1, 0)])
     _meta(ImageDraw.Draw(im), left, right)
     return _jpg(im)
+
+
+def chart(series, big, unit, colour, left="", right=""):
+    """A price move: the figure on top, then the last months as one line ending in a dot in the mineral's colour."""
+    from PIL import Image, ImageDraw
+    h = 640
+    im = Image.new("RGB", (W, h), BG)
+    d = ImageDraw.Draw(im)
+    _meta(d, left, right)
+    _big(d, 40, 300, big, unit, 300)
+    vals = [float(v) for _d, v in series if isinstance(v, (int, float))]
+    if len(vals) >= 2:
+        lo, hi = min(vals), max(vals)
+        span = (hi - lo) or 1.0
+        x0, x1, y0, y1 = 48, W - 60, 560, 350
+        pts = [(x0 + (x1 - x0) * i / (len(vals) - 1), y0 - (y0 - y1) * (v - lo) / span) for i, v in enumerate(vals)]
+        d.line(pts, fill=PAPER, width=5, joint="curve")
+        c = tuple(int(colour[i:i + 2], 16) for i in (1, 3, 5))
+        x, y = pts[-1]
+        d.ellipse([x - 13, y - 13, x + 13, y + 13], fill=c)
+    return _png(im)
+
+
+def portrait():
+    """David's black and white portrait, square, for the line under a message that he answers himself."""
+    from PIL import Image
+    im = Image.open(PORTRAIT).convert("RGB").resize((168, 168), Image.LANCZOS)
+    out = io.BytesIO()
+    im.save(out, "JPEG", quality=82, optimize=True)
+    return out.getvalue()
 
 
 def signet():
