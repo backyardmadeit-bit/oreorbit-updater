@@ -696,22 +696,38 @@ def ais_pick(pos, static, boxes):
 
 
 def feed_ships(prev):
-    key = os.environ.get("AISSTREAM_KEY", "").strip()
-    if not key:
-        return None, "skipped: no AISSTREAM_KEY"
-    secs = int(os.environ.get("AIS_SECONDS", "90"))
+    """Cargo vessels in the port and strait boxes, from the Open Waters AIS snapshot (AISHub, Norwegian and Finnish public
+    feeds and volunteer receivers). AISStream, the earlier source, sent nothing for small boxes and closes on 31 Dec 2026.
+    One request per box, each under the 100 square degrees the keyless tier allows; OPENWATERS_TOKEN (optional) lifts the limits."""
     boxes = CFG["shipBoxes"]
-    ships, counts = [], {}
-    # The free AIS stream is thin: 2 to 6 cargo vessels in 90 s is normal and some windows hear none.
-    # An empty first window gets one more, longer one before the feed counts as failed.
-    for window in (secs, secs + 90):
-        pos, static = asyncio.run(ais_listen(key, window))
-        ships, counts = ais_pick(pos, static, boxes)
-        if ships:
-            break
-    secs = window
+    token = os.environ.get("OPENWATERS_TOKEN", "").strip()
+    hdr = {"User-Agent": "oreorbit-atlas/1.0 (+https://bohemiadefense.com/atlas/)"}
+    if token:
+        hdr["Authorization"] = "Bearer " + token
+    pos, static, ok, failed = {}, {}, 0, []
+    for b in boxes:
+        (la1, lo1), (la2, lo2) = b["bbox"]
+        q = "bbox=%s,%s,%s,%s&max_age=30m" % (min(la1, la2), min(lo1, lo2), max(la1, la2), max(lo1, lo2))
+        try:
+            fc = jget("https://ais.openwaters.io/v1/vessels?" + q, headers=hdr, timeout=40)
+        except Exception as e:
+            failed.append(b["id"]); log("  AIS %s: %s" % (b["id"], str(e)[:100])); continue
+        ok += 1
+        for f in fc.get("features") or []:
+            pr, g = f.get("properties") or {}, (f.get("geometry") or {}).get("coordinates") or []
+            mmsi = pr.get("mmsi")
+            if not mmsi or len(g) < 2 or not isinstance(g[0], (int, float)) or not isinstance(g[1], (int, float)):
+                continue
+            pos[mmsi] = {"cog": pr.get("cog"), "hdg": pr.get("heading"), "lat": round(g[1], 4), "lng": round(g[0], 4), "mmsi": mmsi,
+                         "name": (pr.get("name") or "").strip() or str(mmsi), "nav": pr.get("nav_status"), "sog": pr.get("sog"), "t": pr.get("seen")}
+            static[mmsi] = {"type": pr.get("type"), "len": pr.get("length")}
+    if not ok:
+        raise RuntimeError("the AIS service answered for none of the %d boxes" % len(boxes))
+    ships, counts = ais_pick(pos, static, boxes)
     if not ships:
-        raise RuntimeError("no vessels heard in %d s" % secs)
+        if prev and prev.get("ships"):
+            return prev, "kept the last data (no cargo vessels in %d boxes)" % ok
+        raise RuntimeError("no cargo vessels heard in %d boxes" % ok)
     # a fair share for every area: the largest ships of each, ports of critical minerals first
     per = {}
     for x in sorted(ships, key=lambda s: -(s.get("len") or 0)):
@@ -719,9 +735,8 @@ def feed_ships(prev):
     cap = max(12, 400 // max(1, len(per)))
     ships = [x for b in sorted(per, key=lambda k: (not any(bx.get("mins") and bx["name"] == k for bx in boxes), k)) for x in per[b][:cap]]
     out = dict(prev or {})
-    out.update({"boxes": boxes, "counts": counts, "fetchedAt": iso(), "seconds": secs, "ships": ships[:400], "source": "AISStream.io"})
-    return out, "ok (%d vessels)" % len(ships)
-
+    out.update({"boxes": boxes, "counts": counts, "fetchedAt": iso(), "seconds": 0, "ships": ships[:400], "source": "Open Waters AIS (AISHub and public feeds)"})
+    return out, "ok (%d vessels, %d of %d boxes%s)" % (len(ships), ok, len(boxes), (", failed: " + ",".join(failed)) if failed else "")
 
 
 # ---------------------------------------------------------------- part two: clouds, conflict, tenders
