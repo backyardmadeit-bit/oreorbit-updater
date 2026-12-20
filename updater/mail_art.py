@@ -191,10 +191,10 @@ def signet():
 
 def claim(cs=False):
     from PIL import Image, ImageDraw
-    im = Image.new("RGB", (W, 250), (236, 238, 233))
+    im = Image.new("RGB", (W, 250), BG)
     d = ImageDraw.Draw(im)
-    _text(d, 46, 100, "Každá raketa" if cs else "Every rocket was", 104, 200, fill=(11, 13, 14), track=-.035)
-    _text(d, 46, 212, "začíná v\u00a0dole." if cs else "once a rock.", 104, 200, fill=(11, 13, 14), track=-.035)
+    _text(d, 46, 100, "Každá raketa" if cs else "Every rocket was", 104, 200, track=-.035)
+    _text(d, 46, 212, "začíná v\u00a0dole." if cs else "once a rock.", 104, 200, track=-.035)
     return _png(im)
 
 
