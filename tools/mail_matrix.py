@@ -24,6 +24,13 @@ os.environ.setdefault("DRY_RUN", "1")
 os.environ.pop("ATLAS_KEY", None)
 import oreorbit_update as U   # noqa: E402
 
+_cur, _orig = {}, U.current
+def _cached(path):    # every variant reads the same live files: fetch each once
+    if path not in _cur:
+        _cur[path] = _orig(path)
+    return copy.deepcopy(_cur[path])
+U.current = _cached
+
 VERBOSE = "-v" in sys.argv
 fails, count = [], [0]
 
