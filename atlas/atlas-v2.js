@@ -10,6 +10,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
 (function () {
   "use strict";
   const O = window.OO;
+  // build 145: confirmation dialogs name the action and the item (O.confirm), unsubscribe page names the address
   // build 92: design pass: numbers on data tiles, one chip row in This week, quick check worst first, index with history
   // build 91: lighter grey small text (4.5:1), small buttons at least 24 px high
   // build 90: 19 strategic projects outside the EU (8 Dec 2026) in milestones and funding; project counts labelled "in the EU"
@@ -23,6 +24,30 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
   const CFG = window.ATLAS_CONFIG || {};
   const T = O.T, esc = O.esc, CS = O.LANG === "cs";
   const $ = (s, r) => (r || document).querySelector(s);
+
+  /* build 145: confirmation dialog. Names the action (verb + noun) and the thing it touches, instead of "Are you sure? Yes / No".
+     The safe button has the focus, Esc and a click outside cancel. Resolves true only when the action button is pressed. */
+  if (!O.confirm) O.confirm = function (o) {
+    return new Promise((resolve) => {
+      const d = document.createElement("dialog");
+      d.className = "oo-dlg"; d.setAttribute("data-notr", "");
+      const h = document.createElement("h2"); h.textContent = o.title;
+      const p = document.createElement("p"); p.textContent = o.body;
+      const row = document.createElement("div"); row.className = "oo-dlg-row";
+      const no = document.createElement("button"); no.type = "button"; no.className = "oo-dlg-no"; no.textContent = o.cancel;
+      const yes = document.createElement("button"); yes.type = "button"; yes.className = "oo-dlg-yes"; yes.textContent = o.action;
+      row.append(no, yes); d.append(h, p, row); document.body.appendChild(d);
+      let out = false;
+      const done = (v) => { out = v; if (d.open) d.close(); };
+      yes.addEventListener("click", () => done(true));
+      no.addEventListener("click", () => done(false));
+      d.addEventListener("click", (e) => { if (e.target === d) done(false); });
+      d.addEventListener("close", () => { d.remove(); resolve(out); });
+      if (typeof d.showModal === "function") { d.showModal(); no.focus(); }
+      else { d.remove(); resolve(window.confirm(o.title + "\n" + o.body)); }
+    });
+  };
+  const rowsWord = (n) => CS ? (n === 1 ? "1 řádek" : n >= 2 && n <= 4 ? n + " řádky" : n + " řádků") : (n === 1 ? "1 row" : n + " rows");
   const root = $("#as-root"), tmRoot = $("#tm-root");
 
   /* ---------- texts on the page that the main script's dictionary does not know ---------- */
@@ -447,7 +472,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       if (a) {
         const k = a.dataset.as;
         if (k === "example") {
-          if (reg.items.length && !confirm(T("Replace your register with the example?", "Nahradit váš registr příkladem?"))) return;
+          if (reg.items.length && !(await O.confirm({ title: T("Replace register?", "Nahradit registr?"), body: T(`The ${rowsWord(reg.items.length)} in this register will be replaced by the example.`, `Příklad nahradí ${rowsWord(reg.items.length)} v tomto registru.`), action: T("Replace register", "Nahradit registr"), cancel: T("Keep my register", "Ponechat registr") }))) return;
           reg.items = []; (CS ? EXAMPLE_CS : EXAMPLE_EN).forEach((r) => addRow(...r)); if (!reg.org) reg.org = T("Example manufacturer", "Vzorový výrobce");
           scnId = null; changed(true); O.toast(T("Example loaded", "Příklad načten")); return;
         }
@@ -455,7 +480,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
         if (k === "pastecancel") { $("#as-paste").hidden = true; return; }
         if (k === "pasteadd") { const n = parsePaste($("#as-paste-in").value); if (n) { changed(true); O.toast(T(`${n} rows added`, `Přidáno řádků: ${n}`)); } else O.toast(T("No rows recognised", "Žádné řádky nerozpoznány")); return; }
         if (k === "add") { addRow(reg.items.length ? reg.items[reg.items.length - 1].prog : T("Product", "Výrobek"), "", "", null, false, []); changed(true); const rows = root.querySelectorAll(".as-row"); const last = rows[rows.length - 1]; if (last) last.querySelector('[data-f="part"]').focus(); return; }
-        if (k === "clear") { if (reg.items.length && confirm(T("Clear the whole register from this browser?", "Vymazat celý registr z tohoto prohlížeče?"))) { reg = { org: "", items: [] }; scnId = null; changed(true); } return; }
+        if (k === "clear") { if (reg.items.length && (await O.confirm({ title: T("Clear register?", "Vymazat registr?"), body: T(`This removes ${rowsWord(reg.items.length)} from this browser. It can't be undone.`, `Z tohoto prohlížeče zmizí ${rowsWord(reg.items.length)}. Nejde to vrátit.`), action: T("Clear register", "Vymazat registr"), cancel: T("Cancel", "Zrušit") }))) { reg = { org: "", items: [] }; scnId = null; changed(true); } return; }
         if (k === "savefile") { await O.save(`oreorbit-register-${O.todayIso()}.json`, new Blob([JSON.stringify({ app: "OreOrbit", version: 1, saved: new Date().toISOString(), org: reg.org, items: reg.items }, null, 2)], { type: "application/json" })); return; }
         if (k === "openfile") { $("#as-file").click(); return; }
         if (k === "report") { try { await O.save(`oreorbit-assessment-${O.todayIso()}.html`, new Blob([reportHtml()], { type: "text/html;charset=utf-8" })); O.toast(T("Assessment saved", "Posouzení uloženo")); } catch (err) { if (!err || err.code !== "declined") O.toast(T("The download did not start.", "Stahování se nespustilo.")); } return; }
@@ -1899,7 +1924,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 144"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 145"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 

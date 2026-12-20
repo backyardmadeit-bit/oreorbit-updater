@@ -1396,3 +1396,13 @@ body .qc-lv em { background: none; border-radius: 0; padding: 0; }
 body #live-btn .live-dot { display: none; }
 /* build 140: no word left alone on a line in the opening and section heads */
 body #plate .hero-copy h1 + p, body main h2 { text-wrap: balance; }
+/* build 145: confirmation dialog (verb + noun, names the item). Hairline box, square buttons, safe button first */
+dialog.oo-dlg { background: var(--surface, #0c0e10); color: var(--text, #f3f4f4); border: 1px solid var(--line-2, rgba(255,255,255,.2)); border-radius: 0; padding: 28px; max-width: min(440px, calc(100vw - 32px)); font-family: var(--font); }
+dialog.oo-dlg::backdrop { background: rgba(5, 6, 7, 0.72); }
+dialog.oo-dlg h2 { margin: 0 0 10px; font-size: 22px; line-height: 1.25; font-weight: 500; }
+dialog.oo-dlg p { margin: 0 0 24px; font-size: 15px; line-height: 1.55; color: var(--dim, #a3a9ad); }
+dialog.oo-dlg .oo-dlg-row { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
+dialog.oo-dlg button { font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 20px; border-radius: 0; cursor: pointer; }
+dialog.oo-dlg .oo-dlg-no { background: none; color: var(--text, #f3f4f4); border: 1px solid var(--line-2, rgba(255,255,255,.2)); }
+dialog.oo-dlg .oo-dlg-yes { background: #eceee9; color: #050607; border: 1px solid #eceee9; }
+dialog.oo-dlg button:focus-visible { outline: 2px solid #eceee9; outline-offset: 2px; }
