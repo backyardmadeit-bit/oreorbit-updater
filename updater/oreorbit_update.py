@@ -487,6 +487,40 @@ def feed_hotspots(prev, hist):
     return out, "ok (%d sites, %d hot this week)" % (calls_ok, lit)
 
 
+YATECH = "https://www.yatechmaterials.com/tungsten-price/"
+
+
+def _china_spot(items):
+    """Chinese spot prices for tungsten (APT) and cobalt metal, from the Yatech Materials daily compilation of public
+    Chinese market sources (its latest.json and history.json are published as public reference data). Indicative only:
+    domestic China spot, not a settlement price. Rows the compiler marks stale or under review are skipped.
+    Returns how many were refreshed; a failure leaves the old values in place."""
+    n = 0
+    try:
+        latest = jget(YATECH + "latest.json", timeout=30)
+        rows = {r.get("id"): r for r in latest.get("series") or []}
+        hist = jget(YATECH + "history.json", timeout=30)
+    except Exception as e:
+        log("  China spot: %s" % str(e)[:120])
+        return 0
+    for m, rid, hkey, label in (("w", "apt", "apt_usd_t", "China APT spot"), ("co", "cobalt_metal", None, "China cobalt metal spot")):
+        r = rows.get(rid)
+        if not r or r.get("stale") or r.get("review") or not isinstance(r.get("usd"), (int, float)):
+            continue
+        it = dict(items.get(m) or {})
+        ser = [list(x) for x in (it.get("series") or []) if x and x[0] != r["asof"]]
+        if hkey:
+            ser = [[h["date"], round(h[hkey])] for h in hist if isinstance(h.get(hkey), (int, float))]
+        ser = [x for x in ser if x[0] != r["asof"]] + [[r["asof"], round(r["usd"])]]
+        if len(ser) < 2:      # a chart needs two points: the series fills up one day at a time
+            continue
+        it.update({"asOf": r["asof"], "freq": "daily", "price": round(r["usd"]), "series": ser[-60:], "label": label,
+                   "source": "Yatech Materials (Chinese public market sources)", "unit": "USD/t", "url": YATECH})
+        items[m] = it
+        n += 1
+    return n
+
+
 def feed_prices(prev):
     key = os.environ.get("FRED_API_KEY", "").strip()
     if not key:
@@ -515,11 +549,12 @@ def feed_prices(prev):
             done += 1
         except Exception as e:
             log("  FRED %s: %s" % (f["series"], str(e)[:120]))
-    if not done:
+    china = _china_spot(items)
+    if not done and not china:
         raise RuntimeError("no price series fetched")
     out = dict(prev)
-    out.update({"fetchedAt": iso(), "items": items, "sources": ["FRED"]})
-    return out, "ok (%d series)" % done
+    out.update({"fetchedAt": iso(), "items": items, "sources": ["FRED"] + (["China spot"] if china else [])})
+    return out, "ok (%d series, %d China spot)" % (done, china)
 
 
 PW = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/%s/FeatureServer/0/query"
