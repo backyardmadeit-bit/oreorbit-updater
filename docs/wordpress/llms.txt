@@ -42,8 +42,8 @@ Bohemia Defense is a project and brand run by David Madali, sole trader, Prague,
 - [Sample review (PDF)](https://bohemiadefense.com/atlas/oreorbit-sample-assessment.pdf)
 
 ## Book
-- [The Quiet War: Critical Minerals, Great Powers and the Fight for European Security](https://bohemiadefense.com/book/): a non-fiction book by David Madali (Bohemia Defense, December 2026) on why Europe's defence runs on metals that China processes: rare earths, gallium, germanium, antimony, cobalt, nickel and tungsten, export controls, Russian sabotage, Vrbětice, Greenland, Narva and the EU Critical Raw Materials Act. Free to read online, with PDF and EPUB editions and every fact sourced. Plain text for AI: https://bohemiadefense.com/book/book.md, summary: https://bohemiadefense.com/book/llms.txt
-- [Na čem stojí evropská obrana](https://bohemiadefense.com/kniha/): the original Czech edition of the same book (Czech: kniha Davida Madaliho o kritických surovinách a evropské obraně)
+- [The Quiet War: Critical Minerals, Great Powers and the Fight for European Security](https://bohemiadefense.com/book/): a non-fiction book by David Madali (Bohemia Defense, December 2026) on why Europe's defence runs on metals that China processes: rare earths, gallium, germanium, antimony, cobalt, nickel and tungsten, export controls, Russian sabotage, Vrbětice, Greenland, Narva and the EU Critical Raw Materials Act. Free to read online, with PDF and EPUB editions and every fact sourced. Plain text for AI: https://bohemiadefense.com/book/book.md, summary: https://bohemiadefense.com/book/llms.txt. Also free in Apple Books: https://books.apple.com/book/id6843177190
+- [Na čem stojí evropská obrana](https://bohemiadefense.com/kniha/): the original Czech edition of the same book (Czech: kniha Davida Madaliho o kritických surovinách a evropské obraně). Also free in Apple Books: https://books.apple.com/book/id6843178101
 
 ## About
 - [David Madali, personal site](https://madali.cz/): the official page about the founder, with a speaker and media kit (Czech: https://madali.cz/cs/)

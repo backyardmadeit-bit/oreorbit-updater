@@ -1,5 +1,10 @@
 # WordPress (bohemiadefense.com)
 
+## 22. 12. 2026: kniha v Apple Books
+
+1. `jsonld-sitewide.html`: u knihy odkaz na Apple Books (EN i CS), u organizace firemní stránka na LinkedInu místo osobního profilu. Vložit do Code Snippets, pak Purge All Caches.
+2. `llms.txt` v kořeni webu: odkazy na Apple Books.
+
 ## 14. 12. 2026: nové logo
 
 1. `home-en.html` (stránka 5581) a `home-cs.html` (6312): nový snímek atlasu `oreorbit-2026-12-14.jpg` s novým znakem. Vložit celé soubory.
