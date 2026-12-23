@@ -2212,17 +2212,17 @@ def china_controls_page(today):
     path = "p/china-export-controls.html"
     title = "China's critical-mineral export controls: timeline and pause dates"
     tl = [("Aug 2023", "Gallium and germanium need a Chinese export licence."), ("Sep 2024", "Antimony follows."),
-          ("Dec 2024", "China bans exports of gallium, germanium and antimony to the United States."),
+          ("Dec 2024", "China says licences to export gallium, germanium and antimony to the United States will in principle not be granted: in effect a ban."),
           ("Feb 2025", "Tungsten, tellurium, bismuth, molybdenum and indium need export licences."),
           ("Apr 2025", "Seven heavy rare earths, including dysprosium and terbium, need a licence for every export. This was never paused."),
           ("Oct 2025", "A wider package: more rare earths, rare-earth equipment and technology, lithium batteries and graphite anodes, superhard materials, and the 0.1% rule for foreign-made products."),
-          ("Nov 2025", "China pauses most of the October 2025 package until 10 November 2026, and suspends the US ban on gallium, germanium and antimony until 27 November 2026."),
+          ("Nov 2025", "China pauses most of the October 2025 package until 10 November 2026, and suspends the de facto ban on gallium, germanium and antimony exports to the US until 27 November 2026."),
           ("Sep 2026", "The wider US–China trade truce is extended to 10 January 2027; the announcement does not mention the rare-earth pause."),
           ("9 Nov 2026", "China extends the pause on the October 2025 package by two months, from 11 November 2026 to 10 January 2027."),
-          ("24 Nov 2026", "China extends the suspension of its ban on gallium, germanium and antimony exports to the US by two months, to 27 January 2027."),
+          ("24 Nov 2026", "China extends the suspension of its de facto ban on gallium, germanium and antimony exports to the US by two months, to 27 January 2027."),
           ("17 Dec 2026", "China says the two sides will implement a further extension of their trade arrangements. It gives no end date and does not mention rare earths."),
           ("10 Jan 2027", "The extended pause on the October 2025 package is due to end, on the same day as the wider US–China trade truce."),
-          ("27 Jan 2027", "The extended suspension of the US ban on gallium, germanium and antimony is due to end.")]
+          ("27 Jan 2027", "The extended suspension of the de facto ban on gallium, germanium and antimony exports to the US is due to end.")]
     past = []
     for d, _ in tl:
         try:
