@@ -776,6 +776,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
   function ooHit(e){try{if(navigator.doNotTrack==="1"||navigator.globalPrivacyControl)return;var u="https://bohemiadefense.com/atlas/count.php?e="+encodeURIComponent(e);if(navigator.sendBeacon)navigator.sendBeacon(u);else fetch(u,{method:"POST",mode:"no-cors",keepalive:true});}catch(x){}}
   document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a,button");if(!a)return;var h=a.getAttribute("href")||"";if(/^mailto:/.test(h))ooHit("act:mail");else if(/sample-assessment/.test(h))ooHit("act:sample");else if(/services(-cs)?\.html/.test(h))ooHit("act:services");else if(/linkedin\.com/.test(h))ooHit("act:linkedin");else if(a.id==="nav-tour")ooHit("act:tour");},true);
   ooHit(O.LANG === "cs" ? "atlas:cs" : "atlas:en");
+  try{var u=(new URLSearchParams(location.search).get("utm_source")||"").toLowerCase(),r="";try{r=new URL(document.referrer).hostname;}catch(x){}var f=u==="linkedin"||/(^|\.)linkedin\.(com|android)$|^lnkd\.in$/.test(r)?"linkedin":u==="instagram"||/(^|\.)instagram\.(com|android)$/.test(r)?"instagram":"";if(f)ooHit("from:"+f);}catch(x){}
   try{var q=new URLSearchParams(location.search);if(q.get("utm_source")==="email"){var c=String(q.get("utm_campaign")||"").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,20);if(c)ooHit("act:m-"+c);}}catch(x){}
   try { quickCheck(); } catch (e) { /* the atlas works without it */ }
 
@@ -1924,7 +1925,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 145"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 146"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 

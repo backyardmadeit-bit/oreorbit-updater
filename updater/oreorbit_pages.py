@@ -198,7 +198,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <footer class="foot">
   %(foot)s
 </footer>
-<script src="../library.js?v=132" defer></script>
+<script src="../library.js?v=133" defer></script>
 </body>
 </html>
 """ % {"title": e(title), "desc": e(desc), "desc_meta": e(meta_desc(desc)), "url": e(url), "ld": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
@@ -790,7 +790,7 @@ def legal_page(cfg, today):
            ]
     body = """<h1>Imprint, privacy and data licences</h1>
 <section><h2>Operator</h2><p>%(who)s. Contact: <a href="mailto:%(mail)s">%(mail)s</a>.</p></section>
-<section><h2>Privacy</h2><p>OreOrbit uses no cookies and no trackers. It counts page views and button clicks as anonymous daily totals, without storing IP addresses or anything else about visitors, and skips browsers that ask not to be tracked. Your settings (language, sound, chosen materials) stay in your own browser's storage on your device. The only thing ever sent is your email address, and only when you sign up for the Monday brief or monitoring (see below). Like every website, the hosting server keeps standard access logs for security and operation.</p></section>
+<section><h2>Privacy</h2><p>OreOrbit uses no cookies and no trackers. It counts page views, button clicks and visits arriving from LinkedIn or Instagram as anonymous daily totals, without storing IP addresses or anything else about visitors, and skips browsers that ask not to be tracked. Your settings (language, sound, chosen materials) stay in your own browser's storage on your device. The only thing ever sent is your email address, and only when you sign up for the Monday brief or monitoring (see below). Like every website, the hosting server keeps standard access logs for security and operation.</p></section>
 <section><h2>Email sign-ups</h2><p>If you sign up for the free Monday brief or for monitoring, we process your email address, the minerals you chose, the product you checked (if any) and your language, to send you what you asked for. The legal basis is your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time with the unsubscribe link in every email or by writing to david@madali.cz. We keep this data until you unsubscribe. It is stored on our web hosting (WEDOS Internet, a.s., Czech Republic) and the emails are sent through its mail server; it is never sold or shared. You have the right to access, correct and delete your data and to complain to the Czech Office for Personal Data Protection (ÚOOÚ).</p></section>
 <section><h2>Monitoring subscription</h2><p>Monitoring is a monthly subscription, paid by card in advance through Stripe. You can cancel anytime from the billing portal (link in every monitoring email, or <a href="../manage.php">manage your subscription</a>); it then runs to the end of the paid month. Money-back guarantee: if you do not see the value, ask within the first month and we refund your payment in full. Alerts are sent when the atlas next updates, usually within a few hours of a change. One question a month, sent by replying to any monitoring email, is answered by a person within two working days.</p></section>
 <section><h2>Terms of use</h2><p>OreOrbit is provided free of charge for information. Data are collected automatically from public sources and can contain errors or delays; stories found automatically are not checked. Nothing here is investment, legal or professional advice. Check the original sources before relying on a figure.</p>
@@ -1980,7 +1980,7 @@ def embed_page(live, today):
 <style>body{margin:0;padding:18px 20px 14px;background:#050607}.e-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.e-n{font-weight:300;font-size:44px;letter-spacing:-.04em;line-height:1}.e-t{color:#a3aaae;font-size:14px;max-width:46ch}.e-s{margin-top:6px;font-size:12px;color:#697176}.e-s a{color:#a3aaae}</style></head>
 <body><div class="e-top"><div class="e-n">%(v)d%%</div><div class="e-t">China's share of EU imports of the twelve critical minerals behind Europe's defence, %(month)s</div></div>
 %(chart)s
-<div class="e-s">OreOrbit Dependency Index · Eurostat Comext · <a href="%(base)sp/dependency-index.html" target="_blank" rel="noopener">OreOrbit by Bohemia Defense</a></div><script src="../library.js?v=128" defer></script></body></html>
+<div class="e-s">OreOrbit Dependency Index · Eurostat Comext · <a href="%(base)sp/dependency-index.html" target="_blank" rel="noopener">OreOrbit by Bohemia Defense</a></div><script src="../library.js?v=133" defer></script></body></html>
 """ % {"base": BASE, "v": v, "month": e(window_txt(last)), "chart": index_chart(series)}
     return path, html
 

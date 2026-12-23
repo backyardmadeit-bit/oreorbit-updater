@@ -71,7 +71,7 @@ foreach ($days as $d => $c) {
     $i++;
 }
 arsort($tot);
-$groups = array('Pages' => '/^(atlas|home|madali|lib)/', 'Quick check' => '/^qc:/', 'Actions' => '/^act:/', 'Atlas sections seen' => '/^sec:/', 'Folded sections opened' => '/^open:/');
+$groups = array('Pages' => '/^(atlas|home|madali|lib)/', 'Quick check' => '/^qc:/', 'Actions' => '/^act:/', 'Came from' => '/^from:/', 'Atlas sections seen' => '/^sec:/', 'Folded sections opened' => '/^open:/');
 echo '<h1>Visitor statistics</h1><p class="dim">Daily totals only: no IP addresses, no cookies. Last 30 days, newest first. Times in UTC.</p>';
 foreach ($groups as $g => $re) {
     echo '<h2>' . h($g) . '</h2><table><tr><th>What</th><th class="n">Last 7 days</th><th class="n">Last 30 days</th></tr>';
