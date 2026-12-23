@@ -786,7 +786,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const ORDER = ["check", "monday", "briefing", "signals", "teams", "trust", "method", "health", "assess", "scenarios", "rules", "exposure", "chokepoints"];   // v24
     const FOLD = {
       scenarios: [T("Stop a material or close a sea route, and see which systems lose it, what Europe imports and which deadlines fall inside the window.", "Zastavte surovinu nebo uzavřete námořní trasu a uvidíte, které systémy ji ztratí, co Evropa dováží a které termíny spadají do zvoleného období.")],
-      rules: [T("The US rule that bars Chinese magnets and tungsten from defence supply from 1 January 2027, which atlas sites would not qualify, who is paying for supply outside China, and responsible-sourcing rules.", "Americké pravidlo, které od 1. ledna 2027 vylučuje čínské magnety a wolfram z obranných dodávek, které lokality atlasu nevyhoví, kdo platí za dodávky mimo Čínu, a pravidla odpovědného získávání surovin.")],
+      rules: [T("The US rule that bars Chinese magnets and tungsten from defence supply in contracts awarded from 1 January 2027, which atlas sites would not qualify, who is paying for supply outside China, and responsible-sourcing rules.", "Americké pravidlo, které u smluv uzavřených od 1. ledna 2027 vylučuje čínské magnety a wolfram z obranných dodávek, které lokality atlasu nevyhoví, kdo platí za dodávky mimo Čínu, a pravidla odpovědného získávání surovin.")],
     };
     const first = document.getElementById("check");
     if (!first) return;
@@ -1925,7 +1925,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 146"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 147"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 

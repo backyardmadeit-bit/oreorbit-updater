@@ -26,8 +26,8 @@ TEXTS = {
         "Evropa wolfram trochu těží v Rakousku, Portugalsku a Španělsku, ale mnohem méně, než spotřebuje. Čína vyžaduje od února 2025 vývozní licence na wolfram.",
     "of world tungsten mine output came from China in 2025 (67,000 of 85,000 t)":
         "světové těžby wolframu pocházelo v roce 2025 z Číny (67 000 z 85 000 t)",
-    "from this date, tungsten in US defence contracts may not be mined or refined in China, Russia, North Korea or Iran":
-        "od tohoto data nesmí wolfram v obranných zakázkách USA pocházet z těžby nebo rafinace v Číně, Rusku, Severní Koreji nebo Íránu",
+    "in US defence contracts awarded from this date, tungsten may not be mined or refined in China, Russia, North Korea or Iran":
+        "ve smlouvách uzavřených od tohoto data nesmí wolfram pro obranu USA pocházet z těžby nebo rafinace v Číně, Rusku, Severní Koreji nebo Íránu",
     "Ammunition primers and tracers, infrared sensors, flame retardants and lead-acid batteries.":
         "Zápalky a svítící stopovky munice, infračervené senzory, zpomalovače hoření a olověné akumulátory.",
     "The EU mines almost no antimony. China put antimony exports under licence in August 2024 and banned exports to the US in December 2024; that ban is now suspended until 27 January 2027.":
