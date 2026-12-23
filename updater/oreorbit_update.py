@@ -3085,6 +3085,14 @@ def _signoff(cs, text):
             % (face, _FONT, _INK, _esc(text), _MUTE, "zakladatel OreOrbit" if cs else "founder of OreOrbit"))
 
 
+def _new_year(cs, wk):
+    """One greeting row in the Monday emails of 28 December 2026, free and paid. Any other week gets nothing."""
+    if wk != "2026-12-28":
+        return ""
+    return _mrow("PF 2027. Přeji vám klidný rok, plné sklady a\u00a0dodávky bez překvapení." if cs else
+                 "Happy New Year. I wish you a calm 2027, full warehouses and deliveries without surprises.")
+
+
 def _inline_pictures(html):
     """Put the pictures a message uses into the message itself. Returns (html, [(cid, subtype, bytes)])."""
     parts = []
@@ -3245,6 +3253,7 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url, pics=None):
         lede = ""
         subj = ("OreOrbit · pondělní přehled · " if cs else "OreOrbit · Monday brief · ") + _day(wk, cs)
     pre = " · ".join(((cs and d.get("title_cs")) or d.get("title") or "").rstrip(".") for d in dl) or lede
+    body += _new_year(cs, wk)
     body += _signoff(cs, "Chybí vám surovina, nebo něco nesedí? Stačí odpovědět." if cs else "Missing a mineral, or something off? Just reply.")
     return subj, _mail_html(cs, kicker, title, lede, [], unsub_url, body=body, pre=pre, hero=hero)
 
@@ -3410,6 +3419,8 @@ def _mail_paid(sb, latest, dls, ser, ref, news, sev, state, pbudget, unsub_url, 
     subj = ("Ukázka: vaše pondělí · " if cs and sample else "A sample: your Monday · " if sample else "Vaše pondělí · " if cs else "Your Monday · ") + title.rstrip(".")
     if sample:
         foot = ""
+    else:
+        body += _new_year(cs, wk)
     body += _signoff(cs, "Chcete změnit suroviny, nebo si o něčem promluvit? Odpovězte na tento e-mail, čtu ho osobně." if cs else "Want different minerals, or to talk something through? Reply to this email. I read it myself.")
     html = _mail_html(cs, ("Ukázka · " if cs and sample else "Sample · " if sample else "Vaše pondělí · " if cs else "Your Monday · ") + _day(wk, cs), h1, sub_, [], unsub_url, body=body, foot_extra=foot,
                       pre=todo[0] if todo else lede, hero=hero)
