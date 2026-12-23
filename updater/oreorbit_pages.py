@@ -2220,6 +2220,7 @@ def china_controls_page(today):
           ("Sep 2026", "The wider US–China trade truce is extended to 10 January 2027; the announcement does not mention the rare-earth pause."),
           ("9 Nov 2026", "China extends the pause on the October 2025 package by two months, from 11 November 2026 to 10 January 2027."),
           ("24 Nov 2026", "China extends the suspension of its ban on gallium, germanium and antimony exports to the US by two months, to 27 January 2027."),
+          ("17 Dec 2026", "China says the two sides will implement a further extension of their trade arrangements. It gives no end date and does not mention rare earths."),
           ("10 Jan 2027", "The extended pause on the October 2025 package is due to end, on the same day as the wider US–China trade truce."),
           ("27 Jan 2027", "The extended suspension of the US ban on gallium, germanium and antimony is due to end.")]
     past = []
@@ -2239,7 +2240,7 @@ def china_controls_page(today):
     body = ('<article style="--c:#f5c45c"><p class="kicker"><i></i>Explainer · export controls · as of %s</p><h1>China\'s export controls on critical minerals</h1>'
             '<p class="lede">Since 2023, China has put a growing list of critical minerals under export licensing. Here is the timeline, what is paused, and the dates to watch.</p>'
             '<section><h2>Timeline</h2><ul class="dates">%s</ul></section>%s'
-            '<section><h2>Sources</h2><ul class="plain"><li>China Ministry of Commerce announcements, including No. 46 (2024), Nos. 55–58, 61, 62 and 70 (2025) and the extension announced on 9 November 2026</li><li>Reporting by Reuters, Bloomberg Government, Fastmarkets, CNBC and Shanghai Metals Market</li></ul>'
+            '<section><h2>Sources</h2><ul class="plain"><li>China Ministry of Commerce announcements, including No. 46 (2024), Nos. 55–58, 61, 62 and 70 (2025), the extension announced on 9 November 2026 and its press conference of 17 December 2026</li><li>Reporting by Reuters, Bloomberg Government, Fastmarkets, CNBC and Shanghai Metals Market</li></ul>'
             '<p class="small">Export-control decisions change at short notice. This page is updated when they do; dates on the live atlas update automatically.</p></section>%s'
             '<p class="open"><a class="cta" href="../">See the deadlines on the live atlas</a></p></article>') % (
         e(as_of), "".join('<li><time>%s</time><span>%s</span></li>' % (e(d), e(t)) for d, t in tl), qa_section(qas), cite_box(title, path, today))
