@@ -90,12 +90,16 @@ def http(url, data=None, headers=None, timeout=60, method=None, tries=3):
                 return r.read()
         except urllib.error.HTTPError as e:
             last = e
+            if url.startswith(BASE):      # our own website: say why a request had to be repeated
+                log("   website answered %s, attempt %d of %d" % (e.code, attempt + 1, tries))
             if e.code in (429, 500, 502, 503, 504) and attempt < tries - 1:
                 time.sleep(6 * (attempt + 1))
                 continue
             raise
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             last = e
+            if url.startswith(BASE):
+                log("   website did not answer (%s), attempt %d of %d" % (str(e)[:80], attempt + 1, tries))
             if attempt < tries - 1:
                 time.sleep(6 * (attempt + 1))
                 continue
@@ -1391,8 +1395,11 @@ def upload_bytes(path, body):
         return "unchanged"
     ctype = {"png": "image/png", "jpg": "image/jpeg", "html": "text/html; charset=utf-8", "xml": "application/xml",
              "csv": "text/csv; charset=utf-8", "json": "application/json"}[path.rsplit(".", 1)[-1]]
+    t0 = time.time()
     r = json.loads(http(BASE + "update.php?f=" + urllib.parse.quote(path, safe="/"), data=body,
                         headers={"X-Atlas-Key": KEY, "Content-Type": ctype}, method="POST", timeout=120).decode("utf-8"))
+    if time.time() - t0 > 3:
+        log("   slow upload: %s took %.0fs" % (path, time.time() - t0))
     if not r.get("ok"):
         raise RuntimeError("update.php: " + str(r))
     return "uploaded"

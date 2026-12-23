@@ -9,6 +9,10 @@ on:
         description: "Refresh every feed now"
         type: boolean
         default: false
+      only:
+        description: "Run only these feeds (comma separated, e.g. pages). Empty runs everything"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -44,6 +48,7 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
           FORCE: ${{ inputs.force && '1' || '' }}
+          ONLY: ${{ inputs.only }}
         run: python updater/oreorbit_update.py
 
       # GitHub pauses scheduled runs in a repository with no activity for 60 days.
