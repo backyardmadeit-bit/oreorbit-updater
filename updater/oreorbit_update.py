@@ -1443,7 +1443,7 @@ def upload_bytes(path, body):
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "wb").write(body)
         return "dry run"
-    if REMOTE.get(path, {}).get("md5") == hashlib.md5(body).hexdigest():
+    if not ONLY and REMOTE.get(path, {}).get("md5") == hashlib.md5(body).hexdigest():
         return "unchanged"
     ctype = {"png": "image/png", "jpg": "image/jpeg", "html": "text/html; charset=utf-8", "xml": "application/xml",
              "csv": "text/csv; charset=utf-8", "json": "application/json"}[path.rsplit(".", 1)[-1]]
