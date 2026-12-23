@@ -56,6 +56,7 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - **If the hero copy changes in JS** (v17 `clarity()`, v29 `keep()`, v31 `pin()`), change the static HTML and the `index.php` Czech swaps too (build 52).
 
 ## Done in earlier builds
+- Build 146 (23 Dec 2026): arrivals from LinkedIn and Instagram are counted as `from:linkedin` / `from:instagram` (utm_source or referrer), in atlas-v2.js and library.js; stats.php shows them under "Came from". Do not use `act:` for arrivals: that group counts clicks.
 - Build 100 (11 Dec 2026): wording only. FIRMS heat is shown as "heat detected", never "furnace-hot" (a satellite pixel cannot tell a furnace from a flare or a fire; the explanatory notes that name all three stay). Same change in the robot texts and the Monday emails.
 - Build 107: footer links to the main site ("Bohemia Defense") and the book ("Book" / "Kniha"); the Czech footer labels are set by index in atlas-v2.js, so a new footer link needs its label appended there.
 - Build 106 (12 Dec 2026): no atlas text under 11 px (10 → 11, 10.5 → 11.5); phone footer links are 40 px tall.
