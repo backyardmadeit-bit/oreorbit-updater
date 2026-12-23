@@ -1,5 +1,10 @@
 # WordPress (bohemiadefense.com)
 
+## 23. 12. 2026: počítání příchodů z LinkedInu a Instagramu
+
+1. Code Snippets → nový PHP snippet „count arrivals“ (jen front end): celý obsah souboru `count-arrivals.php`, aktivovat. Počítá anonymní denní součty `from:linkedin-web` a `from:instagram-web`.
+2. W3 Total Cache → Performance → Purge All Caches.
+
 ## 22. 12. 2026: kniha v Apple Books
 
 1. `jsonld-sitewide.html`: u knihy odkaz na Apple Books (EN i CS), u organizace firemní stránka na LinkedInu místo osobního profilu. Vložit do Code Snippets, pak Purge All Caches.
