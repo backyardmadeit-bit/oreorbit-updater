@@ -1738,7 +1738,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
         `<div class="pl3-col pl3-a"><p class="pl3-k"><span class="pl3-n">01 · </span>${esc(T("Free", "Zdarma"))}</p><p class="pl3-price">${CS ? "0 €" : "€0"}</p><p class="pl3-sub">${esc(T("Open to everyone, no login.", "Pro každého, bez přihlášení."))}</p>` +
           li([T("The interactive atlas", "Interaktivní atlas"), T("Quick check for your product", "Rychlá kontrola výrobku"), T("The Monday brief by email", "Pondělní přehled e-mailem")]) + `</div>` +
         `<div class="pl3-col pl3-b"><p class="pl3-k"><span class="pl3-n">02 · </span>${esc(T("Monitoring", "Monitoring"))}</p><p class="pl3-price">${esc(CS ? PRICE + " €" : "€" + PRICE)}<small>${esc(T(" / month", " / měsíc"))}${CS && C.monitoringPriceCzk ? esc(" · asi " + C.monitoringPriceCzk + " Kč") : ""}</small></p><p class="pl3-sub">${esc(T("Pay by card. Cancel anytime.", "Platba kartou. Zrušíte kdykoli.")) }</p>` +
-          li([T("Your minerals watched around the clock", "Vaše suroviny hlídáme nepřetržitě"), T("An alert on change, a brief every Monday", "Upozornění při změně, v\u00a0pondělí přehled"), T("One question a month, answered by a person", "Jedna otázka měsíčně, odpoví člověk")]) + `</div>` +
+          li([T("An alert the same day something changes", "Upozornění ještě v\u00a0den změny"), T("One question a month, answered by a person", "Jedna otázka měsíčně, odpoví člověk"), T("Your minerals watched around the clock", "Vaše suroviny hlídáme nepřetržitě")]) + `</div>` +
         `<div class="pl3-col pl3-c"><p class="pl3-k"><span class="pl3-n">03 · </span>${esc(T("Readiness review", "Posouzení připravenosti"))}</p><p class="pl3-price">${esc(T("After a call", "Po hovoru"))}</p><p class="pl3-sub">${esc(T("Scope and price after a free 30-minute call.", "Rozsah a cena po bezplatném 30minutovém hovoru."))}</p>` +
           li([T("One product line in two to three weeks", "Jedna produktová řada za 2–3 týdny"), T("Parts register and stress tests", "Registr dílů a zátěžové testy"), T("Slides for your board, CRMA Article 24", "Podklady pro vedení, čl.\u00a024 CRMA")]) + `</div>` +
         `<div class="pl3-act pl3-x"><button type="button" class="btn ghost" data-go="brief">${esc(T("Get the free Monday brief", "Pondělní přehled zdarma"))}</button></div>` +
@@ -1925,7 +1925,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 147"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 148"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -2497,7 +2497,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       while (pv && pv.nextSibling) pv.nextSibling.remove();
       /* build 135: phones get the plan in one sentence and one line of small print */
       const note = tm && tm.querySelector(".pl3-y .pl3-paynote"), list = tm && tm.querySelector(".pl3-b .pl3-list");
-      if (list && !tm.querySelector(".pl3-one")) { const q = document.createElement("p"); q.className = "pl3-one"; q.setAttribute("data-notr", ""); q.textContent = T("Alerts when something changes, a brief every Monday and one question a month.", "Upozornění při změně, v\u00a0pondělí přehled a\u00a0jedna otázka měsíčně."); list.before(q); }
+      if (list && !tm.querySelector(".pl3-one")) { const q = document.createElement("p"); q.className = "pl3-one"; q.setAttribute("data-notr", ""); q.textContent = T("An alert the same day something changes and one question a month.", "Upozornění ještě v\u00a0den změny a\u00a0jedna otázka měsíčně."); list.before(q); }
       if (note && !tm.querySelector(".pl3-mini")) { const q = document.createElement("p"); q.className = "pl3-mini"; q.setAttribute("data-notr", ""); const u = "https://bohemiadefense.com/" + (CS ? "pravni-informace/" : "legal/"); q.innerHTML = `${T("Cancel anytime.", "Zrušíte kdykoli.")} <a href="${u}#monitoring" target="_blank" rel="noopener">${T("Terms", "Podmínky")}</a> · <a href="${u}#privacy" target="_blank" rel="noopener">${T("Privacy", "Soukromí")}</a>`; note.after(q); }
       /* build 136: an e-mail next to the name */
       const who = tm && tm.querySelector(".wx-band .wx-btns");
