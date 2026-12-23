@@ -33,6 +33,7 @@ import math
 import os
 import sys
 import unicodedata
+from http import client as http_client      # plain `import http` would clash with http() below
 import time
 import traceback
 import urllib.error
@@ -76,6 +77,55 @@ def log(*a):
 
 # ---------------------------------------------------------------- HTTP
 
+# Requests to our own website share one connection. A new TLS connection for every file made the host
+# leave some handshakes hanging for the whole two-minute timeout, and a library build sends 150 files.
+CONNECT_TIMEOUT = 15
+_own_conn = None
+
+
+def _own_close():
+    global _own_conn
+    if _own_conn is not None:
+        _own_conn.close()
+    _own_conn = None
+
+
+def _own_request(url, data, headers, method, timeout):
+    """One request to the website over the kept connection. Raises what urllib would raise."""
+    global _own_conn
+    u = urllib.parse.urlsplit(url)
+    target = (u.path or "/") + ("?" + u.query if u.query else "")
+    verb = method or ("POST" if data is not None else "GET")
+    send = dict(headers)
+    if data is not None and not any(k.lower() == "content-type" for k in send):
+        send["Content-Type"] = "application/x-www-form-urlencoded"      # urllib's default
+    while True:
+        reused = _own_conn is not None
+        try:
+            if not reused:
+                cls = http_client.HTTPSConnection if u.scheme == "https" else http_client.HTTPConnection
+                _own_conn = cls(u.netloc, timeout=min(CONNECT_TIMEOUT, timeout))
+                _own_conn.connect()
+            _own_conn.sock.settimeout(timeout)
+            _own_conn.request(verb, target, body=data, headers=send)
+            r = _own_conn.getresponse()
+            body = r.read()
+        except (OSError, http_client.HTTPException) as e:
+            _own_close()
+            if reused and not isinstance(e, TimeoutError):
+                continue                       # the server had closed the idle connection: open a new one
+            raise urllib.error.URLError(e)
+        if r.will_close:
+            _own_close()
+        if 300 <= r.status < 400:              # rare; urllib knows how to follow it
+            req = urllib.request.Request(url, data=data, headers=headers, method=method)
+            with urllib.request.urlopen(req, timeout=timeout) as f:
+                return f.read()
+        if r.status >= 400:
+            raise urllib.error.HTTPError(url, r.status, r.reason, r.headers, io.BytesIO(body))
+        return body
+
+
 def http(url, data=None, headers=None, timeout=60, method=None, tries=3):
     h = {"User-Agent": UA, "Accept": "*/*"}
     h.update(headers or {})
@@ -86,16 +136,22 @@ def http(url, data=None, headers=None, timeout=60, method=None, tries=3):
     last = None
     for attempt in range(tries):
         try:
+            if url.startswith(BASE):
+                return _own_request(url, data, h, method, timeout)
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
             last = e
+            if url.startswith(BASE):      # our own website: say why a request had to be repeated
+                log("   website answered %s, attempt %d of %d" % (e.code, attempt + 1, tries))
             if e.code in (429, 500, 502, 503, 504) and attempt < tries - 1:
                 time.sleep(6 * (attempt + 1))
                 continue
             raise
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             last = e
+            if url.startswith(BASE):
+                log("   website did not answer (%s), attempt %d of %d" % (str(e)[:80], attempt + 1, tries))
             if attempt < tries - 1:
                 time.sleep(6 * (attempt + 1))
                 continue
@@ -1391,8 +1447,11 @@ def upload_bytes(path, body):
         return "unchanged"
     ctype = {"png": "image/png", "jpg": "image/jpeg", "html": "text/html; charset=utf-8", "xml": "application/xml",
              "csv": "text/csv; charset=utf-8", "json": "application/json"}[path.rsplit(".", 1)[-1]]
+    t0 = time.time()
     r = json.loads(http(BASE + "update.php?f=" + urllib.parse.quote(path, safe="/"), data=body,
                         headers={"X-Atlas-Key": KEY, "Content-Type": ctype}, method="POST", timeout=120).decode("utf-8"))
+    if time.time() - t0 > 3:
+        log("   slow upload: %s took %.0fs" % (path, time.time() - t0))
     if not r.get("ok"):
         raise RuntimeError("update.php: " + str(r))
     return "uploaded"
