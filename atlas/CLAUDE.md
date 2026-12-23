@@ -57,7 +57,7 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 
 ## Done in earlier builds
 
-- Build 148 (24 Dec 2026): Monitoring card leads with the same-day alert and the monthly question; the Monday brief is no longer listed there because it is free. Phone one-liner (`.pl3-one`) matches.
+- Build 148 (24 Dec 2026): Monitoring card leads with the same-day alert and the monthly question; the paid point is the personal Monday edition with data (the free point stays the Monday brief). Same wording on the services pages and the WordPress home card. Phone one-liner (`.pl3-one`) matches.
 - Build 147 (24 Dec 2026): DFARS wording. Under 252.225-7961 the mined/refined/separated ban applies only to contracts awarded from 1 January 2027 (section 848, FY2026 NDAA); melted/produced applies to older ones too. Never write that the mining ban covers all contracts from that date.
 - Build 146 (23 Dec 2026): arrivals from LinkedIn and Instagram are counted as `from:linkedin` / `from:instagram` (utm_source or referrer), in atlas-v2.js and library.js; stats.php shows them under "Came from". Do not use `act:` for arrivals: that group counts clicks.
 - Build 100 (11 Dec 2026): wording only. FIRMS heat is shown as "heat detected", never "furnace-hot" (a satellite pixel cannot tell a furnace from a flare or a fire; the explanatory notes that name all three stay). Same change in the robot texts and the Monday emails.
