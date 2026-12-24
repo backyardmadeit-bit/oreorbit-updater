@@ -30,16 +30,16 @@ TEXTS = {
         "ve smlouvách uzavřených od tohoto data nesmí wolfram pro obranu USA pocházet z těžby nebo rafinace v Číně, Rusku, Severní Koreji nebo Íránu",
     "Ammunition primers and tracers, infrared sensors, flame retardants and lead-acid batteries.":
         "Zápalky a svítící stopovky munice, infračervené senzory, zpomalovače hoření a olověné akumulátory.",
-    "The EU mines almost no antimony. China put antimony exports under licence in August 2024 and banned exports to the US in December 2024; that ban is now suspended until 27 January 2027.":
-        "EU antimon téměř netěží. Čína zavedla na vývoz antimonu licence v srpnu 2024 a v prosinci 2024 zakázala vývoz do USA; zákaz je nyní pozastaven do 27. ledna 2027.",
+    "The EU mines almost no antimony. China put antimony exports under licence in September 2024 and in effect banned exports to the US in December 2024; that ban is now suspended until 27 January 2027.":
+        "EU antimon téměř netěží. Čína zavedla na vývoz antimonu licence v září 2024 a v prosinci 2024 fakticky zakázala vývoz do USA; zákaz je nyní pozastaven do 27. ledna 2027.",
     "of world antimony mine output came from China in 2025 (40,000 of about 110,000 t)":
         "světové těžby antimonu pocházelo v roce 2025 z Číny (40 000 z asi 110 000 t)",
     "is when antimony mining restarted in the United States, at one mine in Montana":
         "je rok, kdy se v USA obnovila těžba antimonu, zatím v jediném dole v Montaně",
     "Titanium production (the Kroll process), infrared decoy flares, pyrotechnics and light alloys for airframes and armour.":
         "Výroba titanu (Krollův proces), infračervené klamné cíle, pyrotechnika a lehké slitiny pro letadla a pancéřování.",
-    "The EU has no primary magnesium smelter. The Critical Raw Materials Act lists magnesium as strategic and aims to keep any single supplier below 65% by 2030.":
-        "EU nemá žádnou huť na primární hořčík. Nařízení o kritických surovinách řadí hořčík mezi strategické suroviny a do roku 2030 chce, aby podíl žádného dodavatele nepřesáhl 65 %.",
+    "The EU has no primary magnesium smelter. The Critical Raw Materials Act lists magnesium as strategic and aims to keep any single non-EU country below 65% of the EU's annual use by 2030.":
+        "EU nemá žádnou huť na primární hořčík. Nařízení o kritických surovinách řadí hořčík mezi strategické suroviny a do roku 2030 chce, aby podíl žádné země mimo EU na roční spotřebě EU nepřesáhl 65 %.",
     "of world primary magnesium was made in China in 2025 (950 of about 1,100 kt)":
         "světového primárního hořčíku vyrobila v roce 2025 Čína (950 z asi 1 100 kt)",
     "of the EU's primary magnesium comes from China; the EU has no smelter of its own":
@@ -62,8 +62,8 @@ TEXTS = {
         "dovozu gallia do EU pocházelo v roce 2025 z Číny",
     "Infrared optics for thermal sights and missile seekers, fibre optics, and substrates for satellite solar cells.":
         "Infračervená optika pro termovizní zaměřovače a naváděcí hlavice raket, optická vlákna a podložky solárních článků družic.",
-    "Belgium's Umicore is one of the largest germanium producers and recyclers outside China. China banned germanium exports to the US in December 2024; that ban is now suspended until 27 January 2027.":
-        "Belgický Umicore je jedním z největších výrobců a recyklátorů germania mimo Čínu. Čína v prosinci 2024 zakázala vývoz germania do USA; zákaz je nyní pozastaven do 27. ledna 2027.",
+    "Belgium's Umicore is one of the largest germanium producers and recyclers outside China. China in effect banned germanium exports to the US in December 2024; that ban is now suspended until 27 January 2027.":
+        "Belgický Umicore je jedním z největších výrobců a recyklátorů germania mimo Čínu. Čína v prosinci 2024 fakticky zakázala vývoz germania do USA; zákaz je nyní pozastaven do 27. ledna 2027.",
     "change in China's germanium metal exports in January–September 2025 against a year earlier (7,520 against 18,787 kg)":
         "změna čínského vývozu kovového germania v lednu až září 2025 proti předchozímu roku (7 520 proti 18 787 kg)",
     "of Umicore's germanium supply comes from recycled material":
