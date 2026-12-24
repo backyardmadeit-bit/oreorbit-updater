@@ -1,5 +1,11 @@
 # WordPress (bohemiadefense.com)
 
+## 24. 12. 2026: karta Monitoringu na domovských stránkách
+
+1. `home-en.html` → Elementor stránka 5581 (https://bohemiadefense.com/wp-admin/post.php?post=5581&action=elementor), widget HTML: klikněte do kódu, Ctrl+A, vložte celý soubor. Mění se jen věta v kartě Monitoring (upozornění v den změny a osobní pondělní vydání).
+2. `home-cs.html` → Elementor stránka 6312 (https://bohemiadefense.com/wp-admin/post.php?post=6312&action=elementor), stejně.
+3. Aktualizovat, Elementor → Nástroje → Regenerovat soubory a data, W3 Total Cache → Purge All Caches.
+
 ## 23. 12. 2026: počítání příchodů z LinkedInu a Instagramu
 
 1. Code Snippets → nový PHP snippet „count arrivals“ (jen front end): celý obsah souboru `count-arrivals.php`, aktivovat. Počítá anonymní denní součty `from:linkedin-web` a `from:instagram-web`.
