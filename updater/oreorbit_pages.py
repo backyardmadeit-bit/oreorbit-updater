@@ -183,7 +183,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <meta name="theme-color" content="#050607">
 <link rel="canonical" href="%(url)s">
 %(alt)s
-<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../fonts/fonts.css?v=2">
 <link rel="stylesheet" href="../library.css?v=141">
 <meta property="og:type" content="article">
 <meta property="og:title" content="%(title)s">
@@ -1865,7 +1865,7 @@ FONTS_URL = "https://bohemiadefense.com/atlas/fonts/"
 
 def card_doc(inner):
     return ("""<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:HG;src:url(%(F)shanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:HG;src:url(%(F)shanken-grotesk-latin-wght-v2.woff2) format("woff2");font-weight:100 900}
 @font-face{font-family:DM;src:url(%(F)sdm-mono-latin-400-normal.woff2) format("woff2")}
 *{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1350px;background:#050607;color:#eceee9;font-family:HG,"Helvetica Neue",Arial,sans-serif;position:relative;overflow:hidden}
 .orb{position:absolute;right:-260px;top:-240px;width:760px;height:760px;border-radius:50%%;border:1.5px solid rgba(236,238,233,.08)}
@@ -1985,7 +1985,7 @@ def embed_page(live, today):
     v = round(last["value"] * 100)
     html = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OreOrbit Dependency Index</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="%(base)sp/dependency-index.html"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../library.css">
+<meta name="robots" content="noindex"><link rel="canonical" href="%(base)sp/dependency-index.html"><link rel="stylesheet" href="../fonts/fonts.css?v=2"><link rel="stylesheet" href="../library.css">
 <style>body{margin:0;padding:18px 20px 14px;background:#050607}.e-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.e-n{font-weight:300;font-size:44px;letter-spacing:-.04em;line-height:1}.e-t{color:#a3aaae;font-size:14px;max-width:46ch}.e-s{margin-top:6px;font-size:12px;color:#697176}.e-s a{color:#a3aaae}</style></head>
 <body><div class="e-top"><div class="e-n">%(v)d%%</div><div class="e-t">China's share of EU imports of the twelve critical minerals behind Europe's defence, %(month)s</div></div>
 %(chart)s

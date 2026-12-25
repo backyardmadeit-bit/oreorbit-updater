@@ -2680,6 +2680,11 @@ def _button(url, label, bg="", fg=""):
     return '<a href="%s" style="font:600 15px %s;text-decoration:underline">%s</a>' % (_esc(url), _FONT, _esc(label))
 
 
+def _no_widow(t):
+    """Keeps a short last word of a headline with the word before it (mail apps do not balance lines)."""
+    return re.sub(r" (\S{1,9})$", "\u00a0\\1", t)
+
+
 def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot_extra="", pre="", hero=""):
     """An email in the OreOrbit style: dark ground, one large thing, light type. `hero` is a full-width picture row under
     the header; `sections` are simple (heading, [html items]) lists; `body` is ready table rows (_mhead, _mrow ...).
@@ -2712,12 +2717,13 @@ def _mail_html(cs, kicker, title, lede, sections, unsub, body="", cta=None, foot
           '</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>') % {
         "lang": "cs" if cs else "en", "title": _esc(title), "t": table % (), "mark": mark, "head": _HEAD, "mono": _MONO, "font": _FONT,
         "pre": ("<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">%s</div>" % _esc(pre)) if pre else "",
-        "kicker": _esc(kicker), "hero": hero, "h1": _esc(title),
+        "kicker": _esc(kicker), "hero": hero, "h1": _no_widow(_esc(title)),
         "lede": ('<p style="margin:12px 0 0;font:16px/1.55 %s;color:#2b3135">%s</p>' % (_FONT, _esc(lede))) if lede else "",
         "rows": rows, "button": _button(url, label), "claim": claim, "extra": foot_extra,
         "who": _esc("Bohemia Defense · David Madali · IČO 22229957 · ") + '<a href="https://bohemiadefense.com/atlas" style="color:#5d656a;text-decoration:none">bohemiadefense.com/atlas</a>', "unsub": _esc(unsub),
         "unsub_l": _esc("Odhlásit odběr" if cs else "Unsubscribe")}
-    return _nb_cs(_h) if cs else _h
+    import oreorbit_pages as _P
+    return _P.curly(_nb_cs(_h) if cs else _h)
 
 
 def _mins_ok(item_mins, mins):
@@ -3628,6 +3634,7 @@ def _mail_alert(sb, mins, since, fresh, due, oth, se_new, riv, unsub_url, ser=No
 
 def _cut_subject(s, n=70):
     """A subject a phone list can show: at most n characters, cut at a word."""
+    s = re.sub(r"(?<=[A-Za-z])'(?=[A-Za-z])", "\u2019", s or "")
     s = " ".join(str(s).split())
     if len(s) <= n:
         return s
