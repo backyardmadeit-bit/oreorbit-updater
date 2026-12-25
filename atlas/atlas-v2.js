@@ -1925,7 +1925,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 155"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 156"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -2244,8 +2244,17 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     let last = "", secs = 0, card = null, done = false;
     const add = (list) => (list || []).forEach((m) => { if (O.MATERIALS[m]) seen.add(m); });
     const mins = () => ORDER.filter((m) => seen.has(m));
+    /* build 156: the card shows only where it fits between the top controls and the element strip (its CSS bottom is 180 px),
+       and is never taken away while someone types in it (a phone keyboard makes the screen shorter) */
+    let cardH = 250;
+    const low = () => {
+      const p = document.getElementById("plate"), h = document.getElementById("hud");
+      if (!p || !h || (card && card.contains(document.activeElement))) return false;
+      if (card && card.offsetHeight) cardH = card.offsetHeight;
+      return p.clientHeight - 180 - cardH < h.offsetTop + h.offsetHeight + 4;
+    };
     // phones: the drawer is a bottom sheet over the globe; wait until it is closed, and hide the card while it is open
-    const sheet = () => innerWidth < 1024 && [...document.querySelectorAll(".drawer")].some((d) => !d.hidden && d.offsetParent !== null);
+    const sheet = () => innerWidth < 1024 && [...document.querySelectorAll(".drawer")].some((d) => !d.hidden && d.getClientRects().length > 0);
     const names = (ms) => ms.slice(0, 4).map((m) => O.mName(m).toLowerCase()).join(", ") + (ms.length > 4 ? T(" and " + (ms.length - 4) + " more", " a " + (ms.length - 4) + " další") : "");
     const show = (why) => {
       if (done || quiet()) return; done = true; ss("oo-nudge", "1");
@@ -2269,7 +2278,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       ooHit("act:nudge-sub"); setTimeout(() => { if (card) card.remove(); }, 4000);
     });
     const t = setInterval(() => {
-      if (done) { if (card && !card.isConnected) card = null; if (!card) clearInterval(t); else card.hidden = !B.classList.contains("exploring") || B.classList.contains("touring") || sheet(); return; }
+      if (done) { if (card && !card.isConnected) card = null; if (!card) clearInterval(t); else card.hidden = !B.classList.contains("exploring") || B.classList.contains("touring") || sheet() || low(); return; }
       if (!B.classList.contains("exploring") || B.classList.contains("touring") || document.hidden) return;
       const p = O.pick;
       const k = [p.filter, p.selected, p.route, p.choke].join("|");
@@ -2281,7 +2290,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
         if (k !== "all|||") keys.add(k);
       }
       secs++;
-      if (sheet()) return;
+      if (sheet() || low()) return;
       if (keys.size >= 3) show("picks"); else if (secs >= 60) show("time");
     }, 1000);
   }

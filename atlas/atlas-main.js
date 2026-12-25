@@ -1010,6 +1010,7 @@ tabBtns.forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab))
 function paintChips() {
   document.querySelectorAll(".el").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === filter)));
   if (sysOf(filter)) showTab("systems"); else if (filter !== "all") showTab("materials");
+  showFocus(filter);   // the card on the globe follows the filter on every path, not only setFilter (Overview, tour and presentation reset it too)
 }
 
 /* ================= globe ================= */
@@ -1030,7 +1031,7 @@ const globe = (function initGlobe() {
       ["#eceee9", T("Chokepoint on a trade route", "Úzké místo na obchodní trase")]
     ];
     let folded = false;
-    try { const v = localStorage.getItem("oo-legend"); folded = v ? v === "0" : innerWidth < 520; } catch (e) { folded = innerWidth < 520; }   // open for a first visit, folded on phones
+    try { const v = localStorage.getItem("oo-legend"); folded = v ? v === "0" : innerWidth < 520 || innerHeight < 560; } catch (e) { folded = innerWidth < 520; }   // open for a first visit, folded on phones
     el.innerHTML = `<button type="button" class="gl-h" aria-expanded="${!folded}">${T("What the rings mean", "Co znamenají kruhy")}<i aria-hidden="true"></i></button>` +
       `<ul class="gl-l">${L.map(([c, t]) => `<li><span class="gl-ring" style="--c:${c}"></span>${t}</li>`).join("")}` +
       `<li><span class="gl-ship"></span>${T("Ship, live position", "Loď, aktuální poloha")}</li>` +
@@ -1983,12 +1984,23 @@ const globe = (function initGlobe() {
     const ex = isExploring();
     const lgOn = ex && cam.dist > 1.85 && !document.body.classList.contains("touring") && !!document.getElementById("panel") && document.getElementById("panel").hidden;
     if (lgOn !== legendOn) { legendOn = lgOn; legendEl.classList.toggle("gl-off", !lgOn); }
+    /* build 151: the controls count as taken, so no name prints across a button (seen on phones) */
+    const nowUi = performance.now();
+    if (isExploring() && nowUi - uiBoxes.t > 500) {
+      uiBoxes = { t: nowUi, list: [...document.querySelectorAll("#hud button, #hud .glass, #glegend:not(.gl-off), #dock .seg, #filters, #systems, #panel, #oo-focus, .oo-nudge")].map((n) => n.getBoundingClientRect()).filter((b) => b.width && b.height).map((b) => [b.left, b.top, b.right, b.bottom]) };
+    }
+    const ui = isExploring() ? uiBoxes.list : [];
+    const underUi = (x, y, w, h) => ui.some((t) => x < t[2] && x + w > t[0] && y < t[3] && y + h > t[1]);
     towerItems.forEach((t) => {
       const grow = t.g.scale.z / t.h;
       tmpV.copy(t.unit).multiplyScalar(1.001 + t.h * grow);
       let show = grow > 0.6 && !occluded(tmpV) && t.unit.dot(camera.position) > 0.6;
-      if (show) { const sp = project(tmpV); placeLabel(t.label, sp.x + 10, sp.y - 16, true); }
-      else if (t.shown) placeLabel(t.label, 0, 0, false);
+      if (show) {   // build 156: country names keep off the controls too
+        const sp = project(tmpV), el = t.label;
+        if (!el._w) { el._w = el.offsetWidth; el._h = el.offsetHeight; }
+        if (underUi(sp.x + 10, sp.y - 16, el._w || 90, el._h || 34)) show = false; else placeLabel(el, sp.x + 10, sp.y - 16, true);
+      }
+      if (!show && t.shown) placeLabel(t.label, 0, 0, false);
       t.shown = show;
     });
     satItems.forEach((it) => {
@@ -2013,13 +2025,6 @@ const globe = (function initGlobe() {
       it.shown = show;
     });
     const occ = [];   // v45: screen boxes of labels already placed this frame (ships, hazards), which site labels must not cover
-    /* build 151: the controls count as taken, so no name prints across a button (seen on phones) */
-    const nowUi = performance.now();
-    if (isExploring() && nowUi - uiBoxes.t > 500) {
-      uiBoxes = { t: nowUi, list: [...document.querySelectorAll("#hud button, #hud .glass, #glegend, #dock")].map((n) => n.getBoundingClientRect()).filter((b) => b.width && b.height && b.width < innerWidth * 0.98 + 1).map((b) => [b.left, b.top, b.right, b.bottom]) };
-    }
-    const ui = isExploring() ? uiBoxes.list : [];
-    const underUi = (x, y, w, h) => ui.some((t) => x < t[2] && x + w > t[0] && y < t[3] && y + h > t[1]);
     occ.push(...ui);
     const occupy = (el, x, y) => { if (!el._w) { el._w = el.offsetWidth || 80; el._h = el.offsetHeight || 18; } occ.push([x, y, x + el._w, y + el._h]); };
     let nearShips = null;
@@ -3900,7 +3905,6 @@ function setFilter(m, fly) {
     if (fly) { if (m === "all") globe.home(); else if (cp) globe.flyToSite({ lat: cp[0], lng: cp[1] }, 2.05); else globe.flyToMaterials(matsOf(m)); }
     globe.setHazards(hzForGlobe());
   }
-  showFocus(m);
   renderDrawer();
 }
 /* a clear label on the globe: what the camera is showing and why */
