@@ -1,5 +1,10 @@
 # WordPress (bohemiadefense.com)
 
+## 25. 12. 2026: ukázka pondělního e-mailu vedle textu
+
+1. Elementor 5581: celý `home-en.html`; 6312: celý `home-cs.html`. Nový obrázek ukázky (světlý e-mail) stojí vedle textu a odkazů, vpravo už není prázdno.
+2. Regenerovat soubory a data, Purge All Caches.
+
 ## 25. 12. 2026: vlastní stránka 404
 
 1. Code Snippets → nový snippet typu PHP, název „oo 404 page“, spouštět na webu (front end): vložit celý obsah `not-found-page.php`. Stránka 404 šablony měla skoro bílý nadpis na bílé kartě a uříznuté tlačítko hledání.

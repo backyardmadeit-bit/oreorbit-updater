@@ -1925,7 +1925,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 152"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 153"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -2535,4 +2535,17 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
   render();
   renderTeams();
   renderImprint();
+})();
+
+/* build 153: "Start monitoring" links (…/atlas/#teams) land on the Monitoring card. Sections above keep growing as live
+   data arrives, so the jump is repeated for a few seconds, until the reader scrolls or touches the page. */
+(function () {
+  if (location.hash !== "#teams") return;
+  let mine = true, n = 0;
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((e) => window.addEventListener(e, () => { mine = false; }, { once: true, passive: true }));
+  const timer = setInterval(() => {
+    const card = document.querySelector("#teams .pl3-b");
+    if (mine && card && Math.abs(card.getBoundingClientRect().top - 96) > 6) window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 96, behavior: "instant" });
+    if (!mine || ++n > 32) clearInterval(timer);
+  }, 250);
 })();
