@@ -918,7 +918,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       const l = s.querySelector(".sec-head .label"); if (l && label) l.textContent = label;
       const h = s.querySelector(".sec-head h2"); if (h && h2) h.textContent = h2;
     };
-    name("monday", T("This week", "Tento týden"), T("What's moving this week.", "Co se tento týden mění."));
+    name("monday", T("This week", "Tento týden"), T("What’s moving this week.", "Co se tento týden mění."));
     name("exposure", T("The twelve minerals", "Dvanáct surovin"));
     name("signals", T("Live evidence", "Živá data"));
     name("rules", T("Deadlines and EU funding", "Termíny a peníze EU"));
@@ -1212,7 +1212,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     undark(); setTimeout(undark, 1500);
     // headings: light type with a bold second line
     const H = { check: [T("What does your product", "Na čem váš výrobek"), T("depend on?", "závisí?")],
-                monday: [T("What's moving", "Co se tento týden"), T("this week.", "mění.")],
+                monday: [T("What’s moving", "Co se tento týden"), T("this week.", "mění.")],
                 signals: [T("What the open data", "Co říkají otevřená data"), T("says now.", "právě teď.")],
                 assess: [T("Your supply chain,", "Prověřte svůj"), T("assessed.", "dodavatelský řetězec.")],
                 rules: [T("The rules that decide", "Pravidla, která rozhodují,"), T("who can supply you.", "kdo vám smí dodávat.")],
@@ -1542,7 +1542,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const wk = document.querySelector(".wk2");
     if (wk && !document.querySelector(".wk2-sub")) {
       const w = document.createElement("div"); w.className = "wk2-sub";
-      w.innerHTML = `<div><b>${esc(T("Get this every Monday, free.", "Dostávejte to každé pondělí, zdarma."))}</b><span class="wk2-sub-m"></span></div>` + form("brief", T("Subscribe", "Odebírat"), T("We'll send the Monday brief to this address. Unsubscribe any time.", "Na tuto adresu vám budeme posílat pondělní přehled. Odhlásit se můžete kdykoli."));
+      w.innerHTML = `<div><b>${esc(T("Get this every Monday, free.", "Dostávejte to každé pondělí, zdarma."))}</b><span class="wk2-sub-m"></span></div>` + form("brief", T("Subscribe", "Odebírat"), T("We’ll send the Monday brief to this address. Unsubscribe any time.", "Na tuto adresu vám budeme posílat pondělní přehled. Odhlásit se můžete kdykoli."));
       wk.after(w);
     }
     // 7. services: free atlas → monitoring (email) → readiness review (intro call, no price)
@@ -1620,7 +1620,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     if (grid && !document.querySelector(".sig-gate")) {
       const gate = document.createElement("div"); gate.className = "sig-gate"; gate.hidden = true;
       gate.innerHTML = `<div><b>${esc(T("Open the full data, free.", "Otevřete plná data, zdarma."))}</b><span>${esc(T("Leave your email once and every panel opens. You also get the Monday brief; unsubscribe any time.", "Zadejte jednou e-mail a otevřou se všechny panely. Dostanete i pondělní přehled; odhlásit se můžete kdykoli."))}</span></div>` +
-        `<form class="oo-sub" data-plan="brief" novalidate><div class="oo-sub-row"><input type="email" name="email" required autocomplete="email" placeholder="${esc(T("Work email", "Pracovní e-mail"))}" aria-label="${esc(T("Work email", "Pracovní e-mail"))}"><button type="submit" class="btn">${esc(T("Open the data", "Otevřít data"))}</button></div><input class="oo-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="oo-cons"><span>${esc(T("We'll send the Monday brief to this address. Unsubscribe any time.", "Na tuto adresu vám budeme posílat pondělní přehled. Odhlásit se můžete kdykoli."))} <a href="${T("https://bohemiadefense.com/legal/", "https://bohemiadefense.com/pravni-informace/")}#privacy" target="_blank" rel="noopener">${esc(T("Privacy", "Ochrana údajů"))}</a></span></p><p class="oo-msg" role="status" aria-live="polite"></p></form>`;
+        `<form class="oo-sub" data-plan="brief" novalidate><div class="oo-sub-row"><input type="email" name="email" required autocomplete="email" placeholder="${esc(T("Work email", "Pracovní e-mail"))}" aria-label="${esc(T("Work email", "Pracovní e-mail"))}"><button type="submit" class="btn">${esc(T("Open the data", "Otevřít data"))}</button></div><input class="oo-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="oo-cons"><span>${esc(T("We’ll send the Monday brief to this address. Unsubscribe any time.", "Na tuto adresu vám budeme posílat pondělní přehled. Odhlásit se můžete kdykoli."))} <a href="${T("https://bohemiadefense.com/legal/", "https://bohemiadefense.com/pravni-informace/")}#privacy" target="_blank" rel="noopener">${esc(T("Privacy", "Ochrana údajů"))}</a></span></p><p class="oo-msg" role="status" aria-live="polite"></p></form>`;
       grid.after(gate);
       let want = null;
       grid.addEventListener("click", (ev) => {
@@ -1766,7 +1766,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     if (old && !document.querySelector(".wk3")) {
       const w = document.createElement("div"); w.className = "wk3";
       w.innerHTML = `<div class="wk3-l"><p class="wk3-k"><i></i>${esc(T("The Monday brief", "Pondělní přehled"))}</p><p class="wk3-h">${esc(T("Get this every Monday,", "Dostávejte to každé pondělí,"))} <b>${esc(T("free.", "zdarma."))}</b></p><p class="wk3-m">${esc(T("For: ", "Suroviny: "))}<span class="wk2-sub-m"></span></p></div>` +
-        `<div class="wk3-r">${form("brief", T("Subscribe", "Odebírat"), T("We'll send the Monday brief to this address. Unsubscribe any time.", "Na tuto adresu vám budeme posílat pondělní přehled. Odhlásit se můžete kdykoli."))}<p class="wk3-d">${esc(T("Monitoring goes further: a same-day alert when something changes for your minerals.", "Monitoring jde dál: upozornění ještě v den, kdy se u vašich surovin něco změní."))} <a href="#teams">${esc(T("See plans", "Úrovně"))}</a></p></div>`;
+        `<div class="wk3-r">${form("brief", T("Subscribe", "Odebírat"), T("We’ll send the Monday brief to this address. Unsubscribe any time.", "Na tuto adresu vám budeme posílat pondělní přehled. Odhlásit se můžete kdykoli."))}<p class="wk3-d">${esc(T("Monitoring goes further: a same-day alert when something changes for your minerals.", "Monitoring jde dál: upozornění ještě v den, kdy se u vašich surovin něco změní."))} <a href="#teams">${esc(T("See plans", "Úrovně"))}</a></p></div>`;
       old.replaceWith(w);
       const upd = () => { const pk = $i("mon-pick"); const n = pk ? [...pk.querySelectorAll('.chip2[data-my][aria-pressed="true"]')].map((b) => b.textContent.trim()) : []; const sp = w.querySelector(".wk2-sub-m"); if (sp) sp.textContent = n.length ? n.join(", ") : T("all twelve minerals", "všech dvanáct surovin"); };
       upd(); const pk = $i("mon-pick"); if (pk) watchPick(upd);
@@ -1925,7 +1925,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 150"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 151"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
@@ -1947,7 +1947,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       pin(q(".hero-copy h1"), T("Every rocket<br>was once a rock.", "Každá raketa<br>začíná v&nbsp;dole."));
       const h1 = q(".hero-copy h1"); if (h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === "P") pin(h1.nextElementSibling, esc(T("Critical minerals behind drones, satellites and ammunition. 43 mines and plants, watched from orbit.", "Z čeho jsou drony, družice a munice a kdo to těží. 43 dolů a závodů na kritické suroviny, sledovaných z oběžné dráhy.")));
       head("check", T("Quick check", "Rychlá kontrola"), T("What does your product<br><b>depend on?</b>", "Na čem váš výrobek<br><b>závisí?</b>"), T("Pick what you make. See which minerals it needs, who controls them and what could hit it next.", "Vyberte, co vyrábíte. Uvidíte, které suroviny potřebujete, kdo je ovládá a co vás může zasáhnout."));
-      head("monday", T("This week", "Tento týden"), T("What's moving<br><b>this week.</b>", "Co se tento týden<br><b>děje.</b>"), null);
+      head("monday", T("This week", "Tento týden"), T("What’s moving<br><b>this week.</b>", "Co se tento týden<br><b>děje.</b>"), null);
       head("signals", T("Live evidence", "Živá data"), T("What the open data<br><b>says now.</b>", "Co říkají otevřená data<br><b>právě teď.</b>"), T("Seven live signals from open data and satellites. Open any of them for the full data.", "Sedm průběžně aktualizovaných ukazatelů z otevřených dat a družic. Kliknutím zobrazíte plná data."));
       head("teams", T("Plans", "Ceník"), T("Start free,<br><b>then add alerts or a review.</b>", "Začněte zdarma,<br><b>pak přidejte upozornění nebo posouzení.</b>"), T("Three levels: the free atlas, monitoring for your minerals, and a readiness review for your board.", "Tři úrovně: atlas zdarma, monitoring vašich surovin a posouzení připravenosti pro vaše vedení."));
       pin(q(".wk3-h"), CS ? 'Každé pondělí do <span style="white-space: nowrap;">e-mailu</span>, <b>zdarma.</b>' : "Get this every Monday, <b>free.</b>");

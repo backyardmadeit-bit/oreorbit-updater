@@ -1973,6 +1973,7 @@ const globe = (function initGlobe() {
     setTowers(layers.production && isExploring() && MATERIALS[tm] && PROD[tm] ? tm : null);
     dirty = true;
   }
+  let uiBoxes = { t: -1e9, list: [] };   // build 151: screen boxes of the globe controls
   let satBand = { t: 0, top: 0, bot: 1e9 };   // build 66: free screen band for satellite names, re-measured every 0.5 s
   function placeLabel(el, x, y, on) {
     if (on) el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
@@ -2012,6 +2013,14 @@ const globe = (function initGlobe() {
       it.shown = show;
     });
     const occ = [];   // v45: screen boxes of labels already placed this frame (ships, hazards), which site labels must not cover
+    /* build 151: the controls count as taken, so no name prints across a button (seen on phones) */
+    const nowUi = performance.now();
+    if (isExploring() && nowUi - uiBoxes.t > 500) {
+      uiBoxes = { t: nowUi, list: [...document.querySelectorAll("#hud button, #hud .glass, #glegend, #dock")].map((n) => n.getBoundingClientRect()).filter((b) => b.width && b.height && b.width < innerWidth * 0.98 + 1).map((b) => [b.left, b.top, b.right, b.bottom]) };
+    }
+    const ui = isExploring() ? uiBoxes.list : [];
+    const underUi = (x, y, w, h) => ui.some((t) => x < t[2] && x + w > t[0] && y < t[3] && y + h > t[1]);
+    occ.push(...ui);
     const occupy = (el, x, y) => { if (!el._w) { el._w = el.offsetWidth || 80; el._h = el.offsetHeight || 18; } occ.push([x, y, x + el._w, y + el._h]); };
     let nearShips = null;
     if (shipLiveGroup.visible && isExploring() && cam.dist < 2.2) {
@@ -2035,7 +2044,8 @@ const globe = (function initGlobe() {
         else {
           if (el._t !== el.textContent || !el._w) { el._t = el.textContent; el._w = el.offsetWidth; el._h = el.offsetHeight; }
           const w = el._w || 120, x = sp.x + 14 + w > W - 8 ? sp.x - 14 - w : sp.x + 14, y = sp.y - 8;
-          placeLabel(el, x, y, true); occ.push([x, y, x + w, y + (el._h || 20)]);
+          if (underUi(x, y, w, el._h || 20)) show = false;
+          else { placeLabel(el, x, y, true); occ.push([x, y, x + w, y + (el._h || 20)]); }
         }
       }
       if (!show && c.shown) placeLabel(c.label, 0, 0, false);
