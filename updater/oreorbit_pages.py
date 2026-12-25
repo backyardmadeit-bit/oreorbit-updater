@@ -363,8 +363,10 @@ def material_page(m, ref, live, today):
     wx = worst.get("x") or {}
     lede_fact = ""
     if wx:
-        what = (wx.get("what") or STAGE_NAME.get(worst.get("k"), "")).lower()
-        lede_fact = "%s produces %s of the world's %s." % (wx.get("who", ""), pct_txt(wx), what)
+        verb, what = "produces", (wx.get("what") or STAGE_NAME.get(worst.get("k"), "")).lower()
+        if worst.get("k") == "mine" and not wx.get("what"):
+            verb, what = "mines", name.lower()
+        lede_fact = "%s %s %s of the world's %s." % (wx.get("who", ""), verb, pct_txt(wx), what)
     sites = [s for s in ref["sites"] if s.get("m") == m]
     trade_rows = (live.get("trade") or {}).get("materials", {}).get(m) or []
     t_svg, t_meta = trade_chart(m, trade_rows[0]) if trade_rows else ("", None)
@@ -764,7 +766,7 @@ def about_body(lang, ref, live, cfg, today):
 
 def about_page(ref, cfg, today, live=None):
     path = "p/about.html"
-    title = "About OreOrbit"
+    title = "About the critical minerals atlas"
     desc = "OreOrbit is a free, live atlas of the critical raw materials behind Europe's defence and space industries, built by David Madali at Bohemia Defense in Prague."
     body = about_body("en", ref, live, cfg, today)
     ld = [{"@type": "AboutPage", "@id": BASE + path + "#about", "name": title, "description": desc, "dateModified": today, "about": {"@id": ATLAS["@id"]}, "author": {"@id": PERSON["@id"]},
@@ -1710,7 +1712,7 @@ def services_page_cs(cfg, today):
 
 def about_page_cs(ref, cfg, today, live=None):
     path = "p/about-cs.html"
-    title = "O projektu OreOrbit"
+    title = "O atlasu kritických surovin"
     desc = "OreOrbit je bezplatný živý atlas kritických surovin, na kterých stojí evropský obranný a kosmický průmysl. Vytvořil ho David Madali v Bohemia Defense v Praze."
     body = about_body("cs", ref, live, cfg, today)
     ld = [{"@type": "AboutPage", "@id": BASE + path + "#about", "name": title, "description": desc, "inLanguage": "cs", "dateModified": today, "about": {"@id": ATLAS["@id"]}, "author": {"@id": PERSON["@id"]},
@@ -2204,22 +2206,22 @@ def crma_page(today):
             "Large companies that manufacture strategic technologies in the EU using strategic raw materials. Under the original Act, member states had to identify these companies by 24 May 2025. A 2026 amendment proposal would move the identification to the European Commission."),
            ("When did the Critical Raw Materials Act enter into force?", "On 23 May 2024. It lists 34 critical raw materials, 17 of them strategic."),
            ("What is changing in 2026?",
-            "The Commission has proposed amendments under which it would identify the large companies itself, and the companies would carry out the risk assessment within months of being informed and at least every three years, including mapping the components that contain strategic raw materials. The European Parliament adopted its position on 20 October 2026; the final text was still being negotiated at the end of October 2026."),
+            "The Commission has proposed amendments under which it would identify the large companies itself, and the companies would carry out the risk assessment within months of being informed and at least every three years, including mapping the components that contain strategic raw materials. The European Parliament adopted its position on 20 October 2026 and negotiations with the Council followed; no agreement had been published by 25 December 2026."),
            ("Does it affect suppliers that are not large companies?",
             "Not directly, but large companies need origin and supply information from their suppliers to complete their assessments, so smaller suppliers can expect questions about where their materials come from.")]
-    body = ('<article style="--c:#3ddc97"><p class="kicker"><i></i>Explainer · EU law · as of 30 October 2026</p><h1>Article 24 of the Critical Raw Materials Act</h1>'
+    body = ('<article style="--c:#3ddc97"><p class="kicker"><i></i>Explainer · EU law · as of 25 December 2026</p><h1>Article 24 of the Critical Raw Materials Act</h1>'
             '<p class="lede">What the EU asks large manufacturers of strategic technologies to do about their raw-materials supply chains, who it applies to, and what is changing in 2026.</p>%s'
             '<section><h2>Sources</h2><ul class="plain"><li>Regulation (EU) 2024/1252 (Critical Raw Materials Act), in force since 23 May 2024</li><li>Legislative Observatory of the European Parliament: amendments to the Critical Raw Materials Act (2026)</li><li>Council of the EU working documents on Article 24 (2026)</li></ul>'
             '<p class="small">An explainer, not legal advice. Check the current text of the regulation and its amendments with your legal counsel.</p></section>%s'
             '<p class="open"><a class="cta" href="services.html">How a readiness review supports Article 24</a></p></article>') % (qa_section(qas), cite_box(title, path, today))
     desc = "What Article 24 of the EU Critical Raw Materials Act requires from large manufacturers, who it covers, and the 2026 amendments."
-    return path, page(path, title, desc, body, [article_ld(path, title, desc, today, about="EU Critical Raw Materials Act"), faq_ld(path, qas)], today,
+    return path, page(path, title, desc, body, [article_ld(path, title, desc, "2026-12-25", about="EU Critical Raw Materials Act"), faq_ld(path, qas)], today,
                       [("Atlas", ""), ("Library", "p/index.html"), ("CRMA Article 24", path)])
 
 
 def china_controls_page(today):
     path = "p/china-export-controls.html"
-    title = "China's critical-mineral export controls: timeline and pause dates"
+    title = "China export controls on rare earths and minerals"
     tl = [("Aug 2023", "Gallium and germanium need a Chinese export licence."), ("Sep 2024", "Antimony follows."),
           ("Dec 2024", "China says licences to export gallium, germanium and antimony to the United States will in principle not be granted: in effect a ban."),
           ("Feb 2025", "Tungsten, tellurium, bismuth, molybdenum and indium need export licences."),
@@ -2241,6 +2243,15 @@ def china_controls_page(today):
             continue
     past = [d for d in past if d.isoformat() <= today]
     as_of = "%d %s %d" % (max(past).day, max(past).strftime("%B"), max(past).year) if past else day(today)
+    lede = "China requires export licences for gallium, germanium, antimony, tungsten, seven heavy rare earths and more."
+    for d, t in tl:      # the next dated step, so the answer on top moves on by itself
+        try:
+            nxt = dt.datetime.strptime(d, "%d %b %Y").date()
+        except ValueError:
+            continue
+        if nxt.isoformat() >= today:
+            lede += " Next date: %d %s %d. %s" % (nxt.day, nxt.strftime("%B"), nxt.year, t)
+            break
     qas = [("What is China's 0.1% rule?",
             "A rule announced in October 2025 under which products made anywhere in the world that contain at least 0.1% Chinese-origin rare earths by value would need a Chinese export licence. It is paused until 10 January 2027."),
            ("Which minerals need a Chinese export licence today?",
@@ -2248,14 +2259,14 @@ def china_controls_page(today):
            ("What happens on 10 January 2027?",
             "China's pause on its October 2025 rare-earth package is due to end. The pause was first set to run until 10 November 2026; on 9 November 2026 China extended it by two months. China and the US have since agreed to extend the wider trade arrangements to 10 July 2027, but China's statement does not mention this pause. Check OreOrbit's deadline calendar for the latest status.")]
     body = ('<article style="--c:#f5c45c"><p class="kicker"><i></i>Explainer · export controls · as of %s</p><h1>China\'s export controls on critical minerals</h1>'
-            '<p class="lede">Since 2023, China has put a growing list of critical minerals under export licensing. Here is the timeline, what is paused, and the dates to watch.</p>'
+            '<p class="lede">%s</p>'
             '<section><h2>Timeline</h2><ul class="dates">%s</ul></section>%s'
             '<section><h2>Sources</h2><ul class="plain"><li>China Ministry of Commerce announcements, including No. 46 (2024), Nos. 55–58, 61, 62 and 70 (2025), the extension announced on 9 November 2026, its press conference of 17 December 2026 and its statement of 24 December 2026</li><li>Reporting by Reuters, Bloomberg Government, Fastmarkets, CNBC and Shanghai Metals Market</li></ul>'
             '<p class="small">Export-control decisions change at short notice. This page is updated when they do; dates on the live atlas update automatically.</p></section>%s'
             '<p class="open"><a class="cta" href="../">See the deadlines on the live atlas</a></p></article>') % (
-        e(as_of), "".join('<li><time>%s</time><span>%s</span></li>' % (e(d), e(t)) for d, t in tl), qa_section(qas), cite_box(title, path, today))
+        e(as_of), e(lede), "".join('<li><time>%s</time><span>%s</span></li>' % (e(d), e(t)) for d, t in tl), qa_section(qas), cite_box(title, path, today))
     desc = "A timeline of China's export controls on gallium, germanium, antimony, tungsten and rare earths, the 0.1% rule, and what is paused until January 2027."
-    return path, page(path, title, desc, body, [article_ld(path, title, desc, today, about="China's export controls on critical minerals"), faq_ld(path, qas)], today,
+    return path, page(path, title, desc, body, [article_ld(path, title, desc, max(past).isoformat() if past else today, about="China's export controls on critical minerals"), faq_ld(path, qas)], today,
                       [("Atlas", ""), ("Library", "p/index.html"), ("China's export controls", path)])
 
 
