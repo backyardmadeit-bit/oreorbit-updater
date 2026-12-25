@@ -57,6 +57,7 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 
 ## Done in earlier builds
 
+- Build 150 (25 Dec 2026): the US–China arrangements date moved to 10 July 2027 (MOFCOM statement of 24 December, new deadline id), China controls page updated. China's pause on the October 2025 controls still ends 10 January 2027: the statement does not mention it, so wait for China's own notice before moving it.
 - Build 148 (24 Dec 2026): Monitoring card leads with the same-day alert and the monthly question; the paid point is the personal Monday edition with data (the free point stays the Monday brief). Same wording on the services pages and the WordPress home card. Phone one-liner (`.pl3-one`) matches.
 - Build 147 (24 Dec 2026): DFARS wording. Under 252.225-7961 the mined/refined/separated ban applies only to contracts awarded from 1 January 2027 (section 848, FY2026 NDAA); melted/produced applies to older ones too. Never write that the mining ban covers all contracts from that date.
 - Build 146 (23 Dec 2026): arrivals from LinkedIn and Instagram are counted as `from:linkedin` / `from:instagram` (utm_source or referrer), in atlas-v2.js and library.js; stats.php shows them under "Came from". Do not use `act:` for arrivals: that group counts clicks.
