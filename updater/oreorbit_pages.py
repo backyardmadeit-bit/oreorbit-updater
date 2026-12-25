@@ -139,6 +139,15 @@ def _short(t, n):
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;:.") + "\u2026"
 
 
+CURLY = re.compile(r"(?<=[A-Za-z])(?:'|&#x27;|&#39;)(?=[A-Za-z])")
+
+
+def curly(doc):
+    """Typographic apostrophes in the visible text only: tags, attributes, scripts and styles stay as they are."""
+    parts = re.split(r"(?is)(<(?:script|style)\b.*?</(?:script|style)>|<[^>]+>)", doc)
+    return "".join(x if i % 2 else CURLY.sub("\u2019", x) for i, x in enumerate(parts))
+
+
 def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=None):
     url = BASE + path
     ld = {"@context": "https://schema.org", "@graph": [
@@ -162,7 +171,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
           ('<a href="index.html">Library</a><a href="dependency-index.html">Index</a><a href="services.html">Services</a><a href="about.html">About</a>%s<a class="cta" href="../">Open the atlas</a>' % sw)
     foot = ('<p>OreOrbit vytváří a provozuje <a href="https://madali.cz/cs/">David Madali</a> v <a href="https://bohemiadefense.com/cs/">Bohemia Defense</a> v Praze. Veřejná data, automaticky obnovovaná každý den. Data k %s.</p>\n  <p><a href="faq-cs.html">Otázky a odpovědi</a> <a href="services-cs.html">Služby</a> <a href="about-cs.html">O projektu</a> <a href="legal.html">Právní informace a licence (anglicky)</a> <a href="https://madali.cz/cs/">madali.cz</a> <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a></p>\n  <p>David Madali · Bohemia Defense · IČO 22229957</p>' % e(day_cs(today))) if cs else None
     share = "og-oreorbit-cs-v1.png" if cs else "og-oreorbit-v3.png"
-    return """<!doctype html>
+    return curly("""<!doctype html>
 <html lang="%(lang)s">
 <head>
 <meta charset="utf-8">
@@ -175,7 +184,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 <link rel="canonical" href="%(url)s">
 %(alt)s
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../library.css?v=140">
+<link rel="stylesheet" href="../library.css?v=141">
 <meta property="og:type" content="article">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -203,7 +212,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 </html>
 """ % {"title": e(title), "desc": e(desc), "desc_meta": e(meta_desc(desc)), "url": e(url), "ld": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
        "crumbs": crumb_html, "body": body, "today_txt": e(day(today)), "lang": lang, "share": share, "alt": alt_head, "nav": nav, "by": "od" if cs else "by", "bdpath": "cs/" if cs else "",
-       "foot": foot or ('<p>OreOrbit is built and run by <a href="https://madali.cz/">David Madali</a> at <a href="https://bohemiadefense.com/">Bohemia Defense</a>, Prague. Public data, updated automatically every day. Data as of %s.</p>\n  <p><a href="faq.html">Questions and answers</a> <a href="services.html">Services</a> <a href="about.html">About</a> <a href="legal.html">Imprint, privacy and data licences</a> <a href="https://madali.cz/">madali.cz</a> <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a></p>\n  <p>David Madali · Bohemia Defense · IČO 22229957</p>' % e(day(today)))}
+       "foot": foot or ('<p>OreOrbit is built and run by <a href="https://madali.cz/">David Madali</a> at <a href="https://bohemiadefense.com/">Bohemia Defense</a>, Prague. Public data, updated automatically every day. Data as of %s.</p>\n  <p><a href="faq.html">Questions and answers</a> <a href="services.html">Services</a> <a href="about.html">About</a> <a href="legal.html">Imprint, privacy and data licences</a> <a href="https://madali.cz/">madali.cz</a> <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a></p>\n  <p>David Madali · Bohemia Defense · IČO 22229957</p>' % e(day(today)))})
 
 
 def share_bar(url, text, cs=False):

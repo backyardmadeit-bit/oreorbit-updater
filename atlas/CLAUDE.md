@@ -57,6 +57,7 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 
 ## Done in earlier builds
 
+- Build 151 (25 Dec 2026): typography pass. 17 px price suffix in weight 400, leading 1.4 in This week, no tracking on EN CS, balanced headlines, chart labels at least 13 px on phones, typographic apostrophes in the library pages (`curly()` in oreorbit_pages.py). Globe names wait while they would sit under the controls (`uiBoxes` in atlas-main.js). Welcome e-mails (mail-lib.php) now look like the robot's mails: light paper, twelve squares, plain links.
 - Build 150 (25 Dec 2026): the US–China arrangements date moved to 10 July 2027 (MOFCOM statement of 24 December, new deadline id), China controls page updated. China's pause on the October 2025 controls still ends 10 January 2027: the statement does not mention it, so wait for China's own notice before moving it.
 - Build 148 (24 Dec 2026): Monitoring card leads with the same-day alert and the monthly question; the paid point is the personal Monday edition with data (the free point stays the Monday brief). Same wording on the services pages and the WordPress home card. Phone one-liner (`.pl3-one`) matches.
 - Build 147 (24 Dec 2026): DFARS wording. Under 252.225-7961 the mined/refined/separated ban applies only to contracts awarded from 1 January 2027 (section 848, FY2026 NDAA); melted/produced applies to older ones too. Never write that the mining ban covers all contracts from that date.

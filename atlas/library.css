@@ -196,7 +196,7 @@ main.doc:has(.ixp){max-width:1160px}
 .ixp .ixh .read{font-size:17px}
 .ixp .mx-d{display:none}
 .ixp svg.chart{overflow:visible}
-.ixp svg.chart .c-x{font-size:23px;fill:#8d949a}
+.ixp svg.chart .c-x{font-size:25px;fill:#8d949a}
 .ixp svg.chart .c-y{transform:translateY(-11px)}
 }
 
@@ -269,7 +269,7 @@ main.doc:has(.ixp){max-width:1160px}
 .mv-more details>*:last-child{margin-bottom:22px}
 .mv .cite{margin-top:40px;border:0;border-radius:0;background:none;padding:0}
 @media(min-width:900px){.mv-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}.mv-pic{margin:0;order:2}.mv-pic figcaption{padding:10px 0 0}.mv-hero.mv-nopic{grid-template-columns:minmax(0,820px)}}
-@media(max-width:700px){.mv svg.chart .c-x{font-size:22px}.mv svg.chart .c-x.c-alt{display:none}}
+@media(max-width:700px){.mv svg.chart .c-x{font-size:24px}.mv svg.chart .c-x.c-alt{display:none}}
 .mv .cite-text{overflow-wrap:anywhere}
 /* build 110: library. One number per mineral, guides below, sites folded. */
 .doc:has(.lb){max-width:980px}
@@ -348,3 +348,5 @@ a.cta, button.dl, button.copy, .ix-chips button, .sv button, .sv label, .open a,
 figcaption, figcaption b { font-size: 13px !important; }
 .ixp .mx .g100 i.on { background: var(--ix-c, #3ddc97); }
 .mv-back{margin:0 0 18px}.mv-back a{display:inline-block;padding:10px 0;font-size:15px;color:var(--dim);text-decoration:underline;text-underline-offset:4px}
+/* typography pass, 25 Dec 2026: no lone last word in a headline */
+h1, h2, h3 { text-wrap: balance; }

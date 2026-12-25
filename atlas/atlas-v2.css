@@ -1406,3 +1406,11 @@ dialog.oo-dlg button { font: inherit; font-size: 14px; font-weight: 600; min-hei
 dialog.oo-dlg .oo-dlg-no { background: none; color: var(--text, #f3f4f4); border: 1px solid var(--line-2, rgba(255,255,255,.2)); }
 dialog.oo-dlg .oo-dlg-yes { background: #eceee9; color: #050607; border: 1px solid #eceee9; }
 dialog.oo-dlg button:focus-visible { outline: 2px solid #eceee9; outline-offset: 2px; }
+
+/* build 151: typography pass: weight under 18 px, leading of wrapping headlines, no tracking on EN CS, steady digits, no lone last word */
+html[lang] .pl3-price small { font-weight: 400; }
+html[lang] #monday .wk2-feed a, html[lang] #monday .wk2-feed li > button { line-height: 1.4 !important; }
+html[lang] body .lang-switch button { letter-spacing: 0; }
+html[lang] .qc-big b { font-variant-numeric: tabular-nums; }
+html[lang] body .one-t { text-wrap: balance; }
+html[lang] .pl3-sub { text-wrap: pretty; }

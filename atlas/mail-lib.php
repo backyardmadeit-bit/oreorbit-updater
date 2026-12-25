@@ -18,23 +18,36 @@ function oo_mail_html(bool $cs, string $kicker, string $title, string $lede, arr
     return $cs ? oo_nb($h) : $h;
 }
 function oo_mail_html0(bool $cs, string $kicker, string $title, string $lede, array $blocks, string $ctaLabel, string $ctaUrl, string $email): string {
+    /* the same light paper and plain links as the robot's mails (25 Dec 2026) */
+    $f = 'Arial,Helvetica,sans-serif';
     $rows = '';
     foreach ($blocks as [$head, $items]) {
         if (!$items) { continue; }
-        $rows .= '<tr><td style="padding:22px 0 6px;font:12px/1.4 Menlo,Consolas,monospace;color:#5b6267">' . oo_h($head) . '</td></tr>';
-        foreach ($items as $it) { $rows .= '<tr><td style="padding:10px 0;border-top:1px solid #e6e8e5;font:15px/1.55 Arial,sans-serif;color:#13171a">' . $it . '</td></tr>'; }
+        $rows .= '<tr><td style="padding:30px 0 10px;font:400 20px/1.3 ' . $f . ';color:#13171a">' . oo_h($head) . '</td></tr>';
+        foreach ($items as $it) { $rows .= '<tr><td style="padding:12px 0;border-top:1px solid #c9ccc7;font:16px/1.55 ' . $f . ';color:#13171a">' . $it . '</td></tr>'; }
     }
-    $dots = '';
-    foreach (['#a78bfa','#fb923c','#facc15','#a9b8cc','#22d3ee','#4ade80','#f472b6','#60a5fa','#a3e635','#e4e4e7'] as $c) { $dots .= '<span style="display:inline-block;width:8px;height:8px;border-radius:4px;background:' . $c . ';margin-right:4px"></span>'; }
-    return '<!doctype html><html><body style="margin:0;background:#f3f4f1"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f1"><tr><td align="center" style="padding:24px 12px">'
-        . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:14px">'
-        . '<tr><td style="background:#050607;border-radius:14px 14px 0 0;padding:24px 28px"><div style="font:600 16px Arial,sans-serif;color:#eceee9">OreOrbit <span style="font-weight:400;color:#a3aaae">· ' . oo_h($cs ? 'Kritické suroviny z oběžné dráhy' : 'Critical minerals from orbit') . '</span></div><div style="margin-top:12px">' . $dots . '</div></td></tr>'
-        . '<tr><td style="padding:28px 28px 8px"><p style="margin:0 0 8px;font:12px Menlo,Consolas,monospace;color:#0f6b46">' . oo_h($kicker) . '</p>'
-        . '<h1 style="margin:0;font:600 25px/1.25 Arial,sans-serif;color:#050607">' . oo_h($title) . '</h1><p style="margin:12px 0 0;font:15px/1.6 Arial,sans-serif;color:#3b4247">' . $lede . '</p></td></tr>'
-        . '<tr><td style="padding:0 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $rows . '</table></td></tr>'
-        . '<tr><td style="padding:26px 28px"><a href="' . oo_h($ctaUrl) . '" style="display:inline-block;background:#050607;color:#eceee9;text-decoration:none;font:600 14px Arial,sans-serif;padding:13px 22px;border-radius:999px">' . oo_h($ctaLabel) . '</a></td></tr>'
-        . '<tr><td style="padding:18px 28px 26px;border-top:1px solid #e6e8e5;font:12px/1.6 Arial,sans-serif;color:#868c90">Bohemia Defense · David Madali · IČO 22229957 · <a href="https://bohemiadefense.com/atlas/" style="color:#868c90">bohemiadefense.com/atlas</a><br>'
-        . '<a href="' . oo_h(oo_unsub($email)) . '" style="color:#868c90">' . oo_h($cs ? 'Odhlásit odběr' : 'Unsubscribe') . '</a></td></tr></table></td></tr></table></body></html>';
+    /* the mark: twelve squares, ten filled, two hollow, as table cells so no picture has to load */
+    $mark = '';
+    for ($r = 0; $r < 3; $r++) {
+        $mark .= '<tr>';
+        for ($c = 0; $c < 4; $c++) {
+            $mark .= ($r === 2 && $c > 1)
+                ? '<td width="5" height="5" style="border:1px solid #13171a;font-size:1px;line-height:1px">&#8203;</td>'
+                : '<td width="7" height="7" bgcolor="#13171a" style="background:#13171a;font-size:1px;line-height:1px">&#8203;</td>';
+        }
+        $mark .= '</tr>';
+    }
+    $link = 'text-decoration:underline';
+    return '<!doctype html><html><body style="margin:0;background:#eceee9" bgcolor="#eceee9"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#eceee9" style="background:#eceee9"><tr><td align="center">'
+        . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%">'
+        . '<tr><td style="padding:24px 24px 0"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td><table role="presentation" cellpadding="0" cellspacing="2">' . $mark . '</table></td>'
+        . '<td style="padding-left:10px;font:600 17px ' . $f . ';color:#13171a">OreOrbit</td></tr></table></td></tr>'
+        . '<tr><td style="padding:36px 24px 0"><p style="margin:0 0 10px;font:13px/1.5 ' . $f . ';color:#5b6267">' . oo_h($kicker) . '</p>'
+        . '<h1 style="margin:0;font:400 28px/1.25 ' . $f . ';color:#050607">' . oo_h($title) . '</h1><p style="margin:14px 0 0;font:16px/1.6 ' . $f . ';color:#23282c">' . $lede . '</p></td></tr>'
+        . '<tr><td style="padding:0 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $rows . '</table></td></tr>'
+        . '<tr><td style="padding:30px 24px"><a href="' . oo_h($ctaUrl) . '" style="font:600 15px ' . $f . ';' . $link . '">' . oo_h($ctaLabel) . '</a></td></tr>'
+        . '<tr><td style="padding:20px 24px 32px;border-top:1px solid #c9ccc7;font:13px/1.7 ' . $f . ';color:#5b6267">Bohemia Defense · David Madali · IČO 22229957 · <a href="https://bohemiadefense.com/atlas/" style="color:#5b6267">bohemiadefense.com/atlas</a><br>'
+        . '<a href="' . oo_h(oo_unsub($email)) . '" style="color:#5b6267">' . oo_h($cs ? 'Odhlásit odběr' : 'Unsubscribe') . '</a></td></tr></table></td></tr></table></body></html>';
 }
 /* a small SMTP client. Tries SSL on 465, then STARTTLS on 587; every server reply is logged for the test page */
 $GLOBALS['OO_MAIL_LOG'] = [];
@@ -99,9 +112,9 @@ function oo_min_names(array $mins, bool $cs): string {
 /* the welcome email for the free Monday brief */
 function oo_welcome_brief(string $email, array $mins, bool $cs): bool {
     $names = oo_mail_html($cs, $cs ? 'Vítejte · Pondělní přehled' : 'Welcome · The Monday brief',
-        $cs ? 'Hotovo. První přehled přijde v pondělí.' : "You're in. Your first brief arrives on Monday.",
+        $cs ? 'Hotovo. První přehled přijde v pondělí.' : "You’re in. Your first brief arrives on Monday.",
         oo_h($cs ? 'Každé pondělí ráno dostanete týden v kritických surovinách pro: ' : 'Every Monday morning you get the week in critical minerals for: ') . '<b>' . oo_h(oo_min_names($mins, $cs)) . '</b>.',
-        [[$cs ? 'Co v něm najdete' : "What you'll get", array_map('oo_h', $cs ? ['Nejbližší termíny, které se vašich surovin týkají', 'Co se za týden změnilo, v titulcích a se zdroji', 'Odkaz na plná data v atlasu'] : ['The next deadlines that affect your minerals', 'What moved this week, in headlines with sources', 'A link to the full data on the atlas'])],
+        [[$cs ? 'Co v něm najdete' : "What you’ll get", array_map('oo_h', $cs ? ['Nejbližší termíny, které se vašich surovin týkají', 'Co se za týden změnilo, v titulcích a se zdroji', 'Odkaz na plná data v atlasu'] : ['The next deadlines that affect your minerals', 'What moved this week, in headlines with sources', 'A link to the full data on the atlas'])],
          [$cs ? 'Vaše suroviny' : 'Your minerals', [oo_h($cs ? 'Chcete jiné suroviny? V atlasu v části „Tento týden“ klikněte u pondělního přehledu na „změnit“, vyberte je a přihlaste se znovu stejným e-mailem.' : 'Want different minerals? On the atlas, in “This week”, click “change” next to the Monday brief, pick them and sign up again with the same email.')]],
          [$cs ? 'Mezitím' : 'Meanwhile', [($cs ? 'Zjistěte, na čem závisí váš výrobek: ' : 'See what your product depends on: ') . '<a href="https://bohemiadefense.com/atlas/' . ($cs ? '?lang=cs' : '') . '#check" style="color:#0f6b46">' . oo_h($cs ? 'rychlá kontrola' : 'the quick check') . '</a>']]],
         $cs ? 'Otevřít atlas' : 'Open the atlas', 'https://bohemiadefense.com/atlas/' . ($cs ? '?lang=cs' : ''), $email);
@@ -114,14 +127,14 @@ function oo_welcome_paid(string $email, array $mins, bool $cs): bool {
         ? 'Děkujeme, že jste se k nám přidali. Od dnešního dne patříte k malému okruhu firem, které vidí změny u svých surovin dřív, než dorazí do dodavatelského řetězce. Hlídáme pro vás: <b>' . $names . '</b>.'
         : 'Thank you for joining us. From today you are part of a small circle of companies that see changes to their minerals before they reach the supply chain. We are now watching: <b>' . $names . '</b>.';
     $html = oo_mail_html($cs, $cs ? 'Vítejte v OreOrbit' : 'Welcome to OreOrbit',
-        $cs ? 'Vítejte v OreOrbit. Jsme rádi, že jste s námi.' : "Welcome to OreOrbit. We're glad you're here.",
+        $cs ? 'Vítejte v OreOrbit. Jsme rádi, že jste s námi.' : "Welcome to OreOrbit. We’re glad you’re here.",
         $lede,
         [[$cs ? 'Co pro vás od dnešního dne děláme' : 'What we do for you, starting today', array_map('oo_h', $cs ? ['Upozornění ještě v den, kdy se u vašich surovin něco změní: vývozní kontroly, výpadky závodů, ceny i zprávy.', 'Každé pondělí osobní vydání jen pro vás: stav vašich surovin, co to znamená a co se blíží, s daty v příloze (Excel a CSV).', 'Připomínky termínů 30, 14 a 7 dní předem, abyste nikdy nebyli zaskočeni.', 'Upozornění, když lokalita vašich surovin ztichne, rozjede se nebo u ní vyskočí oxid siřičitý.', 'Jednou měsíčně se nás můžete na cokoli zeptat: stačí odpovědět na kterýkoli náš e-mail. Odpoví člověk do dvou pracovních dnů.'] : ['An alert the moment something changes for your minerals: export controls, plant outages, prices and news.', 'Every Monday a personal edition, just for you: where your minerals stand, what it means and what is coming, with the data attached (Excel and CSV).', 'Deadline reminders 30, 14 and 7 days ahead, so nothing catches you off guard.', 'An alert when a site for your minerals goes quiet, starts up or shows a sulphur dioxide spike.', 'One question a month about your minerals or suppliers: reply to any of our emails, and a person answers within two working days.'])],
          [$cs ? 'Vaše suroviny' : 'Your minerals', [($cs ? 'Sledujeme: ' : 'We watch: ') . '<b>' . $names . '</b>. ' . oo_h($cs ? 'Chcete jiné? Stačí odpovědět na tento e-mail a změníme je ještě dnes.' : 'Want different ones? Just reply to this email and we will change them today.')]],
          [$cs ? 'Vaše předplatné' : 'Your subscription', [oo_h($cs ? 'Platbu, faktury i zrušení spravujete sami: ' : 'Manage payment, invoices or cancel yourself: ') . '<a href="https://bohemiadefense.com/atlas/manage.php" style="color:#0f6b46">' . oo_h($cs ? 'spravovat předplatné' : 'manage subscription') . '</a>. ' . oo_h($cs ? 'Nevidíte přínos? Během prvního měsíce vám na požádání vrátíme peníze.' : 'Not seeing the value? Ask within the first month and we refund you in full.')]],
          [$cs ? 'Osobně' : 'Personally', [oo_h($cs ? 'Na tento e-mail odpovídá osobně David Madali, zakladatel. Když budete chtít probrat cokoli kolem vašich surovin nebo dodavatelů, napište nebo si rovnou vyberte termín krátkého hovoru.' : 'David Madali, the founder, answers this email personally. Whenever you want to talk about your minerals or suppliers, write back, or pick a time for a short call.') . '<br><br><b>David Madali</b><br><span style="color:#5b6267">' . oo_h($cs ? 'zakladatel, Bohemia Defense · autor OreOrbit' : 'Founder, Bohemia Defense · Creator of OreOrbit') . '</span>']]],
         $cs ? 'Vybrat termín hovoru' : 'Pick a time to talk', 'https://calendly.com/david-madali/30min', $email);
-    return oo_send($email, $cs ? 'Vítejte v OreOrbit, jsme rádi, že jste s námi' : "Welcome to OreOrbit, we're glad you're here", $html);
+    return oo_send($email, $cs ? 'Vítejte v OreOrbit, jsme rádi, že jste s námi' : "Welcome to OreOrbit, we’re glad you’re here", $html);
 }
 /* remember whom the website welcomed, so the robot only sends the ones that did not go out */
 function oo_mark_welcomed(string $email, string $kind): void {
