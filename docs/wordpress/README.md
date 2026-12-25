@@ -1,5 +1,9 @@
 # WordPress (bohemiadefense.com)
 
+## 25. 12. 2026: čeština
+
+1. `/david-madali-cz/`: celý `founder-cs.txt`; `/pravni-informace/`: celý `legal-cs.html`. Jen opravy formulací.
+
 ## 25. 12. 2026: ukázka pondělního e-mailu vedle textu
 
 1. Elementor 5581: celý `home-en.html`; 6312: celý `home-cs.html`. Nový obrázek ukázky (světlý e-mail) stojí vedle textu a odkazů, vpravo už není prázdno.

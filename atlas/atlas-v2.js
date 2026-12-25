@@ -56,7 +56,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const set = (sel, txt) => { const el = $(sel); if (el) el.textContent = txt; };
     set("#assess .sec-head .label", "Posouzení");
     set("#as-h", "Prověřte svůj dodavatelský řetězec.");
-    set("#assess .sec-head p", "Zapište výrobky, které vyrábíte, a díly, ve kterých je těchto dvanáct surovin, odkud pocházejí a na kolik týdnů máte zásoby. Dostanete hodnocení rizika každého dílu, zátěžový test proti platným vývozním kontrolám a mapování, které můžete předložit vedení. Vychází z posouzení rizik dodavatelského řetězce, které Akt o kritických surovinách EU ukládá velkým výrobcům strategických technologií každé tři roky. Všechno zůstává v tomto prohlížeči.");
+    set("#assess .sec-head p", "Zapište výrobky, které vyrábíte, a díly, které obsahují některou z dvanácti surovin: odkud pocházejí a na kolik týdnů máte zásoby. Dostanete hodnocení rizika každého dílu, zátěžový test proti platným vývozním kontrolám a mapování, které můžete předložit vedení. Vychází z posouzení rizik dodavatelského řetězce, které Akt o kritických surovinách EU ukládá velkým výrobcům strategických technologií každé tři roky. Všechno zůstává v tomto prohlížeči.");
     set("#teams .sec-head .label", "Pro týmy");
     set("#tm-h", "Předložte to vedení.");
     set("#teams .sec-head p", "OreOrbit je zdarma. Výrobcům v obraně a kosmonautice, kteří potřebují odpověď, kterou obhájí před vedením, nabízíme i přímou spolupráci s jejich týmem.");
@@ -729,7 +729,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       const n43 = ms.length, csW = n43 >= 2 && n43 <= 4 ? "tyto " + n43 + " suroviny" : "těchto " + n43 + " surovin";
       const lvKey = `<button type="button" class="qc-keyb" aria-expanded="${out.classList.contains("key-on")}">${esc(T("What do the risk levels mean?", "Co znamenají úrovně rizika?"))}</button><p class="qc-key">${esc(T("High risk: one country controls more than 65% of a stage and something is moving this week (a deadline within 45 days, news, or a hazard or conflict near a site). Medium risk: only one of the two. Low risk: neither.", "Vysoké riziko: jedna země drží přes 65 % některé fáze dodavatelského řetězce a zároveň se tento týden něco děje (termín do 45 dní, zprávy, hrozba nebo konflikt u lokality). Střední riziko: platí jen jedno z toho. Nízké riziko: ani jedno."))}</p>`;
       const head = T(`<p class="qc-big"><b>${conc} of ${ms.length}</b> <span>minerals have a stage that one country controls.</span></p>`,
-                     `<p class="qc-big"><b>${conc} ${O.zeZ(ms.length)} ${ms.length}</b> <span>surovin má fázi, kterou ovládá jedna země.</span></p>`);
+                     `<p class="qc-big"><b>${conc} ${O.zeZ(ms.length)} ${ms.length}</b> <span>surovin má některou fázi v rukou jedné země.</span></p>`);
       out.innerHTML = `${head}<p class="qc-sum">${sum}</p>${dl}<div class="qc-rows">${rows}</div>${lvKey}
         <div class="qc-ctas"><a class="btn qc-mon" href="#teams">${esc(T("Get alerts for these " + n43 + " minerals", "Hlídat " + csW))}</a><a class="btn ghost" href="${O.LANG === "cs" ? "p/services-cs.html" : "p/services.html"}">${T("Full review of your product line", "Podrobné posouzení vaší produktové řady")}</a><button type="button" class="btn ghost qc-pdf">${T("Download my result (PDF)", "Stáhnout výsledek (PDF)")}</button></div>
         <p class="qc-cta-note">${esc(T("Monitoring: an email the same day something changes for these minerals, €" + PR43 + " a month, cancel anytime.", "Monitoring: e-mail ještě týž den, kdy se u těchto surovin něco změní, " + PR43 + " € měsíčně, zrušíte kdykoli."))} ${esc(T("Not sure yet?", "Ještě si nejste jistí?"))} <a href="${esc(BK43)}" target="_blank" rel="noopener">${esc(T("Book a 30-minute call", "Domluvte si 30minutový hovor"))}</a></p>`;
@@ -786,7 +786,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const ORDER = ["check", "monday", "briefing", "signals", "teams", "trust", "method", "health", "assess", "scenarios", "rules", "exposure", "chokepoints"];   // v24
     const FOLD = {
       scenarios: [T("Stop a material or close a sea route, and see which systems lose it, what Europe imports and which deadlines fall inside the window.", "Zastavte surovinu nebo uzavřete námořní trasu a uvidíte, které systémy ji ztratí, co Evropa dováží a které termíny spadají do zvoleného období.")],
-      rules: [T("The US rule that bars Chinese magnets and tungsten from defence supply in contracts awarded from 1 January 2027, which atlas sites would not qualify, who is paying for supply outside China, and responsible-sourcing rules.", "Americké pravidlo, které u smluv uzavřených od 1. ledna 2027 vylučuje čínské magnety a wolfram z obranných dodávek, které lokality atlasu nevyhoví, kdo platí za dodávky mimo Čínu, a pravidla odpovědného získávání surovin.")],
+      rules: [T("The US rule that bars Chinese magnets and tungsten from defence supply in contracts awarded from 1 January 2027, which atlas sites would not qualify, who is paying for supply outside China, and responsible-sourcing rules.", "Americké pravidlo, které u smluv uzavřených od 1. ledna 2027 vylučuje z obranných dodávek čínské magnety a wolfram, lokality atlasu, které mu nevyhoví, přehled toho, kdo platí za dodávky mimo Čínu, a pravidla odpovědného získávání surovin.")],
     };
     const first = document.getElementById("check");
     if (!first) return;
@@ -849,7 +849,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       [/^Europe's defence demand|^Poptávka/i, T("More tenders for weapons and ammunition mean more demand for the same scarce minerals, and longer delivery times from suppliers.", "Více zakázek na zbraně a munici znamená vyšší poptávku po stejných vzácných surovinách a delší dodací lhůty.")],
       [/^Research|^Výzkum/i, T("More research on substitutes shows Europe looking for a way around a dependency. It takes years before it changes supply.", "Přibývající výzkum náhrad ukazuje, že Evropa hledá, jak závislost obejít. Na dodávkách se to projeví až za roky.")],
       [/^Heat|^Teplo/i, T("Heat detected at a smelter or refinery usually means it is running. Weeks without heat can mean a stoppage, or simply clouds.", "Tepelná anomálie u hutě nebo rafinerie obvykle znamená, že běží. Týdny bez tepla mohou znamenat odstávku, nebo jen mraky.")],
-      [/^Sulphur|^Oxid siřičitý/i, T("Sulphur dioxide over a smelter tracks how hard it is working: a sudden drop can be a slowdown, a rise a ramp-up.", "Oxid siřičitý nad hutí prozradí, jak naplno jede: náhlý pokles může znamenat útlum, nárůst rozjezd výroby.")],
+      [/^Sulphur|^Oxid siřičitý/i, T("Sulphur dioxide over a smelter tracks how hard it is working: a sudden drop can be a slowdown, a rise a ramp-up.", "Oxid siřičitý nad hutí prozradí, na kolik huť pracuje: náhlý pokles může znamenat útlum, nárůst rozjezd výroby.")],
     ];
     const sig = document.getElementById("signals");
     const mark = () => {
@@ -1270,7 +1270,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     const P = { check: T("Pick what you make. See which minerals it needs, who controls them and what could hit it next.", "Vyberte, co vyrábíte. Uvidíte, které suroviny potřebujete, kdo je ovládá a co vás může zasáhnout."),
                 signals: T("Seven live signals from open data and satellites. Open any of them for the full data.", "Sedm průběžně aktualizovaných ukazatelů z otevřených dat a družic. Kliknutím zobrazíte plná data."),
                 assess: T("Add the parts you make and where they come from. Each part gets a risk rating you can take to your board. Nothing leaves your browser.", "Přidejte díly, které vyrábíte, a odkud pocházejí. Každý díl dostane hodnocení rizika pro vaše vedení. Nic neopustí váš prohlížeč."),
-                rules: T("Who may supply you is changing. These are the rules and the dates that decide it.", "Kdo vám smí dodávat, se mění. Tady jsou pravidla a termíny, které o tom rozhodují.") };
+                rules: T("Who may supply you is changing. These are the rules and the dates that decide it.", "To, kdo vám smí dodávat, se mění. Tady jsou pravidla a termíny, které o tom rozhodují.") };
     Object.keys(P).forEach((id) => { const p = document.querySelector("#" + id + " .sec-head p"); if (p) p.textContent = P[id]; });
     // the header shows Quick check again once the opening screen has scrolled away
     const hero = document.querySelector(".hero");
@@ -1925,7 +1925,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 153"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 154"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 

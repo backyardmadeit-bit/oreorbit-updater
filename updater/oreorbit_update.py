@@ -2221,7 +2221,7 @@ def feed_brief(prev):
         n, sid = so_hi[0]
         pts.append({"materials": [smat.get(sid)] if smat.get(sid) else [], "source": "NASA GIBS", "url": "https://worldview.earthdata.nasa.gov",
                     "text": "Sulphur dioxide: %s read above 2 Dobson units on %d of the days seen this week." % (names.get(sid, sid), n),
-                    "text_cs": "Oxid siřičitý: tento týden přesáhl nad %s 2 Dobsonovy jednotky %s s platným měřením." % (names.get(sid, sid), "v jednom dni" if n == 1 else "v %d dnech" % n)})
+                    "text_cs": "Oxid siřičitý: nad %s tento týden překročil 2 Dobsonovy jednotky %s s platným měřením." % (names.get(sid, sid), "v jeden den" if n == 1 else "v %d dnech" % n)})
     # 4. armed conflict
     cf = current("live-data/live/conflict.json") or {}
     if cf.get("areas") and cf.get("to"):
