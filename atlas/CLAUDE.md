@@ -57,6 +57,7 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 
 ## Done in earlier builds
 
+- Build 152 (25 Dec 2026): the atlas draws U+0027 as a typographic apostrophe through the font (`hanken-grotesk-latin-wght-v2.woff2`, cmap only; OFL, no reserved name), so strings and Czech lookups stay as they are. Do not swap the font file back. Robot mails curl apostrophes and keep a short last headline word with the one before.
 - Build 151 (25 Dec 2026): typography pass. 17 px price suffix in weight 400, leading 1.4 in This week, no tracking on EN CS, balanced headlines, chart labels at least 13 px on phones, typographic apostrophes in the library pages (`curly()` in oreorbit_pages.py). Globe names wait while they would sit under the controls (`uiBoxes` in atlas-main.js). Welcome e-mails (mail-lib.php) now look like the robot's mails: light paper, twelve squares, plain links.
 - Build 150 (25 Dec 2026): the US–China arrangements date moved to 10 July 2027 (MOFCOM statement of 24 December, new deadline id), China controls page updated. China's pause on the October 2025 controls still ends 10 January 2027: the statement does not mention it, so wait for China's own notice before moving it.
 - Build 148 (24 Dec 2026): Monitoring card leads with the same-day alert and the monthly question; the paid point is the personal Monday edition with data (the free point stays the Monday brief). Same wording on the services pages and the WordPress home card. Phone one-liner (`.pl3-one`) matches.
