@@ -51,9 +51,9 @@ def _about_counts(ref, cs):
     c = counts(ref)
     if cs:
         rt = ("%s obchodních tras" % w_cs(c["routes"], gen=True)) if c["routes"] else "hlavních obchodních tras"
-        return {"n_min": w_cs(c["minerals"], gen=True), "n_cn": w_cs(c["china65"], gen=True), "n_sites": c["sites"], "n_routes": rt}
+        return {"n_min": w_cs(c["minerals"], gen=True), "n_cn": w_cs(c["china65"], gen=True), "n_sites": c["sites"], "n_routes": rt, "n_rt": c["routes"]}
     rt = ("%s trade routes" % w_en(c["routes"])) if c["routes"] else "the main trade routes"
-    return {"n_min": w_en(c["minerals"]), "n_cn": w_en(c["china65"]), "n_sites": c["sites"], "n_routes": rt}
+    return {"n_min": w_en(c["minerals"]), "n_cn": w_en(c["china65"]), "n_sites": c["sites"], "n_routes": rt, "n_rt": c["routes"]}
 
 
 def counts(ref):
@@ -734,7 +734,7 @@ AB = {
         second="<a href=\"mailto:%(mail)s?subject=OreOrbit\">Napsat na %(mail)s</a>",
         more="Více.",
         fold=(("Jak to funguje", "<p>Všechno pochází z veřejných zdrojů, uvedených a datovaných tam, kde jsou použity. Automatická aktualizace sbírá a zpracovává data každé tři hodiny a stránky obnovuje každý den. Automaticky nalezené zprávy jsou označené jako neověřené. OreOrbit ukazuje měření a veřejné záznamy; nic nepředpovídá a nejde o investiční ani právní radu.</p><p>Úplný seznam zdrojů a jejich licencí je na <a href=\"legal.html\">právní stránce</a> (anglicky).</p>"),
-              ("Co všechno atlas ukazuje", "<ul class=\"plain\"><li>Lokality (%(n_sites)d), trasy mezi nimi (%(n_routes)s) a úzká místa na cestě.</li><li>Fotografie Sentinel-2, odlesněná plocha od roku 2018, radar Sentinel-1 a tepelné mapy Landsat.</li><li>Teplo v závodech, lodě v úžinách, zemětřesení, výstrahy a konflikty u dodavatelského řetězce.</li><li><a href=\"index-cs.html\">Knihovna</a> stránek o každé surovině a lokalitě a <a href=\"faq-cs.html\">otázky a odpovědi</a>.</li></ul>"),
+              ("Co všechno atlas ukazuje", "<ul class=\"plain\"><li>Lokality (%(n_sites)d), obchodní trasy mezi nimi (%(n_rt)d) a úzká místa na cestě.</li><li>Fotografie Sentinel-2, odlesněná plocha od roku 2018, radar Sentinel-1 a tepelné mapy Landsat.</li><li>Teplo v závodech, lodě v úžinách, zemětřesení, výstrahy a konflikty u dodavatelského řetězce.</li><li><a href=\"index-cs.html\">Knihovna</a> stránek o každé surovině a lokalitě a <a href=\"faq-cs.html\">otázky a odpovědi</a>.</li></ul>"),
               ("Jak OreOrbit citovat", "<p class=\"cite-text\">Madali, D. (%(year)s). OreOrbit: kritické suroviny z oběžné dráhy. Bohemia Defense. https://bohemiadefense.com/atlas/</p>"))),
 }
 
@@ -1340,7 +1340,7 @@ def _disagree_txt(last, before, names, cs=False):
     if dr:
         nm = MAT_CS.get(dr[0], dr[0]).lower() if cs else (names.get(dr[0], dr[0]).lower() if dr[0] != "ree" else "rare earths")
         who = (" Pohyb indexu táhne hlavně %s, takže změnu nečtěte jako celkový trend." % nm) if cs else (" The move in the index comes mostly from %s, so do not read it as a general trend." % nm)
-    return (("Verze se meziročně rozcházejí ve směru (%s).%s" % (parts, who)) if cs
+    return (("Jednotlivé verze výpočtu se meziročně liší i směrem (%s).%s" % (parts, who)) if cs
             else ("The versions disagree on the direction against a year earlier: %s.%s" % (parts, who)))
 
 
@@ -1828,7 +1828,7 @@ def dependency_page_cs(ref, live, today):
 <section><h2>Jak index vzniká</h2><ul class="plain">
 <li>Co sleduje: podíl Číny na hodnotě dovozu do EU ze zemí mimo EU u těchto surovin: %(list)s.</li>
 <li>U každé z dvanácti surovin OreOrbit sečte hodnotu dovozu pevného koše produktů do EU ze zemí mimo EU (u vzácných zemin permanentní magnety, sloučeniny a kovy, u wolframu rudy, parawolframan amonný, oxidy, karbid, prášek, kov a výrobky) a spočítá podíl Číny.</li>
-<li>Okno končí posledním měsícem, který Eurostat zveřejnil. Má nejméně tři měsíce a prodlužuje se po jednom měsíci, nejvýš na dvanáct, dokud dovoz suroviny nedosáhne %(minv)s, aby se i trh s málo zásilkami měřil na dostatku dodávek. Měsíc s málo zásilkami váží jen tolik, kolik v něm skutečně dorazilo.</li>
+<li>Okno končí posledním měsícem, který Eurostat zveřejnil. Má nejméně tři měsíce a prodlužuje se po jednom měsíci, nejvýš na dvanáct, dokud dovoz suroviny nedosáhne %(minv)s, aby se i trh s několika zásilkami měřil z dostatečného objemu dovozu. Měsíc s malým dovozem váží jen tolik, kolik v něm skutečně dorazilo.</li>
 <li>Index je prostý průměr dvanácti podílů, takže malá, ale kritická surovina jako gallium váží stejně jako lithium.</li>
 <li>Hořčík a mangan, přidané do atlasu v listopadu 2026, jsou v indexu od 22. listopadu 2026; celá řada je přepočítaná se všemi dvanácti a průměr původních deseti ukazujeme jako kontrolu.</li>
 <li>Počítá se z hodnoty a jen z dovozu ze zemí mimo EU; verzi podle tun a verzi váženou hodnotou ukazujeme jako kontrolu. Obnovuje se automaticky, jakmile Eurostat zveřejní nový měsíc, obvykle zhruba šest týdnů po jeho konci. Eurostat poslední měsíce zpřesňuje; první zveřejněnou hodnotu každého měsíce uchováváme vedle současné.</li></ul></section>
@@ -2365,7 +2365,7 @@ def faq_qas(ref, live, cfg, today, cs=False):
         q.append(("munice", "Na jakých surovinách závisí evropská výroba munice, raket a vojenské elektroniky?",
                   "Munice a pancéřování: wolfram pro průbojná jádra (%s), antimon pro zápalky a svítící střely (%s), mangan pro pancéřovou a dělostřeleckou ocel (%s) a hořčík pro infračervené klamné cíle a výrobu titanu (%s). Rakety a letadla: magnety ze vzácných zemin pro kormidla a akční členy navádění (%s), titan pro draky a motory (%s) a superslitiny kobaltu a niklu pro proudové motory (%s; %s). Senzory a elektronika: čipy z nitridu gallia pro radary a elektronický boj (%s) a germaniová infračervená optika pro termovize a hlavice raket (%s). Baterie pro drony, vozidla a vojáky: lithium (%s) a grafitové anody (%s). V závorce je největší podíl jedné země v nejužší fázi dodávek." % (
                       T("w"), T("sb"), T("mn"), T("mg"), T("ree"), T("ti"), T("co"), T("ni"), T("ga"), T("ge"), T("li"), T("gr")), []))
-        q.append(("monitoring", "Jak OreOrbit monitoruje úzká hrdla dodavatelských řetězců?",
+        q.append(("monitoring", "Jak OreOrbit sleduje úzká místa dodavatelských řetězců?",
                   "OreOrbit sleduje %d dolů, rafinerií a továren na magnety a %s, po kterých se %s surovin dostává do Evropy. Družice každou lokalitu snímají každý týden: snímky Copernicus Sentinel-2, radar Sentinel-1, který vidí i přes mraky, a tepelné mapy Landsat. Automatická aktualizace každé tři hodiny kontroluje teplo v závodech, lodě v úžinách, zemětřesení a výstrahy před katastrofami u lokalit a ozbrojené konflikty u dodavatelského řetězce. Jednou měsíčně čte statistiky dovozu do EU (Eurostat Comext) pro každou surovinu a vede datovaný kalendář vývozních kontrol a regulačních termínů. Změna, například závod, u kterého zmizí tepelný signál, nový termín nebo skok podílu Číny na dovozu, se objeví v atlasu a v pondělním přehledu; klienti monitoringu ji dostanou týž den." % (
                       nsite, "%s obchodních tras" % w_cs(nroute), w_cs(c["minerals"]),), [("Otevřít atlas", "../?lang=cs"), ("O projektu", "about-cs.html")]))
         q.append(("uzka-mista", "Kde jsou úzká místa dopravy kritických surovin do Evropy?",
