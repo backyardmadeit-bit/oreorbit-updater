@@ -1,5 +1,10 @@
 # WordPress (bohemiadefense.com)
 
+## 25. 12. 2026: reference pod zakladatelem
+
+1. Elementor 5581: celý `home-en.html`; 6312: celý `home-cs.html`. Pod medailonkem zakladatele přibyl řádek s referencí od Spectral Spaces (souhlas z 29. 11. 2026; logo ani fotka se bez dalšího souhlasu nepřidávají).
+2. Regenerovat soubory a data, Purge All Caches.
+
 ## 25. 12. 2026: čeština
 
 1. `/david-madali-cz/`: celý `founder-cs.txt`; `/pravni-informace/`: celý `legal-cs.html`. Jen opravy formulací.
