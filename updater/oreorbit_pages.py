@@ -2225,8 +2225,8 @@ def china_controls_page(today):
     tl = [("Aug 2023", "Gallium and germanium need a Chinese export licence."), ("Sep 2024", "Antimony follows."),
           ("Dec 2024", "China says licences to export gallium, germanium and antimony to the United States will in principle not be granted: in effect a ban."),
           ("Feb 2025", "Tungsten, tellurium, bismuth, molybdenum and indium need export licences."),
-          ("Apr 2025", "Seven heavy rare earths, including dysprosium and terbium, need a licence for every export. This was never paused."),
-          ("Oct 2025", "A wider package: more rare earths, rare-earth equipment and technology, lithium batteries and graphite anodes, superhard materials, and the 0.1% rule for foreign-made products."),
+          ("Apr 2025", "Seven medium and heavy rare earths, including dysprosium and terbium, need a licence for every export. This was never paused."),
+          ("Oct 2025", "A wider package: more rare earths, rare-earth equipment and technology, lithium batteries and graphite anodes, superhard materials, and the 0.1% rule for certain listed products made outside China."),
           ("Nov 2025", "China pauses most of the October 2025 package until 10 November 2026, and suspends the de facto ban on gallium, germanium and antimony exports to the US until 27 November 2026."),
           ("Sep 2026", "The wider US–China trade truce is extended to 10 January 2027; the announcement does not mention the rare-earth pause."),
           ("9 Nov 2026", "China extends the pause on the October 2025 package by two months, from 11 November 2026 to 10 January 2027."),
@@ -2243,7 +2243,7 @@ def china_controls_page(today):
             continue
     past = [d for d in past if d.isoformat() <= today]
     as_of = "%d %s %d" % (max(past).day, max(past).strftime("%B"), max(past).year) if past else day(today)
-    lede = "China requires export licences for gallium, germanium, antimony, tungsten, seven heavy rare earths and more."
+    lede = "China requires export licences for gallium, germanium, antimony, tungsten, seven medium and heavy rare earths and more."
     for d, t in tl:      # the next dated step, so the answer on top moves on by itself
         try:
             nxt = dt.datetime.strptime(d, "%d %b %Y").date()
@@ -2253,9 +2253,9 @@ def china_controls_page(today):
             lede += " Next date: %d %s %d. %s" % (nxt.day, nxt.strftime("%B"), nxt.year, t)
             break
     qas = [("What is China's 0.1% rule?",
-            "A rule announced in October 2025 under which products made anywhere in the world that contain at least 0.1% Chinese-origin rare earths by value would need a Chinese export licence. It is paused until 10 January 2027."),
+            "A rule in MOFCOM Announcement No. 61 of October 2025. Certain listed items made outside China would need a Chinese export licence if listed Chinese-origin rare-earth materials make up at least 0.1% of their value. The announcement is paused until 10 January 2027."),
            ("Which minerals need a Chinese export licence today?",
-            "Among others gallium, germanium, antimony, tungsten and seven heavy rare earths including dysprosium and terbium. Licences are decided case by case, for every destination including Europe."),
+            "Among others gallium, germanium, antimony, tungsten and seven medium and heavy rare earths including dysprosium and terbium. Licences are decided case by case, for every destination including Europe."),
            ("What happens on 10 January 2027?",
             "China's pause on its October 2025 rare-earth package is due to end. The pause was first set to run until 10 November 2026; on 9 November 2026 China extended it by two months. China and the US have since agreed to extend the wider trade arrangements to 10 July 2027, but China's statement does not mention this pause. Check OreOrbit's deadline calendar for the latest status.")]
     body = ('<article style="--c:#f5c45c"><p class="kicker"><i></i>Explainer · export controls · as of %s</p><h1>China\'s export controls on critical minerals</h1>'
