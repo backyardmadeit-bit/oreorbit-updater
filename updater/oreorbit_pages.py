@@ -714,7 +714,7 @@ AB = {
              "BBC News Chinese has quoted him as an analyst (<a href=\"%(bbc)s\" rel=\"noopener\">July 2025</a>). His background is in economics, economic diplomacy at the Czech Ministry of Foreign Affairs and export consulting at CzechTrade, where he set up a cluster of 12 security-industry companies.",
              "<a href=\"https://madali.cz/\">madali.cz</a> · <a href=\"https://www.linkedin.com/in/davidmadali/\">LinkedIn</a> · <a href=\"https://bohemiadefense.com/david-madali/\">Founder page</a>"),
         work="Find out where your product stops.", cta="See services and prices", cta_href="services.html",
-        second="<a href=\"../oreorbit-sample-assessment.pdf\">Read a sample review (PDF)</a>",
+        second="<a href=\"../oreorbit-sample-assessment.pdf?v=2\">Read a sample review (PDF)</a>",
         more="More.",
         fold=(("How it works", "<p>Everything comes from public sources, named and dated on the page where it is used. An automatic updater collects and processes the data every three hours and rebuilds these pages every day. Stories found automatically are labelled as not checked. OreOrbit shows measurements and the public record; it does not forecast and is not investment or legal advice.</p><p>The full list of sources and their licences is on the <a href=\"legal.html\">legal page</a>.</p>"),
               ("Everything in the atlas", "<ul class=\"plain\"><li>%(n_sites)d sites, %(n_routes)s and the chokepoints between them.</li><li>Sentinel-2 photos, ground cleared since 2018, Sentinel-1 radar and Landsat heat maps.</li><li>Heat at the plants, ships at the chokepoints, earthquakes, disaster alerts and conflict near the supply chain.</li><li>A <a href=\"index.html\">library</a> of pages on every material and site, and plain <a href=\"faq.html\">questions and answers</a>.</li></ul>"),
@@ -873,7 +873,7 @@ def services_body(lang, subj):
         for i, (name, w, a, b) in enumerate(t["bars"]))
     way = lambda x, href: ('<div><p class="sv-big">%s</p><h3>%s</h3><p>%s</p><a href="%s">%s</a></div>' % (x[0], x[2], x[3], href, x[4]))
     return ('<div class="sv"><div class="sv-hero"><div><h1>%s</h1><p class="lede">%s</p>'
-            '<p class="open"><a class="cta" href="%s">%s</a> &nbsp; <a href="../oreorbit-sample-assessment.pdf">%s</a></p></div>'
+            '<p class="open"><a class="cta" href="%s">%s</a> &nbsp; <a href="../oreorbit-sample-assessment.pdf?v=2">%s</a></p></div>'
             '<figure class="sv-fig"><input type="radio" name="sv" id="sv-1" checked><input type="radio" name="sv" id="sv-2"><figcaption>%s</figcaption><p class="sv-head"><span class="sv-a">%s</span><span class="sv-b">%s</span></p>'
             '<ul>%s</ul><div class="sv-sw"><label for="sv-1">%s</label><label for="sv-2">%s</label></div></figure></div>'
             % (t["h1"], t["lede"], s, t["call"], t["sample"], t["cap"], t["h_a"], t["h_b"], bars, t["sw"][0], t["sw"][1])

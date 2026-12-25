@@ -543,7 +543,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
           ${sign ? `<dd><a class="btn ghost small" href="${esc(sign)}" target="_blank" rel="noopener">${T("Get the Monday brief by email", "Pondělní přehled e-mailem")}</a></dd>` : ""}</div>
         <div class="tm-o"><dt><span class="tm-n">${T("After a call", "Po hovoru")}</span>${T("Article 24 readiness review", "Připravenost na článek 24")}</dt>
           <dd>${T("One product line, worked through with your engineers and buyers: the parts and suppliers behind it, where their materials are mined and refined, the stock you hold and what each export control would do to it. You get an assessment your board can sign, and a named analyst checks every figure in it.", "Jednu produktovou řadu projdeme s vašimi konstruktéry a nákupčími: díly a dodavatelé, kde se jejich suroviny těží a zpracovávají, jaké máte zásoby a co by s nimi udělala každá vývozní kontrola. Dostanete posouzení, které může vedení podepsat, a každý údaj v něm zkontroluje jmenovaný analytik.")}</dd>
-          <dd><a href="oreorbit-sample-assessment.pdf">${T("Read a sample review (PDF, 7 pages)", "Ukázkové posouzení (PDF, 7 stran, anglicky)")}</a> · <a href="${O.LANG === "cs" ? "p/services-cs.html" : "p/services.html"}">${T("Services and prices", "Služby a ceny")}</a></dd></div>
+          <dd><a href="oreorbit-sample-assessment.pdf?v=2">${T("Read a sample review (PDF, 7 pages)", "Ukázkové posouzení (PDF, 7 stran, anglicky)")}</a> · <a href="${O.LANG === "cs" ? "p/services-cs.html" : "p/services.html"}">${T("Services and prices", "Služby a ceny")}</a></dd></div>
         <div class="tm-o"><dt><span class="tm-n">${T("€" + MP + " a month", MP + " € měsíčně")}</span>${T("Monitoring for your register", "Sledování pro váš registr")}</dt>
           <dd>${T("We watch your minerals, their sites and deadlines around the clock. You hear from us when something changes, and every Monday. Ask us one question a month: a person answers within two working days.", "Nepřetržitě hlídáme vaše suroviny, jejich lokality a termíny. Ozveme se, jakmile se něco změní, a pak každé pondělí. Jednou měsíčně se nás můžete na cokoli zeptat: odpoví člověk do dvou pracovních dnů.")}</dd></div>
       </dl>
@@ -1179,7 +1179,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
           `<p>${esc(T("Analyst of the defence industry, critical raw materials and the space economy. Creator of OreOrbit, quoted by BBC News.", "Analytik obranného průmyslu, kritických surovin a kosmické ekonomiky. Autor atlasu OreOrbit, citovala ho BBC News."))}</p>` +
           `<p class="wx-dots">${DOTS.map((c) => `<i style="--c:${c}"></i>`).join("")}<span><a href="https://bohemiadefense.com"><b>Bohemia Defense</b></a> · <a href="./">OreOrbit</a> · <a href="https://madali.cz" rel="author">madali.cz</a></span></p></div></div>` +
           `<div class="wx-act"><p class="wx-big">${esc(T("Start with a", "Začněte"))} <b>${esc(T("free 30-minute call.", "bezplatným 30minutovým hovorem."))}</b></p><p>${esc(T("We pick one product line and the people for two working sessions.", "Společně vybereme jednu produktovou řadu a lidi na dvě pracovní schůzky."))}</p>` +
-          `<div class="wx-btns"><a class="btn" href="${ask(T("OreOrbit readiness review: intro call", "OreOrbit: úvodní hovor"))}">${esc(T("Book an intro call", "Domluvit hovor"))}</a><a class="btn ghost" href="oreorbit-sample-assessment.pdf">${esc(T("Sample review", "Ukázkové posouzení"))}</a><a class="btn ghost" href="p/services.html">${esc(T("All services", "Všechny služby"))}</a></div></div></div>` +
+          `<div class="wx-btns"><a class="btn" href="${ask(T("OreOrbit readiness review: intro call", "OreOrbit: úvodní hovor"))}">${esc(T("Book an intro call", "Domluvit hovor"))}</a><a class="btn ghost" href="oreorbit-sample-assessment.pdf?v=2">${esc(T("Sample review", "Ukázkové posouzení"))}</a><a class="btn ghost" href="p/services.html">${esc(T("All services", "Všechny služby"))}</a></div></div></div>` +
         `<p class="wx-vat">${esc(T("Prices exclude VAT where it applies.", "Ceny jsou bez DPH, pokud se uplatňuje."))}</p>`;
       tm.appendChild(box);
       new MutationObserver(() => { if (!tm.contains(box)) tm.appendChild(box); }).observe(tm, { childList: true });
@@ -1925,7 +1925,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.after(lab);
     }
     const foot = document.querySelector(".oo-foot, footer .foot-links");
-    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 154"; (document.querySelector("footer") || document.body).appendChild(s); }
+    if (foot && !document.querySelector(".oo-build")) { const s = document.createElement("span"); s.className = "oo-build"; s.textContent = "build 155"; (document.querySelector("footer") || document.body).appendChild(s); }
   }
   try { v30(); } catch (e) { /* the atlas works without it */ }
 
