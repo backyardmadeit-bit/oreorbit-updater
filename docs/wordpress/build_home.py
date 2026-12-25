@@ -30,7 +30,10 @@ L = {
         bk_h="The Quiet War", bk_p="A book on who controls Europe’s critical raw materials. Free to read.", bk_a="Read the book",
         an_h="Latest analysis", mon_alt="A sample Monday e-mail from OreOrbit", mon_cap="This is your Monday.", mon_hint="Scroll to read the whole e-mail.", mon_full="Read the whole e-mail",
         fd_h="David Madali", fd_p="Prague-based analyst of the defence industry and critical raw materials. Founded Bohemia Defense in 2024 and built OreOrbit.",
-        fd_a="Founder page", copy="Copy email", copied="Copied", li="LinkedIn", intro="Book a 30-minute intro call",
+        fd_a="Founder page",
+        rf_q="“He worked fast, to the point and with a&nbsp;good knowledge of the field.”",
+        rf_t="“David Madali prepared an overview of ten Czech defence and space companies where our technology could be used, including how to approach them.”",
+        rf_n="Prof. Dalibor Štys", rf_f="Spectral Spaces", copy="Copy email", copied="Copied", li="LinkedIn", intro="Book a 30-minute intro call",
         foot="Bohemia Defense, defence-industry analysis from Prague", ft=("Legal", "OreOrbit", "OreOrbit library", "Data licences"),
         cred="Contains modified Copernicus Sentinel data 2026",
     ),
@@ -52,7 +55,10 @@ L = {
         bk_h="Na čem stojí evropská obrana", bk_p="Kniha o&nbsp;tom, kdo ovládá kritické suroviny pro Evropu. Zdarma ke čtení.", bk_a="Číst knihu",
         an_h="Nejnovější analýzy", mon_alt="Ukázka pondělního e-mailu OreOrbit", mon_cap="Takhle vypadá vaše pondělí.", mon_hint="Posouváním si přečtete celý e-mail.", mon_full="Otevřít celý e-mail",
         fd_h="David Madali", fd_p="Analytik obranného průmyslu a&nbsp;kritických surovin z&nbsp;Prahy. V&nbsp;roce 2024 založil Bohemia Defense a&nbsp;vytvořil OreOrbit.",
-        fd_a="Stránka zakladatele", copy="Zkopírovat e-mail", copied="Zkopírováno", li="LinkedIn", intro="Domluvit 30minutový hovor",
+        fd_a="Stránka zakladatele",
+        rf_q="„Pracoval rychle, věcně a&nbsp;s&nbsp;dobrou znalostí oboru.“",
+        rf_t="„David Madali pro nás připravil přehled deseti českých firem z&nbsp;obranného a&nbsp;kosmického průmyslu, kde by naše technologie mohla najít uplatnění, včetně postupu, jak je oslovit.“",
+        rf_n="Prof. RNDr. Dalibor Štys, CSc.", rf_f="Spectral Spaces s.r.o.", copy="Zkopírovat e-mail", copied="Zkopírováno", li="LinkedIn", intro="Domluvit 30minutový hovor",
         foot="Bohemia Defense, analýzy obranného průmyslu z&nbsp;Prahy", ft=("Právní informace", "OreOrbit", "Knihovna OreOrbit", "Licence dat"),
         cred="Obsahuje upravená data Copernicus Sentinel 2026",
     ),
@@ -119,6 +125,11 @@ html,body{background:#050607!important;overflow-x:hidden}
 .bdl .who{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
 .bdl .who img{display:block;width:100%;height:auto}
 .bdl .who p{margin-top:18px;max-width:30em;color:#a3aaae}
+.bdl .ref{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px clamp(28px,5vw,80px);align-items:baseline;margin-top:clamp(48px,6vw,80px);padding-top:clamp(36px,4vw,56px);border-top:1px solid rgba(236,238,233,.14)}
+.bdl .ref blockquote{grid-column:2;grid-row:1;border:0!important;background:none!important;font-style:normal!important;quotes:none}.bdl .ref blockquote:before,.bdl .ref blockquote:after{content:none!important}
+.bdl .ref .by{grid-column:1;grid-row:1}.bdl .ref .by p{font-size:15px;color:#a3aaae}.bdl .ref .by p:first-child{font-size:18px;color:#eceee9}
+.bdl .ref .q{font-size:clamp(28px,3.4vw,52px);font-weight:300;line-height:1.15;max-width:17em;color:#eceee9;text-wrap:balance;text-indent:-.42em}
+.bdl .ref .full{margin-top:20px;max-width:34em;color:#a3aaae;text-indent:-.42em;text-wrap:pretty}
 .bdl .mail{display:block;margin-top:36px;font-size:clamp(34px,7vw,112px);font-weight:300;line-height:1.1;letter-spacing:-.03em!important;overflow-wrap:anywhere}
 .bdl button{background:none!important;border:0!important;color:#eceee9!important;cursor:pointer;font-size:18px;text-decoration:underline;text-underline-offset:6px;padding:10px 0!important;border-radius:0!important}
 .bdl footer{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;padding:32px clamp(20px,4vw,56px);border-top:1px solid rgba(236,238,233,.1);font-size:14px;color:#6f777c}
@@ -128,7 +139,8 @@ html,body{background:#050607!important;overflow-x:hidden}
 .bdl .hero picture img{transform:translateY(46%)}
 .bdl nav.top{gap:18px;padding-top:4px}
 .bdl h1{font-size:11.4vw}
-.bdl .sat,.bdl .plan,.bdl .who,.bdl .monrow{grid-template-columns:minmax(0,1fr)}
+.bdl .sat,.bdl .plan,.bdl .who,.bdl .monrow,.bdl .ref{grid-template-columns:minmax(0,1fr)}
+.bdl .ref blockquote,.bdl .ref .by{grid-column:1;grid-row:auto}
 .bdl .plan{gap:8px}
 .bdl ul.posts li{grid-template-columns:minmax(0,1fr);gap:4px}.bdl ul.posts li.pic{grid-template-columns:minmax(0,1fr)}.bdl ul.posts a.th{margin-bottom:12px}
 .bdl .who img{max-width:240px}
@@ -186,7 +198,8 @@ def page(lang):
 <section class="w" id="book"><div class="bk"><div><h2>{bk_h}</h2><p class="lead">{bk_p}</p><div class="row"><a class="u" href="{book}">{bk_a}</a></div></div><a class="cov" href="{book}"><img src="{book}img/cover.jpg?v=2412i" alt="{bk_h}" width="1600" height="2400" loading="lazy" decoding="async"></a></div></section>
 <section class="w" id="publications"><h2>{an_h}</h2><ul class="posts"></ul></section>
 <section class="w" id="founder"><div class="who"><img src="{a}img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy" decoding="async">
-<div><h2>{fd_h}</h2><p>{fd_p}</p><div class="row"><a class="u" href="{founder}">{fd_a}</a><a class="u" href="https://madali.cz/"{ext}>madali.cz</a><a class="u" href="https://www.bbc.com/zhongwen/articles/cy8gjpe7xp8o/trad"{ext}>BBC News</a></div></div></div></section>
+<div><h2>{fd_h}</h2><p>{fd_p}</p><div class="row"><a class="u" href="{founder}">{fd_a}</a><a class="u" href="https://madali.cz/"{ext}>madali.cz</a><a class="u" href="https://www.bbc.com/zhongwen/articles/cy8gjpe7xp8o/trad"{ext}>BBC News</a></div></div></div>
+<div class="ref"><blockquote><p class="q">{rf_q}</p><p class="full">{rf_t}</p></blockquote><div class="by"><p>{rf_n}</p><p>{rf_f}</p></div></div></section>
 <section class="w" id="kontakt"><h2 id="contact">{n3}</h2><a class="mail" href="mailto:david@madali.cz">david@madali.cz</a>
 <div class="row"><button type="button" data-addr="david@madali.cz" data-done="{copied}">{copy}</button><a class="u" href="{cal}"{ext}>{intro}</a><a class="u" href="https://www.linkedin.com/in/davidmadali/"{ext}>{li}</a></div></section>
 <footer><span>{foot}<br>David Madali · IČO 22229957</span><nav><a href="{legal}">{f0}</a><a href="{atlas}">{f1}</a><a href="{lib}">{f2}</a><a href="{a}p/legal.html">{f3}</a></nav></footer>
@@ -195,7 +208,7 @@ def page(lang):
            n0=nav[0], n1=nav[1], n2=nav[2], n3=nav[3], o0=c["other"][0], o1=c["other"][1], o2=c["other"][2],
            h0=c["h1"][0], h1=c["h1"][1], f0=c["ft"][0], f1=c["ft"][1], f2=c["ft"][2], f3=c["ft"][3],
            **{k: c[k] for k in ("locale", "atlas", "lib", "svc", "teams", "book", "legal", "founder", "lede", "open", "cred", "oo_h", "oo_p", "lib_t",
-                                "sv_h", "note", "call", "start", "full", "bk_h", "bk_p", "bk_a", "an_h", "mon_alt", "mon_cap", "mon_hint", "mon_full", "fd_h", "fd_p", "fd_a", "copied", "copy", "intro", "li", "foot")})
+                                "sv_h", "note", "call", "start", "full", "bk_h", "bk_p", "bk_a", "an_h", "mon_alt", "mon_cap", "mon_hint", "mon_full", "fd_h", "fd_p", "fd_a", "rf_q", "rf_t", "rf_n", "rf_f", "copied", "copy", "intro", "li", "foot")})
     return "<style>" + CSS + "</style>\n" + body + JS + "\n"
 
 
