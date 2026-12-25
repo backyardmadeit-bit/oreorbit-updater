@@ -1,5 +1,10 @@
 # WordPress (bohemiadefense.com)
 
+## 25. 12. 2026: nová obálka knihy
+
+1. Elementor 5581: celý `home-en.html`; 6312: celý `home-cs.html`. Obrázek obálky dostal `?v=2412i`, jinak CDN ukazuje starou obálku ještě 30 dní.
+2. Regenerovat soubory a data, Purge All Caches.
+
 ## 25. 12. 2026: čeština
 
 1. `/david-madali-cz/`: celý `founder-cs.txt`; `/pravni-informace/`: celý `legal-cs.html`. Jen opravy formulací.
