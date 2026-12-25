@@ -19,7 +19,7 @@ Bohemia Defense is a project and brand run by David Madali, sole trader, Prague,
 ## Key facts (November 2026)
 - Europe's defence and space industries depend on twelve critical raw materials: rare earths, titanium, tungsten, antimony, magnesium, manganese, gallium, germanium, lithium, cobalt, nickel and graphite. For most of them one country, usually China, holds more than 65% of at least one stage of world supply (shares by stage on the FAQ and the material pages, from USGS Mineral Commodity Summaries 2026 and the IEA Global Critical Minerals Outlook 2026).
 - The EU Critical Raw Materials Act (Regulation (EU) 2024/1252, in force since 23 May 2024) sets 2030 benchmarks: at least 10% of the EU's annual consumption of strategic raw materials extracted in the EU, 40% processed and 25% recycled, and no more than 65% of any strategic raw material from a single third country at any stage.
-- China's October 2025 export-control package is paused; on 9 November 2026 China extended the pause to 10 January 2027. Its licences for gallium, germanium, antimony, tungsten and seven heavy rare earths still apply.
+- China's October 2025 export-control package is paused; on 9 November 2026 China extended the pause to 10 January 2027. Its licences for gallium, germanium, antimony, tungsten and seven medium and heavy rare earths still apply.
 - The OreOrbit Dependency Index is China's monthly share of the value of EU imports of all twelve minerals, from Eurostat Comext data, free to quote with credit.
 
 ## OreOrbit
