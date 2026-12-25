@@ -1,5 +1,11 @@
 # WordPress (bohemiadefense.com)
 
+## 25. 12. 2026: vlastní stránka 404
+
+1. Code Snippets → nový snippet typu PHP, název „oo 404 page“, spouštět na webu (front end): vložit celý obsah `not-found-page.php`. Stránka 404 šablony měla skoro bílý nadpis na bílé kartě a uříznuté tlačítko hledání.
+2. Performance → Purge All Caches.
+3. Ověřit `https://bohemiadefense.com/neexistuje/` i `/atlas/neexistuje.html`: stav 404 a tmavá stránka v obou jazycích.
+
 ## 24. 12. 2026: karta Monitoringu na domovských stránkách
 
 1. `home-en.html` → Elementor stránka 5581 (https://bohemiadefense.com/wp-admin/post.php?post=5581&action=elementor), widget HTML: klikněte do kódu, Ctrl+A, vložte celý soubor. Mění se jen věta v kartě Monitoring (upozornění v den změny a osobní pondělní vydání).
