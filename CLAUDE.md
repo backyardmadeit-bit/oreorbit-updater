@@ -63,7 +63,7 @@ Mg and Mn were added in Nov 2026. Sources: USGS MCS 2026 for Mg (China 86 % of p
 - pages: `SLUG`, `COL`, `MAT_CS`, `PRODUCTS`
 - `reference.json`
 - BD homepage and founder pages
-- madali.cz: `COL`, buttons, names, `__D.sites`
+- madali.cz: counts in the bios, JSON-LD and `llms.txt` (no mineral list or globe)
 - brand book p. 11 and p. 21
 - OG image
 - `llms.txt`
