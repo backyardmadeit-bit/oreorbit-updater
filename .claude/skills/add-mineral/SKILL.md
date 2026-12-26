@@ -124,13 +124,10 @@ To remove a mineral, run it with the mineral as `--like` and a dummy new id (`to
   - the README
 - The minerals line in `CLAUDE.md`, `atlas/CLAUDE.md` and `updater/CLAUDE.md`. If `~/.claude/CLAUDE.md` exists on this machine, update its minerals list and counts too.
 
-**madali.cz** (separate checkout and PR):
-- `index.html` and `cs/index.html`:
-  - the `data-m` buttons
-  - `__D` names and sites
-  - `COL` and `ORDER`
-  - JSON-LD `knowsAbout`
+**madali.cz** (separate checkout and PR). The page holds no mineral list, globe or map, only counts in text:
+- `index.html` and `cs/index.html`: the speaking topics and the long bio, and the JSON-LD `knowsAbout` and descriptions
 - `llms.txt`
+- The atlas screenshot inside the scroll film (`film/`) shows the site count. It is pre-rendered, so a new one needs a render; tell David rather than editing frames.
 
 **Not text, so done by hand:**
 - **OG image `og-oreorbit-v3.png`**: it carries the brand line over the globe and states no counts. Re-render only if the look of the globe changes, at 1200×630 under a new filename. Then point `og:image`, `twitter:image` and the alt text at it in `atlas/index.html` and `updater/oreorbit_pages.py`. After the deploy, David re-scrapes it (LinkedIn Post Inspector, Facebook Sharing Debugger).
