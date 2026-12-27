@@ -96,3 +96,4 @@ The root `CLAUDE.md` covers the rules, minerals, business model, brand and check
 - Robot: `ATLAS_KEY`, `FIRMS_MAP_KEY`, `FRED_API_KEY`, `AISSTREAM_KEY`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`.
 - Atlas deploy: `FTP_HOST`, `FTP_USER`, `FTP_PASS`, `SFTP_KEY` (+ variable `FTP_PROTOCOL=sftp`).
 - Never print their values.
+- **Satellite pictures must cover the whole box** (27 Dec 2026): `s2_clear_scene` rejects a scene with more than 0.5 % "no data", because the edge of a satellite pass leaves a black wedge (it happened at Metlen and IMIP).
