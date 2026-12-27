@@ -131,9 +131,9 @@
     photo.scale.set(r.w, r.h, 1); photo.position.set(wx(r.x + r.w / 2), wy(r.y + r.h / 2), 0);
 
     /* ruda → důl → místa → David */
-    var a1 = sm(.5, .98, u), m2 = sm(1.3, 1.9, u), m3 = sm(3.2, 3.9, u), m4 = sm(4.2, 4.9, u), m5 = u < 5.475 ? 0 : 1;
+    var a1 = sm(.5, .98, u), m2 = sm(1.3, 1.9, u), m3 = sm(3.2, 3.9, u), m4 = sm(4.2, 4.9, u), m5 = u < 5.455 ? 0 : 1;
     /* k portrétu přes tmu: fotka míst zhasne a teprve pak se rozsvítí David */
-    var gone = sm(5.05, 5.45, u), back = sm(5.5, 5.95, u);
+    var gone = sm(5.05, 5.45, u), back = sm(5.46, 5.75, u);
     U.fade.value = m5 ? back : 1 - gone;
     U.a1.value = a1; U.m2.value = m2; U.m3.value = m3; U.m4.value = m4; U.m5.value = m5;
     morph.visible = u > .5;
@@ -181,7 +181,11 @@
     cards.forEach(function (c) {
       var at = +c.getAttribute('data-at'), till = +(c.getAttribute('data-to') || at);
       var d = cur < at ? at - cur : cur > till ? cur - till : 0;
-      var o = Math.round((at === 0 ? 1 - sm(.03, .13, d) : 1 - sm(.18, at === 1 ? .34 : .4, d)) * 100) / 100;
+      /* analýzy zhasnou dřív a jméno zakladatele se ukáže ještě ve tmě před portrétem, aby obraz nezůstal prázdný */
+      var lo = .18, hi = at === 1 ? .34 : .4;
+      if (at === 3 && cur > till) { lo = .12; hi = .3; }
+      if (at === END) { lo = .56; hi = .7; }
+      var o = Math.round((at === 0 ? 1 - sm(.03, .13, d) : 1 - sm(lo, hi, d)) * 100) / 100;
       if (c._o !== o) { c._o = o; c.style.opacity = o; c.classList.toggle('off', o < .01); }
     });
     var now3 = clamp(Math.round(cur) - 3, 0, 2);
