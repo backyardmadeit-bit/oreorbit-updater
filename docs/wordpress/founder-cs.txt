@@ -40,7 +40,7 @@ body .entry-title,body .entry-header{display:none !important}
     <img src="https://bohemiadefense.com/atlas/img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy">
     <div>
       <h1>David Madali</h1>
-      <p class="dm-claim">Každá raketa začíná v&nbsp;dole.</p>
+      <p class="dm-claim">O&nbsp;titulek napřed.</p>
       <p class="dm-lede">Zakladatel Bohemia Defense. Pražský analytik obranného průmyslu, kritických surovin a&nbsp;kosmické ekonomiky a&nbsp;autor OreOrbit, otevřeného atlasu surovin, na kterých stojí evropská obrana.</p>
     </div>
   </div>
@@ -56,8 +56,8 @@ body .entry-title,body .entry-header{display:none !important}
     <p>Čínská služba BBC News mě citovala jako analytika k&nbsp;bezpečnosti návštěvy tchajwanské viceprezidentky v&nbsp;Praze, červenec 2025. <a href="https://www.bbc.com/zhongwen/articles/cy8gjpe7xp8o/trad" rel="noopener">Číst článek</a></p>
   </div></div>
   <div class="dm-row"><h2>Zkušenosti</h2><ul>
-    <li><b>Ministerstvo zahraničních věcí ČR</b>Ekonomická diplomacie v&nbsp;kanceláři hlavního ekonoma: makroekonomické analýzy a&nbsp;podklady pro ministra a&nbsp;obchodní delegace.</li>
-    <li><b>CzechTrade</b>Exportní poradenství; založil jsem neformální klastr Chytrá bezpečnost, který sdružuje dvanáct firem z&nbsp;bezpečnostního průmyslu z&nbsp;ČR a&nbsp;Evropy.</li>
+    <li><b>Ministerstvo zahraničních věcí ČR</b>Ekonomická diplomacie v&nbsp;kanceláři hlavního ekonoma: makroekonomické analýzy a&nbsp;podklady pro nejvyšší vedení ministerstva.</li>
+    <li><b>CzechTrade</b>Exportní poradenství; podílel jsem se na vzniku neformálního klastru Chytrá bezpečnost, který sdružuje dvanáct firem z&nbsp;bezpečnostního průmyslu z&nbsp;ČR a&nbsp;Evropy.</li>
     <li><b>Kurzy</b>EUSPA, Agentura EU pro kosmický program: kosmické technologie a&nbsp;budování kosmického byznysu. Kontrarozvědná příprava NATO (ADL 135). OSINT.</li>
   </ul></div>
   <div class="dm-row"><h2>Spolupráce</h2><div>

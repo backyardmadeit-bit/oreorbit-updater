@@ -1,5 +1,13 @@
 # WordPress (bohemiadefense.com)
 
+## 27. 12. 2026: stránky zakladatele a osobní claim
+
+1. `/david-madali/`: celý `founder-en.txt`; `/david-madali-cz/`: celý `founder-cs.txt`. Pod jménem je osobní claim místo věty OreOrbitu, klastr „helped set up“ / „podílel jsem se na vzniku“.
+2. Code Snippets id 8: celý blok z `jsonld-sitewide.html` (bez odkazu na nepoužívaný profil X).
+3. Code Snippets, nový PHP snippet „oo one David Madali“: celý `one-person.php`. Rank Math jinak vypisuje druhou osobu s adresou `/author/david-madali/`.
+4. Rank Math u obou stránek: titulek, popis a obrázek pro sdílení s portrétem; v nastavení sociálních sítí prázdné pole Twitter.
+5. VEDOS: `llms.txt`. Nakonec Purge All Caches.
+
 ## 25. 12. 2026: reference pod zakladatelem
 
 1. Elementor 5581: celý `home-en.html`; 6312: celý `home-cs.html`. Pod medailonkem zakladatele přibyl řádek s referencí od Spectral Spaces (souhlas z 29. 11. 2026; logo ani fotka se bez dalšího souhlasu nepřidávají).
