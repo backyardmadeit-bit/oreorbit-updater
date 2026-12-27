@@ -181,7 +181,11 @@
     cards.forEach(function (c) {
       var at = +c.getAttribute('data-at'), till = +(c.getAttribute('data-to') || at);
       var d = cur < at ? at - cur : cur > till ? cur - till : 0;
-      var o = Math.round((at === 0 ? 1 - sm(.03, .13, d) : 1 - sm(.18, at === 1 ? .34 : .4, d)) * 100) / 100;
+      /* analýzy zhasnou dřív a jméno zakladatele se ukáže ještě ve tmě před portrétem, aby obraz nezůstal prázdný */
+      var lo = .18, hi = at === 1 ? .34 : .4;
+      if (at === 3 && cur > till) { lo = .12; hi = .3; }
+      if (at === END) { lo = .56; hi = .7; }
+      var o = Math.round((at === 0 ? 1 - sm(.03, .13, d) : 1 - sm(lo, hi, d)) * 100) / 100;
       if (c._o !== o) { c._o = o; c.style.opacity = o; c.classList.toggle('off', o < .01); }
     });
     var now3 = clamp(Math.round(cur) - 3, 0, 2);
