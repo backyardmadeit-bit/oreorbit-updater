@@ -15,8 +15,8 @@
     if (/^mailto:/.test(h)) hit('act:mail'); else if (/services(-cs)?\.html/.test(h)) hit('act:services'); else if (/linkedin\.com/.test(h)) hit('act:linkedin');
   });
   /* Analýzy: tři nejnovější články. Myš je otevře najetím, klik nebo ťuknutí je otevře a zavře. */
-  var an = document.getElementById('bd-an'), dd = an.parentNode, drop = document.getElementById('bd-dd'), pinned = false, timer = 0;
-  function show(on) { clearTimeout(timer); drop.hidden = !on; an.setAttribute('aria-expanded', on); if (!on) pinned = false; }
+  var an = document.getElementById('bd-an'), dd = an.parentNode, drop = document.getElementById('bd-dd'), pinned = false, timer = 0, openedAt = 0;
+  function show(on) { clearTimeout(timer); if (on && drop.hidden) openedAt = scrollY; drop.hidden = !on; an.setAttribute('aria-expanded', on); if (!on) pinned = false; }
   an.setAttribute('role', 'button');
   an.addEventListener('click', function (e) { e.preventDefault(); if (pinned) show(false); else { show(true); pinned = true; } });
   an.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); an.click(); } });
@@ -25,7 +25,12 @@
   dd.addEventListener('focusout', function (e) { if (e.relatedTarget && !dd.contains(e.relatedTarget)) show(false); });
   document.addEventListener('pointerdown', function (e) { if (!dd.contains(e.target)) show(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !drop.hidden) { show(false); an.focus(); } });
-  addEventListener('scroll', function () { if (!drop.hidden && scrollY > root.getBoundingClientRect().top + scrollY + 80) show(false); }, { passive: true });
+  addEventListener('scroll', function () { if (!drop.hidden && Math.abs(scrollY - openedAt) > 80) show(false); }, { passive: true });
+  /* Hlavička drží nahoře; po odrolování dostane pozadí. Logo vrací na začátek. */
+  var head = root.querySelector('header');
+  function solid() { head.classList.toggle('sol', scrollY > 8); }
+  addEventListener('scroll', solid, { passive: true }); solid();
+  head.querySelector('b a').addEventListener('click', function (e) { e.preventDefault(); show(false); scrollTo(0, 0); });
   [].forEach.call(root.querySelectorAll('a[href="#contact"]'), function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); });
   });
