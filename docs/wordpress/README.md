@@ -1,5 +1,12 @@
 # WordPress (bohemiadefense.com)
 
+## 27. 12. 2026: nová úvodní stránka (scrollovací příběh)
+
+1. Elementor 5581: celý `home-en.html`; 6312: celý `home-cs.html`. Nová stránka: wolfram od výstřelu k dolu, tři nejnovější analýzy, zakladatel, reference, BBC, Monitoring, kontakt, otázky a odpovědi.
+2. Skripty a obrázky jsou v `atlas/home/` a nasazují se s atlasem. Po jejich změně zvyšte `V` v `build_home.py`, spusťte ho a vložte obě stránky znovu.
+3. Text a styl upravujte v `home.tpl.html`, ne v `home-*.html`.
+4. Regenerovat soubory a data, Purge All Caches.
+
 ## 27. 12. 2026 (odpoledne): nový osobní claim
 
 1. `/david-madali/` a `/david-madali-cz/`: řádek `dm-claim` podle `founder-en.txt` a `founder-cs.txt`.

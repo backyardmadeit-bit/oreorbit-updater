@@ -1,0 +1,238 @@
+<style>
+@font-face{font-family:'HG';font-display:swap;font-weight:100 900;src:url(/atlas/fonts/hanken-grotesk-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'HG';font-display:swap;font-weight:100 900;src:url(/atlas/fonts/hanken-grotesk-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+html,body{margin:0!important;padding:0!important;background:#050607!important;overflow-x:clip}
+#bd{width:100vw;margin-left:calc(50% - 50vw);text-align:left}
+#bd{--paper:#eceee9;--dim:#9aa0a3;--line:rgba(236,238,233,.16);--pad:20px;background:#050607;color:var(--paper);font:400 17px/1.5 'HG',system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative;overflow-x:clip}
+#bd *{box-sizing:border-box}
+#bd h1,#bd h2,#bd h3,#bd p,#bd a,#bd li,#bd span,#bd blockquote,#bd footer,#bd nav{font-family:'HG',system-ui,sans-serif!important;text-transform:none!important;letter-spacing:normal}
+#bd h1,#bd h2,#bd h3{color:var(--paper)!important;font-weight:400!important;letter-spacing:-.012em}
+#bd a,#bd a:visited{color:inherit;box-shadow:none!important}
+#bd blockquote{margin:0!important;padding:0!important;border:0!important;background:none!important;font-style:normal!important;quotes:none}
+#bd blockquote::before,#bd blockquote::after{content:none!important}
+#bd ul{margin-left:0!important}#bd li{margin:0;list-style:none}
+#bd img{max-width:100%}
+#bd .anc{display:block;height:0}
+.e-con:has(#bd),.e-con:has(#bd)>.e-con-inner,.elementor-widget:has(#bd){padding:0!important;margin-top:0!important;margin-bottom:0!important;gap:0!important}
+#bd a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgba(236,238,233,.45)}
+#bd a:hover{text-decoration-color:var(--paper)}
+#bd a:focus-visible,#bd button:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+#bd h1,#bd h2,#bd h3{margin:0;font-weight:400;text-wrap:balance}
+#bd p{margin:0;text-wrap:pretty}
+#bd header{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px var(--pad);min-height:60px}
+#bd header b{font-weight:600;font-size:15px;white-space:nowrap}
+#bd .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#bd nav{display:flex;gap:16px;align-items:center;font-size:14px}
+#bd nav a,#bd header b a{text-decoration:none;padding:12px 0}
+#bd .wide{display:none}
+#bd-c{position:fixed;left:0;top:0;width:100%;height:100lvh;display:block;z-index:1}
+#bd-lvh{position:fixed;visibility:hidden;top:0;height:100lvh;width:0}
+#bd-svh{position:fixed;visibility:hidden;top:0;height:100svh;width:0}
+#bd .sp{height:120svh}
+#bd .sp:last-of-type{height:100svh}
+#bd .card{position:fixed;z-index:3;left:var(--pad);right:var(--pad);bottom:calc(24px + env(safe-area-inset-bottom));pointer-events:none}
+#bd .card a{pointer-events:auto}
+#bd section:first-of-type .card{bottom:auto;top:70vh}
+#bd h1{font-size:clamp(34px,9.4vw,46px);line-height:1.04;letter-spacing:-.015em}
+#bd h2{font-size:clamp(30px,8.2vw,42px);line-height:1.06;letter-spacing:-.012em}
+#bd .card p{margin-top:12px;color:var(--dim);max-width:34ch}
+#bd .card p.cap{font-size:13px;margin-top:14px}
+#bd .end{position:relative;z-index:4;background:#050607;padding:48px var(--pad) 40px}
+#bd .end h2{max-width:14ch}
+#bd .list{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid var(--line)}
+#bd .list li{border-bottom:1px solid var(--line)}
+#bd .list a{display:block;padding:10px 0;text-wrap:balance;text-decoration:none;pointer-events:auto}
+#bd .list span{display:block;font-size:16px;line-height:1.3}
+#bd.live .list li{opacity:.55;transition:opacity .35s}
+#bd.live .list li.on,#bd.live .list li:hover,#bd.live .list li:focus-within{opacity:1}
+#bd .mail{display:block;font-size:clamp(28px,8vw,56px);margin-top:36px;letter-spacing:-.01em;text-decoration:none;overflow-wrap:anywhere}
+#bd .row{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px}
+#bd .row a{padding:8px 0}
+#bd footer{margin-top:72px;border-top:1px solid var(--line);padding-top:24px;font-size:13px;color:var(--dim)}
+#bd footer .brand{font-size:20px;color:var(--paper);margin-bottom:20px}
+#bd footer p+p{margin-top:12px}
+#bd footer .row{margin:8px 0 12px}
+#bd.side{--pad:clamp(28px,5.5vw,104px)}
+#bd.side header b{font-size:16px}
+#bd.side nav{gap:28px;font-size:15px}
+#bd.side .wide{display:inline}
+#bd.side .card{left:var(--pad);right:auto;bottom:auto;top:52vh;top:52svh;translate:0 -50%;width:clamp(250px,32vw,520px)}
+#bd.side .card[data-at="6"]{width:clamp(280px,37vw,560px)}
+#bd.side .row{gap:8px 20px}
+#bd.side section:first-of-type .card{top:84px;translate:none;margin:0;width:calc(100% - var(--pad) * 2)}
+#bd.side h1{font-size:clamp(34px,min(5.2vw,11vh),84px);max-width:19ch}
+#bd.side section:first-of-type .card p{margin-top:14px;max-width:none}
+#bd.side h2{font-size:clamp(30px,min(3.9vw,9vh),64px)}
+#bd.side .end{padding:88px var(--pad) 56px}
+#bd.side .list span{font-size:18px}
+#bd .end h2{margin:0 0 24px}
+#bd .ref,#bd .cta,#bd #contact,#bd .qa{padding:56px 0;border-bottom:1px solid var(--line)}
+#bd .ref{padding-top:8px}
+#bd .ref blockquote{margin:0}
+#bd .ref .q{font-size:clamp(28px,7vw,48px);line-height:1.15;text-wrap:balance}
+#bd .ref .by{margin-top:16px;font-size:15px}
+#bd .bbc{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+#bd .bbc p a,#bd .cta p a,#bd .qa p a{display:inline-block;padding:10px 0;color:var(--paper)}
+#bd .cta h2{max-width:20ch;font-size:clamp(34px,9vw,72px);line-height:1.05}
+#bd .cta p{color:var(--dim);max-width:44ch}
+#bd .cta .go{margin-top:20px;font-size:22px}
+#bd .cta .note{font-size:13px;margin-top:8px}
+#bd .cta .cap{font-size:13px;margin-top:16px}
+#bd .orbit canvas{display:none}
+#bd .orbit.globe .ref,#bd .orbit.globe .cta,#bd.live .card{will-change:opacity}
+#bd .orbit.globe{height:390svh;margin:-48px calc(-1 * var(--pad)) 0}
+#bd .orbit.globe .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#bd .orbit.globe canvas{display:block;position:absolute;left:0;top:0;width:100%;height:100%}
+#bd .orbit.globe .ref,#bd .orbit.globe .cta{position:absolute;left:0;right:0;margin:0;border:0}
+#bd .orbit.globe .ref{top:0;padding:40px var(--pad) 0}
+#bd .orbit.globe .cta{bottom:0;padding:0 var(--pad) calc(24px + env(safe-area-inset-bottom))}
+#bd .orbit.globe .off{pointer-events:none}
+#bd.side .orbit.globe{margin-top:-88px}
+#bd.side .orbit.globe .ref{padding:clamp(48px,12vh,128px) var(--pad) 0}
+#bd.side .orbit.globe .cta{top:0;bottom:0;right:auto;width:47%;display:flex;flex-direction:column;justify-content:center;padding:0 0 0 var(--pad)}
+#bd.side .orbit.globe h2{font-size:clamp(28px,min(3.9vw,8vh),64px)}
+#bd.side .orbit.globe .ref h2{font-size:clamp(30px,min(3.9vw,8vh),64px)}
+@media (max-height:700px){#bd:not(.side) .orbit.globe .cta h2{font-size:28px}#bd:not(.side) .orbit.globe p{font-size:15px}#bd:not(.side) .orbit.globe .cap{display:none}
+#bd:not(.side) .orbit.globe .ref{padding-top:20px}#bd:not(.side) .orbit.globe .ref h2{font-size:28px;margin-bottom:12px}#bd:not(.side) .orbit.globe .ref .q{font-size:24px}#bd:not(.side) .orbit.globe .ref .full{margin-top:12px}#bd:not(.side) .orbit.globe .ref .by{margin-top:10px;font-size:13px}#bd:not(.side) .orbit.globe .bbc{margin-top:14px}}
+@media (max-height:520px){#bd.side .orbit.globe .cta h2{margin-bottom:10px}#bd.side .orbit.globe p{font-size:15px}#bd.side .orbit.globe .note,#bd.side .orbit.globe .cap{display:none}
+#bd.side .orbit.globe .ref{padding-top:20px}#bd.side .orbit.globe .ref .q{font-size:24px}#bd.side .orbit.globe .ref .full{margin-top:10px}#bd.side .orbit.globe .ref .by{margin-top:8px;font-size:13px}#bd.side .orbit.globe .bbc{margin-top:12px}}
+#bd .ref .q span{transition:none}
+#bd .qa>div{padding:28px 0;border-top:1px solid var(--line)}
+#bd .qa h3{font-size:20px;line-height:1.3;margin-bottom:10px}
+#bd .qa p{color:var(--dim);max-width:62ch}
+#bd footer{border-top:0;margin-top:0;padding-top:48px}
+#bd.side .ref,#bd.side .qa>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px}
+#bd.side .ref h2,#bd.side .qa h3{margin:0}
+#bd.side .ref,#bd.side .cta,#bd.side #contact,#bd.side .qa{padding:96px 0}
+#bd.side .ref{padding-top:8px}
+#bd.side .qa>div{padding:32px 0}
+@media (max-height:520px){#bd.side section:first-of-type .card{top:56px}#bd.side .card p{font-size:15px}#bd.side .card h2{font-size:28px}#bd.side .list{margin-top:8px}#bd.side .list a{padding:6px 0}#bd.side .list span{font-size:14px}#bd.side .list small{display:none}}
+@media (max-height:700px){#bd:not(.side) h2{font-size:28px}#bd:not(.side) .card p{font-size:15px}#bd:not(.side) .list span{font-size:14px}#bd:not(.side) .list a{padding:7px 0}#bd:not(.side) .list small{display:none}}
+/* bez skriptu a bez WebGL: obyčejná stránka */
+#bd .still{display:block;width:100%;height:auto}
+#bd.live .still{display:none}
+#bd .still:not([src]){display:none}
+#bd.live:not(.ready) section:not(:first-of-type) .card{visibility:hidden}
+#bd.live .card.off a{pointer-events:none!important}
+#bd:not(.live) #bd-c{display:none}
+#bd:not(.live) .sp{height:auto}
+#bd:not(.live) .card,#bd:not(.live) section:first-of-type .card{translate:none!important;position:static;margin:0;width:auto;padding:32px var(--pad);display:block;opacity:1!important;visibility:visible!important}
+#bd:not(.live) header{position:static}
+/* vpravo nahoře je kulaté tlačítko menu z WordPressu */
+#bd header{padding-right:max(var(--pad),58px);gap:8px}
+#bd.side header{padding-right:max(var(--pad),84px)}
+#bd:not(.side) nav{gap:12px}
+@media (min-width:700px){#bd:not(.side) header{padding-right:76px}}
+@media (max-width:379px){#bd header{padding-left:14px}#bd:not(.side) nav{gap:10px;font-size:13px}#bd header b{font-size:13px}}
+@media (max-width:339px){#bd-an{display:none}}
+</style>
+<div id="bd">
+<header>
+  <b><a href="#top" data-en="Bohemia Defense" data-cs="Bohemia Defense">Bohemia Defense</a></b>
+  <nav>
+    <a href="#analysis" id="bd-an" data-en="Analysis" data-cs="Analýzy">Analysis</a>
+    <a href="#contact" data-en="Contact" data-cs="Kontakt">Contact</a>
+    <a id="bd-lang" data-en-href="/cs/" data-cs-href="/" data-en="Česky" data-cs="English">Česky</a>
+  </nav>
+</header>
+<canvas id="bd-c" aria-hidden="true"></canvas><div id="bd-lvh"></div><div id="bd-svh"></div>
+<main id="top"><span class="anc" id="about"></span>
+<section class="sp">
+  <img class="still" data-img="vystrel" alt="">
+  <div class="card" data-at="0">
+    <h1 data-en="Defence industry analysis from Prague." data-cs="Analýzy obranného průmyslu z&nbsp;Prahy.">Defence industry analysis from Prague.</h1>
+    <p data-en="Follow tungsten from the shot back to the mine." data-cs="Sledujte cestu wolframu od výstřelu zpátky až k&nbsp;dolu.">Follow tungsten from the shot back to the mine.</p>
+  </div>
+</section>
+<section class="sp">
+  <img class="still" data-img="scheelit" alt="">
+  <div class="card" data-at="1">
+    <h2 data-en="Armour-piercing tungsten starts like this." data-cs="Wolfram, který prorazí pancíř, začíná takhle.">Armour-piercing tungsten starts like this.</h2>
+    <p data-en="Scheelite under ultraviolet light, one of the two main tungsten ores." data-cs="Scheelit pod ultrafialovým světlem, jedna ze dvou hlavních wolframových rud.">Scheelite under ultraviolet light, one of the two main tungsten ores.</p>
+    <p class="cap" data-en="A specimen from China." data-cs="Vzorek z&nbsp;Číny.">A specimen from China.</p>
+  </div>
+</section>
+<section class="sp">
+  <img class="still" data-img="dul" alt="">
+  <div class="card" data-at="2">
+    <h2 data-en="China mines 79 of every 100 tonnes of&nbsp;tungsten." data-cs="Ze 100 tun wolframu se 79 vytěží v&nbsp;Číně.">China mines 79 of every 100 tonnes of tungsten.</h2>
+    <p data-en="World mine output in 2025, USGS." data-cs="Světová těžba v&nbsp;roce 2025 podle USGS.">World mine output in 2025, USGS.</p>
+    <p class="cap" data-en="Tungsten and molybdenum pits at Luanchuan, Henan, seen from orbit." data-cs="Doly na wolfram a&nbsp;molybden u&nbsp;města Luanchuan v&nbsp;provincii Che-nan na snímku z&nbsp;oběžné dráhy.">Tungsten and molybdenum pits at Luanchuan, Henan, seen from orbit.</p>
+  </div>
+</section>
+<section class="sp" id="analysis"><span class="anc" id="publications"></span>
+  <div class="card" data-at="3" data-to="5">
+    <h2 data-en="Latest analysis." data-cs="Nejnovější analýzy.">Latest analysis.</h2>
+    <ul class="list">
+      <li><a data-href-en="https://bohemiadefense.com/us-tungsten-rule-1-january-2027-europe/" data-href-cs="https://bohemiadefense.com/americke-pravidlo-wolfram-1-ledna-2027/" href="https://bohemiadefense.com/us-tungsten-rule-1-january-2027-europe/"><div><span data-en="From 1 January, the US tungsten rule reaches the mine in new contracts." data-cs="U&nbsp;nových smluv od 1. ledna sahá americké pravidlo pro wolfram až k&nbsp;dolu.">From 1 January, the US tungsten rule reaches the mine in new contracts.</span></div></a></li>
+      <li><a data-href-en="https://bohemiadefense.com/russia-arctic-strategy-europe-nickel/" data-href-cs="https://bohemiadefense.com/ruska-strategie-arktida-nikl/" href="https://bohemiadefense.com/russia-arctic-strategy-europe-nickel/"><div><span data-en="Russia has a new Arctic strategy, and Europe still buys its nickel." data-cs="Rusko má novou strategii pro Arktidu a&nbsp;Evropa od něj dál kupuje nikl.">Russia has a new Arctic strategy, and Europe still buys its nickel.</span></div></a></li>
+      <li><a data-href-en="https://bohemiadefense.com/critical-minerals-export-restrictions-oecd-2026/" data-href-cs="https://bohemiadefense.com/vyvozni-omezeni-kritickych-surovin-oecd-2026/" href="https://bohemiadefense.com/critical-minerals-export-restrictions-oecd-2026/"><div><span data-en="Export restrictions on critical minerals are up fivefold." data-cs="Vývozních omezení kritických surovin je pětkrát víc.">Export restrictions on critical minerals are up fivefold.</span></div></a></li>
+    </ul>
+  </div>
+</section>
+<section class="sp"></section>
+<section class="sp"></section>
+<section class="sp">
+  <span class="anc" id="founder"></span><span class="anc" id="book"></span><img class="still" data-img="david" alt="">
+  <div class="card" data-at="6">
+    <h2 data-en="Founder David&nbsp;Madali." data-cs="Zakladatel David&nbsp;Madali.">Founder David Madali.</h2>
+    <p data-en="He built the OreOrbit atlas and wrote The Quiet War." data-cs="Vytvořil atlas OreOrbit a&nbsp;napsal knihu Na&nbsp;čem stojí evropská obrana.">He built the OreOrbit atlas and wrote The Quiet War.</p>
+    <div class="row">
+      <a href="https://madali.cz/" data-href-cs="https://madali.cz/cs/">madali.cz</a>
+      <a href="https://bohemiadefense.com/atlas/" data-href-cs="https://bohemiadefense.com/atlas/?lang=cs">OreOrbit</a>
+      <a href="https://bohemiadefense.com/book/" data-href-cs="https://bohemiadefense.com/kniha/" data-en="Read the book" data-cs="Číst knihu">Read the book</a>
+    </div>
+  </div>
+</section>
+</main>
+<div class="end"><span class="anc" id="services"></span><span class="anc" id="oreorbit"></span>
+  <div class="orbit">
+  <div class="stage">
+  <canvas aria-hidden="true"></canvas>
+  <div class="ref">
+    <h2>Reference.</h2>
+    <div>
+    <blockquote>
+      <p class="q" data-en="“He worked fast, to the point and with a&nbsp;good knowledge of the field.”" data-cs="„Pracoval rychle, věcně a&nbsp;s&nbsp;dobrou znalostí oboru.“">“He worked fast, to the point and with a&nbsp;good knowledge of the field.”</p>
+    </blockquote>
+      <p class="by">Prof. Dalibor Štys, Spectral Spaces</p>
+    <p class="bbc"><a href="https://www.bbc.com/zhongwen/articles/cy8gjpe7xp8o/trad" data-en="BBC&nbsp;News quoted David&nbsp;Madali as an analyst" data-cs="BBC&nbsp;News citovala Davida&nbsp;Madaliho jako analytika">BBC News quoted David Madali as an analyst</a></p>
+    </div>
+  </div>
+  <div class="cta">
+    <div class="say">
+    <h2 data-en="The free brief arrives on Mondays. A change can come on a Tuesday." data-cs="Přehled zdarma chodí v&nbsp;pondělí. Změna může přijít v&nbsp;úterý.">The free brief arrives on Mondays. A change can come on a Tuesday.</h2>
+    <p data-en="With Monitoring, we email you about your materials the same day something changes." data-cs="S&nbsp;Monitoringem vám o&nbsp;vašich surovinách napíšeme ještě v&nbsp;den změny.">With Monitoring, we email you about your materials the same day something changes.</p>
+    <p><a class="go" href="https://bohemiadefense.com/atlas/#teams" data-href-cs="https://bohemiadefense.com/atlas/?lang=cs#teams" data-en="Start monitoring" data-cs="Spustit Monitoring">Start monitoring</a></p>
+    <p class="note" data-en="Cancel anytime. Ask within the first month and we refund you." data-cs="Zrušit můžete kdykoli. V&nbsp;prvním měsíci vám na požádání vrátíme peníze.">Cancel anytime. Ask within the first month and we refund you.</p>
+    </div>
+  </div>
+  </div>
+  </div>
+  <div id="contact"><span class="anc" id="kontakt"></span>
+    <h2 data-en="Contact." data-cs="Kontakt.">Contact.</h2>
+  <a class="mail" href="mailto:david@madali.cz">david@madali.cz</a>
+  <div class="row">
+    <a href="https://calendly.com/david-madali/30min" data-en="Book a 30-minute intro call" data-cs="Domluvit 30minutový hovor">Book a 30-minute intro call</a>
+    <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a>
+  </div>
+  </div>
+  <div class="qa">
+    <h2 data-en="Questions and answers." data-cs="Otázky a&nbsp;odpovědi.">Questions and answers.</h2>
+    <div><h3 data-en="What is Bohemia Defense?" data-cs="Co je Bohemia Defense?">What is Bohemia Defense?</h3><div><p data-en="An independent project in Prague that analyses Europe’s defence industry and critical raw materials." data-cs="Nezávislý pražský projekt, který rozebírá evropský obranný průmysl a&nbsp;kritické suroviny.">An independent project in Prague that analyses Europe’s defence industry and critical raw materials.</p><p><a href="https://bohemiadefense.com/david-madali/" data-href-cs="https://bohemiadefense.com/david-madali-cz/" data-en="About the founder" data-cs="O zakladateli">About the founder</a></p></div></div>
+    <div><h3 data-en="Which critical raw materials does European defence depend on?" data-cs="Na kterých kritických surovinách závisí evropská obrana?">Which critical raw materials does European defence depend on?</h3><div><p data-en="Twelve, from rare earths through tungsten and gallium to graphite. For ten of them, one country holds over 65% of at least one stage of world supply." data-cs="Na dvanácti, od vzácných zemin přes wolfram a&nbsp;gallium po grafit. U&nbsp;deseti z&nbsp;nich drží jediná země přes 65&nbsp;% aspoň jednoho stupně výroby.">Twelve, from rare earths through tungsten and gallium to graphite. For ten of them, one country holds over 65% of at least one stage of world supply.</p><p><a href="https://bohemiadefense.com/atlas/p/faq.html#dependencies" data-href-cs="https://bohemiadefense.com/atlas/p/faq-cs.html#zavislosti" data-en="The twelve minerals in detail" data-cs="Dvanáct surovin podrobně">The twelve minerals in detail</a></p></div></div>
+    <div><h3 data-en="What is OreOrbit?" data-cs="Co je OreOrbit?">What is OreOrbit?</h3><div><p data-en="A free live atlas of 43 mines and plants, with 11 trade routes." data-cs="Živý atlas zdarma. Sleduje 43 dolů a&nbsp;závodů i&nbsp;11 obchodních tras.">A free live atlas of 43 mines and plants, with 11 trade routes.</p><p><a href="https://bohemiadefense.com/atlas/" data-href-cs="https://bohemiadefense.com/atlas/?lang=cs" data-en="Open OreOrbit" data-cs="Otevřít OreOrbit">Open OreOrbit</a></p></div></div>
+    <div><h3 data-en="How can a manufacturer check its exposure?" data-cs="Jak si může výrobce ověřit, na čem závisí?">How can a manufacturer check its exposure?</h3><div><p data-en="Start with the free quick check in the atlas. A readiness review covers one product line." data-cs="Začněte rychlou kontrolou v&nbsp;atlasu, je zdarma. Posouzení připravenosti prověří jednu produktovou řadu.">Start with the free quick check in the atlas. A readiness review covers one product line.</p><p><a href="https://bohemiadefense.com/atlas/p/services.html" data-href-cs="https://bohemiadefense.com/atlas/p/services-cs.html" data-en="Services" data-cs="Služby">Services</a></p></div></div>
+  </div>
+  <footer>
+    <p class="brand" lang="en">Every rocket was once a rock.</p>
+    <div class="row">
+      <a href="https://bohemiadefense.com/legal/" data-href-cs="https://bohemiadefense.com/pravni-informace/" data-en="Legal" data-cs="Právní informace">Legal</a>
+      <a href="https://bohemiadefense.com/atlas/p/index.html" data-en="OreOrbit library" data-cs="Knihovna OreOrbit (anglicky)">OreOrbit library</a>
+      <a href="https://bohemiadefense.com/atlas/p/legal.html" data-en="Data licences" data-cs="Licence dat">Data licences</a>
+    </div>
+    <p>David Madali · IČO 22229957</p>
+    <p data-en="Photos: U.S. Army, Sgt. Collin Mackall (Danish Leopard 2); Géry Parent, public domain (scheelite); Ninaras, CC BY 4.0 (Norilsk); Tmy350, CC BY-SA 4.0 (Mountain Pass). Contains modified Copernicus Sentinel data 2026. Earth: NASA Blue Marble and Black Marble." data-cs="Fotografie: U.S. Army, Sgt. Collin Mackall (dánský Leopard 2); Géry Parent, volné dílo (scheelit); Ninaras, CC BY 4.0 (Norilsk); Tmy350, CC BY-SA 4.0 (Mountain Pass). Obsahuje upravená data Copernicus Sentinel 2026. Země: NASA Blue Marble a&nbsp;Black Marble.">Photos: U.S. Army, Sgt. Collin Mackall (Danish Leopard 2); Géry Parent, public domain (scheelite); Ninaras, CC BY 4.0 (Norilsk); Tmy350, CC BY-SA 4.0 (Mountain Pass). Contains modified Copernicus Sentinel data 2026. Earth: NASA Blue Marble and Black Marble.</p>
+  </footer>
+</div>
+</div>
