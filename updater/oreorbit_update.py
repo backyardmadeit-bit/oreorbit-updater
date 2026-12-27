@@ -1513,27 +1513,30 @@ def ndvi_values(item_id, bbox, size, Image):
     return [x / 127.5 - 1 for x in v], a
 
 
-def s2_clear_scene(site, rec, Image, relaxed=False, skip=()):
+def s2_clear_scene(site, rec, Image, relaxed=False):
     """The newest Sentinel-2 scene whose 7 km box is at least 90% clear, in the months the site allows.
-    relaxed (v45, for a picture over 30 days old): scenes up to 80% cloud and a box at least 75% clear, skipping the
-    scenes the strict pass already checked. Returns (feature, date, bbox, clear %, ids checked)."""
+    relaxed (v45, for a picture over 30 days old): scenes up to 80% cloud and a box at least 75% clear.
+    A scene that does not cover the whole box is never used. Returns (feature, date, bbox, clear %, ids checked)."""
     months = set(rec.get("months") or range(1, 13))
     feats = pc_search("sentinel-2-l2a", site["lat"], site["lng"], (TODAY - dt.timedelta(days=150)).isoformat(), TODAY.isoformat(),
                       query={"eo:cloud_cover": {"lt": 80 if relaxed else 40}})
     bbox = box(site["lat"], site["lng"], rec.get("spanKm") or 7.0)
-    need, most = (0.75, 8) if relaxed else (0.9, 6)
-    checked = []
+    need, most = (0.75, 12) if relaxed else (0.9, 6)
+    checked, looked = [], 0
     for f in feats:
         d = (f.get("properties") or {}).get("datetime", "")[:10]
-        if not d or int(d[5:7]) not in months or f["id"] in skip:
+        if not d or int(d[5:7]) not in months:
             continue
-        if len(checked) >= most:
+        if len(checked) >= most or looked >= 3 * most:
             break
-        checked.append(f["id"])
+        looked += 1
         v, a = scl_values(f["id"], bbox, 120, Image)
-        seen = [x for x, al in zip(v, a) if al > 0]
+        seen = [x for x, al in zip(v, a) if al > 0 and x > 0]   # class 0 is "no data": past the edge of the satellite's pass
+        if len(seen) < 0.995 * len(v):
+            continue   # a cut picture shows a black wedge; partial scenes do not count against the limit of clear checks
+        checked.append(f["id"])
         clear = sum(1 for x in seen if x in CLEAR_SCL)
-        if len(seen) > 0.8 * len(v) and clear >= need * len(seen):
+        if clear >= need * len(seen):
             return f, d, bbox, round(100 * clear / len(seen)), checked
     return None, None, bbox, None, checked
 
@@ -1559,12 +1562,12 @@ def feed_imagery(prev):
         if site.get("lat") is None:
             continue
         try:
-            f, d, bbox, clear, tried = s2_clear_scene(site, rec, Image)
+            f, d, bbox, clear, _ = s2_clear_scene(site, rec, Image)
             old = rec.get("nowDate")
             if not f and old and (TODAY - dt.date.fromisoformat(old)).days > 30:
                 # v45: a month of clouds: a partly clear view is better than an old one (the atlas says how clear it is)
-                f, d, bbox, clear, _ = s2_clear_scene(site, rec, Image, relaxed=True, skip=set(tried))
-                if f and d <= old:
+                f, d, bbox, clear, _ = s2_clear_scene(site, rec, Image, relaxed=True)
+                if f and d < old:   # the same day is fine: a neighbouring tile may cover what the old picture cut off
                     f = None
                 if f:
                     log("  imagery %s: relaxed pass found %s (%d%% clear)" % (sid, d, clear))
@@ -1577,6 +1580,8 @@ def feed_imagery(prev):
             size, ymd = 700, d.replace("-", "")
             jpg = pc_crop("sentinel-2-l2a", f["id"], bbox, size, size, "jpg", {"assets": "visual", "asset_bidx": "visual|1,2,3", "nodata": "0"})
             now_path = "img/%s-now-%s.jpg" % (sid, ymd)
+            if now_path == rec.get("now") and rec.get("nowScene") != f["id"]:
+                now_path = now_path[:-4] + "b.jpg"   # same day, other tile: a new address, so caches do not keep the old picture
             files[now_path] = jpg
             new = {"now": now_path, "nowDate": d, "nowScene": f["id"], "nowClearPct": clear}
             # the change map against the 2018 picture, when the 2018 scene can be found again

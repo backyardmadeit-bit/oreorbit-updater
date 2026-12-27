@@ -67,6 +67,7 @@ The root `CLAUDE.md` covers the rules, minerals, business model, brand and check
 
 ## `oreorbit_pages.py`
 - Builds about 87 library pages (`p/*.html`, EN; CS for services, about and index), plus the sitemap, embeds and social cards.
+- **Guide pages** `gallium-europe` and `critical-raw-materials-act` (EN + CS) use the same `CHECKED` date: recheck the Metlen status and the CRMA amendment before moving it.
 - **Guide pages** `supply-risk-monitoring` and `samarium` (EN + CS, Dec 2026): typed facts, each company claim with its own link; `CHECKED` is the date shown on the samarium page, move it only after rechecking the facts (also the antimony section in `material_page`/`_cs`). Samarium is not a mineral of its own: keep it out of `ref["order"]`.
 - Meta descriptions go through `meta_desc()`: whole sentences up to 160 characters, otherwise cut at a word with "…". `og:description` keeps the full text.
 - **Dependency Index version 4** (22 Nov 2026, atlas build 79): the index averages all twelve minerals (`INDEX_MINERALS`, `INDEX_MIN_N` = 10); Mg and Mn use the basket codes in `INDEX_BASKET`. The original ten (`INDEX_TEN`) stay as a check series (`ten_value`, CSV `original_ten_pct`). `depindex.json` is version 4; the version 3 vintages were archived once to `live-data/live/depindex3.json`, and `revision()` ignores a file of another version. `extra` only holds a mineral not yet in `INDEX_MINERALS`.
@@ -95,3 +96,4 @@ The root `CLAUDE.md` covers the rules, minerals, business model, brand and check
 - Robot: `ATLAS_KEY`, `FIRMS_MAP_KEY`, `FRED_API_KEY`, `AISSTREAM_KEY`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`.
 - Atlas deploy: `FTP_HOST`, `FTP_USER`, `FTP_PASS`, `SFTP_KEY` (+ variable `FTP_PROTOCOL=sftp`).
 - Never print their values.
+- **Satellite pictures must cover the whole box** (27 Dec 2026): `s2_clear_scene` rejects a scene with more than 0.5 % "no data", because the edge of a satellite pass leaves a black wedge (it happened at Metlen and IMIP).
