@@ -399,6 +399,10 @@ def material_page(m, ref, live, today):
     if sites:
         body.append('<section><h2>Sites on the atlas</h2><ul class="sites">%s</ul></section>' % "".join(
             '<li><a href="%s.html">%s</a><span>%s, %s</span></li>' % (e(s["id"]), e(s["name"]), e(SITE_STAGE.get(s.get("stage"), s.get("stage", "")).capitalize()), e(s.get("country", ""))) for s in sites))
+    if m == "sb":
+        body.append('<section><h2>Antimony for ammunition makers</h2><p>Primers use antimony trisulfide and lead bullet alloys use antimony metal. These are different products from the antimony trioxide used in flame retardants, so ask for the exact form.%s</p><ul class="plain"><li>Which form do we buy: metal, alloy or trisulfide?</li><li>Who smelted it, and from ore or scrap of which country?</li><li>Does it, or its feed, need a Chinese export licence?</li></ul><p><a href="ammunition.html">All minerals in ammunition and missiles</a></p></section>' % _src("https://pubs.usgs.gov/pp/1802/c/pp1802c.pdf", "USGS (PDF)"))
+    if m == "ree":
+        body.append('<section><h2>Samarium</h2><p><a href="samarium.html">Samarium outside China: who supplies it, step by step</a></p></section>')
     more = len(body)
     if info.get("europe"):
         body.append('<section><h2>Why it matters for Europe</h2><p>%s</p></section>' % e(info["europe"]))
@@ -489,6 +493,10 @@ def material_page_cs(m, ref, live, today):
         body.append('<section><h2>Lokality v atlasu</h2><ul class="sites">%s</ul></section>' % "".join(
             '<li><a href="%s.html" hreflang="en">%s</a><span>%s, %s</span></li>' % (
                 e(s["id"]), e(s["name"]), e(C.SITE_STAGE.get(s.get("stage"), "")), e(C.COUNTRY.get(s.get("country"), s.get("country", "")))) for s in sites))
+    if m == "sb":
+        body.append('<section><h2>Antimon pro výrobce munice</h2><p>Do zápalek se dává sulfid antimonitý, do slitin olova na střely kovový antimon. Jsou to jiné výrobky než oxid antimonitý pro zpomalovače hoření, proto se ptejte na přesnou formu.%s</p><ul class="plain"><li>Jakou formu kupujeme: kov, slitinu, nebo sulfid?</li><li>Kdo ji vyrobil a ze které země pochází ruda nebo šrot?</li><li>Potřebuje tato forma nebo surovina na její výrobu čínskou vývozní licenci?</li></ul><p><a href="ammunition-cs.html">Všechny suroviny v munici a raketách</a></p></section>' % _src("https://pubs.usgs.gov/pp/1802/c/pp1802c.pdf", "USGS (PDF, anglicky)"))
+    if m == "ree":
+        body.append('<section><h2>Samarium</h2><p><a href="samarium-cs.html">Samarium mimo Čínu: kdo ho dodává, krok po kroku</a></p></section>')
     more = len(body)
     if europe:
         body.append('<section><h2>Proč na %s Evropě záleží</h2><p>%s</p></section>' % ("nich" if plural else "něm", e(europe)))
@@ -686,6 +694,8 @@ def index_page(ref, today, cs=False):
                   ("china-export-controls.html", "Čínské kontroly vývozu (anglicky)", "Co platí, co je pozastavené a do kdy."),
                   ("crma-article-24.html", "Článek 24 aktu o kritických surovinách (anglicky)", "Co musí velcí výrobci ověřit."),
                   ("ammunition-cs.html", "Suroviny v munici a raketách", "Kovy uvnitř a kdo je drží."),
+                  ("supply-risk-monitoring-cs.html", "Sledování rizika dodávek", "Co má dodavatel pro obranu hlídat."),
+                  ("samarium-cs.html", "Samarium mimo Čínu", "Od oxidu k magnetu, krok po kroku."),
                   ("space.html", "Suroviny pro kosmický průmysl (anglicky)", "Družice, nosiče a co potřebují."),
                   ("briefs.html", "Týdenní přehledy (anglicky)", "Každé pondělí týden v datech.")]
     else:
@@ -694,6 +704,8 @@ def index_page(ref, today, cs=False):
                   ("china-export-controls.html", "China's export controls", "What is in force, what is paused and until when."),
                   ("crma-article-24.html", "Article 24 of the Critical Raw Materials Act", "What large manufacturers have to check."),
                   ("ammunition.html", "Minerals in ammunition and missiles", "The metals inside, and who holds them."),
+                  ("supply-risk-monitoring.html", "Supply risk monitoring", "What a defence supplier has to watch."),
+                  ("samarium.html", "Samarium outside China", "From oxide to magnet, step by step."),
                   ("space.html", "Minerals for the space industry", "Satellites, launchers and what they need."),
                   ("briefs.html", "Weekly briefs", "Every Monday, the week in data.")]
     body = ('<article class="lb"><h1>%s</h1><p class="lede">%s</p><ul class="lb-m">%s</ul><h2>%s</h2><ul class="lb-g">%s</ul>'
@@ -2168,6 +2180,149 @@ def ammo_page(ref, live, today, cs=False):
                       lang="cs" if cs else "en", alt="p/ammunition.html" if cs else "p/ammunition-cs.html")
 
 
+CHECKED = "2026-12-27"   # the day the facts on the two guide pages below were last checked by hand: move it only after checking
+MOFCOM18 = "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html"
+
+
+def _src(url, label):
+    return ' <a href="%s" rel="noopener">%s</a>' % (e(url), e(label))
+
+
+def _guide(path, cs, title, h1, lede, colour, kicker, sections, qas, cta, href, today, crumb, about):
+    """One guide page in the shape of the ammunition page: answer first, a few sections, questions, citation."""
+    body = ('<article style="--c:%s"><p class="kicker"><i></i>%s</p><h1>%s</h1><p class="lede">%s</p>%s%s%s<p class="open"><a class="cta" href="%s">%s</a></p></article>') % (
+        colour, e(kicker), e(h1), e(lede), "".join(sections), qa_section(qas, "Časté otázky" if cs else "Key questions"),
+        (cite_box_cs if cs else cite_box)(title, path, today), href, e(cta))
+    art, faq = article_ld(path, title, lede, CHECKED, about=about), faq_ld(path, qas)
+    if cs:
+        art, faq = dict(art, inLanguage="cs"), dict(faq, inLanguage="cs")
+    other = path[:-8] + ".html" if cs else path[:-5] + "-cs.html"
+    return path, page(path, title, lede, body, [art, faq], today,
+                      [("Atlas", ""), ("Knihovna" if cs else "Library", "p/index-cs.html" if cs else "p/index.html"), (crumb, path)],
+                      lang="cs" if cs else "en", alt=other)
+
+
+def monitoring_page(ref, today, cs=False):
+    """What supply-risk monitoring for a defence supplier consists of, and which part of it OreOrbit does for free."""
+    path = "p/supply-risk-monitoring-cs.html" if cs else "p/supply-risk-monitoring.html"
+    c = counts(ref)
+    x = "-cs" if cs else ""
+    if cs:
+        title = "Sledování rizika dodávek kritických surovin pro obranný průmysl"
+        h1 = "Jak v obraně hlídat riziko dodávek surovin."
+        lede = "Dodavatel pro obranný průmysl potřebuje sledovat čtyři věci: kde se surovina vyrábí, která vývozní pravidla a termíny platí, co se děje v dolech a závodech a kolik Evropa opravdu dováží."
+        head = ("Co sledovat", "Na co se ptát", "Kde to najdete zdarma")
+        rows = [("Koncentrace", "Vyrábí se v některé fázi hlavně v jediné zemi?", '<a href="index-cs.html">Knihovna: %d surovin</a>' % c["minerals"]),
+                ("Pravidla a termíny", "Potřebuje vývoz licenci a do kdy platí výjimka?", '<a href="china-export-controls.html">Čínské kontroly vývozu (anglicky)</a>'),
+                ("Doly a závody", "Stojí, hoří nebo se rozšiřuje některý z nich?", '<a href="../?lang=cs">%d lokalit v atlasu</a>' % c["sites"]),
+                ("Dovoz do EU", "Kolik pochází z Číny a mění se to?", '<a href="dependency-index-cs.html">Index závislosti</a>')]
+        h2a, h2b, h2c = "Čtyři věci ke sledování", "Jak na to za deset minut týdně", "Co veřejná data neukážou"
+        steps = ["Projděte rychlou kontrolu v atlasu: vyberete typ výrobku a uvidíte, na kterých surovinách stojí.",
+                 "U každé z nich si přečtěte stránku v knihovně a poznamenejte si nejbližší termín.",
+                 "Nechte si posílat pondělní přehled zdarma a jednou týdně zkontrolujte, co se změnilo."]
+        briefs = "Starší pondělní přehledy (anglicky)"
+        gap = "Veřejná data neřeknou, od koho kupuje váš dodavatel. To zjistíte jen dotazem: z které země je surovina, kdo ji zpracoval a kdo z ní udělal slitinu nebo součástku. Ptejte se písemně a chtějte doklad."
+        more = ('<a href="crma-article-24.html">Co ukládá velkým výrobcům článek 24 aktu o kritických surovinách (anglicky)</a> · <a href="services-cs.html">Služby Bohemia Defense</a>')
+        qas = [("Jak má malý dodavatel pro obranu sledovat riziko dodávek surovin?", lede),
+               ("Co je v atlasu OreOrbit zdarma?", "Atlas, rychlá kontrola, knihovna a přehled týdne. Po zadání e-mailu chodí v pondělí stručný přehled. Monitoring je samostatná placená služba popsaná na stránce Služby."),
+               ("Zmapuje OreOrbit moje subdodavatele?", "Ne. OreOrbit sleduje suroviny, lokality, pravidla a dovoz. Kdo je ve vašem řetězci, musí doložit vaši dodavatelé.")]
+        return _guide(path, True, title, h1, lede, "#3ddc97", "Obrana · dodavatelský řetězec", [
+            '<section><h2>%s</h2><table class="tbl tbl-stack"><tr>%s</tr>%s</table></section>' % (h2a, "".join("<th>%s</th>" % e(t) for t in head),
+                "".join('<tr><td><b>%s</b></td><td data-l="%s">%s</td><td data-l="%s">%s</td></tr>' % (e(a), e(head[1]), e(b), e(head[2]), l) for a, b, l in rows)),
+            '<section><h2>%s</h2><ul class="plain">%s</ul><p><a href="briefs.html">%s</a></p></section>' % (h2b, "".join("<li>%s</li>" % e(t) for t in steps), briefs),
+            '<section><h2>%s</h2><p>%s</p><p class="small">%s</p></section>' % (h2c, e(gap), more)],
+            qas, "Zkontrolovat svůj výrobek", "../?lang=cs#check", today, "Riziko dodávek", "Supply-risk monitoring for critical raw materials in defence")
+    title = "Critical raw materials supply risk monitoring for defence suppliers"
+    h1 = "Supply risk monitoring for defence suppliers."
+    lede = "A defence supplier needs to watch four things: where each material is made, which export rules and dates apply, what happens at the mines and plants, and how much Europe really imports."
+    head = ("What to watch", "The question to ask", "Where to see it for free")
+    rows = [("Concentration", "Is any stage of it mostly in one country?", '<a href="index.html">Library: %d minerals</a>' % c["minerals"]),
+            ("Rules and dates", "Does export need a licence, and until when does an exemption run?", '<a href="china-export-controls.html">China\'s export controls</a>'),
+            ("Mines and plants", "Has one stopped, caught fire or started expanding?", '<a href="../">%d sites on the atlas</a>' % c["sites"]),
+            ("EU imports", "How much comes from China, and is that changing?", '<a href="dependency-index.html">Dependency Index</a>')]
+    steps = ["Run the quick check on the atlas: pick a product type and see which minerals it rests on.",
+             "For each of them, read the library page and note the next date.",
+             "Have the free Monday brief sent to you and check once a week what has changed."]
+    gap = "Public data will not tell you who your supplier buys from. You only find that out by asking: which country the material comes from, who refined it and who made the alloy or part. Ask in writing and ask for evidence."
+    more = '<a href="crma-article-24.html">What Article 24 of the Critical Raw Materials Act asks of large manufacturers</a> · <a href="services.html">Services from Bohemia Defense</a>'
+    qas = [("How can a small defence supplier monitor raw-material supply risk?", lede),
+           ("What is free on the OreOrbit atlas?", "The atlas, the quick check, the library and This week. With an email address you also get a short brief every Monday. Monitoring is a separate paid service, described on the Services page."),
+           ("Does OreOrbit map my sub-suppliers?", "No. OreOrbit watches materials, sites, rules and imports. Who is in your own chain has to be shown by your suppliers.")]
+    return _guide(path, False, title, h1, lede, "#3ddc97", "Defence · supply chain", [
+        '<section><h2>Four things to watch</h2><table class="tbl tbl-stack"><tr>%s</tr>%s</table></section>' % ("".join("<th>%s</th>" % e(t) for t in head),
+            "".join('<tr><td><b>%s</b></td><td data-l="%s">%s</td><td data-l="%s">%s</td></tr>' % (e(a), e(head[1]), e(b), e(head[2]), l) for a, b, l in rows)),
+        '<section><h2>Ten minutes a week</h2><ul class="plain">%s</ul><p><a href="briefs.html">Earlier Monday briefs</a></p></section>' % "".join("<li>%s</li>" % e(t) for t in steps),
+        '<section><h2>What public data cannot show</h2><p>%s</p><p class="small">%s</p></section>' % (e(gap), more)],
+        qas, "Check your product", "../#check", today, "Supply risk", "Supply-risk monitoring for critical raw materials in defence")
+
+
+def samarium_page(ref, live, today, cs=False):
+    """Samarium outside China, stage by stage. Every company fact carries its own source; see CHECKED."""
+    path = "p/samarium-cs.html" if cs else "p/samarium.html"
+    lynas = "https://www.listcorp.com/asx/lyc/lynas-rare-earths-limited/news/lynas-malaysia-produces-first-samarium-oxide-3329905.html"
+    solvay = "https://www.solvay.com/en/press-release/solvay-strengthens-rare-earth-supply-chain-us-permag-and-lcm-agreement"
+    lcm = "https://lesscommonmetals.com/our-services/co-reduced-products/"
+    arnold = "https://www.arnoldmagnetics.com/blog/chinas-rare-earth-export-delays-2025-2026-magnet-supply-chain-outlook/"
+    vac = "https://vacuumschmelze.com/products/permanent-magnets/smco-magnets-vacomax"
+    dfars = "https://www.acquisition.gov/dfars/225.7018-2-restriction."
+    im = (((live or {}).get("imagery") or {}).get("sites") or {}).get("lynas-kuantan") or {}
+    pic = ""
+    if im.get("now"):
+        cap = ("Závod Lynas v Kuantanu, Sentinel-2, %s. Obsahuje upravená data Copernicus Sentinel-2." % day_cs(im.get("nowDate")) if cs else
+               "The Lynas plant in Kuantan, Sentinel-2, %s. Contains modified Copernicus Sentinel-2 data." % day(im.get("nowDate")))
+        pic = '<figure class="sat"><img src="../%s" alt="%s" width="700" height="700" loading="lazy"><figcaption>%s</figcaption></figure>' % (
+            e(im["now"]), e("Satelitní snímek závodu Lynas v Kuantanu" if cs else "Satellite picture of the Lynas plant in Kuantan"), e(cap))
+    if cs:
+        title = "Samarium mimo Čínu: kdo ho dodává pro magnety SmCo"
+        h1 = "Samarium se vyrábí i mimo Čínu. Zatím jen na málo místech."
+        lede = "Lynas v Malajsii poprvé vyrobil oddělený oxid samaria v březnu 2026. Francouzský Solvay oznámil spolupráci, v níž ho bude dodávat americkému výrobci magnetů Permag. Kov, slitina a magnet jsou další tři kroky a každý může dělat jiná firma."
+        head = ("Krok", "Kdo mimo Čínu", "Stav podle firmy")
+        rows = [("Oxid", "Lynas, Malajsie", "první výroba v březnu 2026" + _src(lynas, "oznámení")),
+                ("Oxid", "Solvay, La Rochelle, Francie", "spolupráce pro americký Permag oznámená v listopadu 2025; firma mluví o příštích třech až pěti letech" + _src(solvay, "tisková zpráva")),
+                ("Kov a slitina", "Less Common Metals, Velká Británie, patří americké USA Rare Earth", "nabízí práškovou slitinu samarium-kobalt" + _src(lcm, "stránka firmy") + "; ve spolupráci se Solvay má na starosti výrobu kovu" + _src(solvay, "tisková zpráva")),
+                ("Magnet", "Arnold Magnetic Technologies", "uvádí výrobu SmCo ve Švýcarsku a Thajsku a zajištěné samarium mimo Čínu" + _src(arnold, "text firmy")),
+                ("Magnet", "Vacuumschmelze, německá firma", "nabízí magnety SmCo pod značkou VACOMAX; stránka výrobku neuvádí, kde vznikají" + _src(vac, "stránka firmy")),
+                ("Magnet", "Permag, USA", "partner dohody se Solvay" + _src(solvay, "tisková zpráva"))]
+        china = "Od 4. dubna 2025 potřebuje vývoz samaria z Číny licenci: kov, slitiny se samariem, oxid, sloučeniny i materiál pro magnety samarium-kobalt."
+        china2 = "Toto opatření nepatří do balíčku z října 2025, jehož část Čína v listopadu 2025 pozastavila."
+        us = "Americké obranné zakázky mají pro magnety samarium-kobalt vlastní pravidlo původu, které se u smluv uzavřených od 1. ledna 2027 rozšiřuje. Má výjimky."
+        ask = ["Kdo oddělil samarium v našich magnetech a ve které zemi?", "Kdo z něj vyrobil kov a slitinu?", "Kdo slisoval a slinoval magnet?", "Máte na to doklad? Země odeslání nestačí."]
+        qas = [("Kde se dá koupit samarium mimo Čínu?", lede),
+               ("Potřebuje samarium z Číny vývozní licenci?", china + " " + china2),
+               ("Proč se samarium používá v obraně?", "Magnety samarium-kobalt drží vlastnosti i za vysokých teplot, proto se používají například v navádění střel.")]
+        return _guide(path, True, title, h1, lede, "#a78bfa", "Vzácné zeminy · ověřeno " + day_cs(CHECKED), [pic,
+            '<section><h2>Od oxidu k magnetu</h2><table class="tbl tbl-stack"><tr>%s</tr>%s</table><p class="small">Uvádíme jen to, co firmy samy zveřejnily. Seznam nemusí být úplný.</p></section>' % (
+                "".join("<th>%s</th>" % e(t) for t in head),
+                "".join('<tr><td><b>%s</b></td><td data-l="%s">%s</td><td data-l="%s">%s</td></tr>' % (e(a), e(head[1]), e(b), e(head[2]), t) for a, b, t in rows)),
+            '<section><h2>Co platí pro vývoz z Číny</h2><p>%s%s</p><p>%s</p><p>%s%s</p></section>' % (e(china), _src(MOFCOM18, "oznámení MOFCOM č. 18/2025"), e(china2), e(us), _src(dfars, "DFARS 225.7018")),
+            '<section><h2>Na co se zeptat dodavatele</h2><ul class="plain">%s</ul><p><a href="rare-earths-cs.html">Vzácné zeminy: podíly zemí a dovoz do EU</a></p></section>' % "".join("<li>%s</li>" % e(t) for t in ask)],
+            qas, "Zkontrolovat svůj výrobek", "../?lang=cs#check", today, "Samarium", "Samarium supply outside China")
+    title = "Samarium outside China: who supplies it for SmCo magnets"
+    h1 = "Samarium is made outside China, but in few places."
+    lede = "Lynas first produced separated samarium oxide in Malaysia in March 2026. Solvay in France has announced a partnership to supply it to Permag, a magnet maker in the United States. Metal, alloy and magnet are three further steps, and each can be a different company."
+    head = ("Step", "Who, outside China", "Status, as the company states it")
+    rows = [("Oxide", "Lynas, Malaysia", "first produced in March 2026" + _src(lynas, "announcement")),
+            ("Oxide", "Solvay, La Rochelle, France", "partnership to supply Permag in the United States, announced in November 2025, with a horizon of three to five years" + _src(solvay, "release")),
+            ("Metal and alloy", "Less Common Metals, United Kingdom, owned by USA Rare Earth", "offers samarium-cobalt alloy powder" + _src(lcm, "company page") + "; does the metal-making step in the Solvay partnership" + _src(solvay, "release")),
+            ("Magnet", "Arnold Magnetic Technologies", "states SmCo manufacturing in Switzerland and Thailand, with samarium secured outside China" + _src(arnold, "company post")),
+            ("Magnet", "Vacuumschmelze, a German company", "offers SmCo magnets as VACOMAX; the product page does not say where they are made" + _src(vac, "company page")),
+            ("Magnet", "Permag, United States", "partner in the Solvay agreement" + _src(solvay, "release"))]
+    china = "Since 4 April 2025 samarium has needed a Chinese export licence: the metal, samarium alloys, the oxide, compounds and samarium-cobalt magnet materials."
+    china2 = "This measure is separate from the October 2025 package that China partly paused in November 2025."
+    us = "US defence contracts have their own sourcing rule for samarium-cobalt magnets, which widens for contracts awarded from 1 January 2027. It has exceptions."
+    ask = ["Who separated the samarium in our magnets, and in which country?", "Who turned it into metal and alloy?", "Who pressed and sintered the magnet?", "Do you have evidence of that, not just the country it was shipped from?"]
+    qas = [("Where can Europe get samarium outside China?", lede),
+           ("Does samarium from China need an export licence?", china + " " + china2),
+           ("Why does defence use samarium?", "Samarium-cobalt magnets keep working at high temperatures, so they are used in missile guidance, among other things.")]
+    return _guide(path, False, title, h1, lede, "#a78bfa", "Rare earths · checked " + day(CHECKED), [pic,
+        '<section><h2>From oxide to magnet</h2><table class="tbl tbl-stack"><tr>%s</tr>%s</table><p class="small">Only what the companies have published themselves. The list may not be complete.</p></section>' % (
+            "".join("<th>%s</th>" % e(t) for t in head),
+            "".join('<tr><td><b>%s</b></td><td data-l="%s">%s</td><td data-l="%s">%s</td></tr>' % (e(a), e(head[1]), e(b), e(head[2]), t) for a, b, t in rows)),
+        '<section><h2>China\'s licence rule</h2><p>%s%s</p><p>%s</p><p>%s%s</p></section>' % (e(china), _src(MOFCOM18, "MOFCOM Announcement No. 18 of 2025"), e(china2), e(us), _src(dfars, "DFARS 225.7018")),
+        '<section><h2>What to ask your supplier</h2><ul class="plain">%s</ul><p><a href="rare-earths.html">Rare earths: country shares and EU imports</a></p></section>' % "".join("<li>%s</li>" % e(t) for t in ask)],
+        qas, "Check your product", "../#check", today, "Samarium", "Samarium supply outside China")
+
+
 def space_page(ref, live, today):
     path = "p/space.html"
     title = "Critical minerals for the space industry"
@@ -2560,7 +2715,7 @@ def build(ref, live, cfg, today):
     if ser and "p/dependency-index.html" in out:
         months = " · ".join('<a href="dependency-index-%s.html">%s: %d%%</a>' % (x["month"], e(month_txt(x["month"])), round(x["value"] * 100)) for x in reversed(ser))
         out["p/dependency-index.html"] = out["p/dependency-index.html"].replace('<aside class="cite"', '<details id="months" class="method"><summary><h2>Every month</h2></summary><p class="monthnav">%s</p></details><aside class="cite"' % months, 1)
-    for fn in (lambda: space_page(ref, live, today), lambda: ammo_page(ref, live, today), lambda: ammo_page(ref, live, today, True), lambda: crma_page(today), lambda: china_controls_page(today), lambda: faq_page(ref, live, cfg, today), lambda: faq_page_cs(ref, live, cfg, today)):
+    for fn in (lambda: space_page(ref, live, today), lambda: ammo_page(ref, live, today), lambda: ammo_page(ref, live, today, True), lambda: monitoring_page(ref, today), lambda: monitoring_page(ref, today, True), lambda: samarium_page(ref, live, today), lambda: samarium_page(ref, live, today, True), lambda: crma_page(today), lambda: china_controls_page(today), lambda: faq_page(ref, live, cfg, today), lambda: faq_page_cs(ref, live, cfg, today)):
         try:
             pth, html = fn()
             out[pth] = html
