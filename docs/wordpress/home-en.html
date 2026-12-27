@@ -124,13 +124,20 @@ html,body{margin:0!important;padding:0!important;background:#050607!important;ov
 #bd:not(.side) nav{gap:12px}
 @media (min-width:700px){#bd:not(.side) header{padding-right:76px}}
 @media (max-width:379px){#bd header{padding-left:14px}#bd:not(.side) nav{gap:10px;font-size:13px}#bd header b{font-size:13px}}
-@media (max-width:339px){#bd-an{display:none}}
+@media (max-width:339px){#bd header nav a[href="#contact"]{display:none}}
+#bd .drop{position:absolute;top:calc(100% - 10px);right:max(var(--pad),58px);width:min(400px,calc(100vw - 28px));margin:0!important;padding:4px 18px;background:#0b0d0e;border:1px solid var(--line);text-align:left}
+#bd .drop[hidden]{display:none}
+#bd .drop li+li{border-top:1px solid var(--line)}
+#bd .drop a{display:block;padding:13px 0;font-size:16px;line-height:1.35;text-decoration:none;text-wrap:balance}
+#bd .drop a:hover span,#bd .drop a:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+#bd.side .drop{right:max(var(--pad),84px)}
+@media (max-width:599px){#bd:not(.side) .drop{left:14px;right:14px;width:auto}}
 </style>
 <div id="bd" lang="en">
 <header>
   <b><a href="#top">Bohemia Defense</a></b>
   <nav>
-    <a href="#analysis" id="bd-an">Analysis</a>
+    <div class="dd"><a href="#analysis" id="bd-an" aria-expanded="false" aria-controls="bd-dd">Analysis</a><ul id="bd-dd" class="drop" hidden><li><a href="https://bohemiadefense.com/us-tungsten-rule-1-january-2027-europe/"><span>From 1 January, the US tungsten rule reaches the mine in new contracts.</span></a></li><li><a href="https://bohemiadefense.com/russia-arctic-strategy-europe-nickel/"><span>Russia has a new Arctic strategy, and Europe still buys its nickel.</span></a></li><li><a href="https://bohemiadefense.com/critical-minerals-export-restrictions-oecd-2026/"><span>Export restrictions on critical minerals are up fivefold.</span></a></li></ul></div>
     <a href="#contact">Contact</a>
     <a id="bd-lang" href="/cs/" hreflang="cs" lang="cs">Česky</a>
   </nav>

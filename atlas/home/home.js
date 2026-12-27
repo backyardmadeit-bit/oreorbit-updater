@@ -14,9 +14,18 @@
     var a = ev.target.closest('a'); if (!a) return; var h = a.getAttribute('href') || '';
     if (/^mailto:/.test(h)) hit('act:mail'); else if (/services(-cs)?\.html/.test(h)) hit('act:services'); else if (/linkedin\.com/.test(h)) hit('act:linkedin');
   });
-  document.getElementById('bd-an').addEventListener('click', function (e) {
-    if (window.BD) { e.preventDefault(); scrollTo({ top: root.getBoundingClientRect().top + scrollY + 3 * BD.H(), behavior: 'smooth' }); }
-  });
+  /* Analýzy: tři nejnovější články. Myš je otevře najetím, klik nebo ťuknutí je otevře a zavře. */
+  var an = document.getElementById('bd-an'), dd = an.parentNode, drop = document.getElementById('bd-dd'), pinned = false, timer = 0;
+  function show(on) { clearTimeout(timer); drop.hidden = !on; an.setAttribute('aria-expanded', on); if (!on) pinned = false; }
+  an.setAttribute('role', 'button');
+  an.addEventListener('click', function (e) { e.preventDefault(); if (pinned) show(false); else { show(true); pinned = true; } });
+  an.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); an.click(); } });
+  dd.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(true); });
+  dd.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { clearTimeout(timer); timer = setTimeout(function () { show(false); }, 220); } });
+  dd.addEventListener('focusout', function (e) { if (e.relatedTarget && !dd.contains(e.relatedTarget)) show(false); });
+  document.addEventListener('pointerdown', function (e) { if (!dd.contains(e.target)) show(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !drop.hidden) { show(false); an.focus(); } });
+  addEventListener('scroll', function () { if (!drop.hidden && scrollY > root.getBoundingClientRect().top + scrollY + 80) show(false); }, { passive: true });
   [].forEach.call(root.querySelectorAll('a[href="#contact"]'), function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); });
   });
@@ -25,10 +34,11 @@
     var tmp = document.createElement('textarea'), txt = function (h) { tmp.innerHTML = String(h || '').replace(/<[^>]*>/g, ' '); return tmp.value.trim(); };
     posts = posts.filter(function (p) { return ((txt(p.title.rendered + ' ' + p.excerpt.rendered).match(/[áčďěéíňřšťůúýž]/gi) || []).length >= 5) === cs; }).slice(0, rows.length);
     if (posts.length < rows.length) return;
+    var menu = drop.querySelectorAll('li');
     posts.forEach(function (p, i) {
       var t = txt(p.title.rendered);
-      rows[i].querySelector('a').href = p.link;
-      rows[i].querySelector('span').textContent = /[.?!…“”"]$/.test(t) ? t : t + '.';
+      if (!/[.?!…“”"]$/.test(t)) t += '.';
+      [rows[i], menu[i]].forEach(function (li) { li.querySelector('a').href = p.link; li.querySelector('span').textContent = t; });
     });
     document.dispatchEvent(new Event('bd-lang'));   // delší titulky: přeměřit rozložení
   }).catch(function () {});
