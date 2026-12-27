@@ -49,6 +49,8 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
   - `unsubscribed.txt`, `welcomed.txt`, `customers.json`
 - **404s:** none expected since build 73 (the never-uploaded `earth-day-hi.jpg` / `earth-night-hi.jpg` are no longer requested).
 
+- **`home/`:** scripts and pictures of the bohemiadefense.com home page (WordPress). The page itself is `docs/wordpress/home.tpl.html` + `build_home.py`; bump its `V` after a change here.
+
 ## Pitfalls (learned the hard way)
 - **The atlas rebuilds DOM it owns** (e.g. `#mon-pick`, the whole This week section in EN). Never keep element references: look them up afresh (`PK()`), delegate clicks, and keep the 150 ms safety check. Use `window.ooSetMy(list)` to set the whole selection at once.
 - **The translation pass re-applies old CS strings after load.** **Pin** new texts (v31 `pin()` with canonical HTML, Czech spaces applied), or they revert.
