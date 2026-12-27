@@ -40,7 +40,7 @@ body .entry-title,body .entry-header{display:none !important}
     <img src="https://bohemiadefense.com/atlas/img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy">
     <div>
       <h1>David Madali</h1>
-      <p class="dm-claim" lang="en">Every rocket was once a rock.</p>
+      <p class="dm-claim">Ahead of the headlines.</p>
       <p class="dm-lede">Founder of Bohemia Defense. A Prague-based analyst of the defence industry, critical raw materials and the space economy, and creator of OreOrbit, an open atlas of the minerals behind Europe's defence.</p>
     </div>
   </div>
@@ -56,8 +56,8 @@ body .entry-title,body .entry-header{display:none !important}
     <p>BBC News Chinese quoted me as an analyst on the security of the Taiwanese vice-president's visit to Prague, July 2025. <a href="https://www.bbc.com/zhongwen/articles/cy8gjpe7xp8o/trad" rel="noopener">Read the article</a></p>
   </div></div>
   <div class="dm-row"><h2>Background</h2><ul>
-    <li><b>Czech Ministry of Foreign Affairs</b>Economic diplomacy in the office of the chief economist: macroeconomic analysis and briefings used by the Minister and trade delegations.</li>
-    <li><b>CzechTrade</b>Export consulting; set up Chytrá bezpečnost, an informal cluster of 12 security-industry companies from Czechia and Europe.</li>
+    <li><b>Czech Ministry of Foreign Affairs</b>Economic diplomacy in the office of the chief economist: macroeconomic analysis and ministerial briefings.</li>
+    <li><b>CzechTrade</b>Export consulting; helped set up Chytrá bezpečnost, an informal cluster of 12 security-industry companies from Czechia and Europe.</li>
     <li><b>Training</b>EUSPA, the EU Agency for the Space Programme: space technologies and building a space business. NATO counterintelligence (ADL 135). Open-source intelligence.</li>
   </ul></div>
   <div class="dm-row"><h2>Work with me</h2><div>

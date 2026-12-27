@@ -231,7 +231,7 @@ def copy(lang, c, r):
             "who_p1": ("Founder of Bohemia Defense. A Prague-based analyst of the defence industry, critical raw materials and the "
                        "space economy, and creator of OreOrbit."),
             "who_p2": ("Before Bohemia Defense: economic diplomacy at the Czech Ministry of Foreign Affairs, and export consulting at "
-                       "CzechTrade, where he set up an informal cluster of twelve security-industry companies. BBC News Chinese has "
+                       "CzechTrade, where he helped set up an informal cluster of twelve security-industry companies. BBC News Chinese has "
                        "quoted him as an analyst."),
             "ct": ["Email", "Book a call", "Atlas", "Analysis"],
             "book_label": "30 minutes, " + book_short,
@@ -313,7 +313,7 @@ def copy(lang, c, r):
         "who_p1": ("Zakladatel Bohemia Defense. Pražský analytik obranného průmyslu, kritických surovin a kosmické ekonomiky "
                    "a autor OreOrbit."),
         "who_p2": ("Dříve ekonomická diplomacie na Ministerstvu zahraničních věcí ČR a exportní poradenství v CzechTrade, kde "
-                   "založil neformální klastr Chytrá bezpečnost dvanácti firem z bezpečnostního průmyslu. Jako analytika ho "
+                   "se podílel na vzniku neformálního klastru Chytrá bezpečnost dvanácti firem z bezpečnostního průmyslu. Jako analytika ho "
                    "citovala čínská služba BBC News."),
         "ct": ["E-mail", "Hovor", "Atlas", "Analýzy"],
         "book_label": "30 minut, " + book_short,
