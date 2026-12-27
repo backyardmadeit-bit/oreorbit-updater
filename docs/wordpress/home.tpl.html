@@ -19,7 +19,8 @@ html,body{margin:0!important;padding:0!important;background:#050607!important;ov
 #bd a:focus-visible,#bd button:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
 #bd h1,#bd h2,#bd h3{margin:0;font-weight:400;text-wrap:balance}
 #bd p{margin:0;text-wrap:pretty}
-#bd header{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px var(--pad);min-height:60px}
+#bd header{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px var(--pad);min-height:60px}
+#bd header.sol{background:var(--bg,#050607);box-shadow:0 1px 0 var(--line)}
 #bd header b{font-weight:600;font-size:15px;white-space:nowrap}
 #bd .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #bd nav{display:flex;gap:16px;align-items:center;font-size:14px}
@@ -84,7 +85,7 @@ html,body{margin:0!important;padding:0!important;background:#050607!important;ov
 #bd .orbit.globe .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #bd .orbit.globe canvas{display:block;position:absolute;left:0;top:0;width:100%;height:100%}
 #bd .orbit.globe .ref,#bd .orbit.globe .cta{position:absolute;left:0;right:0;margin:0;border:0}
-#bd .orbit.globe .ref{top:0;padding:40px var(--pad) 0}
+#bd .orbit.globe .ref{top:0;padding:76px var(--pad) 0}
 #bd .orbit.globe .cta{bottom:0;padding:0 var(--pad) calc(24px + env(safe-area-inset-bottom))}
 #bd .orbit.globe .off{pointer-events:none}
 #bd.side .orbit.globe{margin-top:-88px}
@@ -117,7 +118,7 @@ html,body{margin:0!important;padding:0!important;background:#050607!important;ov
 #bd:not(.live) #bd-c{display:none}
 #bd:not(.live) .sp{height:auto}
 #bd:not(.live) .card,#bd:not(.live) section:first-of-type .card{translate:none!important;position:static;margin:0;width:auto;padding:32px var(--pad);display:block;opacity:1!important;visibility:visible!important}
-#bd:not(.live) header{position:static}
+#bd:not(.live) header{position:sticky;background:var(--bg,#050607)}
 #bd header{gap:8px}
 #bd:not(.side) nav{gap:20px}
 @media (max-width:379px){#bd header{padding-left:14px}#bd:not(.side) nav{gap:10px;font-size:13px}#bd header b{font-size:13px}}

@@ -19,7 +19,8 @@ html,body{margin:0!important;padding:0!important;background:#050607!important;ov
 #bd a:focus-visible,#bd button:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
 #bd h1,#bd h2,#bd h3{margin:0;font-weight:400;text-wrap:balance}
 #bd p{margin:0;text-wrap:pretty}
-#bd header{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px var(--pad);min-height:60px}
+#bd header{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px var(--pad);min-height:60px}
+#bd header.sol{background:var(--bg,#050607);box-shadow:0 1px 0 var(--line)}
 #bd header b{font-weight:600;font-size:15px;white-space:nowrap}
 #bd .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #bd nav{display:flex;gap:16px;align-items:center;font-size:14px}
@@ -84,7 +85,7 @@ html,body{margin:0!important;padding:0!important;background:#050607!important;ov
 #bd .orbit.globe .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #bd .orbit.globe canvas{display:block;position:absolute;left:0;top:0;width:100%;height:100%}
 #bd .orbit.globe .ref,#bd .orbit.globe .cta{position:absolute;left:0;right:0;margin:0;border:0}
-#bd .orbit.globe .ref{top:0;padding:40px var(--pad) 0}
+#bd .orbit.globe .ref{top:0;padding:76px var(--pad) 0}
 #bd .orbit.globe .cta{bottom:0;padding:0 var(--pad) calc(24px + env(safe-area-inset-bottom))}
 #bd .orbit.globe .off{pointer-events:none}
 #bd.side .orbit.globe{margin-top:-88px}
@@ -117,7 +118,7 @@ html,body{margin:0!important;padding:0!important;background:#050607!important;ov
 #bd:not(.live) #bd-c{display:none}
 #bd:not(.live) .sp{height:auto}
 #bd:not(.live) .card,#bd:not(.live) section:first-of-type .card{translate:none!important;position:static;margin:0;width:auto;padding:32px var(--pad);display:block;opacity:1!important;visibility:visible!important}
-#bd:not(.live) header{position:static}
+#bd:not(.live) header{position:sticky;background:var(--bg,#050607)}
 #bd header{gap:8px}
 #bd:not(.side) nav{gap:20px}
 @media (max-width:379px){#bd header{padding-left:14px}#bd:not(.side) nav{gap:10px;font-size:13px}#bd header b{font-size:13px}}
@@ -139,14 +140,14 @@ html,body{margin:0!important;padding:0!important;background:#050607!important;ov
 <canvas id="bd-c" aria-hidden="true"></canvas><div id="bd-lvh"></div><div id="bd-svh"></div>
 <main id="top"><span class="anc" id="about"></span>
 <section class="sp">
-  <img class="still" data-img="vystrel" data-no-lazy="1" src="/atlas/home/vystrel.webp?v=2" alt="Tank při výstřelu" fetchpriority="high">
+  <img class="still" data-img="vystrel" data-no-lazy="1" src="/atlas/home/vystrel.webp?v=3" alt="Tank při výstřelu" fetchpriority="high">
   <div class="card" data-at="0">
     <h1><span class="sr">Bohemia Defense: </span>Analýzy obranného průmyslu z&nbsp;Prahy.</h1>
     <p>Sledujte cestu wolframu od výstřelu zpátky až k&nbsp;dolu.</p>
   </div>
 </section>
 <section class="sp">
-  <img class="still" data-img="scheelit" data-no-lazy="1" src="/atlas/home/scheelit.webp?v=2" alt="Scheelit pod ultrafialovým světlem" loading="lazy">
+  <img class="still" data-img="scheelit" data-no-lazy="1" src="/atlas/home/scheelit.webp?v=3" alt="Scheelit pod ultrafialovým světlem" loading="lazy">
   <div class="card" data-at="1">
     <h2>Wolfram, který prorazí pancíř, začíná takhle.</h2>
     <p>Scheelit pod ultrafialovým světlem, jedna ze dvou hlavních wolframových rud.</p>
@@ -154,7 +155,7 @@ html,body{margin:0!important;padding:0!important;background:#050607!important;ov
   </div>
 </section>
 <section class="sp">
-  <img class="still" data-img="dul" data-no-lazy="1" src="/atlas/home/dul.webp?v=2" alt="Doly na wolfram a molybden u města Luanchuan" loading="lazy">
+  <img class="still" data-img="dul" data-no-lazy="1" src="/atlas/home/dul.webp?v=3" alt="Doly na wolfram a molybden u města Luanchuan" loading="lazy">
   <div class="card" data-at="2">
     <h2>Ze 100 tun wolframu se 79 vytěží v&nbsp;Číně.</h2>
     <p>Světová těžba v&nbsp;roce 2025 podle USGS.</p>
@@ -174,7 +175,7 @@ html,body{margin:0!important;padding:0!important;background:#050607!important;ov
 <section class="sp"></section>
 <section class="sp"></section>
 <section class="sp">
-  <span class="anc" id="founder"></span><span class="anc" id="book"></span><img class="still" data-img="david" data-no-lazy="1" src="/atlas/home/david.webp?v=2" alt="David Madali" loading="lazy">
+  <span class="anc" id="founder"></span><span class="anc" id="book"></span><img class="still" data-img="david" data-no-lazy="1" src="/atlas/home/david.webp?v=3" alt="David Madali" loading="lazy">
   <div class="card" data-at="6">
     <h2>Zakladatel David&nbsp;Madali.</h2>
     <p>Vytvořil atlas OreOrbit a&nbsp;napsal knihu Na&nbsp;čem stojí evropská obrana.</p>
@@ -242,9 +243,9 @@ html,body{margin:0!important;padding:0!important;background:#050607!important;ov
 (function () {
   if (/elementor-preview/.test(location.search)) return;
   var root = document.getElementById("bd"), c = document.createElement("canvas");
-  window.DATA = {"img":{"h-david":"/atlas/home/h-david.jpg?v=2","h-mtpass":"/atlas/home/h-mtpass.jpg?v=2","h-norilsk":"/atlas/home/h-norilsk.jpg?v=2","h-scheelit":"/atlas/home/h-scheelit.jpg?v=2","v-scheelit":"/atlas/home/v-scheelit.jpg?v=2","david":"/atlas/home/david.webp?v=2","dul":"/atlas/home/dul.webp?v=2","mtpass":"/atlas/home/mtpass.webp?v=2","norilsk":"/atlas/home/norilsk.webp?v=2","scheelit":"/atlas/home/scheelit.webp?v=2","vystrel":"/atlas/home/vystrel.webp?v=2","zeme-noc":"/atlas/home/zeme-noc.webp?v=2","zeme":"/atlas/home/zeme.webp?v=2"},"tall":1.3391,"sites":[[41.803,109.974,0],[35.479,-115.532,0],[-28.86,122.548,0],[3.97,103.38,0],[59.393,27.774,0],[59.376,28.196,0],[26.623,101.755,0],[58.334,6.423,0],[50.751,28.721,0],[48.478,34.028,0],[-28.7,32.05,0],[47.226,12.489,0],[40.17,-7.75,0],[25.83,114.93,1],[27.77,111.494,0],[44.91,-115.33,0],[38.366,22.687,0],[51.17,4.9,0],[-11.767,27.237,0],[-33.86,116.06,0],[-23.474,-68.353,0],[50.735,13.795,0],[44.53,19.22,0],[-10.568,26.196,0],[-10.79,25.8,0],[63.85,23.03,0],[69.333,88.217,0],[-2.83,122.16,0],[63.98,28.02,0],[-13.313,38.652,0],[67.68,21.63,0],[39.03,111.07,0],[31.03,35.39,0],[-17.11,-43.81,0],[59.63,56.77,0],[49.98,82.65,0],[40.88,-112.74,0],[-27.2,22.95,0],[-1.56,13.27,0],[5.28,-1.97,0],[-13.97,136.45,0],[28.17,109.2,0],[50.03,15.43,0]]};
+  window.DATA = {"img":{"h-david":"/atlas/home/h-david.jpg?v=3","h-mtpass":"/atlas/home/h-mtpass.jpg?v=3","h-norilsk":"/atlas/home/h-norilsk.jpg?v=3","h-scheelit":"/atlas/home/h-scheelit.jpg?v=3","v-scheelit":"/atlas/home/v-scheelit.jpg?v=3","david":"/atlas/home/david.webp?v=3","dul":"/atlas/home/dul.webp?v=3","mtpass":"/atlas/home/mtpass.webp?v=3","norilsk":"/atlas/home/norilsk.webp?v=3","scheelit":"/atlas/home/scheelit.webp?v=3","vystrel":"/atlas/home/vystrel.webp?v=3","zeme-noc":"/atlas/home/zeme-noc.webp?v=3","zeme":"/atlas/home/zeme.webp?v=3"},"tall":1.3391,"sites":[[41.803,109.974,0],[35.479,-115.532,0],[-28.86,122.548,0],[3.97,103.38,0],[59.393,27.774,0],[59.376,28.196,0],[26.623,101.755,0],[58.334,6.423,0],[50.751,28.721,0],[48.478,34.028,0],[-28.7,32.05,0],[47.226,12.489,0],[40.17,-7.75,0],[25.83,114.93,1],[27.77,111.494,0],[44.91,-115.33,0],[38.366,22.687,0],[51.17,4.9,0],[-11.767,27.237,0],[-33.86,116.06,0],[-23.474,-68.353,0],[50.735,13.795,0],[44.53,19.22,0],[-10.568,26.196,0],[-10.79,25.8,0],[63.85,23.03,0],[69.333,88.217,0],[-2.83,122.16,0],[63.98,28.02,0],[-13.313,38.652,0],[67.68,21.63,0],[39.03,111.07,0],[31.03,35.39,0],[-17.11,-43.81,0],[59.63,56.77,0],[49.98,82.65,0],[40.88,-112.74,0],[-27.2,22.95,0],[-1.56,13.27,0],[5.28,-1.97,0],[-13.97,136.45,0],[28.17,109.2,0],[50.03,15.43,0]]};
   if (window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))) root.classList.add("live");
-  ["/atlas/vendor/three/three.min.js", "/atlas/home/scena.js?v=2", "/atlas/home/globus.js?v=2", "/atlas/home/home.js?v=2"].forEach(function (src) {
+  ["/atlas/vendor/three/three.min.js", "/atlas/home/scena.js?v=3", "/atlas/home/globus.js?v=3", "/atlas/home/home.js?v=3"].forEach(function (src) {
     var s = document.createElement("script"); s.src = src; s.async = false;
     s.onerror = function () { root.classList.remove("live"); };
     document.body.appendChild(s);
