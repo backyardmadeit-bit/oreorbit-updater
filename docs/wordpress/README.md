@@ -1,5 +1,19 @@
 # WordPress (bohemiadefense.com)
 
+## 27. 12. 2026: logo na českých stránkách vede na /cs/
+
+Code Snippets id 9 „czech language tags“, na konec (vloženo a ověřeno):
+
+```php
+// the header logo on Czech pages leads to the Czech home
+add_filter( 'get_custom_logo', function ( $html ) {
+	if ( bd_is_cs() ) {
+		$html = str_replace( 'href="' . esc_url( home_url( '/' ) ) . '"', 'href="' . esc_url( home_url( '/cs/' ) ) . '"', $html );
+	}
+	return $html;
+}, 20 );
+```
+
 ## 27. 12. 2026: kulaté menu vypnuté
 
 1. Code Snippets id 5 „Hamburger menu everywhere“: vypnout (David). Podstránky vedou na úvod logem.
