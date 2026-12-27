@@ -1,5 +1,10 @@
 # WordPress (bohemiadefense.com)
 
+## 27. 12. 2026: kratší menu
+
+1. Code Snippets id 5 „Hamburger menu everywhere“: celý `site-menu.html`. Pět položek a tři drobné odkazy, bez zelené tečky a popisků.
+2. Purge All Caches.
+
 ## 27. 12. 2026: nová úvodní stránka (scrollovací příběh)
 
 1. Elementor 5581: celý `home-en.html`; 6312: celý `home-cs.html`. Nová stránka: wolfram od výstřelu k dolu, tři nejnovější analýzy, zakladatel, reference, BBC, Monitoring, kontakt, otázky a odpovědi.
