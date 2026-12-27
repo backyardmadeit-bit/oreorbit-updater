@@ -9,6 +9,7 @@ import datetime as dt
 import html
 import hashlib
 import json
+import math
 import re
 import urllib.parse as _up
 
@@ -401,6 +402,8 @@ def material_page(m, ref, live, today):
             '<li><a href="%s.html">%s</a><span>%s, %s</span></li>' % (e(s["id"]), e(s["name"]), e(SITE_STAGE.get(s.get("stage"), s.get("stage", "")).capitalize()), e(s.get("country", ""))) for s in sites))
     if m == "sb":
         body.append('<section><h2>Antimony for ammunition makers</h2><p>Primers use antimony trisulfide and lead bullet alloys use antimony metal. These are different products from the antimony trioxide used in flame retardants, so ask for the exact form.%s</p><ul class="plain"><li>Which form do we buy: metal, alloy or trisulfide?</li><li>Who smelted it, and from ore or scrap of which country?</li><li>Does it, or its feed, need a Chinese export licence?</li></ul><p><a href="ammunition.html">All minerals in ammunition and missiles</a></p></section>' % _src("https://pubs.usgs.gov/pp/1802/c/pp1802c.pdf", "USGS (PDF)"))
+    if m in ("ti", "li", "gr", "ree"):
+        body.append('<section><h2>Ukraine</h2><p><a href="ukraine-minerals-map.html">Ukraine’s deposits on one map, and who holds them</a></p></section>')
     if m == "ga":
         body.append('<section><h2>Gallium in Europe</h2><p><a href="gallium-europe.html">Who produces gallium in Europe, and when</a></p></section>')
     if m == "ree":
@@ -497,6 +500,8 @@ def material_page_cs(m, ref, live, today):
                 e(s["id"]), e(s["name"]), e(C.SITE_STAGE.get(s.get("stage"), "")), e(C.COUNTRY.get(s.get("country"), s.get("country", "")))) for s in sites))
     if m == "sb":
         body.append('<section><h2>Antimon pro výrobce munice</h2><p>Do zápalek se dává sulfid antimonitý, do slitin olova na střely kovový antimon. Jsou to jiné výrobky než oxid antimonitý pro zpomalovače hoření, proto se ptejte na přesnou formu.%s</p><ul class="plain"><li>Jakou formu kupujeme: kov, slitinu, nebo sulfid?</li><li>Kdo ji vyrobil a ze které země pochází ruda nebo šrot?</li><li>Potřebuje tato forma nebo surovina na její výrobu čínskou vývozní licenci?</li></ul><p><a href="ammunition-cs.html">Všechny suroviny v munici a raketách</a></p></section>' % _src("https://pubs.usgs.gov/pp/1802/c/pp1802c.pdf", "USGS (PDF, anglicky)"))
+    if m in ("ti", "li", "gr", "ree"):
+        body.append('<section><h2>Ukrajina</h2><p><a href="ukraine-minerals-map-cs.html">Ložiska na Ukrajině na jedné mapě a kdo je drží</a></p></section>')
     if m == "ga":
         body.append('<section><h2>Gallium v Evropě</h2><p><a href="gallium-europe-cs.html">Kdo v Evropě vyrábí gallium a od kdy</a></p></section>')
     if m == "ree":
@@ -700,6 +705,7 @@ def index_page(ref, today, cs=False):
                   ("ammunition-cs.html", "Suroviny v munici a raketách", "Kovy uvnitř a kdo je drží."),
                   ("supply-risk-monitoring-cs.html", "Sledování rizika dodávek", "Co má dodavatel pro obranu hlídat."),
                   ("samarium-cs.html", "Samarium mimo Čínu", "Od oxidu k magnetu, krok po kroku."),
+                  ("ukraine-minerals-map-cs.html", "Mapa surovin Ukrajiny", "Co kde leží a kdo to drží."),
                   ("gallium-europe-cs.html", "Gallium v Evropě", "Kdo ho vyrábí a od kdy."),
                   ("critical-raw-materials-act-cs.html", "Akt o kritických surovinách srozumitelně", "Seznamy, cíle a povinnosti."),
                   ("space.html", "Suroviny pro kosmický průmysl (anglicky)", "Družice, nosiče a co potřebují."),
@@ -712,6 +718,7 @@ def index_page(ref, today, cs=False):
                   ("ammunition.html", "Minerals in ammunition and missiles", "The metals inside, and who holds them."),
                   ("supply-risk-monitoring.html", "Supply risk monitoring", "What a defence supplier has to watch."),
                   ("samarium.html", "Samarium outside China", "From oxide to magnet, step by step."),
+                  ("ukraine-minerals-map.html", "Ukraine minerals map", "What lies where, and who holds it."),
                   ("gallium-europe.html", "Gallium in Europe", "Who produces it, and from when."),
                   ("critical-raw-materials-act.html", "The Critical Raw Materials Act in plain words", "The lists, the goals and the duties."),
                   ("space.html", "Minerals for the space industry", "Satellites, launchers and what they need."),
@@ -2454,6 +2461,112 @@ def gallium_europe_page(ref, live, today, cs=False):
         qas, "Check your product", "../#check", today, "Gallium in Europe", "Gallium production in Europe")
 
 
+# Ukraine: internationally recognised borders (Natural Earth, public domain, simplified). Positions of the deposits are
+# approximate, read from the maps of the State Service of Geology and Subsoil of Ukraine. Kept here, not in
+# reference.json, so they do not change the atlas's count of sites. UA_CHECKED dates the war status: recheck before moving it.
+UA_CHECKED = "2026-12-27"
+UA_OUTLINE = [[31.76,52.1],[31.91,52.03],[32.23,52.08],[32.39,52.33],[32.91,52.24],[33.18,52.37],[33.48,52.36],[33.51,52.29],[33.8,52.35],[34.07,52.16],[34.1,51.95],[34.41,51.78],[34.38,51.71],[34.09,51.67],[34.22,51.51],[34.19,51.39],[34.31,51.33],[34.19,51.25],[34.61,51.23],[34.67,51.17],[35.08,51.21],[35.14,51.06],[35.36,51.03],[35.28,50.94],[35.47,50.67],[35.38,50.62],[35.61,50.35],[36.11,50.42],[36.27,50.28],[36.41,50.3],[36.59,50.2],[36.85,50.32],[37.42,50.43],[37.6,50.29],[37.6,50.2],[38.0,49.9],[38.17,49.94],[38.17,50.06],[38.3,50.06],[38.36,49.98],[38.66,49.97],[38.94,49.8],[39.16,49.87],[39.26,49.74],[39.56,49.72],[39.62,49.61],[39.8,49.54],[40.12,49.59],[40.03,49.49],[40.16,49.33],[40.14,49.25],[39.92,49.05],[39.7,49.03],[39.67,48.97],[39.76,48.9],[40.05,48.85],[39.98,48.79],[39.78,48.81],[39.63,48.59],[39.86,48.56],[39.92,48.38],[39.82,48.31],[39.99,48.25],[39.76,48.01],[39.73,47.82],[38.88,47.86],[38.73,47.68],[38.32,47.59],[38.19,47.3],[38.3,47.26],[38.14,47.04],[38.07,47.1],[37.55,47.08],[37.34,46.88],[37.23,46.94],[36.85,46.8],[36.77,46.64],[36.8,46.72],[36.7,46.78],[36.4,46.72],[36.28,46.61],[36.19,46.67],[35.9,46.65],[35.49,46.45],[35.18,46.15],[35.0,46.07],[35.34,46.34],[35.27,46.35],[35.28,46.44],[35.19,46.51],[35.21,46.4],[35.11,46.3],[34.81,46.17],[34.96,45.79],[35.33,45.37],[35.52,45.3],[35.72,45.34],[35.83,45.47],[35.99,45.36],[36.28,45.48],[36.58,45.43],[36.64,45.35],[36.5,45.35],[36.44,45.27],[36.44,45.07],[35.85,44.99],[35.71,45.09],[35.51,45.11],[35.37,44.94],[35.26,44.96],[35.08,44.79],[34.95,44.84],[34.5,44.74],[34.33,44.55],[33.96,44.38],[33.72,44.4],[33.37,44.58],[33.57,44.62],[33.52,44.63],[33.52,44.79],[33.62,44.93],[33.54,45.12],[33.4,45.19],[33.26,45.16],[32.9,45.35],[32.59,45.32],[32.48,45.41],[33.17,45.78],[33.69,45.86],[33.78,45.93],[33.62,45.95],[33.61,46.15],[33.52,46.05],[33.42,46.05],[33.21,46.13],[33.24,46.22],[33.12,46.14],[32.5,46.08],[32.26,46.13],[32.27,46.2],[31.89,46.32],[31.79,46.29],[32.05,46.41],[31.75,46.5],[31.69,46.43],[31.51,46.59],[32.32,46.46],[32.65,46.65],[32.34,46.56],[32.02,46.63],[31.94,46.76],[31.98,47.01],[31.87,47.03],[31.9,47.09],[31.74,47.26],[31.87,47.09],[31.84,47.01],[31.97,46.94],[31.86,46.81],[31.89,46.64],[31.49,46.63],[31.61,46.83],[31.51,46.75],[31.44,46.8],[31.51,46.72],[31.42,46.63],[30.85,46.55],[30.76,46.52],[30.77,46.4],[30.65,46.34],[30.68,46.3],[30.49,46.08],[30.2,45.86],[29.97,45.84],[29.93,45.72],[29.8,45.74],[29.87,45.67],[29.73,45.61],[29.63,45.82],[29.59,45.56],[29.71,45.57],[29.61,45.48],[29.75,45.45],[29.71,45.22],[29.57,45.39],[29.32,45.44],[28.93,45.28],[28.79,45.32],[28.78,45.23],[28.58,45.25],[28.33,45.32],[28.2,45.47],[28.5,45.51],[28.54,45.58],[28.47,45.66],[28.74,45.84],[28.74,45.95],[28.96,46.0],[29.02,46.18],[28.93,46.26],[28.95,46.45],[29.18,46.54],[29.2,46.36],[29.31,46.47],[29.37,46.42],[29.46,46.48],[29.62,46.36],[29.71,46.47],[29.83,46.34],[30.13,46.42],[29.9,46.53],[29.93,46.81],[29.56,46.95],[29.6,47.06],[29.48,47.11],[29.54,47.14],[29.56,47.32],[29.41,47.28],[29.16,47.45],[29.12,47.53],[29.24,47.87],[29.12,47.98],[28.95,47.93],[28.8,48.11],[28.57,48.15],[28.48,48.06],[28.41,48.17],[28.32,48.14],[28.36,48.24],[28.09,48.24],[28.08,48.31],[27.58,48.49],[27.21,48.36],[26.83,48.39],[26.77,48.29],[26.68,48.33],[26.59,48.25],[26.3,48.21],[26.17,47.99],[25.26,47.9],[25.08,47.74],[24.9,47.71],[24.54,47.94],[24.23,47.9],[23.78,47.99],[23.46,47.97],[23.14,48.1],[22.88,47.95],[22.8,48.09],[22.61,48.1],[22.48,48.24],[22.36,48.24],[22.27,48.4],[22.13,48.4],[22.14,48.57],[22.31,48.68],[22.56,49.09],[22.87,49.01],[22.84,49.09],[22.68,49.16],[22.74,49.28],[22.64,49.53],[22.77,49.67],[23.68,50.37],[23.98,50.4],[24.11,50.54],[24.08,50.71],[23.96,50.81],[24.14,50.86],[23.98,50.94],[23.86,51.15],[23.64,51.3],[23.7,51.4],[23.61,51.51],[23.62,51.62],[23.98,51.59],[24.24,51.72],[24.39,51.88],[25.77,51.93],[27.15,51.76],[27.27,51.59],[27.69,51.59],[27.71,51.46],[27.83,51.61],[28.07,51.56],[28.21,51.65],[28.33,51.53],[28.6,51.55],[28.73,51.4],[28.8,51.53],[29.06,51.63],[29.16,51.6],[29.32,51.37],[29.64,51.49],[29.83,51.43],[30.15,51.48],[30.54,51.24],[30.65,51.37],[30.52,51.6],[30.74,51.9],[30.94,51.99],[30.92,52.06],[31.76,52.1]]
+# state: "ua" Ukrainian-held, "occ" under Russian occupation, "war" fought over, near the front or not confirmed
+UA_SITES = [
+    ("w", 28.72, 50.75, "ua", (-9, -7), "ti", "Irshansk", "Iršansk", "ilmenite", "ilmenit", "Zhytomyr region", "Žytomyrská oblast"),
+    ("v", 34.02, 48.49, "ua", (0, -10), "ti", "Vilnohirsk", "Vilnohirsk", "ilmenite", "ilmenit", "Dnipropetrovsk region", "Dněpropetrovská oblast"),
+    ("z", 35.12, 47.85, "war", (12, -3), "ti", "Zaporizhzhia titanium plant", "Záporožský titanový závod", "titanium sponge; USGS reports none made in 2024 or 2025", "titanová houba; podle USGS se v letech 2024 a 2025 nevyráběla", "close to the front", "blízko fronty"),
+    ("g", 30.05, 48.24, "ua", (-12, 6), "gr", "Zavallia", "Zavallja", "graphite deposit", "ložisko grafitu", "Kirovohrad region", "Kirovohradská oblast"),
+    ("b", 33.31, 48.35, "ua", (2, 19), "gr", "Balakhivka", "Balachivka", "graphite project", "grafitový projekt", "Kirovohrad region", "Kirovohradská oblast"),
+    ("p", 31.64, 48.53, "ua", (0, -11), "li", "Polokhivske", "Polochivske", "lithium, licensed to the Ukrainian company ULM", "lithium, licenci má ukrajinská firma ULM", "Kirovohrad region", "Kirovohradská oblast"),
+    ("d", 31.85, 48.21, "ua", (-2, 20), "li", "Dobra", "Dobra", "lithium, awarded to Dobra Lithium Holdings in January 2026; the agreement was still unsigned on 14 December 2026", "lithium, v lednu 2026 ho získala firma Dobra Lithium Holdings; 14. prosince 2026 ještě nebyla smlouva podepsaná", "Kirovohrad region", "Kirovohradská oblast"),
+    ("s", 36.90, 47.93, "war", (13, -4), "li", "Shevchenkivske", "Ševčenkivske", "lithium; taken by Russia in June 2025. In December 2026 Ukraine reported retaking the area, which no official statement confirms for the deposit itself", "lithium; v červnu 2025 ho obsadilo Rusko. V prosinci 2026 Ukrajina oznámila, že oblast získala zpět; pro samotné ložisko to žádné úřední prohlášení nepotvrzuje", "Donetsk region, close to the fighting", "Doněcká oblast, blízko bojů"),
+    ("k", 36.60, 46.97, "occ", (13, 8), "li", "Kruta Balka", "Kruta Balka", "lithium", "lithium", "Zaporizhzhia region, occupied since 2022", "Záporožská oblast, okupováno od roku 2022"),
+    ("n", 36.40, 47.33, "war", (-13, 4), "ree", "Novopoltavske", "Novopoltavske", "rare earths with phosphate, not developed", "vzácné zeminy s fosfáty, netěží se", "Zaporizhzhia region, control not confirmed", "Záporožská oblast, kdo ho drží, není potvrzeno"),
+]
+
+
+def ua_map(cs):
+    """The country with numbered deposits. Shape, not colour, says who holds the ground."""
+    W, lon0, lat0 = 360.0, 22.0, 52.5
+    k = math.cos(math.radians(48.5))
+    sx = (W - 8) / ((40.4 - lon0) * k)
+
+    def xy(lon, lat):
+        return (4 + (lon - lon0) * k * sx, 4 + (lat0 - lat) * sx)
+    H = 8 + (lat0 - 44.2) * sx
+    path = "M" + "L".join("%.1f %.1f" % xy(*c) for c in UA_OUTLINE) + "Z"
+    marks = []
+    for i, row in enumerate(UA_SITES, 1):
+        x, y = xy(row[1], row[2])
+        dx, dy = row[4]
+        if row[3] == "ua":
+            m = '<circle cx="%.1f" cy="%.1f" r="4.5" fill="#eceee9"/>' % (x, y)
+        elif row[3] == "occ":
+            m = '<path d="M%.1f %.1fl9 9m0-9l-9 9" stroke="#eceee9" stroke-width="2" fill="none"/>' % (x - 4.5, y - 4.5)
+        else:
+            m = '<circle cx="%.1f" cy="%.1f" r="4.5" fill="none" stroke="#eceee9" stroke-width="2"/>' % (x, y)
+        marks.append(m + '<text x="%.1f" y="%.1f" text-anchor="middle" fill="#eceee9" font-size="16" font-family="DM Mono, monospace">%d</text>' % (x + dx, y + dy + 1, i))
+    label = "Mapa ložisek na Ukrajině" if cs else "Map of deposits in Ukraine"
+    key = ("● území pod ukrajinskou kontrolou · ○ boje, blízkost fronty nebo nejasný stav · × ruská okupace" if cs else
+           "● Ukrainian-held · ○ fought over, near the front or not confirmed · × under Russian occupation")
+    note = ("Mezinárodně uznané hranice. Polohy jsou přibližné, frontová linie na mapě není." if cs else
+            "Internationally recognised borders. Positions are approximate; no front line is drawn.")
+    return ('<figure style="margin:0 0 8px"><svg viewBox="0 0 %d %.0f" role="img" aria-label="%s" style="width:100%%;height:auto;max-width:520px">'
+            '<path d="%s" fill="#0d1011" stroke="#6b7378" stroke-width="1" stroke-linejoin="round"/>%s</svg>'
+            '<figcaption class="small">%s<br>%s</figcaption></figure>') % (W, H, e(label), path, "".join(marks), e(key), e(note))
+
+
+def ukraine_page(ref, today, cs=False):
+    path = "p/ukraine-minerals-map-cs.html" if cs else "p/ukraine-minerals-map.html"
+    x = "-cs" if cs else ""
+    geo = "https://www.geo.gov.ua/wp-content/uploads/presentations/en/investment-opportunities-in-exploration-production-strategic-and-critical-minerals.pdf"
+    ceobs = "https://ceobs.org/the-environmental-risks-from-a-critical-minerals-rush-in-ukraine/"
+    kyiv = "https://www.kyivpost.com/post/92504"
+    mining = "https://www.miningsee.eu/ukraines-minerals-pipeline-stalls-as-flagship-lithium-deal-remains-unsigned-and-war-risk-cover-goes-unused/"
+    dfc = "https://dfc.gov/media/press-releases/dfc-announces-us-ukraine-reconstruction-investment-fund-fully-operational-and"
+    u_ti = "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-titanium-minerals.pdf"
+    u_sp = "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-titanium.pdf"
+    u_gr = "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-graphite.pdf"
+    u_ga = "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gallium.pdf"
+    mats = {m: (MAT_CS[m] if cs else (ref["materials"][m].get("info") or {}).get("name", m)) for m in ("ti", "gr", "li", "ree")}
+    rows = []
+    for i, r in enumerate(UA_SITES, 1):
+        rows.append(("%d. %s" % (i, e(r[7] if cs else r[6])), '<a href="%s%s.html">%s</a>: %s' % (SLUG[r[5]], x, e(mats[r[5]]), e(r[9] if cs else r[8])), e(r[11] if cs else r[10])))
+    if cs:
+        title = "Mapa nerostných surovin Ukrajiny"
+        h1 = "Mapa surovin Ukrajiny."
+        lede = "Titan, lithium, grafit a vzácné zeminy z atlasu na jedné mapě, a u každého místa, kdo dnes drží území. Ložisko ještě není důl a řada odhadů zásob pochází ze sovětské doby."
+        figures = [("Ilmenit (titanová surovina)", "200 tis. t v roce 2025", "obsah TiO2, asi 2 % světa"),
+                   ("Grafit", "800 t v roce 2025", "o rok dříve 900 t"),
+                   ("Titanová houba", "žádná", "v letech 2024 a 2025"),
+                   ("Primární gallium", "žádné", "výroba nejspíš skončila v roce 2022")]
+        deal = "Dohodu o společném investičním fondu podepsaly USA a Ukrajina 30. dubna 2025. Fond zahrnuje nové projekty lithia a dalších surovin a americká agentura DFC ho v prosinci 2025 označila za plně funkční. Do října 2026 oznámil šest investic za zhruba 70 milionů dolarů (stav podle Mining SEE ze 14. prosince 2026)."
+        qas = [("Jaké suroviny má Ukrajina?", "Z dvanácti surovin atlasu tato mapa ukazuje titan, lithium, grafit a vzácné zeminy. Ukrajina má i další suroviny, které tu nejsou."),
+               ("Která ložiska jsou okupovaná?", "Z míst na této mapě Kruta Balka. U Ševčenkivského ložiska a Novopoltavského není současný stav potvrzený."),
+               ("Těží se už lithium?", "Na místech uvedených na mapě jde o ložiska a licence, ne o fungující lithiové doly.")]
+        return _guide(path, True, title, h1, lede, "#3ddc97", "Ukrajina · stav k prosinci 2026, ověřeno " + day_cs(UA_CHECKED), [ua_map(True),
+            '<section><h2>Místa na mapě</h2>%s<p class="small">Polohy:%s Okupace a licence:%s Stav Ševčenkivského ložiska:%s Dobra:%s</p></section>' % (
+                _cells(("Místo", "Surovina", "Kde a v jakém stavu"), rows), _src(geo, "Státní geologická služba Ukrajiny (PDF)"), _src(ceobs, "CEOBS"), _src(kyiv, "Kyiv Post, 9. 12. 2026"), _src(mining, "Mining SEE, 14. 12. 2026")),
+            '<section><h2>Co se opravdu vyrábí</h2>%s<p class="small">Za celou zemi podle USGS:%s%s%s%s</p></section>' % (
+                _cells(("Surovina", "Výroba", "Poznámka"), [(e(a), e(b), e(c)) for a, b, c in figures]), _src(u_ti, "titanové suroviny"), _src(u_sp, "titan"), _src(u_gr, "grafit"), _src(u_ga, "gallium")),
+            '<section><h2>Dohoda o surovinách s USA</h2><p>%s%s%s</p></section>' % (e(deal), _src(dfc, "DFC"), _src(mining, "Mining SEE"))],
+            qas, "Otevřít atlas", "../?lang=cs", today, "Mapa surovin Ukrajiny", "Mineral resources of Ukraine")
+    title = "Ukraine minerals map"
+    h1 = "Ukraine’s minerals, on one map."
+    lede = "Titanium, lithium, graphite and rare earths from the atlas, with who holds the ground at each place today. A deposit is not a mine, and many reserve figures date from Soviet times."
+    figures = [("Ilmenite (titanium ore)", "200,000 t in 2025", "TiO2 content, about 2% of the world"),
+               ("Graphite", "800 t in 2025", "900 t a year earlier"),
+               ("Titanium sponge", "none", "in 2024 and 2025"),
+               ("Primary gallium", "none", "production most likely ended in 2022")]
+    deal = "The United States and Ukraine signed the agreement for a joint investment fund on 30 April 2025. New projects in lithium and other resources are meant to feed it, and the US agency DFC called it fully operational in December 2025. By October 2026 it had announced six investments of about USD 70 million (Mining SEE, 14 December 2026)."
+    qas = [("What minerals does Ukraine have?", "Of the twelve minerals on the atlas, this map shows titanium, lithium, graphite and rare earths. Ukraine has other resources that are not shown here."),
+           ("Which deposits are occupied?", "Of the places on this map, Kruta Balka. The present status of Shevchenkivske and Novopoltavske is not confirmed."),
+           ("Is Ukraine mining lithium?", "The lithium places on this map are deposits and licences, not working lithium mines.")]
+    return _guide(path, False, title, h1, lede, "#3ddc97", "Ukraine · as of December 2026, checked " + day(UA_CHECKED), [ua_map(False),
+        '<section><h2>The places on the map</h2>%s<p class="small">Positions:%s Occupation and licences:%s Shevchenkivske:%s Dobra:%s</p></section>' % (
+            _cells(("Place", "Mineral", "Where and status"), rows), _src(geo, "State Service of Geology of Ukraine (PDF)"), _src(ceobs, "CEOBS"), _src(kyiv, "Kyiv Post, 9 December 2026"), _src(mining, "Mining SEE, 14 December 2026")),
+        '<section><h2>What is actually produced</h2>%s<p class="small">Whole country, according to USGS:%s%s%s%s</p></section>' % (
+            _cells(("Material", "Output", "Note"), [(e(a), e(b), e(c)) for a, b, c in figures]), _src(u_ti, "titanium minerals"), _src(u_sp, "titanium"), _src(u_gr, "graphite"), _src(u_ga, "gallium")),
+        '<section><h2>The minerals agreement with the US</h2><p>%s%s%s</p></section>' % (e(deal), _src(dfc, "DFC"), _src(mining, "Mining SEE"))],
+        qas, "Open the atlas", "../", today, "Ukraine minerals map", "Mineral resources of Ukraine")
+
+
 def space_page(ref, live, today):
     path = "p/space.html"
     title = "Critical minerals for the space industry"
@@ -2846,7 +2959,7 @@ def build(ref, live, cfg, today):
     if ser and "p/dependency-index.html" in out:
         months = " · ".join('<a href="dependency-index-%s.html">%s: %d%%</a>' % (x["month"], e(month_txt(x["month"])), round(x["value"] * 100)) for x in reversed(ser))
         out["p/dependency-index.html"] = out["p/dependency-index.html"].replace('<aside class="cite"', '<details id="months" class="method"><summary><h2>Every month</h2></summary><p class="monthnav">%s</p></details><aside class="cite"' % months, 1)
-    for fn in (lambda: space_page(ref, live, today), lambda: ammo_page(ref, live, today), lambda: ammo_page(ref, live, today, True), lambda: monitoring_page(ref, today), lambda: monitoring_page(ref, today, True), lambda: samarium_page(ref, live, today), lambda: samarium_page(ref, live, today, True), lambda: gallium_europe_page(ref, live, today), lambda: gallium_europe_page(ref, live, today, True), lambda: crma_guide_page(ref, today), lambda: crma_guide_page(ref, today, True), lambda: crma_page(today), lambda: china_controls_page(today), lambda: faq_page(ref, live, cfg, today), lambda: faq_page_cs(ref, live, cfg, today)):
+    for fn in (lambda: space_page(ref, live, today), lambda: ammo_page(ref, live, today), lambda: ammo_page(ref, live, today, True), lambda: monitoring_page(ref, today), lambda: monitoring_page(ref, today, True), lambda: samarium_page(ref, live, today), lambda: samarium_page(ref, live, today, True), lambda: gallium_europe_page(ref, live, today), lambda: gallium_europe_page(ref, live, today, True), lambda: crma_guide_page(ref, today), lambda: crma_guide_page(ref, today, True), lambda: ukraine_page(ref, today), lambda: ukraine_page(ref, today, True), lambda: crma_page(today), lambda: china_controls_page(today), lambda: faq_page(ref, live, cfg, today), lambda: faq_page_cs(ref, live, cfg, today)):
         try:
             pth, html = fn()
             out[pth] = html
