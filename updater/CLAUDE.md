@@ -97,3 +97,4 @@ The root `CLAUDE.md` covers the rules, minerals, business model, brand and check
 - Atlas deploy: `FTP_HOST`, `FTP_USER`, `FTP_PASS`, `SFTP_KEY` (+ variable `FTP_PROTOCOL=sftp`).
 - Never print their values.
 - **Satellite pictures must cover the whole box** (27 Dec 2026): `s2_clear_scene` rejects a scene with more than 0.5 % "no data", because the edge of a satellite pass leaves a black wedge (it happened at Metlen and IMIP).
+- **Ukraine map page** (`ukraine-minerals-map`, EN + CS): sites live in `UA_SITES` in `oreorbit_pages.py`, not in `reference.json`; war status is dated by its own `UA_CHECKED`, recheck every site before moving it.
