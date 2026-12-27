@@ -400,7 +400,7 @@ def material_page(m, ref, live, today):
         body.append('<section><h2>Sites on the atlas</h2><ul class="sites">%s</ul></section>' % "".join(
             '<li><a href="%s.html">%s</a><span>%s, %s</span></li>' % (e(s["id"]), e(s["name"]), e(SITE_STAGE.get(s.get("stage"), s.get("stage", "")).capitalize()), e(s.get("country", ""))) for s in sites))
     if m == "sb":
-        body.append('<section><h2>Antimony for ammunition makers</h2><p>Primers use antimony trisulfide and lead bullet alloys use antimony metal. These are different products from the antimony trioxide used in flame retardants, so ask for the exact form.</p><p>One European producer you can check: Campine in Beerse, Belgium, makes antimony trioxide and refines lead and antimony into lead alloys and trioxide. The company pages we checked do not mention ammunition.%s</p><ul class="plain"><li>Which form do we buy: metal, alloy or trisulfide?</li><li>Who smelted it, and from ore or scrap of which country?</li><li>Does it, or its feed, need a Chinese export licence?</li></ul><p><a href="ammunition.html">All minerals in ammunition and missiles</a></p></section>' % _src("https://www.campine.com/metals-recovery/metaal-recyclage/", "Campine (in Dutch)"))
+        body.append('<section><h2>Antimony for ammunition makers</h2><p>Primers use antimony trisulfide and lead bullet alloys use antimony metal. These are different products from the antimony trioxide used in flame retardants, so ask for the exact form.%s</p><ul class="plain"><li>Which form do we buy: metal, alloy or trisulfide?</li><li>Who smelted it, and from ore or scrap of which country?</li><li>Does it, or its feed, need a Chinese export licence?</li></ul><p><a href="ammunition.html">All minerals in ammunition and missiles</a></p></section>' % _src("https://pubs.usgs.gov/pp/1802/c/pp1802c.pdf", "USGS (PDF)"))
     if m == "ree":
         body.append('<section><h2>Samarium</h2><p><a href="samarium.html">Samarium outside China: who supplies it, step by step</a></p></section>')
     more = len(body)
@@ -494,7 +494,7 @@ def material_page_cs(m, ref, live, today):
             '<li><a href="%s.html" hreflang="en">%s</a><span>%s, %s</span></li>' % (
                 e(s["id"]), e(s["name"]), e(C.SITE_STAGE.get(s.get("stage"), "")), e(C.COUNTRY.get(s.get("country"), s.get("country", "")))) for s in sites))
     if m == "sb":
-        body.append('<section><h2>Antimon pro výrobce munice</h2><p>Do zápalek se dává sulfid antimonitý, do slitin olova na střely kovový antimon. Jsou to jiné výrobky než oxid antimonitý pro zpomalovače hoření, proto se ptejte na přesnou formu.</p><p>Jeden evropský výrobce, kterého si můžete ověřit: Campine v belgickém Beerse vyrábí oxid antimonitý a rafinuje olovo a antimon na olověné slitiny a oxid. Na stránkách firmy, které jsme prošli, o munici zmínka není.%s</p><ul class="plain"><li>Jakou formu kupujeme: kov, slitinu, nebo sulfid?</li><li>Kdo ji vyrobil a ze které země pochází ruda nebo šrot?</li><li>Potřebuje tato forma nebo surovina na její výrobu čínskou vývozní licenci?</li></ul><p><a href="ammunition-cs.html">Všechny suroviny v munici a raketách</a></p></section>' % _src("https://www.campine.com/metals-recovery/metaal-recyclage/", "Campine (nizozemsky)"))
+        body.append('<section><h2>Antimon pro výrobce munice</h2><p>Do zápalek se dává sulfid antimonitý, do slitin olova na střely kovový antimon. Jsou to jiné výrobky než oxid antimonitý pro zpomalovače hoření, proto se ptejte na přesnou formu.%s</p><ul class="plain"><li>Jakou formu kupujeme: kov, slitinu, nebo sulfid?</li><li>Kdo ji vyrobil a ze které země pochází ruda nebo šrot?</li><li>Potřebuje tato forma nebo surovina na její výrobu čínskou vývozní licenci?</li></ul><p><a href="ammunition-cs.html">Všechny suroviny v munici a raketách</a></p></section>' % _src("https://pubs.usgs.gov/pp/1802/c/pp1802c.pdf", "USGS (PDF, anglicky)"))
     if m == "ree":
         body.append('<section><h2>Samarium</h2><p><a href="samarium-cs.html">Samarium mimo Čínu: kdo ho dodává, krok po kroku</a></p></section>')
     more = len(body)
@@ -2224,7 +2224,7 @@ def monitoring_page(ref, today, cs=False):
         gap = "Veřejná data neřeknou, od koho kupuje váš dodavatel. To zjistíte jen dotazem: z které země je surovina, kdo ji zpracoval a kdo z ní udělal slitinu nebo součástku. Ptejte se písemně a chtějte doklad."
         more = ('<a href="crma-article-24.html">Co ukládá velkým výrobcům článek 24 aktu o kritických surovinách (anglicky)</a> · <a href="services-cs.html">Služby Bohemia Defense</a>')
         qas = [("Jak má malý dodavatel pro obranu sledovat riziko dodávek surovin?", lede),
-               ("Je v atlasu OreOrbit sledování zdarma?", "Ano. Atlas, rychlá kontrola, knihovna a přehled týdne jsou zdarma. Po zadání e-mailu chodí v pondělí stručný přehled."),
+               ("Co je v atlasu OreOrbit zdarma?", "Atlas, rychlá kontrola, knihovna a přehled týdne. Po zadání e-mailu chodí v pondělí stručný přehled. Monitoring je samostatná placená služba popsaná na stránce Služby."),
                ("Zmapuje OreOrbit moje subdodavatele?", "Ne. OreOrbit sleduje suroviny, lokality, pravidla a dovoz. Kdo je ve vašem řetězci, musí doložit vaši dodavatelé.")]
         return _guide(path, True, title, h1, lede, "#3ddc97", "Obrana · dodavatelský řetězec", [
             '<section><h2>%s</h2><table class="tbl tbl-stack"><tr>%s</tr>%s</table></section>' % (h2a, "".join("<th>%s</th>" % e(t) for t in head),
@@ -2246,7 +2246,7 @@ def monitoring_page(ref, today, cs=False):
     gap = "Public data will not tell you who your supplier buys from. You only find that out by asking: which country the material comes from, who refined it and who made the alloy or part. Ask in writing and ask for evidence."
     more = '<a href="crma-article-24.html">What Article 24 of the Critical Raw Materials Act asks of large manufacturers</a> · <a href="services.html">Services from Bohemia Defense</a>'
     qas = [("How can a small defence supplier monitor raw-material supply risk?", lede),
-           ("Is monitoring on the OreOrbit atlas free?", "Yes. The atlas, the quick check, the library and This week are free. With an email address you also get a short brief every Monday."),
+           ("What is free on the OreOrbit atlas?", "The atlas, the quick check, the library and This week. With an email address you also get a short brief every Monday. Monitoring is a separate paid service, described on the Services page."),
            ("Does OreOrbit map my sub-suppliers?", "No. OreOrbit watches materials, sites, rules and imports. Who is in your own chain has to be shown by your suppliers.")]
     return _guide(path, False, title, h1, lede, "#3ddc97", "Defence · supply chain", [
         '<section><h2>Four things to watch</h2><table class="tbl tbl-stack"><tr>%s</tr>%s</table></section>' % ("".join("<th>%s</th>" % e(t) for t in head),
@@ -2262,6 +2262,7 @@ def samarium_page(ref, live, today, cs=False):
     lynas = "https://www.listcorp.com/asx/lyc/lynas-rare-earths-limited/news/lynas-malaysia-produces-first-samarium-oxide-3329905.html"
     solvay = "https://www.solvay.com/en/press-release/solvay-strengthens-rare-earth-supply-chain-us-permag-and-lcm-agreement"
     lcm = "https://lesscommonmetals.com/our-services/co-reduced-products/"
+    arnold = "https://www.arnoldmagnetics.com/blog/chinas-rare-earth-export-delays-2025-2026-magnet-supply-chain-outlook/"
     vac = "https://vacuumschmelze.com/products/permanent-magnets/smco-magnets-vacomax"
     dfars = "https://www.acquisition.gov/dfars/225.7018-2-restriction."
     im = (((live or {}).get("imagery") or {}).get("sites") or {}).get("lynas-kuantan") or {}
@@ -2274,11 +2275,12 @@ def samarium_page(ref, live, today, cs=False):
     if cs:
         title = "Samarium mimo Čínu: kdo ho dodává pro magnety SmCo"
         h1 = "Samarium se vyrábí i mimo Čínu. Zatím jen na málo místech."
-        lede = "Oddělený oxid samaria vyrábí od března 2026 Lynas v Malajsii. Solvay se dohodl na jeho dodávkách z francouzského La Rochelle. Kov, slitina a magnet jsou další tři kroky a každý může dělat jiná firma."
+        lede = "Lynas v Malajsii poprvé vyrobil oddělený oxid samaria v březnu 2026. Francouzský Solvay oznámil spolupráci, v níž ho bude dodávat americkému výrobci magnetů Permag. Kov, slitina a magnet jsou další tři kroky a každý může dělat jiná firma."
         head = ("Krok", "Kdo mimo Čínu", "Stav podle firmy")
-        rows = [("Oxid", "Lynas, Malajsie", "vyrábí od března 2026" + _src(lynas, "oznámení")),
-                ("Oxid", "Solvay, La Rochelle, Francie", "spolupráce oznámená v listopadu 2025; firma mluví o příštích třech až pěti letech" + _src(solvay, "tisková zpráva")),
-                ("Kov a slitina", "Less Common Metals, Velká Británie", "nabízí práškovou slitinu samarium-kobalt" + _src(lcm, "stránka firmy") + "; ve spolupráci se Solvay má na starosti výrobu kovu" + _src(solvay, "tisková zpráva")),
+        rows = [("Oxid", "Lynas, Malajsie", "první výroba v březnu 2026" + _src(lynas, "oznámení")),
+                ("Oxid", "Solvay, La Rochelle, Francie", "spolupráce pro americký Permag oznámená v listopadu 2025; firma mluví o příštích třech až pěti letech" + _src(solvay, "tisková zpráva")),
+                ("Kov a slitina", "Less Common Metals, Velká Británie, patří americké USA Rare Earth", "nabízí práškovou slitinu samarium-kobalt" + _src(lcm, "stránka firmy") + "; ve spolupráci se Solvay má na starosti výrobu kovu" + _src(solvay, "tisková zpráva")),
+                ("Magnet", "Arnold Magnetic Technologies", "uvádí výrobu SmCo ve Švýcarsku a Thajsku a zajištěné samarium mimo Čínu" + _src(arnold, "text firmy")),
                 ("Magnet", "Vacuumschmelze, německá firma", "nabízí magnety SmCo pod značkou VACOMAX; stránka výrobku neuvádí, kde vznikají" + _src(vac, "stránka firmy")),
                 ("Magnet", "Permag, USA", "partner dohody se Solvay" + _src(solvay, "tisková zpráva"))]
         china = "Od 4. dubna 2025 potřebuje vývoz samaria z Číny licenci: kov, slitiny se samariem, oxid, sloučeniny i materiál pro magnety samarium-kobalt."
@@ -2296,12 +2298,13 @@ def samarium_page(ref, live, today, cs=False):
             '<section><h2>Na co se zeptat dodavatele</h2><ul class="plain">%s</ul><p><a href="rare-earths-cs.html">Vzácné zeminy: podíly zemí a dovoz do EU</a></p></section>' % "".join("<li>%s</li>" % e(t) for t in ask)],
             qas, "Zkontrolovat svůj výrobek", "../?lang=cs#check", today, "Samarium", "Samarium supply outside China")
     title = "Samarium outside China: who supplies it for SmCo magnets"
-    h1 = "Samarium exists outside China. It is still early."
-    lede = "Lynas has produced separated samarium oxide in Malaysia since March 2026. Solvay has agreed to supply it from La Rochelle in France. Metal, alloy and magnet are three further steps, and each can be a different company."
+    h1 = "Samarium is made outside China, but in few places."
+    lede = "Lynas first produced separated samarium oxide in Malaysia in March 2026. Solvay in France has announced a partnership to supply it to Permag, a magnet maker in the United States. Metal, alloy and magnet are three further steps, and each can be a different company."
     head = ("Step", "Who, outside China", "Status, as the company states it")
-    rows = [("Oxide", "Lynas, Malaysia", "in production since March 2026" + _src(lynas, "announcement")),
-            ("Oxide", "Solvay, La Rochelle, France", "partnership announced in November 2025, with a horizon of three to five years" + _src(solvay, "release")),
-            ("Metal and alloy", "Less Common Metals, United Kingdom", "offers samarium-cobalt alloy powder" + _src(lcm, "company page") + "; does the metal-making step in the Solvay partnership" + _src(solvay, "release")),
+    rows = [("Oxide", "Lynas, Malaysia", "first produced in March 2026" + _src(lynas, "announcement")),
+            ("Oxide", "Solvay, La Rochelle, France", "partnership to supply Permag in the United States, announced in November 2025, with a horizon of three to five years" + _src(solvay, "release")),
+            ("Metal and alloy", "Less Common Metals, United Kingdom, owned by USA Rare Earth", "offers samarium-cobalt alloy powder" + _src(lcm, "company page") + "; does the metal-making step in the Solvay partnership" + _src(solvay, "release")),
+            ("Magnet", "Arnold Magnetic Technologies", "states SmCo manufacturing in Switzerland and Thailand, with samarium secured outside China" + _src(arnold, "company post")),
             ("Magnet", "Vacuumschmelze, a German company", "offers SmCo magnets as VACOMAX; the product page does not say where they are made" + _src(vac, "company page")),
             ("Magnet", "Permag, United States", "partner in the Solvay agreement" + _src(solvay, "release"))]
     china = "Since 4 April 2025 samarium has needed a Chinese export licence: the metal, samarium alloys, the oxide, compounds and samarium-cobalt magnet materials."
