@@ -1,5 +1,9 @@
 # WordPress (bohemiadefense.com)
 
+## 27. 12. 2026: náhledový obrázek úvodních stránek (vloženo)
+
+1. Rank Math → Social → Facebook image: stránka 5581 (EN) má `og-bd-en-v1.jpg` (médium 6860), stránka 6312 (CS) `og-bd-cs-v1.jpg` (médium 6861). Místo obrázku atlasu je na náhledu fotka z úvodní stránky (U.S. Army, volné dílo) a věta značky. Atlas si obrázek nechal.
+
 ## 27. 12. 2026: rychlost, titulky, strukturovaná data
 
 1. Elementor 5581 a 6312: celé `home-en.html` a `home-cs.html` (až po nasazení `atlas/home/`; obrázky jsou nově WebP, V = 2).
