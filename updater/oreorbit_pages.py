@@ -401,6 +401,8 @@ def material_page(m, ref, live, today):
             '<li><a href="%s.html">%s</a><span>%s, %s</span></li>' % (e(s["id"]), e(s["name"]), e(SITE_STAGE.get(s.get("stage"), s.get("stage", "")).capitalize()), e(s.get("country", ""))) for s in sites))
     if m == "sb":
         body.append('<section><h2>Antimony for ammunition makers</h2><p>Primers use antimony trisulfide and lead bullet alloys use antimony metal. These are different products from the antimony trioxide used in flame retardants, so ask for the exact form.%s</p><ul class="plain"><li>Which form do we buy: metal, alloy or trisulfide?</li><li>Who smelted it, and from ore or scrap of which country?</li><li>Does it, or its feed, need a Chinese export licence?</li></ul><p><a href="ammunition.html">All minerals in ammunition and missiles</a></p></section>' % _src("https://pubs.usgs.gov/pp/1802/c/pp1802c.pdf", "USGS (PDF)"))
+    if m == "ga":
+        body.append('<section><h2>Gallium in Europe</h2><p><a href="gallium-europe.html">Who produces gallium in Europe, and when</a></p></section>')
     if m == "ree":
         body.append('<section><h2>Samarium</h2><p><a href="samarium.html">Samarium outside China: who supplies it, step by step</a></p></section>')
     more = len(body)
@@ -495,6 +497,8 @@ def material_page_cs(m, ref, live, today):
                 e(s["id"]), e(s["name"]), e(C.SITE_STAGE.get(s.get("stage"), "")), e(C.COUNTRY.get(s.get("country"), s.get("country", "")))) for s in sites))
     if m == "sb":
         body.append('<section><h2>Antimon pro výrobce munice</h2><p>Do zápalek se dává sulfid antimonitý, do slitin olova na střely kovový antimon. Jsou to jiné výrobky než oxid antimonitý pro zpomalovače hoření, proto se ptejte na přesnou formu.%s</p><ul class="plain"><li>Jakou formu kupujeme: kov, slitinu, nebo sulfid?</li><li>Kdo ji vyrobil a ze které země pochází ruda nebo šrot?</li><li>Potřebuje tato forma nebo surovina na její výrobu čínskou vývozní licenci?</li></ul><p><a href="ammunition-cs.html">Všechny suroviny v munici a raketách</a></p></section>' % _src("https://pubs.usgs.gov/pp/1802/c/pp1802c.pdf", "USGS (PDF, anglicky)"))
+    if m == "ga":
+        body.append('<section><h2>Gallium v Evropě</h2><p><a href="gallium-europe-cs.html">Kdo v Evropě vyrábí gallium a od kdy</a></p></section>')
     if m == "ree":
         body.append('<section><h2>Samarium</h2><p><a href="samarium-cs.html">Samarium mimo Čínu: kdo ho dodává, krok po kroku</a></p></section>')
     more = len(body)
@@ -696,6 +700,8 @@ def index_page(ref, today, cs=False):
                   ("ammunition-cs.html", "Suroviny v munici a raketách", "Kovy uvnitř a kdo je drží."),
                   ("supply-risk-monitoring-cs.html", "Sledování rizika dodávek", "Co má dodavatel pro obranu hlídat."),
                   ("samarium-cs.html", "Samarium mimo Čínu", "Od oxidu k magnetu, krok po kroku."),
+                  ("gallium-europe-cs.html", "Gallium v Evropě", "Kdo ho vyrábí a od kdy."),
+                  ("critical-raw-materials-act-cs.html", "Akt o kritických surovinách srozumitelně", "Seznamy, cíle a povinnosti."),
                   ("space.html", "Suroviny pro kosmický průmysl (anglicky)", "Družice, nosiče a co potřebují."),
                   ("briefs.html", "Týdenní přehledy (anglicky)", "Každé pondělí týden v datech.")]
     else:
@@ -706,6 +712,8 @@ def index_page(ref, today, cs=False):
                   ("ammunition.html", "Minerals in ammunition and missiles", "The metals inside, and who holds them."),
                   ("supply-risk-monitoring.html", "Supply risk monitoring", "What a defence supplier has to watch."),
                   ("samarium.html", "Samarium outside China", "From oxide to magnet, step by step."),
+                  ("gallium-europe.html", "Gallium in Europe", "Who produces it, and from when."),
+                  ("critical-raw-materials-act.html", "The Critical Raw Materials Act in plain words", "The lists, the goals and the duties."),
                   ("space.html", "Minerals for the space industry", "Satellites, launchers and what they need."),
                   ("briefs.html", "Weekly briefs", "Every Monday, the week in data.")]
     body = ('<article class="lb"><h1>%s</h1><p class="lede">%s</p><ul class="lb-m">%s</ul><h2>%s</h2><ul class="lb-g">%s</ul>'
@@ -2323,6 +2331,122 @@ def samarium_page(ref, live, today, cs=False):
         qas, "Check your product", "../#check", today, "Samarium", "Samarium supply outside China")
 
 
+CRMA_TEXT = "https://eur-lex.europa.eu/eli/reg/2024/1252/oj/eng"
+CRMA_AMEND = "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0385(COD)"
+# Annex I (strategic) of Regulation 2024/1252 for the atlas's minerals, with the form the law names. Antimony is only in Annex II.
+CRMA_STRATEGIC = {"ree": ("magnet rare earths", "vzácné zeminy pro magnety"), "ti": ("titanium metal", "kovový titan"), "w": ("", ""),
+                  "mg": ("magnesium metal", "kovový hořčík"), "mn": ("battery grade", "bateriová kvalita"), "ga": ("", ""), "ge": ("", ""),
+                  "li": ("battery grade", "bateriová kvalita"), "co": ("", ""), "ni": ("battery grade", "bateriová kvalita"), "gr": ("battery grade", "bateriová kvalita")}
+
+
+def _cells(head, rows):
+    """A three-column table that stacks on a phone. Cells are HTML; escape before calling."""
+    return '<table class="tbl tbl-stack"><tr>%s</tr>%s</table>' % ("".join("<th>%s</th>" % e(t) for t in head),
+        "".join('<tr><td><b>%s</b></td><td data-l="%s">%s</td><td data-l="%s">%s</td></tr>' % (a, e(head[1]), b, e(head[2]), c) for a, b, c in rows))
+
+
+def crma_guide_page(ref, today, cs=False):
+    """The Critical Raw Materials Act in plain words, checked against the regulation's text on CHECKED."""
+    path = "p/critical-raw-materials-act-cs.html" if cs else "p/critical-raw-materials-act.html"
+    x = "-cs" if cs else ""
+    rows = []
+    for m in ref["order"]:
+        name = MAT_CS[m] if cs else ((ref["materials"][m].get("info") or {}).get("name", m))
+        strat = CRMA_STRATEGIC.get(m)
+        form = strat[1 if cs else 0] if strat else ""
+        if cs:
+            st = "strategická i kritická" if strat else "jen kritická"
+        else:
+            st = "strategic and critical" if strat else "critical only"
+        rows.append(('<a href="%s%s.html">%s</a>' % (SLUG[m], x, e(name)), e(st), e(form or ("všechny formy" if cs else "as a whole"))))
+    n = counts(ref)["minerals"]
+    n_strat = sum(1 for m in ref["order"] if m in CRMA_STRATEGIC)
+    if cs:
+        title = "Akt o kritických surovinách srozumitelně (CRMA)"
+        h1 = "Akt o kritických surovinách srozumitelně."
+        lede = "Nařízení Evropské unie 2024/1252 je v platnosti od 23. května 2024. Vyjmenovává 34 kritických surovin, z toho 17 strategických, a stanoví cíle do roku 2030."
+        goals = [("Těžba", "aspoň 10 %", "roční spotřeby strategických surovin v EU"), ("Zpracování", "aspoň 40 %", "roční spotřeby"),
+                 ("Recyklace", "aspoň 25 %", "roční spotřeby"), ("Jedna třetí země", "nejvýš 65 %", "spotřeby každé strategické suroviny v kterékoli fázi zpracování")]
+        proj = "Projekt, který Komise uzná za strategický, má mít povolení do 27 měsíců, pokud zahrnuje těžbu, a do 15 měsíců, pokud jde jen o zpracování nebo recyklaci. Posouzení vlivů na životní prostředí se do lhůty zčásti nepočítá."
+        firms = "Povinnost prověřit řetězec (článek 24) mají velké firmy, tedy s více než 500 zaměstnanci a čistým celosvětovým obratem nad 150 milionů eur, které ze strategických surovin vyrábějí vyjmenované technologie, například letadla, drony, raketové nosiče, družice, trakční motory nebo pokročilé čipy. Aspoň jednou za tři roky mají zmapovat, kde se suroviny těží, zpracovávají a recyklují, a posoudit zranitelnost."
+        change = "Komise 3. prosince 2025 navrhla novelu. Evropský parlament přijal postoj 20. října 2026 a jedná se s Radou. K 27. prosinci 2026 novela přijatá nebyla."
+        qas = [("Co je akt o kritických surovinách?", lede), ("Jsou cíle pro rok 2030 závazné pro firmy?", "Ne. Jsou to cíle pro Komisi a členské státy. Firmám ukládá povinnost hlavně článek 24, a to jen velkým."),
+               ("Týká se nařízení malých dodavatelů?", "Přímo povinnost podle článku 24 nemají. Velcí zákazníci se jich ale mohou ptát, odkud jejich materiál je.")]
+        return _guide(path, True, title, h1, lede, "#3ddc97", "Právo EU · ověřeno " + day_cs(CHECKED), [
+            '<section><h2>Které suroviny z atlasu jsou strategické</h2><p>%s z %d surovin v atlasu je na seznamu strategických. Antimon je jen kritický.</p>%s</section>' % (n_strat, n, _cells(("Surovina", "Zařazení", "Forma u strategické"), rows)),
+            '<section><h2>Cíle do roku 2030</h2>%s<p class="small">Cíle, ne povinnosti jednotlivých firem.</p></section>' % _cells(("Oblast", "Cíl", "Z čeho"), [(e(a), e(b), e(c)) for a, b, c in goals]),
+            '<section><h2>Rychlejší povolení pro strategické projekty</h2><p>%s</p></section>' % e(proj),
+            '<section><h2>Co musí velké firmy</h2><p>%s</p><p><a href="crma-article-24.html">Článek 24 podrobně (anglicky)</a></p></section>' % e(firms),
+            '<section><h2>Co se mění</h2><p>%s%s</p><p class="small">Výklad pro orientaci, ne právní rada. Platí znění nařízení:%s</p></section>' % (e(change), _src(CRMA_AMEND, "stav návrhu v Evropském parlamentu"), _src(CRMA_TEXT, "EUR-Lex"))],
+            qas, "Zkontrolovat svůj výrobek", "../?lang=cs#check", today, "Akt o kritických surovinách", "EU Critical Raw Materials Act")
+    title = "The EU Critical Raw Materials Act in plain words (CRMA)"
+    h1 = "The Critical Raw Materials Act in plain words."
+    lede = "Regulation (EU) 2024/1252 has been in force since 23 May 2024. It lists 34 critical raw materials, 17 of them strategic, and sets goals for 2030."
+    goals = [("Extraction", "at least 10%", "of the EU's annual consumption of strategic raw materials"), ("Processing", "at least 40%", "of annual consumption"),
+             ("Recycling", "at least 25%", "of annual consumption"), ("Any one third country", "no more than 65%", "of consumption of each strategic raw material, at any stage of processing")]
+    proj = "A project the Commission recognises as strategic should get its permits within 27 months if it involves extraction, and within 15 months if it is only processing or recycling. Part of the environmental impact assessment does not count towards these limits."
+    firms = "The duty to check the supply chain (Article 24) falls on large companies, with more than 500 employees and a net worldwide turnover above EUR 150 million, that use strategic raw materials to make listed technologies, such as aircraft, drones, rocket launchers, satellites, traction motors or advanced chips. At least every three years they map where those materials are extracted, processed and recycled, and assess how vulnerable they are."
+    change = "The Commission proposed amendments on 3 December 2025. The European Parliament adopted its position on 20 October 2026 and talks with the Council followed. As of 27 December 2026 the amendment had not been adopted."
+    qas = [("What is the Critical Raw Materials Act?", lede), ("Are the 2030 goals binding on companies?", "No. They are goals for the Commission and the member states. The duty on companies is mainly Article 24, and only for large ones."),
+           ("Does it affect small suppliers?", "They have no duty under Article 24. Their large customers may still ask where their material comes from.")]
+    return _guide(path, False, title, h1, lede, "#3ddc97", "EU law · checked " + day(CHECKED), [
+        '<section><h2>Which minerals on the atlas are strategic</h2><p>%s of the %d minerals on the atlas are on the strategic list. Antimony is critical only.</p>%s</section>' % (str(w_en(n_strat)).capitalize(), n, _cells(("Mineral", "Status", "Form named as strategic"), rows)),
+        '<section><h2>The 2030 goals</h2>%s<p class="small">Goals, not duties of individual companies.</p></section>' % _cells(("Area", "Goal", "Measured against"), [(e(a), e(b), e(c)) for a, b, c in goals]),
+        '<section><h2>Faster permits for strategic projects</h2><p>%s</p></section>' % e(proj),
+        '<section><h2>What large companies must do</h2><p>%s</p><p><a href="crma-article-24.html">Article 24 in detail</a></p></section>' % e(firms),
+        '<section><h2>What is changing</h2><p>%s%s</p><p class="small">An explainer, not legal advice. The text of the regulation prevails:%s</p></section>' % (e(change), _src(CRMA_AMEND, "status of the proposal"), _src(CRMA_TEXT, "EUR-Lex"))],
+        qas, "Check your product", "../#check", today, "Critical Raw Materials Act", "EU Critical Raw Materials Act")
+
+
+def gallium_europe_page(ref, live, today, cs=False):
+    """Who makes gallium in Europe. Every company fact carries its own source; see CHECKED."""
+    path = "p/gallium-europe-cs.html" if cs else "p/gallium-europe.html"
+    m1 = "https://www.metlen.com/news/press-releases/metlen-signs-landmark-gallium-supply-agreement/"
+    m2 = "https://www.metlen.com/news/press-releases/metlen-attracts-global-commercial-interest-in-european-gallium/"
+    eib = "https://www.eib.org/en/press/all/2026-011-eib-backs-europe-s-first-gallium-production-investment-with-eur90-million-financing-to-metlen-in-greece"
+    fs = "https://ec.europa.eu/commission/presscorner/api/files/attachment/883011/Factsheet%20-%20Critical%20Raw%20Materials%20Strategic%20Projects.pdf"
+    im = (((live or {}).get("imagery") or {}).get("sites") or {}).get("metlen-gallium") or {}
+    pic = ""
+    if im.get("now"):
+        cap = ("Závod Metlen v Řecku, Sentinel-2, %s. Obsahuje upravená data Copernicus Sentinel-2." % day_cs(im.get("nowDate")) if cs else
+               "The Metlen plant in Greece, Sentinel-2, %s. Contains modified Copernicus Sentinel-2 data." % day(im.get("nowDate")))
+        pic = '<figure class="sat"><img src="../%s" alt="%s" width="700" height="700" loading="lazy"><figcaption>%s</figcaption></figure>' % (
+            e(im["now"]), e("Satelitní snímek závodu Metlen" if cs else "Satellite picture of the Metlen plant"), e(cap))
+    if cs:
+        title = "Kdo v Evropě vyrábí gallium"
+        h1 = "Hlavní evropská výroba gallia se teprve staví."
+        lede = "Řecký Metlen staví výrobu na 50 tun gallia ročně a komerční provoz plánuje na třetí čtvrtletí 2027. Druhý strategický projekt EU pro gallium je recyklační GaRefine na Slovensku."
+        rows = [("Metlen", "Řecko, nová výroba z oxidu hlinitého", "ve výstavbě, komerční výroba plánovaná na 3. čtvrtletí 2027" + _src(m2, "oznámení firmy")),
+                ("GaRefine (CMK)", "Slovensko, recyklace", "vybraný strategický projekt EU; to samo o sobě neznamená, že vyrábí" + _src(fs, "přehled Komise (PDF)"))]
+        sold = "Metlen oznámil, že zhruba čtvrtinu roční produkce si zajistila americká technologická firma a až 16 % velká japonská chemická firma. Kdo chce řecké gallium, ať se ptá brzy."
+        why = "Čína v roce 2025 vyrobila 99 % světového primárního gallia (USGS) a na vývoz od roku 2023 vyžaduje licenci. Gallium se používá v čipech z nitridu gallia pro radary a elektronický boj a v solárních článcích pro družice."
+        ask = ["Odkud je gallium v našich čipech nebo polovodičových deskách?", "Kdo ho rafinoval na potřebnou čistotu?", "Máte na to doklad? Země odeslání nestačí."]
+        qas = [("Které evropské firmy vyrábějí gallium?", lede), ("Vyrábí už Metlen gallium komerčně?", "Zatím ne. Firma plánuje komerční výrobu na třetí čtvrtletí 2027."),
+               ("Je Metlen jediný evropský projekt?", "Ne. Mezi strategickými projekty EU je i recyklační GaRefine na Slovensku.")]
+        return _guide(path, True, title, h1, lede, "#22d3ee", "Gallium · ověřeno " + day_cs(CHECKED), [pic,
+            '<section><h2>Kdo a v jakém stavu</h2>%s<p class="small">Uvádíme strategické projekty EU zaměřené na gallium. Jiní menší zpracovatelé mohou existovat.</p></section>' % _cells(("Kdo", "Kde a jak", "Stav"), [(e(a), e(b), c) for a, b, c in rows]),
+            '<section><h2>Část produkce je už zamluvená</h2><p>%s%s%s</p></section>' % (e(sold), _src(m1, "dohoda z července 2026"), _src(m2, "oznámení z října 2026")),
+            '<section><h2>Proč na tom záleží</h2><p>%s</p><p>EIB na řecký projekt schválila 90 milionů eur.%s</p><p><a href="gallium-cs.html">Gallium: podíly zemí a dovoz do EU</a></p></section>' % (e(why), _src(eib, "tisková zpráva EIB")),
+            '<section><h2>Na co se zeptat dodavatele</h2><ul class="plain">%s</ul></section>' % "".join("<li>%s</li>" % e(t) for t in ask)],
+            qas, "Zkontrolovat svůj výrobek", "../?lang=cs#check", today, "Gallium v Evropě", "Gallium production in Europe")
+    title = "Who produces gallium in Europe"
+    h1 = "Europe's main gallium plant is still being built."
+    lede = "Metlen in Greece is building capacity for 50 tonnes of gallium a year and plans commercial production in the third quarter of 2027. The EU's other strategic project for gallium is GaRefine, a recycling project in Slovakia."
+    rows = [("Metlen", "Greece, new production from alumina refining", "under construction, commercial production planned for Q3 2027" + _src(m2, "company release")),
+            ("GaRefine (CMK)", "Slovakia, recycling", "selected as an EU Strategic Project, which by itself does not mean it is producing" + _src(fs, "Commission factsheet (PDF)"))]
+    sold = "Metlen says a US technology company has taken about a quarter of its annual output and a major Japanese chemical company up to 16%. If you want Greek gallium, ask early."
+    why = "China made 99% of the world's primary gallium in 2025 (USGS) and has required an export licence for it since 2023. Gallium goes into gallium nitride chips for radar and electronic warfare and into solar cells for satellites."
+    ask = ["Where does the gallium in our chips or wafers come from?", "Who refined it to the purity we need?", "Do you have evidence of that, not just the country it was shipped from?"]
+    qas = [("Which European companies produce gallium?", lede), ("Does Metlen produce gallium?", "Not commercially yet. The company plans commercial production in the third quarter of 2027."),
+           ("Is Metlen the only European gallium project?", "No. GaRefine, a recycling project in Slovakia, is also an EU Strategic Project for gallium.")]
+    return _guide(path, False, title, h1, lede, "#22d3ee", "Gallium · checked " + day(CHECKED), [pic,
+        '<section><h2>Who, and at what stage</h2>%s<p class="small">These are the EU Strategic Projects aimed at gallium. Other, smaller processors may exist.</p></section>' % _cells(("Who", "Where and how", "Status"), [(e(a), e(b), c) for a, b, c in rows]),
+        '<section><h2>Part of the output is already taken</h2><p>%s%s%s</p></section>' % (e(sold), _src(m1, "July 2026 agreement"), _src(m2, "October 2026 release")),
+        '<section><h2>Why it matters</h2><p>%s</p><p>The European Investment Bank approved EUR 90 million for the Greek project.%s</p><p><a href="gallium.html">Gallium: country shares and EU imports</a></p></section>' % (e(why), _src(eib, "EIB release")),
+        '<section><h2>What to ask your supplier</h2><ul class="plain">%s</ul></section>' % "".join("<li>%s</li>" % e(t) for t in ask)],
+        qas, "Check your product", "../#check", today, "Gallium in Europe", "Gallium production in Europe")
+
+
 def space_page(ref, live, today):
     path = "p/space.html"
     title = "Critical minerals for the space industry"
@@ -2372,7 +2496,7 @@ def crma_page(today):
             '<p class="lede">What the EU asks large manufacturers of strategic technologies to do about their raw-materials supply chains, who it applies to, and what is changing in 2026.</p>%s'
             '<section><h2>Sources</h2><ul class="plain"><li>Regulation (EU) 2024/1252 (Critical Raw Materials Act), in force since 23 May 2024</li><li>Legislative Observatory of the European Parliament: amendments to the Critical Raw Materials Act (2026)</li><li>Council of the EU working documents on Article 24 (2026)</li></ul>'
             '<p class="small">An explainer, not legal advice. Check the current text of the regulation and its amendments with your legal counsel.</p></section>%s'
-            '<p class="open"><a class="cta" href="services.html">How a readiness review supports Article 24</a></p></article>') % (qa_section(qas), cite_box(title, path, today))
+            '<p><a href="critical-raw-materials-act.html">The whole Act in plain words</a></p><p class="open"><a class="cta" href="services.html">How a readiness review supports Article 24</a></p></article>') % (qa_section(qas), cite_box(title, path, today))
     desc = "What Article 24 of the EU Critical Raw Materials Act requires from large manufacturers, who it covers, and the 2026 amendments."
     return path, page(path, title, desc, body, [article_ld(path, title, desc, "2026-12-25", about="EU Critical Raw Materials Act"), faq_ld(path, qas)], today,
                       [("Atlas", ""), ("Library", "p/index.html"), ("CRMA Article 24", path)])
@@ -2715,7 +2839,7 @@ def build(ref, live, cfg, today):
     if ser and "p/dependency-index.html" in out:
         months = " · ".join('<a href="dependency-index-%s.html">%s: %d%%</a>' % (x["month"], e(month_txt(x["month"])), round(x["value"] * 100)) for x in reversed(ser))
         out["p/dependency-index.html"] = out["p/dependency-index.html"].replace('<aside class="cite"', '<details id="months" class="method"><summary><h2>Every month</h2></summary><p class="monthnav">%s</p></details><aside class="cite"' % months, 1)
-    for fn in (lambda: space_page(ref, live, today), lambda: ammo_page(ref, live, today), lambda: ammo_page(ref, live, today, True), lambda: monitoring_page(ref, today), lambda: monitoring_page(ref, today, True), lambda: samarium_page(ref, live, today), lambda: samarium_page(ref, live, today, True), lambda: crma_page(today), lambda: china_controls_page(today), lambda: faq_page(ref, live, cfg, today), lambda: faq_page_cs(ref, live, cfg, today)):
+    for fn in (lambda: space_page(ref, live, today), lambda: ammo_page(ref, live, today), lambda: ammo_page(ref, live, today, True), lambda: monitoring_page(ref, today), lambda: monitoring_page(ref, today, True), lambda: samarium_page(ref, live, today), lambda: samarium_page(ref, live, today, True), lambda: gallium_europe_page(ref, live, today), lambda: gallium_europe_page(ref, live, today, True), lambda: crma_guide_page(ref, today), lambda: crma_guide_page(ref, today, True), lambda: crma_page(today), lambda: china_controls_page(today), lambda: faq_page(ref, live, cfg, today), lambda: faq_page_cs(ref, live, cfg, today)):
         try:
             pth, html = fn()
             out[pth] = html
