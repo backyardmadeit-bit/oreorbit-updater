@@ -1,5 +1,10 @@
 # WordPress (bohemiadefense.com)
 
+## 27. 12. 2026: kulaté menu vypnuté
+
+1. Code Snippets id 5 „Hamburger menu everywhere“: vypnout (David). Podstránky vedou na úvod logem.
+2. Elementor 5581 a 6312: celé `home-en.html` a `home-cs.html`, v hlavičce zůstaly jen Analýzy a jazyk. Purge All Caches.
+
 ## 27. 12. 2026: kratší menu
 
 1. Code Snippets id 5 „Hamburger menu everywhere“: celý `site-menu.html`. Pět položek a tři drobné odkazy, bez zelené tečky a popisků.
