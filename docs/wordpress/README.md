@@ -1,5 +1,11 @@
 # WordPress (bohemiadefense.com)
 
+## 27. 12. 2026: rychlost, titulky, strukturovaná data
+
+1. Elementor 5581 a 6312: celé `home-en.html` a `home-cs.html` (až po nasazení `atlas/home/`; obrázky jsou nově WebP, V = 2).
+2. Rank Math, SEO titulek: 5581 „Bohemia Defense · Defence industry and critical minerals, Prague“, 6312 „Bohemia Defense · Obranný průmysl a kritické suroviny, Praha“.
+3. Purge All Caches.
+
 ## 27. 12. 2026: logo na českých stránkách vede na /cs/
 
 Code Snippets id 9 „czech language tags“, na konec (vloženo a ověřeno):

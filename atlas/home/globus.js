@@ -116,12 +116,16 @@
   });
   document.addEventListener('bd-lang', function () { split(); if (ready) size(); else plainLight(); });
   function load(src) { return new Promise(function (ok, no) { new T.TextureLoader().load(src, ok, undefined, no); }); }
-  Promise.all([load(D.img.zeme), load(D.img['zeme-noc'])]).then(function (t) {
-    t.forEach(function (x) { x.anisotropy = 8; ren.initTexture(x); });
-    U.day.value = t[0]; U.night.value = t[1];
-    ready = pinned = true; box.classList.add('globe'); size();
-    addEventListener('scroll', wake, { passive: true });
-    var ro = new ResizeObserver(size); ro.observe(cv); ro.observe(ref); ro.observe(cta); ro.observe(document.querySelector('#bd main'));
-    cv.addEventListener('webglcontextlost', still);
-  });
+  /* rozvržení hned, textury až když se čtenář blíží */
+  ready = pinned = true; box.classList.add('globe'); size();
+  addEventListener('scroll', wake, { passive: true });
+  var ro = new ResizeObserver(size); ro.observe(cv); ro.observe(ref); ro.observe(cta); ro.observe(document.querySelector('#bd main'));
+  cv.addEventListener('webglcontextlost', still);
+  function textures() {
+    Promise.all([load(D.img.zeme), load(D.img['zeme-noc'])]).then(function (t) {
+      t.forEach(function (x) { x.anisotropy = 8; ren.initTexture(x); });
+      U.day.value = t[0]; U.night.value = t[1]; size();
+    }).catch(still);
+  }
+  new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { io.disconnect(); textures(); } }, { rootMargin: '250% 0px' }).observe(box);
 })();

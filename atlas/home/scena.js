@@ -199,21 +199,30 @@
   root.classList.add('live'); size(); placePoster();
   function plain() { root.classList.remove('live'); poster.style.cssText = ''; }
 
-  function load(src) { return new Promise(function (ok, no) { new T.TextureLoader().load(src, ok, undefined, no); }); }
+  /* bez crossOrigin se úvodní fotka nestahuje podruhé (už ji má <img>) */
+  var loader = new T.TextureLoader(); loader.crossOrigin = undefined;
+  function load(src) { return new Promise(function (ok, no) { loader.load(src, ok, undefined, no); }); }
   var names = { vystrel: 'map', scheelit: 'schMap', 'h-scheelit': 'schD', 'v-scheelit': 'schV', dul: 'satMap', norilsk: 'norMap', mtpass: 'mtpMap', david: 'davMap', 'h-norilsk': 'norD', 'h-mtpass': 'mtpD', 'h-david': 'davD' };
-  var keys = Object.keys(names);
-  Promise.all(keys.map(function (n) { return load(D.img[n]); })).then(function (tex) {
-    keys.forEach(function (n, i) {
-      var x = tex[i];
+  function take(n) {
+    return load(D.img[n]).then(function (x) {
       x.minFilter = x.generateMipmaps && n !== 'vystrel' ? T.LinearMipmapLinearFilter : T.LinearFilter;
       if (n === 'vystrel') x.generateMipmaps = false; else x.anisotropy = 8;
-      (n === 'vystrel' ? photoU.map : U[names[n]]).value = x; ren.initTexture(x);
+      (n === 'vystrel' ? photoU.map : U[names[n]]).value = x; ren.initTexture(x); dirty = true;
     });
+  }
+  /* nejdřív jen úvodní fotka, zbytek po skupinách v pořadí příběhu */
+  function rest() {
+    [['h-scheelit', 'v-scheelit', 'scheelit'], ['dul'], ['h-norilsk', 'norilsk'], ['h-mtpass', 'mtpass'], ['h-david', 'david']]
+      .reduce(function (p, g) { return p.then(function () { return Promise.all(g.map(take)); }); }, Promise.resolve())
+      .catch(plain);
+  }
+  take('vystrel').then(function () {
     build(); size(); cur = target();
     [1, 1.6, 3.5, 4.5, 5.5, 0].forEach(function (u) { render(u, 0); });
     render(cur, 0);
     root.classList.add('ready'); poster.style.cssText = '';
     requestAnimationFrame(function (n) { last = n; frame(n); });
+    rest();
     window.BD = { H: function () { return V.H; }, goto: function (u) { scrollTo(0, u * V.H); cur = u; vel = 0; dirty = true; }, ready: true };
     var lw = innerWidth, lh = innerHeight;
     cards.forEach(function (card) {

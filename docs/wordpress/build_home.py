@@ -9,7 +9,7 @@ import re
 
 HERE = pathlib.Path(__file__).parent
 ATLAS = HERE.parent.parent / "atlas"
-V = "1"
+V = "2"
 H = "/atlas/home/"
 
 
@@ -28,11 +28,17 @@ def localize(t, lang):
     return t
 
 
-def faq(t):
+def faq(t, lang):
     plain = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ").strip()
     qa = re.findall(r"<div><h3>(.*?)</h3><div><p>(.*?)</p>", t, flags=re.S)
     data = {"@context": "https://schema.org", "@type": "FAQPage",
             "mainEntity": [{"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in qa]}
+    if lang == "cs":  # Rank Math dává WebPage jen anglické úvodní stránce
+        url = "https://bohemiadefense.com/cs/"
+        data.update({"@type": ["WebPage", "FAQPage"], "@id": url + "#webpage", "url": url, "inLanguage": "cs-CZ",
+                     "name": "Bohemia Defense · Obranný průmysl a kritické suroviny, Praha",
+                     "isPartOf": {"@id": "https://bohemiadefense.com/#website"},
+                     "about": {"@id": "https://bohemiadefense.com/#organization"}})
     return '<script type="application/ld+json">%s</script>' % json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 
 
@@ -45,12 +51,11 @@ def page(lang):
             "dul": ("Tungsten and molybdenum pits at Luanchuan", "Doly na wolfram a molybden u města Luanchuan"), "david": ("David Madali", "David Madali")}
     for n, a in alts.items():
         t = t.replace('<img class="still" data-img="%s" alt="">' % n,
-                      '<img class="still" data-img="%s" data-no-lazy="1" src="%s%s.jpg?v=%s" alt="%s"%s>'
-                      % (n, H, n, V, a[cs], "" if n == "vystrel" else ' loading="lazy"'))
+                      '<img class="still" data-img="%s" data-no-lazy="1" src="%s%s.webp?v=%s" alt="%s"%s>'
+                      % (n, H, n, V, a[cs], ' fetchpriority="high"' if n == "vystrel" else ' loading="lazy"'))
     sites = json.loads((ATLAS / "data" / "reference.json").read_text(encoding="utf-8"))["sites"]
     img = {p.stem: "%s%s?v=%s" % (H, p.name, V) for p in sorted((ATLAS / "home").glob("*.jpg"))}
-    img["zeme"] = "/atlas/textures/earth-day.jpg"
-    img["zeme-noc"] = "/atlas/textures/earth-night.jpg"
+    img.update({p.stem: "%s%s?v=%s" % (H, p.name, V) for p in sorted((ATLAS / "home").glob("*.webp"))})
     data = {"img": img, "tall": round(1473 / 1100, 4),
             "sites": [[round(s["lat"], 3), round(s["lng"], 3), int(s["id"] == "ganzhou")] for s in sites]}
     # skripty se vkládají až odsud, aby je cache WordPressu neslučovala a editor Elementoru nespouštěl
@@ -67,7 +72,7 @@ def page(lang):
   });
 })();
 </script>""" % (json.dumps(data, separators=(",", ":")), H, V, H, V, H, V)
-    return t + faq(t) + "\n" + boot + "\n"
+    return t + faq(t, lang) + "\n" + boot + "\n"
 
 
 for lang in ("en", "cs"):
