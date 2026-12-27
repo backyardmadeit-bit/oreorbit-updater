@@ -1,5 +1,10 @@
 # WordPress (bohemiadefense.com)
 
+## 27. 12. 2026 (odpoledne): nový osobní claim
+
+1. `/david-madali/` a `/david-madali-cz/`: řádek `dm-claim` podle `founder-en.txt` a `founder-cs.txt`.
+2. Rank Math u obou stránek: obrázek pro sdílení `og-david-madali-pole-2026-12.jpg` a `og-david-madali-pole-cs-2026-12.jpg`. Nakonec Purge All Caches.
+
 ## 27. 12. 2026: stránky zakladatele a osobní claim
 
 1. `/david-madali/`: celý `founder-en.txt`; `/david-madali-cz/`: celý `founder-cs.txt`. Pod jménem je osobní claim místo věty OreOrbitu, klastr „helped set up“ / „podílel jsem se na vzniku“.

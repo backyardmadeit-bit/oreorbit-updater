@@ -40,7 +40,7 @@ body .entry-title,body .entry-header{display:none !important}
     <img src="https://bohemiadefense.com/atlas/img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy">
     <div>
       <h1>David Madali</h1>
-      <p class="dm-claim">Ahead of the headlines.</p>
+      <p class="dm-claim">One square decides the game.</p>
       <p class="dm-lede">Founder of Bohemia Defense. A Prague-based analyst of the defence industry, critical raw materials and the space economy, and creator of OreOrbit, an open atlas of the minerals behind Europe's defence.</p>
     </div>
   </div>
