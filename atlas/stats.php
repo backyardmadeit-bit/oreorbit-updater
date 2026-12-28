@@ -14,6 +14,7 @@ function oo_subs_rows(): array {
   $d = __DIR__ . '/subs'; $rows = [];
   $uns = is_file("$d/unsubscribed.txt") ? array_flip(array_map(fn($l) => strtolower(trim($l)), file("$d/unsubscribed.txt", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [])) : [];
   $pay = is_file("$d/monitoring-active.txt") ? array_flip(array_map(fn($l) => strtolower(trim($l)), file("$d/monitoring-active.txt", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [])) : [];
+  $ending = is_file("$d/cancelling.json") ? (json_decode((string) file_get_contents("$d/cancelling.json"), true) ?: []) : [];
   if (($f = @fopen("$d/subscribers.csv", 'r'))) {
     while (($r = fgetcsv($f, null, ',', '"', '')) !== false) {
       if (!is_array($r) || count($r) < 6) { continue; }
@@ -25,6 +26,8 @@ function oo_subs_rows(): array {
     fclose($f);
   }
   foreach (array_keys($pay) as $e) { if ($e !== '' && !isset($rows['monitoring|' . $e])) { $rows['monitoring|' . $e] = ['since' => '', 'email' => $e, 'plan' => 'Monitoring', 'minerals' => '', 'product' => '', 'lang' => '', 'status' => 'paying']; } }
+  foreach ($rows as &$row) { if ($row['status'] === 'paying' && isset($ending[$row['email']]['ends'])) { $row['status'] = 'cancelled, ends ' . $ending[$row['email']]['ends']; } }
+  unset($row);
   $rows = array_values($rows); usort($rows, fn($a, $b) => strcmp($b['since'], $a['since']));
   return $rows;
 }
@@ -158,7 +161,7 @@ if (!$all) { echo '<p class="dim">No sign-ups yet.</p>'; }
 else {
   echo '<div style="overflow-x:auto"><table><tr><th>Signed up</th><th>Email</th><th>Plan</th><th>Minerals</th><th>Product</th><th>Lang</th><th>Status</th></tr>';
   foreach ($all as $r) {
-    echo '<tr><td class="n">' . htmlspecialchars($r['since'] ? substr($r['since'], 0, 10) : '–') . '</td><td><a href="mailto:' . htmlspecialchars($r['email']) . '">' . htmlspecialchars($r['email']) . '</a></td><td>' . htmlspecialchars($r['plan']) . '</td><td>' . htmlspecialchars($r['minerals'] ?: 'all') . '</td><td>' . htmlspecialchars($r['product'] ?: '–') . '</td><td>' . htmlspecialchars($r['lang']) . '</td><td style="color:' . $col[$r['status']] . '">● ' . htmlspecialchars($r['status']) . '</td></tr>';
+    echo '<tr><td class="n">' . htmlspecialchars($r['since'] ? substr($r['since'], 0, 10) : '–') . '</td><td><a href="mailto:' . htmlspecialchars($r['email']) . '">' . htmlspecialchars($r['email']) . '</a></td><td>' . htmlspecialchars($r['plan']) . '</td><td>' . htmlspecialchars($r['minerals'] ?: 'all') . '</td><td>' . htmlspecialchars($r['product'] ?: '–') . '</td><td>' . htmlspecialchars($r['lang']) . '</td><td style="color:' . ($col[$r['status']] ?? '#f5c45c') . '">● ' . htmlspecialchars($r['status']) . '</td></tr>';
   }
   echo '</table></div><p class="dim">"Payment pending": signed up for monitoring but has not paid (yet). Worth a short personal email.</p>';
 }

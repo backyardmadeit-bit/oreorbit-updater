@@ -30,7 +30,7 @@ This file is tracked in git but never uploaded: the deploy's `PROTECTED` regex s
 - **PHP endpoints:**
   - `subscribe.php`: free brief sign-up → CSV, welcome email. Replies before sending mail.
   - `go-pay.php`: redirect to the Stripe Payment Link, with the minerals hex-encoded in `client_reference_id` as `mins|other|lang`.
-  - `stripe-webhook.php`: activates and deactivates paid clients, sends the welcome email. Answers Stripe before emailing.
+  - `stripe-webhook.php`: activates and deactivates paid clients, sends the welcome email, notes a requested cancellation (`subs/cancelling.json`, shown in `stats.php`; needs the Stripe event `customer.subscription.updated`). Answers Stripe before emailing.
   - `manage.php`: → Stripe customer portal.
   - `subs-export.php`: the robot reads subscribers and state through it. Same key as `update.php`.
   - `unsubscribe.php`.
