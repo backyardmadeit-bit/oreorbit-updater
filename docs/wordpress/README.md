@@ -16,6 +16,11 @@ Vydány příspěvky 6893 (`/cuba-moa-nickel-us-strikes/`) a 6894 (`/kuba-moa-ni
 2. `llms.txt` v kořeni webu (panel VEDOS → Správce souborů): nový řádek v části Analysis.
 3. Stránky niklu v atlasu na články odkazují (`updater/oreorbit_pages.py`), staví je robot.
 
+## 28. 12. 2026: BBC z úvodu k zakladateli
+
+1. Elementor 5581: celý `home-en.html`; 6312: celý `home-cs.html`. Řádek o BBC už není na první obrazovce, je v kartě „Zakladatel David Madali“ (David: do úvodu nepatří).
+2. Regenerovat soubory a data, Purge All Caches.
+
 ## 28. 12. 2026: BBC na první obrazovku, reakce odkazů po najetí
 
 1. Elementor 5581: celý `home-en.html`; 6312: celý `home-cs.html`. Řádek o BBC se přesunul z reference pod úvodní titulek; odkazy na analýzy a „Spustit Monitoring“ reagují na najetí myší.
