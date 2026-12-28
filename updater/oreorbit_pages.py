@@ -408,6 +408,8 @@ def material_page(m, ref, live, today):
         body.append('<section><h2>Gallium in Europe</h2><p><a href="gallium-europe.html">Who produces gallium in Europe, and when</a></p></section>')
     if m == "ree":
         body.append('<section><h2>Samarium</h2><p><a href="samarium.html">Samarium outside China: who supplies it, step by step</a></p></section>')
+    if m == "ni":
+        body.append('<section><h2>Cuba</h2><p><a href="https://bohemiadefense.com/cuba-moa-nickel-us-strikes/">Sherritt’s Moa nickel venture had stopped six months before the US strikes</a></p></section>')
     more = len(body)
     if info.get("europe"):
         body.append('<section><h2>Why it matters for Europe</h2><p>%s</p></section>' % e(info["europe"]))
@@ -506,6 +508,8 @@ def material_page_cs(m, ref, live, today):
         body.append('<section><h2>Gallium v Evropě</h2><p><a href="gallium-europe-cs.html">Kdo v Evropě vyrábí gallium a od kdy</a></p></section>')
     if m == "ree":
         body.append('<section><h2>Samarium</h2><p><a href="samarium-cs.html">Samarium mimo Čínu: kdo ho dodává, krok po kroku</a></p></section>')
+    if m == "ni":
+        body.append('<section><h2>Kuba</h2><p><a href="https://bohemiadefense.com/kuba-moa-nikl-americke-udery/">Sherrittův niklový podnik v&nbsp;Moa se zastavil půl roku před americkými údery</a></p></section>')
     more = len(body)
     if europe:
         body.append('<section><h2>Proč na %s Evropě záleží</h2><p>%s</p></section>' % ("nich" if plural else "něm", e(europe)))
