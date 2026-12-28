@@ -3787,7 +3787,7 @@ def send_mail():
         state["life"] = lf[-2000:]
     edition = set()   # clients who got the Monday edition in this run: it already carries the news, so no alert on top
     # 2a. paid clients: a personal Monday edition (in short, status, what it means, deadlines, what moved, data), once a week
-    if latest and latest.get("week") and latest["week"] != state.get("paid_week") and TODAY.weekday() in (0, 1, 2) and NOW.hour >= SEND_FROM_UTC and active:
+    if latest and latest.get("week") and (latest["week"] != state.get("paid_week") or os.environ.get("RESEND_PAID") == "1") and TODAY.weekday() in (0, 1, 2) and NOW.hour >= SEND_FROM_UTC and active:
         pbudget = [8]
         for e in sorted(active):
             edition.add(e)

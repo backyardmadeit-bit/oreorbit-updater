@@ -1,7 +1,7 @@
 # updater/CLAUDE.md — the robot (GitHub Actions, every 3 hours)
 
 The root `CLAUDE.md` covers the rules, minerals, business model, brand and checks. This file is robot detail.
-- Workflow: `.github/workflows/update.yml`. On Mondays it also starts every 30 minutes from 05:07 to 08:37 UTC, because GitHub drops scheduled runs; `brief_week` and `paid_week` stop a second send.
+- Workflow: `.github/workflows/update.yml`. On Mondays it also starts every 30 minutes from 05:07 to 08:37 UTC, because GitHub drops scheduled runs; `brief_week` and `paid_week` stop a second send. To send the paid edition again (lost in delivery), run once, Monday to Wednesday: `gh workflow run update.yml -f only=mail -f resend_paid=true`.
 - Local build and checks: `tools/build_pages.py` and `tools/consistency_scan.py`.
 
 ## `oreorbit_update.py`

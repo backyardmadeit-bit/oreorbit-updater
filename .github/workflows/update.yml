@@ -16,6 +16,10 @@ on:
         description: "Run only these feeds (comma separated, e.g. pages). Empty runs everything"
         type: string
         default: ""
+      resend_paid:
+        description: "Send this week's paid Monday edition again (Monday to Wednesday only)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -52,6 +56,7 @@ jobs:
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
           FORCE: ${{ inputs.force && '1' || '' }}
           ONLY: ${{ inputs.only }}
+          RESEND_PAID: ${{ inputs.resend_paid && '1' || '' }}
         run: python updater/oreorbit_update.py
 
       # GitHub pauses scheduled runs in a repository with no activity for 60 days.
