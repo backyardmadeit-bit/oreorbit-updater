@@ -1,5 +1,13 @@
 # WordPress (bohemiadefense.com)
 
+## 28. 12. 2026: články o Moa a Kubě
+
+Vydány příspěvky 6893 (`/cuba-moa-nickel-us-strikes/`) a 6894 (`/kuba-moa-nikl-americke-udery/`).
+
+1. Code Snippets id 9 „czech language tags“: do seznamu `is_single( array( … ) )` přidáno 6894, aby český článek měl `cs-CZ` (vloženo a ověřeno).
+2. `llms.txt` v kořeni webu (panel VEDOS → Správce souborů): nový řádek v části Analysis.
+3. Stránky niklu v atlasu na články odkazují (`updater/oreorbit_pages.py`), staví je robot.
+
 ## 28. 12. 2026: BBC na první obrazovku, reakce odkazů po najetí
 
 1. Elementor 5581: celý `home-en.html`; 6312: celý `home-cs.html`. Řádek o BBC se přesunul z reference pod úvodní titulek; odkazy na analýzy a „Spustit Monitoring“ reagují na najetí myší.
