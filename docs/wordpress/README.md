@@ -1,5 +1,10 @@
 # WordPress (bohemiadefense.com)
 
+## 28. 12. 2026: BBC na první obrazovku, reakce odkazů po najetí
+
+1. Elementor 5581: celý `home-en.html`; 6312: celý `home-cs.html`. Řádek o BBC se přesunul z reference pod úvodní titulek; odkazy na analýzy a „Spustit Monitoring“ reagují na najetí myší.
+2. Regenerovat soubory a data, Purge All Caches.
+
 ## 27. 12. 2026: přechod k zakladateli bez prázdné obrazovky
 
 1. Elementor 5581 a 6312: celé `home-en.html` a `home-cs.html` (až po nasazení `atlas/home/`; V = 4).
