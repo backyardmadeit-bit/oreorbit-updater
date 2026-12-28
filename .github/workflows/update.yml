@@ -3,6 +3,9 @@ name: OreOrbit data
 on:
   schedule:
     - cron: "17 */3 * * *"   # every three hours, at 17 past
+    # Monday morning: GitHub drops scheduled runs, and on 21 and 28 December the Monday emails
+    # left after 10:30 UTC. Extra starts from 05:07 UTC; the saved week stops a second send.
+    - cron: "7,37 5-8 * * 1"
   workflow_dispatch:
     inputs:
       force:
