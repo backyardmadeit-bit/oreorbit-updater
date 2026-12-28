@@ -1,5 +1,13 @@
 # WordPress (bohemiadefense.com)
 
+## 28. 12. 2026: články podle režimu zařízení, bloky na konci článku
+
+Vloženo a ověřeno na všech 16 článcích (telefon i počítač, světlý i tmavý režim).
+
+1. Code Snippets id 17 „article blocks“: celý `article-blocks.php` (bez řádku `<?php`), rozsah front-end. Na zařízení ve světlém režimu jsou články (jen příspěvky) světlé, jinak tmavé. Snippet také vykresluje blok atlasu, „Související článek“, sbalené zdroje a opravuje formulář komentářů (bílá plocha, zarovnání na telefonu).
+2. Barvy v obsahu článků se nepíšou napevno: `var(--bd-paper)`, `var(--bd-dim)`, `var(--bd-line)`, jinak ve světlém režimu zmizí.
+3. Úvodní stránky, atlas a výpisy článků zůstávají tmavé.
+
 ## 28. 12. 2026: články o Moa a Kubě
 
 Vydány příspěvky 6893 (`/cuba-moa-nickel-us-strikes/`) a 6894 (`/kuba-moa-nikl-americke-udery/`).
