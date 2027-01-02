@@ -42,6 +42,10 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
+try:      # atlas/config.js paidOffers "off": only the free atlas, so the emails carry no paid offer either
+    PAID_OFFERS = not re.search(r'^\s*paidOffers:\s*"off"', open(os.path.join(HERE, "..", "atlas", "config.js"), encoding="utf-8").read(), re.M)
+except OSError:
+    PAID_OFFERS = False
 BASE = (os.environ.get("ATLAS_BASE") or "https://bohemiadefense.com/atlas/").rstrip("/") + "/"
 KEY = os.environ.get("ATLAS_KEY", "").strip()
 DRY = os.environ.get("DRY_RUN") == "1" or not KEY
@@ -3308,7 +3312,7 @@ def _mail_free(sb, latest, dls, ser, ref, unsub_url, pics=None):
         body += _mhead("Co se blíží" if cs else "What is coming") + _date_block(dl[0], cs)
     body += _mrow(("Která surovina vás zajímá nejvíc? Odpovězte jedním slovem, každou odpověď čtu osobně." if cs else
                    "Which mineral matters most to you? Reply with one word. I read every reply."))
-    if dt.date.fromisoformat(wk).day <= 7:      # the paid offer once a month, never every week
+    if PAID_OFFERS and dt.date.fromisoformat(wk).day <= 7:      # the paid offer once a month, never every week
         body += _mbox(_link(atlas + "#teams", "Monitoring: stejné suroviny, ale dozvíte se to ten den a víte, co udělat." if cs else
                             "Monitoring: the same minerals, but you hear the same day and know what to do."), soft=True)
     kicker = ("Pondělí · " if cs else "Monday · ") + _day(wk, cs)
@@ -3770,7 +3774,7 @@ def send_mail():
             except ValueError:
                 continue
             cs = sb.get("lang") == "cs"
-            if 4 <= age <= 9 and e + "|d4" not in lf and e + "|brief" in done:
+            if PAID_OFFERS and 4 <= age <= 9 and e + "|d4" not in lf and e + "|brief" in done:
                 try:
                     subj, html, _a = _mail_paid(sb, latest, dls, ser, ref, news, sev, state, [0], unsub(sb), pics=pics, sample=True)
                     out.append((e, subj, html, [], "sample")); lf.append(e + "|d4"); gone.add(e)

@@ -8,6 +8,8 @@ $mins = array_values(array_intersect(array_map('trim', explode(',', strtolower((
 require_once __DIR__ . '/other-lib.php';
 $other = implode(',', oo_other_ids((string) ($_GET['o'] ?? '')));   /* ids from data/other-minerals.json only, e.g. "cu,sn" */
 $lang = ($_GET['l'] ?? '') === 'cs' ? 'cs' : 'en';
+/* config.js says paidOffers "off": no new orders, back to the free atlas */
+if (preg_match('/^\s*paidOffers:\s*"off"/m', (string) @file_get_contents(__DIR__ . '/config.js'))) { header('Location: ./' . ($lang === 'cs' ? '?lang=cs' : ''), true, 302); exit; }
 $pay = @include __DIR__ . '/pay-config.php';
 $link = (is_array($pay) && !empty($pay['payment_link']) && str_starts_with((string) $pay['payment_link'], 'https://')) ? (string) $pay['payment_link'] : '';
 if ($link === '') { header('Location: ./' . ($lang === 'cs' ? '?lang=cs' : '') . '#teams', true, 302); exit; }

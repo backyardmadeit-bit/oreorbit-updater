@@ -1,5 +1,13 @@
 # WordPress (bohemiadefense.com)
 
+## 2. 1. 2027 (poledne): OreOrbit je jen atlas zdarma
+
+Jeden vypínač pro atlas, knihovnu i e-maily: `paidOffers: "off"` v `atlas/config.js`. `"on"` vrátí Monitoring i posouzení (k tomu z historie gitu i úvodní stránky a odkazy v `atlas/index.html`). Běžící účty Monitoringu se nemění.
+
+1. Elementor 5581: celý `home-en.html`; 6312: celý `home-cs.html`. Místo „Spustit Monitoring“ je atlas zdarma, místo hovoru odkaz na madali.cz.
+2. `/legal/` a `/pravni-informace/`: celé `legal-en.html` a `legal-cs.html`. Nová první věta u Monitoringu: nepřijímá nové objednávky.
+3. Regenerovat soubory a data, Purge All Caches.
+
 ## 2. 1. 2027: David Madali je AI humanista, domov osobní značky je madali.cz
 
 1. Code Snippets id 8: celý blok z `jsonld-sitewide.html` (osoba: AI humanist, témata AI; bez nabídky služeb).
