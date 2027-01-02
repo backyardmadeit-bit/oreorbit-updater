@@ -12,6 +12,9 @@ window.ATLAS_CONFIG = {
   companyId: "22229957",        // IČO
   address: "",          // registered address, one line
   contactEmail: "david@madali.cz",     // shown under the Monitoring pay button and in the phone pay sheet (the invoice line)
+  // 2 Jan 2027: "off" = only the free atlas. No Monitoring, no readiness review, no payment page (atlas, library, emails).
+  // "on" brings them back everywhere. Running Monitoring accounts are not affected.
+  paidOffers: "off",
   // v27: the monitoring price, shown everywhere in the atlas (the library pages read it too)
   monitoringPrice: "49",
   monitoringPriceCzk: "1 200",   // shown next to the euro price in Czech (brand book p. 9)

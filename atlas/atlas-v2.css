@@ -1430,3 +1430,7 @@ html[lang] .pl3-sub { text-wrap: pretty; }
 @media (max-height: 560px) { body.exploring .hero { height: 100vh; height: 100dvh; min-height: 0; } }
 /* the after-payment banner: its entry animation replaced the centring transform, so it started at mid-screen and ran off phones */
 .oo-paid { left: 16px; right: 16px; margin-inline: auto; width: auto; max-width: 560px; transform: none; }
+
+/* build 156: free atlas only (config.js paidOffers "off"): one line under the author's name on phones */
+#teams .oo-made { display: none; }
+@media (max-width: 767px) { #teams .oo-made { display: block; grid-column: 1 / -1; grid-row: 5; margin-top: 12px; color: var(--dim, #a3aaae); font-size: 16.5px; } #teams .oo-made a { color: var(--text, #eceee9); } }

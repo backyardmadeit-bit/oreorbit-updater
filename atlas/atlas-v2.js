@@ -22,6 +22,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
   const zGen = (c) => { const n = O.ctry(c), g = O.ctryGen ? O.ctryGen(c) : n; return g && g !== n ? "z\u00a0" + g : "ze země " + n; };
   if (!O) return;
   const CFG = window.ATLAS_CONFIG || {};
+  const FREE = CFG.paidOffers === "off";   /* build 156: config.js switch; "off" shows only the free atlas, no Monitoring and no review */
   const T = O.T, esc = O.esc, CS = O.LANG === "cs";
   const $ = (s, r) => (r || document).querySelector(s);
 
@@ -650,7 +651,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
         <p>${T("Pick what you make. In one click: which of the twelve minerals it typically needs, who controls them, how much of Europe's imports come from China, and the next deadline that could hit it.", "Vyberte, co vyrábíte. Jedním kliknutím uvidíte, které z dvanácti surovin takový výrobek obvykle potřebuje, kdo je ovládá, kolik evropského dovozu pochází z Číny a nejbližší termín, který ho může zasáhnout.")}</p></div></div>
       <div class="qc-prods" role="group" aria-label="${esc(T("What you make", "Co vyrábíte"))}">${P.map((p) => `<button type="button" class="qc-p" data-p="${p[0]}" aria-pressed="false">${esc(p[1])}</button>`).join("")}</div>
       <div class="qc-out" aria-live="polite"></div>
-      <p class="qc-note">${T("Typical uses in such products; your own parts may differ. A readiness review maps your actual parts and suppliers.", "Jde o typické složení takových výrobků; to vaše se může lišit. Posouzení připravenosti zmapuje vaše skutečné díly a dodavatele.")}</p>
+      <p class="qc-note">${T("Typical uses in such products; your own parts may differ.", "Jde o typické složení takových výrobků; to vaše se může lišit.")}${FREE ? "" : T(" A readiness review maps your actual parts and suppliers.", " Posouzení připravenosti zmapuje vaše skutečné díly a dodavatele.")}</p>
     </div>`;
     before.parentNode.insertBefore(sec, before);
     const nav = document.querySelector(".nav-links");
@@ -680,7 +681,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
         <h1>${esc(last.name)}</h1><p class="sum">${esc(strip(last.sum))}</p>
         ${last.dl ? `<p class="dl">${T("Next deadline", "Nejbližší termín")}: <b>${esc(last.dl[0])}</b> · ${esc(last.dl[1])}</p>` : ""}
         <table><tr><th>${T("Mineral and use", "Surovina a použití")}</th><th>${T("Leading country, tightest stage", "Vedoucí země, nejužší fáze")}</th><th>${T("EU imports", "Dovoz do EU")}</th><th>${T("Level", "Úroveň")}</th></tr>${rows}</table>
-        <div class="next"><b>${T("Want this for your actual parts list?", "Chcete to pro váš skutečný seznam dílů?")}</b> ${T("A readiness review maps one product line in two to three weeks; scope and price are agreed in a free 30-minute call.", "Posouzení připravenosti zmapuje jednu produktovou řadu za dva až tři týdny; rozsah a cenu domluvíme na úvodním 30minutovém hovoru zdarma.")}<br>
+        <div class="next">${FREE ? `<b>${T("The whole atlas is free.", "Celý atlas je zdarma.")}</b> ${T("Maps, live data and a brief every Monday.", "Mapa, živá data a každé pondělí přehled.")}` : `<b>${T("Want this for your actual parts list?", "Chcete to pro váš skutečný seznam dílů?")}</b> ${T("A readiness review maps one product line in two to three weeks; scope and price are agreed in a free 30-minute call.", "Posouzení připravenosti zmapuje jednu produktovou řadu za dva až tři týdny; rozsah a cenu domluvíme na úvodním 30minutovém hovoru zdarma.")}`}<br>
         David Madali · Bohemia Defense · <a href="mailto:david@madali.cz">david@madali.cz</a> · bohemiadefense.com/atlas</div>
         <p class="note">${T("Typical uses in such products; your own parts may differ. Shares: USGS and IEA; EU imports: Eurostat Comext; via OreOrbit. Not investment or legal advice.", "Jde o typické složení takových výrobků; to vaše se může lišit. Podíly: USGS a IEA; dovoz do EU: Eurostat Comext; přes OreOrbit. Nejde o investiční ani právní radu.")}</p>
         <script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>`;
@@ -731,10 +732,18 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       const head = T(`<p class="qc-big"><b>${conc} of ${ms.length}</b> <span>minerals have a stage that one country controls.</span></p>`,
                      `<p class="qc-big"><b>${conc} ${O.zeZ(ms.length)} ${ms.length}</b> <span>surovin má některou fázi v rukou jedné země.</span></p>`);
       out.innerHTML = `${head}<p class="qc-sum">${sum}</p>${dl}<div class="qc-rows">${rows}</div>${lvKey}
-        <div class="qc-ctas"><a class="btn qc-mon" href="#teams">${esc(T("Get alerts for these " + n43 + " minerals", "Hlídat " + csW))}</a><a class="btn ghost" href="${O.LANG === "cs" ? "p/services-cs.html" : "p/services.html"}">${T("Full review of your product line", "Podrobné posouzení vaší produktové řady")}</a><button type="button" class="btn ghost qc-pdf">${T("Download my result (PDF)", "Stáhnout výsledek (PDF)")}</button></div>
-        <p class="qc-cta-note">${esc(T("Monitoring: an email the same day something changes for these minerals, €" + PR43 + " a month, cancel anytime.", "Monitoring: e-mail ještě týž den, kdy se u těchto surovin něco změní, " + PR43 + " € měsíčně, zrušíte kdykoli."))} ${esc(T("Not sure yet?", "Ještě si nejste jistí?"))} <a href="${esc(BK43)}" target="_blank" rel="noopener">${esc(T("Book a 30-minute call", "Domluvte si 30minutový hovor"))}</a></p>`;
+        ${FREE ? `<div class="qc-ctas"><a class="btn qc-brief" href="#monday">${T("Get the free Monday brief", "Pondělní přehled zdarma")}</a><button type="button" class="btn ghost qc-pdf">${T("Download my result (PDF)", "Stáhnout výsledek (PDF)")}</button></div>` : `<div class="qc-ctas"><a class="btn qc-mon" href="#teams">${esc(T("Get alerts for these " + n43 + " minerals", "Hlídat " + csW))}</a><a class="btn ghost" href="${O.LANG === "cs" ? "p/services-cs.html" : "p/services.html"}">${T("Full review of your product line", "Podrobné posouzení vaší produktové řady")}</a><button type="button" class="btn ghost qc-pdf">${T("Download my result (PDF)", "Stáhnout výsledek (PDF)")}</button></div>
+        <p class="qc-cta-note">${esc(T("Monitoring: an email the same day something changes for these minerals, €" + PR43 + " a month, cancel anytime.", "Monitoring: e-mail ještě týž den, kdy se u těchto surovin něco změní, " + PR43 + " € měsíčně, zrušíte kdykoli."))} ${esc(T("Not sure yet?", "Ještě si nejste jistí?"))} <a href="${esc(BK43)}" target="_blank" rel="noopener">${esc(T("Book a 30-minute call", "Domluvte si 30minutový hovor"))}</a></p>`}`;
       out.querySelector(".qc-pdf").addEventListener("click", printResult);
-      out.querySelector(".qc-mon").addEventListener("click", (ev) => {
+      const brief = out.querySelector(".qc-brief");
+      if (brief) brief.addEventListener("click", (ev) => {   // straight to the sign-up, not to the top of This week
+        const w = document.querySelector(".wk3, .wk2-sub"); if (!w) return;
+        ev.preventDefault(); ooHit("act:plan-brief");
+        w.scrollIntoView({ behavior: "smooth", block: "center" });
+        const em = w.querySelector('input[type="email"]'); if (em) setTimeout(() => em.focus({ preventScroll: true }), 500);
+      });
+      const monB = out.querySelector(".qc-mon");
+      if (monB) monB.addEventListener("click", (ev) => {
         ev.preventDefault();
         ooHit("act:qc-mon");
         try { const s = snd(); if (s) s.tick(); } catch (e) {}
@@ -814,7 +823,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     document.addEventListener("click", (ev) => { const a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (a) openFor(a.getAttribute("href")); }, true);
     // the navigation follows the chapters
     const nav = document.querySelector(".nav-links");
-    const CH = [["#check", T("Quick check", "Rychlá kontrola")], ["#monday", T("This week", "Tento týden")], ["#signals", T("Evidence", "Důkazy")], ["#teams", T("Monitoring", "Monitoring")]];
+    const CH = [["#check", T("Quick check", "Rychlá kontrola")], ["#monday", T("This week", "Tento týden")], ["#signals", T("Evidence", "Důkazy")], ["#teams", T("Monitoring", "Monitoring")]].filter((x) => !(FREE && x[0] === "#teams"));
     if (nav) {
       nav.querySelectorAll("a:not([data-explore])").forEach((a) => a.remove());
       CH.forEach(([h, l], i) => { const a = document.createElement("a"); a.href = h; a.textContent = l; a.className = "ch-link" + (i > 1 ? " ch-more" : ""); nav.appendChild(a); });
@@ -1468,12 +1477,13 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     ["assess", "scenarios", "rules"].forEach((id) => { const s = $i(id); if (s) { s.hidden = true; s.style.display = "none"; } });
     document.querySelectorAll('a[href="#assess"], a[href="#scenarios"], a[href="#rules"]').forEach((a) => { if (!a.closest(".steps-band")) { const li = a.closest("li"); if (li && li.closest("#sec-list")) li.remove(); } });
     const band = document.querySelector(".steps-band .inner a:nth-child(3)");
-    if (band) { band.href = "#teams"; const sp = band.querySelector("span"); if (sp) sp.innerHTML = esc(T("Get alerts for your minerals", "Upozornění na vaše suroviny")) + "<small>" + esc(T("Monitoring by email", "Monitoring e-mailem")) + "</small>"; }
+    if (band && FREE) band.remove();
+    else if (band) { band.href = "#teams"; const sp = band.querySelector("span"); if (sp) sp.innerHTML = esc(T("Get alerts for your minerals", "Upozornění na vaše suroviny")) + "<small>" + esc(T("Monitoring by email", "Monitoring e-mailem")) + "</small>"; }
     // the quick check no longer points to the parts list, which is now part of the paid review
     const tidyQC = () => {
       document.querySelectorAll('#check a[href="#assess"], #check button[data-go="assess"]').forEach((x) => { x.hidden = true; x.style.display = "none"; });
       document.querySelectorAll("#check p").forEach((p) => {
-        if (/assessment further down|posouzení níže|níže prověří/i.test(p.textContent)) p.textContent = T("Typical uses in such products; your own parts may differ. A readiness review checks your actual parts.", "Jde o typické složení takových výrobků; to vaše se může lišit. Posouzení připravenosti prověří vaše skutečné díly.");
+        if (/assessment further down|posouzení níže|níže prověří/i.test(p.textContent)) p.textContent = T("Typical uses in such products; your own parts may differ.", "Jde o typické složení takových výrobků; to vaše se může lišit.") + (FREE ? "" : T(" A readiness review checks your actual parts.", " Posouzení připravenosti prověří vaše skutečné díly."));
       });
     };
     tidyQC(); const qcRoot = $i("check"); if (qcRoot) new MutationObserver(tidyQC).observe(qcRoot, { childList: true, subtree: true });
@@ -1766,7 +1776,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     if (old && !document.querySelector(".wk3")) {
       const w = document.createElement("div"); w.className = "wk3";
       w.innerHTML = `<div class="wk3-l"><p class="wk3-k"><i></i>${esc(T("The Monday brief", "Pondělní přehled"))}</p><p class="wk3-h">${esc(T("Get this every Monday,", "Dostávejte to každé pondělí,"))} <b>${esc(T("free.", "zdarma."))}</b></p><p class="wk3-m">${esc(T("For: ", "Suroviny: "))}<span class="wk2-sub-m"></span></p></div>` +
-        `<div class="wk3-r">${form("brief", T("Subscribe", "Odebírat"), T("We’ll send the Monday brief to this address. Unsubscribe any time.", "Na tuto adresu vám budeme posílat pondělní přehled. Odhlásit se můžete kdykoli."))}<p class="wk3-d">${esc(T("Monitoring goes further: a same-day alert when something changes for your minerals.", "Monitoring jde dál: upozornění ještě v den, kdy se u vašich surovin něco změní."))} <a href="#teams">${esc(T("See plans", "Úrovně"))}</a></p></div>`;
+        `<div class="wk3-r">${form("brief", T("Subscribe", "Odebírat"), T("We’ll send the Monday brief to this address. Unsubscribe any time.", "Na tuto adresu vám budeme posílat pondělní přehled. Odhlásit se můžete kdykoli."))}${FREE ? "" : `<p class="wk3-d">${esc(T("Monitoring goes further: a same-day alert when something changes for your minerals.", "Monitoring jde dál: upozornění ještě v den, kdy se u vašich surovin něco změní."))} <a href="#teams">${esc(T("See plans", "Úrovně"))}</a></p>`}</div>`;
       old.replaceWith(w);
       const upd = () => { const pk = $i("mon-pick"); const n = pk ? [...pk.querySelectorAll('.chip2[data-my][aria-pressed="true"]')].map((b) => b.textContent.trim()) : []; const sp = w.querySelector(".wk2-sub-m"); if (sp) sp.textContent = n.length ? n.join(", ") : T("all twelve minerals", "všech dvanáct surovin"); };
       upd(); const pk = $i("mon-pick"); if (pk) watchPick(upd);
@@ -1779,8 +1789,8 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     }
     if (CS) {
       const fl = document.querySelector(".foot-links");
-      if (fl) { const L = ["Atlas", "Rychlá kontrola", "Tento týden", "Živá data", "Monitoring", "Knihovna", "Služby", "Zdroje dat a podmínky", "Kniha"]; fl.querySelectorAll("a").forEach((x, k) => { if (L[k]) x.textContent = L[k]; }); const sv = fl.querySelector('a[href="p/services.html"]'); if (sv) sv.href = "p/services-cs.html"; const bk = fl.querySelector('a[href$="/book/"]'); if (bk) bk.href = "https://bohemiadefense.com/kniha/"; const hm = document.querySelector("#oo-who a"); if (hm) hm.href = "https://bohemiadefense.com/cs/"; }
-      const pv = $i("oo-priv-2"); if (pv) pv.textContent = "Žádné cookies, sledování ani reklama. Vaše nastavení (jazyk, zvuk, vybrané suroviny) zůstávají ve vašem prohlížeči. Odesílá se jen váš e-mail, a to jen když se přihlásíte k pondělnímu přehledu nebo k monitoringu.";
+      if (fl) { const L = { "#top": "Atlas", "#check": "Rychlá kontrola", "#monday": "Tento týden", "#signals": "Živá data", "#teams": "Monitoring", "p/index.html": "Knihovna", "p/services.html": "Služby", "p/legal.html": "Zdroje dat a podmínky", "https://bohemiadefense.com/book/": "Kniha" }; fl.querySelectorAll("a").forEach((x) => { const t = L[x.getAttribute("href")]; if (t) x.textContent = t; }); const sv = fl.querySelector('a[href="p/services.html"]'); if (sv) sv.href = "p/services-cs.html"; const bk = fl.querySelector('a[href$="/book/"]'); if (bk) bk.href = "https://bohemiadefense.com/kniha/"; const hm = document.querySelector("#oo-who a"); if (hm) hm.href = "https://bohemiadefense.com/cs/"; }
+      const pv = $i("oo-priv-2"); if (pv) pv.textContent = "Žádné cookies, sledování ani reklama. Vaše nastavení (jazyk, zvuk, vybrané suroviny) zůstávají ve vašem prohlížeči. Odesílá se jen váš e-mail, a to jen když se přihlásíte k pondělnímu přehledu" + (FREE ? "." : " nebo k monitoringu.");
       const cr = $i("oo-cred"); if (cr) cr.innerHTML = '<a href="p/legal.html">Všechny zdroje dat, soukromí a podmínky</a>';
     }
     try { if (O.renderSecList) O.renderSecList(); } catch (e) {}
@@ -1903,10 +1913,10 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       box.appendChild(b);
       b.addEventListener("click", () => {
         const out = document.querySelector(".qc-out, #qc-out");
-        if (out) out.innerHTML = `<div class="qc-else"><p class="qc-else-h">${esc(T("Not on the list? Two quick ways.", "Váš výrobek tu není? Dvě rychlé cesty."))}</p>` +
-          `<p>${esc(T("1. Pick the minerals your product contains in “This week” below; everything on the page follows your choice.", "1. Vyberte níže v části „Tento týden“ suroviny, které váš výrobek obsahuje; celá stránka se řídí vaším výběrem."))}</p>` +
-          `<p>${esc(T("2. Not sure what is inside it? In a free 30-minute call we map your product's minerals with you.", "2. Nevíte, co v něm je? Na bezplatném 30minutovém hovoru vám suroviny výrobku zmapujeme."))}</p>` +
-          `<div class="qc-else-b"><a class="btn" href="#monday">${esc(T("Pick minerals", "Vybrat suroviny"))}</a><a class="btn ghost" href="${esc(((window.ATLAS_CONFIG || {}).bookingUrl) || "mailto:david@madali.cz")}" target="_blank" rel="noopener">${esc(T("Book a 30-minute call", "Domluvit 30minutový hovor"))}</a></div></div>`;
+        if (out) out.innerHTML = `<div class="qc-else"><p class="qc-else-h">${esc(FREE ? T("Not on the list?", "Váš výrobek tu není?") : T("Not on the list? Two quick ways.", "Váš výrobek tu není? Dvě rychlé cesty."))}</p>` +
+          `<p>${esc((FREE ? "" : "1. ") + T("Pick the minerals your product contains in “This week” below; everything on the page follows your choice.", "Vyberte níže v části „Tento týden“ suroviny, které váš výrobek obsahuje; celá stránka se řídí vaším výběrem."))}</p>` +
+          (FREE ? "" : `<p>${esc(T("2. Not sure what is inside it? In a free 30-minute call we map your product's minerals with you.", "2. Nevíte, co v něm je? Na bezplatném 30minutovém hovoru vám suroviny výrobku zmapujeme."))}</p>`) +
+          `<div class="qc-else-b"><a class="btn" href="#monday">${esc(T("Pick minerals", "Vybrat suroviny"))}</a>${FREE ? "" : `<a class="btn ghost" href="${esc(((window.ATLAS_CONFIG || {}).bookingUrl) || "mailto:david@madali.cz")}" target="_blank" rel="noopener">${esc(T("Book a 30-minute call", "Domluvit 30minutový hovor"))}</a>`}</div></div>`;
         box.querySelectorAll(".qc-p").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
         ooHit("act:qc-other");
       });
@@ -1949,9 +1959,10 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       head("check", T("Quick check", "Rychlá kontrola"), T("What does your product<br><b>depend on?</b>", "Na čem váš výrobek<br><b>závisí?</b>"), T("Pick what you make. See which minerals it needs, who controls them and what could hit it next.", "Vyberte, co vyrábíte. Uvidíte, které suroviny potřebujete, kdo je ovládá a co vás může zasáhnout."));
       head("monday", T("This week", "Tento týden"), T("What’s moving<br><b>this week.</b>", "Co se tento týden<br><b>děje.</b>"), null);
       head("signals", T("Live evidence", "Živá data"), T("What the open data<br><b>says now.</b>", "Co říkají otevřená data<br><b>právě teď.</b>"), T("Seven live signals from open data and satellites. Open any of them for the full data.", "Sedm průběžně aktualizovaných ukazatelů z otevřených dat a družic. Kliknutím zobrazíte plná data."));
-      head("teams", T("Plans", "Ceník"), T("Start free,<br><b>then add alerts or a review.</b>", "Začněte zdarma,<br><b>pak přidejte upozornění nebo posouzení.</b>"), T("Three levels: the free atlas, monitoring for your minerals, and a readiness review for your board.", "Tři úrovně: atlas zdarma, monitoring vašich surovin a posouzení připravenosti pro vaše vedení."));
+      if (FREE) head("teams", T("About", "O atlasu"), T("Free for everyone,<br><b>with no login.</b>", "Zdarma pro každého,<br><b>bez přihlášení.</b>"), T("David Madali built OreOrbit in 2026 from public data.", "OreOrbit vytvořil v roce 2026 David Madali z veřejných dat."));
+      else head("teams", T("Plans", "Ceník"), T("Start free,<br><b>then add alerts or a review.</b>", "Začněte zdarma,<br><b>pak přidejte upozornění nebo posouzení.</b>"), T("Three levels: the free atlas, monitoring for your minerals, and a readiness review for your board.", "Tři úrovně: atlas zdarma, monitoring vašich surovin a posouzení připravenosti pro vaše vedení."));
       pin(q(".wk3-h"), CS ? 'Každé pondělí do <span style="white-space: nowrap;">e-mailu</span>, <b>zdarma.</b>' : "Get this every Monday, <b>free.</b>");
-      const d = q(".wk3-d"); if (d) pin(d, CS ? 'Chcete o změnách vědět hned? Monitoring vás upozorní ještě týž den. <a href="#teams">Ceník</a>' : 'Want to know the same day? Monitoring alerts you when something changes for your minerals. <a href="#teams">See plans</a>');
+      const d = FREE ? null : q(".wk3-d"); if (d) pin(d, CS ? 'Chcete o změnách vědět hned? Monitoring vás upozorní ještě týž den. <a href="#teams">Ceník</a>' : 'Want to know the same day? Monitoring alerts you when something changes for your minerals. <a href="#teams">See plans</a>');
       if (CS) {
         const TT = [[/dovoz|import/i, "Dovoz do EU: odkud pochází"], [/lod|ship/i, "Lodní doprava úžinami"], [/konflikt|conflict/i, "Konflikty u dodavatelských řetězců"], [/poptáv|demand/i, "Poptávka evropské obrany"], [/výzkum|research/i, "Výzkum náhrad"], [/tepl|heat/i, "Provoz závodů z družic"], [/síř|sulph/i, "Oxid siřičitý nad hutěmi"]];
         qa(".sig-tile b").forEach((b) => { const hit = TT.find(([re]) => re.test(b.textContent)); if (hit) pin(b, esc(hit[1])); });
@@ -2510,11 +2521,11 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
       if (note && !tm.querySelector(".pl3-mini")) { const q = document.createElement("p"); q.className = "pl3-mini"; q.setAttribute("data-notr", ""); const u = "https://bohemiadefense.com/" + (CS ? "pravni-informace/" : "legal/"); q.innerHTML = `${T("Cancel anytime.", "Zrušíte kdykoli.")} <a href="${u}#monitoring" target="_blank" rel="noopener">${T("Terms", "Podmínky")}</a> · <a href="${u}#privacy" target="_blank" rel="noopener">${T("Privacy", "Soukromí")}</a>`; note.after(q); }
       /* build 136: an e-mail next to the name */
       const who = tm && tm.querySelector(".wx-band .wx-btns");
-      if (who && !tm.querySelector(".wx-mail")) { const m = document.createElement("a"); m.className = "wx-mail"; m.href = "mailto:david@madali.cz"; m.setAttribute("data-notr", ""); m.textContent = "david@madali.cz"; who.before(m);
+      if (who && !FREE && !tm.querySelector(".wx-mail")) { const m = document.createElement("a"); m.className = "wx-mail"; m.href = "mailto:david@madali.cz"; m.setAttribute("data-notr", ""); m.textContent = "david@madali.cz"; who.before(m);
         const u = (window.ATLAS_CONFIG || {}).bookingUrl;
         if (u) { const c = document.createElement("a"); c.className = "wx-mail wx-cal"; c.href = u; c.target = "_blank"; c.rel = "noopener"; c.setAttribute("data-notr", ""); c.textContent = T("Pick a date", "Vybrat termín"); m.after(c); } }
       const fl = document.querySelector("footer .foot-links");
-      if (fl && !fl.querySelector('a[href="manage.php"]')) { const m = document.createElement("a"); m.href = "manage.php"; m.setAttribute("data-notr", ""); m.textContent = T("Manage subscription", "Správa předplatného"); fl.appendChild(m); }
+      if (fl && !FREE && !fl.querySelector('a[href="manage.php"]')) { const m = document.createElement("a"); m.href = "manage.php"; m.setAttribute("data-notr", ""); m.textContent = T("Manage subscription", "Správa předplatného"); fl.appendChild(m); }
     };
     /* build 133: on phones live data opens from its menu or footer link */
     document.addEventListener("click", (e) => {
@@ -2539,11 +2550,30 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
   }
   try { v84(); } catch (e) { window.ooErrs && window.ooErrs.push("v84: " + e.message); }
 
+  /* ---------- build 156: free atlas only. The plans, the guarantee and the sales band leave the page; who made it stays ---------- */
+  function freeOnly() {
+    if (!FREE) return;
+    const sweep = () => {
+      document.querySelectorAll("#teams .pl3, #teams .pl3-guar, #teams .pl-form, #teams .wx-act, #teams .wx-row, .hero-mon, .foot-links a[href='#teams'], .foot-links a[href^='p/services'], .toplinks a[href='#teams']").forEach((e) => e.remove());
+      const k = document.querySelector("#teams .wx-who .wx-k"), kt = T("Made by · Prague", "Autor · Praha");
+      if (k && k.textContent !== kt) { k.setAttribute("data-notr", ""); k.textContent = kt; }
+      const who = document.querySelector("#teams .wx-who > div");
+      if (who && !who.querySelector(".oo-made")) {   // phones hide the longer text, so they get one line under the name
+        const d = document.createElement("div"); d.className = "oo-made"; d.setAttribute("data-notr", "");
+        d.innerHTML = `${esc(T("AI humanist", "AI humanista"))} · <a href="${T("https://madali.cz/en", "https://madali.cz/")}" target="_blank" rel="me noopener">madali.cz</a>`;
+        who.appendChild(d);
+      }
+    };
+    sweep();
+    const tm = document.getElementById("teams"); if (tm) new MutationObserver(sweep).observe(tm, { childList: true, subtree: true });
+  }
+
   localiseStatic();
   load();
   render();
   renderTeams();
   renderImprint();
+  try { freeOnly(); } catch (e) { window.ooErrs && window.ooErrs.push("freeOnly: " + e.message); }
 })();
 
 /* build 153: "Start monitoring" links (…/atlas/#teams) land on the Monitoring card. Sections above keep growing as live
