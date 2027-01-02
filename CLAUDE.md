@@ -75,6 +75,7 @@ Mg and Mn were added in Nov 2026. Sources: USGS MCS 2026 for Mg (China 86 % of p
 
 ## Business model
 - **Free:** atlas, quick check, This week. With an email address: the Monday brief, plus all live-data panels in full.
+- **Since 2 Jan 2027 nothing is for sale: `paidOffers: "off"` in `atlas/config.js`.** One switch for the atlas, the library, `go-pay.php` and the free emails. Running Monitoring accounts keep getting their emails. Do not turn it back on without David. What follows describes the paid offer as it was.
 - **Monitoring, €49/month** (Stripe):
   - Cancel anytime. 30-day money-back on request; refunds are done by hand in Stripe.
   - **One question a month, answered by David within two working days.** Clients ask by replying to any monitoring email.
