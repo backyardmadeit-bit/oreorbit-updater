@@ -2941,6 +2941,73 @@ def _nb_cs(html):
     return "".join(out)
 
 
+# ---------------------------------------------------------------- free atlas only (2 Jan 2027)
+# config.js paidOffers "off": the pages keep their paid wording in the code above and these pairs take it out of the
+# finished HTML (visible text and JSON-LD alike). "on" brings Monitoring and the readiness review back.
+PAID_OUT = [
+    # navigation and footers
+    ('<a href="services-cs.html">Služby</a>', ""), ('<a href="services.html">Services</a>', ""),
+    # About
+    ('<a href="services.html">Services and prices</a>', '<a href="../#monday">Get the Monday brief, free</a>'),
+    ('<a href="services-cs.html">Služby a ceny</a>', '<a href="../?lang=cs#monday">Pondělní přehled zdarma</a>'),
+    ('<a class="cta" href="services.html">See services and prices</a> &nbsp; <a href="../oreorbit-sample-assessment.pdf?v=2">Read a sample review (PDF)</a>', '<a class="cta" href="../#check">Run the free quick check</a>'),
+    ('<a class="cta" href="services-cs.html">Služby a ceny</a>', '<a class="cta" href="../?lang=cs#check">Rychlá kontrola zdarma</a>'),
+    # questions on the material, space and guide pages
+    (" A readiness review by Bohemia Defense maps one product line's actual parts in two to three weeks.", ""),
+    (" For a specific product line, Bohemia Defense offers a readiness review that maps the actual parts.", ""),
+    (" Monitoring je samostatná placená služba popsaná na stránce Služby.", ""),
+    (" Monitoring is a separate paid service, described on the Services page.", ""),
+    (' · <a href="services-cs.html">Služby Bohemia Defense</a>', ""), (' · <a href="services.html">Services from Bohemia Defense</a>', ""),
+    ('<p class="open"><a class="cta" href="services.html">How a readiness review supports Article 24</a></p>', '<p class="open"><a class="cta" href="../#check">Run the free quick check</a></p>'),
+    # questions and answers
+    ("; klienti monitoringu ji dostanou týž den.", "."), ("; monitoring clients hear about it the same day.", "."),
+    (", provozuje atlas OreOrbit a nabízí výrobcům obranné a kosmické techniky posouzení rizik dodavatelského řetězce.", " a provozuje bezplatný atlas OreOrbit."),
+    (", runs the OreOrbit atlas and offers supply-chain risk reviews to defence and space manufacturers.", " and runs the free OreOrbit atlas."),
+    # legal page: running accounts keep their terms
+    ("If you sign up for the free Monday brief or for monitoring, we process", "If you sign up for the free Monday brief, we process"),
+    ("<p>Monitoring is a monthly subscription, paid by card in advance through Stripe.", "<p>Monitoring is closed to new orders since 2 January 2027. These terms apply to accounts that are still running. Monitoring is a monthly subscription, paid by card in advance through Stripe."),
+]
+PAID_CUT = [   # from ... up to the end of the answer
+    (" Monitoring (€", "agreed in a free 30-minute intro call."), (" Monitoring za ", "na úvodním 30minutovém hovoru zdarma."),
+]
+PAID_LEFT = re.compile(r"readiness review|Posouzení připravenosti|posouzení připravenosti|klienti monitoringu|monitoring clients|services(?:-cs)?\.html|[€]\s?\d+ a month|\d+ € měsíčně|30-minute|30minutov|sample-assessment", re.I)
+
+
+def closed_page(today, cs=False):
+    """p/services*.html while nothing is for sale: old links still land on a page that says so."""
+    path = "p/services-cs.html" if cs else "p/services.html"
+    title = "OreOrbit je zdarma" if cs else "OreOrbit is free"
+    desc = ("Atlas kritických surovin OreOrbit je zdarma a bez přihlášení. Placené služby teď nenabízí." if cs else
+            "The OreOrbit atlas of critical minerals is free and needs no login. It has no paid services at the moment.")
+    body = ('<div class="sv"><h1>%s</h1><p class="lede">%s</p><p class="open"><a class="cta" href="%s">%s</a> &nbsp; <a href="%s">%s</a></p></div>' % (
+        ("Atlas je zdarma.", "Mapa, rychlá kontrola, knihovna i pondělní přehled jsou pro každého a bez přihlášení. Placené služby teď OreOrbit nenabízí.",
+         "../?lang=cs", "Otevřít atlas", "../?lang=cs#monday", "Pondělní přehled zdarma") if cs else
+        ("The atlas is free.", "The map, the quick check, the library and the Monday brief are open to everyone, with no login. OreOrbit has no paid services at the moment.",
+         "../", "Open the atlas", "../#monday", "Get the Monday brief, free")))
+    html = page(path, title, desc, body, [], today, [("Atlas", ""), (title, path)], lang="cs" if cs else "en", alt="p/services.html" if cs else "p/services-cs.html")
+    return path, html.replace('<meta name="author"', '<meta name="robots" content="noindex">\n<meta name="author"', 1)
+
+
+def free_only(out, today):
+    """Take every paid offer out of the finished pages and say so when one is left."""
+    for cs in (False, True):
+        k, h = closed_page(today, cs)
+        out[k] = h
+    for k in [x for x in out if x.endswith(".html")]:
+        h = out[k]
+        for a, b in PAID_OUT:
+            for x in {a, a.replace("'", "\u2019"), _nb_cs(a) if k.endswith("-cs.html") else a}:
+                h = h.replace(x, b)
+        for a, z in PAID_CUT:
+            h = re.sub(r"%s[^<>]{0,1200}?%s" % (re.escape(a), re.escape(z)), "", h)
+        h = h.replace('<a href="services.html">Services</a>', "").replace('<a href="services-cs.html">Služby</a>', "")
+        out[k] = h
+        left = None if k.startswith("p/services") else PAID_LEFT.search(h)
+        if left:
+            print("::warning::paidOffers is off but %s still says: %s" % (k, h[max(0, left.start() - 60):left.end() + 40].replace("\n", " ")))
+    return out
+
+
 def build(ref, live, cfg, today):
     """Returns {path: text} for every page and the sitemap."""
     out = {}
@@ -2982,6 +3049,8 @@ def build(ref, live, cfg, today):
         if k.endswith("-cs.html"):
             h = out[k].replace("%s € měsíčně" % price, "%s € měsíčně (asi %s Kč)" % (price, czk)) if czk else out[k]
             out[k] = _nb_cs(h)
+    if cfg.get("paidOffers") == "off":
+        free_only(out, today)
     ep, eh = embed_page(live, today)
     if eh:
         out[ep] = eh
@@ -2991,5 +3060,5 @@ def build(ref, live, cfg, today):
         if isinstance(prev, dict) and prev.get("version") == 3:      # once, on the switch to version 4: keep the old vintages
             out["live-data/live/depindex3.json"] = json.dumps(prev, ensure_ascii=False, separators=(",", ":"))
         out["live-data/live/depindex.json"] = json.dumps(vintages(ser, prev, today), ensure_ascii=False, separators=(",", ":"))
-    out["sitemap.xml"] = sitemap({k: v for k, v in out.items() if k.endswith(".html") and k != "p/embed-index.html"}, today, (live or {}).get("sitemap", ""))
+    out["sitemap.xml"] = sitemap({k: v for k, v in out.items() if k.endswith(".html") and k != "p/embed-index.html" and not (cfg.get("paidOffers") == "off" and k in ("p/services.html", "p/services-cs.html"))}, today, (live or {}).get("sitemap", ""))
     return out
