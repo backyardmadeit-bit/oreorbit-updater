@@ -1,5 +1,18 @@
 # WordPress (bohemiadefense.com)
 
+## 2. 1. 2027: David Madali je AI humanista, domov osobní značky je madali.cz
+
+1. Code Snippets id 8: celý blok z `jsonld-sitewide.html` (osoba: AI humanist, témata AI; bez nabídky služeb).
+2. Code Snippets, nový PHP snippet „oo personal pages“: celý `personal-pages.php`, spouštět na webu (front end). `/david-madali/` a `/david-madali-cz/` vedou trvale na `madali.cz/about` a `madali.cz/o-mne`. Zpět: snippet vypnout. `founder-*.txt` zůstávají jako záloha.
+3. Elementor 5581: celý `home-en.html`; 6312: celý `home-cs.html`. Karta zakladatele, otázka „Kdo je David Madali?“ a patička vedou na madali.cz.
+4. Rank Math, titulek a popis úvodních stránek:
+   - 5581: „Bohemia Defense | Founded by David Madali, AI humanist“ · „Analysis of Europe's defence industry and the OreOrbit atlas. A project by David Madali, an AI humanist from Prague who brings AI into companies.“
+   - 6312: „Bohemia Defense | Projekt Davida Madaliho, AI humanisty“ · „Rozbory evropského obranného průmyslu a atlas OreOrbit. Projekt Davida Madaliho, AI humanisty z Prahy, který zavádí AI do firem.“
+5. VEDOS: `llms.txt` do kořene webu.
+6. Regenerovat soubory a data, Purge All Caches.
+
+Čeština je na madali.cz v kořeni, angličtina na `/en`. Stará adresa `madali.cz/cs/` jen přesměrovává.
+
 ## 28. 12. 2026: články podle režimu zařízení, bloky na konci článku
 
 Vloženo a ověřeno na všech 16 článcích (telefon i počítač, světlý i tmavý režim).
