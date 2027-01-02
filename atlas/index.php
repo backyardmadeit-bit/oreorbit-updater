@@ -149,9 +149,9 @@ function oo_static(bool $cs): string
     }
 
     $h[] = '<p class="oo-author"><b>' . oo_e($T('About the author.', 'O autorovi.')) . '</b> ' . oo_e($T(
-        'David Madali is a Prague-based analyst of the defence industry, critical raw materials and the space economy, founder of Bohemia Defense and creator of OreOrbit, an open atlas of the minerals behind Europe\'s defence. Quoted by BBC News as an analyst.',
-        'David Madali je pražský analytik obranného průmyslu, kritických surovin a kosmické ekonomiky, zakladatel Bohemia Defense a autor OreOrbit, otevřeného atlasu surovin, na kterých stojí evropská obrana. Jako analytika ho citovala BBC News.'))
-        . ' <a href="https://madali.cz/" rel="me noopener">madali.cz</a> · <a href="https://www.linkedin.com/in/davidmadali/" rel="me noopener">LinkedIn</a> · <a href="https://bohemiadefense.com/" rel="noopener">Bohemia Defense</a> · <a href="https://www.bbc.com/zhongwen/articles/cy8gjpe7xp8o/trad" rel="noopener">BBC News</a></p>';
+        'David Madali is an AI humanist from Prague. He brings artificial intelligence into companies, gives talks and courses, and writes the Basic Rights of AI. Bohemia Defense, the OreOrbit atlas and the book The Quiet War are his earlier projects. BBC News has quoted him as an analyst.',
+        'David Madali je AI humanista z Prahy. Zavádí umělou inteligenci do firem, přednáší, vede kurzy a píše Základní práva AI. Bohemia Defense, atlas OreOrbit a kniha Na čem stojí evropská obrana jsou jeho starší projekty. Jako analytika ho citovala BBC News.'))
+        . ' <a href="https://madali.cz/' . ($cs ? '' : 'en') . '" rel="me noopener">madali.cz</a> · <a href="https://www.linkedin.com/in/davidmadali/" rel="me noopener">LinkedIn</a> · <a href="https://bohemiadefense.com/" rel="noopener">Bohemia Defense</a> · <a href="https://www.bbc.com/zhongwen/articles/cy8gjpe7xp8o/trad" rel="noopener">BBC News</a></p>';
     $lib = ['rare-earths' => 'Rare earths', 'titanium' => 'Titanium', 'tungsten' => 'Tungsten', 'antimony' => 'Antimony', 'magnesium' => 'Magnesium',
             'manganese' => 'Manganese', 'gallium' => 'Gallium', 'germanium' => 'Germanium', 'lithium' => 'Lithium', 'cobalt' => 'Cobalt', 'nickel' => 'Nickel',
             'graphite' => 'Graphite'];
@@ -165,8 +165,8 @@ function oo_static(bool $cs): string
     $h[] = '<p class="oo-lib"><b>' . oo_e($T('Library:', 'Knihovna:')) . '</b> ' . implode(' · ', $links)
         . ' · <a href="p/index.html">' . oo_e($T('all materials and sites', 'všechny suroviny a lokality')) . '</a> · <a href="p/' . ($cs ? 'faq-cs' : 'faq') . '.html">' . oo_e($T('Questions and answers', 'Otázky a odpovědi')) . '</a> · <a href="p/' . ($cs ? 'dependency-index-cs' : 'dependency-index') . '.html">' . oo_e($T('Dependency Index', 'Index závislosti')) . '</a> · <a href="p/china-export-controls.html">' . oo_e($T('China\'s export controls', 'Čínské vývozní kontroly (anglicky)')) . '</a> · <a href="p/crma-article-24.html">' . oo_e($T('CRMA Article 24', 'Článek 24 CRMA (anglicky)')) . '</a> · <a href="p/about.html">' . oo_e($T('About', 'O projektu')) . '</a> · <a href="p/legal.html">' . oo_e($T('Imprint and licences', 'Právní informace')) . '</a></p>';
     $h[] = '<p class="oo-foot">' . oo_e($T(
-        'A Bohemia Defense project by David Madali · Prague. Public data only. Privacy: no cookies or trackers; your email is sent only when you sign up.',
-        'Projekt Bohemia Defense, David Madali · Praha. Jen veřejná data. Soukromí: žádné cookies ani sledování; e-mail se odešle, jen když se přihlásíte.'))
+        'A Bohemia Defense project by David Madali, AI humanist · Prague. Public data only. Privacy: no cookies or trackers; your email is sent only when you sign up.',
+        'Projekt Bohemia Defense, David Madali, AI humanista · Praha. Jen veřejná data. Soukromí: žádné cookies ani sledování; e-mail se odešle, jen když se přihlásíte.'))
         . ' <a href="' . oo_e(OO_BASE . ($cs ? '' : '?lang=cs')) . '">' . ($cs ? 'English' : 'Česky') . '</a></p>';
     $h[] = '</div>';
     return implode("\n", $h);
@@ -231,7 +231,7 @@ try {
         }
         // The description and image text are matched by tag, not by their English wording, so they keep
         // switching to Czech however the build writes the English text (e.g. ' or &apos;).
-        $desc_cs = oo_e('Živý atlas dolů, rafinerií, námořních tras a úzkých míst za dvanácti surovinami, na kterých stojí obrana Evropy, s pondělním přehledem. Čína vyrábí 99 % světového primárního gallia.');
+        $desc_cs = oo_e('Živý atlas dolů, rafinerií a námořních tras za dvanácti surovinami, na kterých stojí obrana Evropy. Vytvořil ho David Madali, AI humanista z Prahy.');
         $alt_cs = oo_e('OreOrbit: Každá raketa začíná v dole. Doly a závody na kritické suroviny na glóbu.');
         $tags = [
             '#<meta name="description" content="[^"]*">#' => '<meta name="description" content="' . $desc_cs . '">',
@@ -239,7 +239,7 @@ try {
             '#<meta property="og:image" content="[^"]*">#' => '<meta property="og:image" content="' . OO_BASE . 'og-oreorbit-cs-v1.png">',
             '#<meta name="twitter:image" content="[^"]*">#' => '<meta name="twitter:image" content="' . OO_BASE . 'og-oreorbit-cs-v1.png">',
             '#<meta property="og:image:alt" content="[^"]*">#' => '<meta property="og:image:alt" content="' . $alt_cs . '">',
-            '#<title>[^<]*</title>#' => '<title>OreOrbit · Atlas kritických surovin pro evropskou obranu | Bohemia Defense</title>',
+            '#<title>[^<]*</title>#' => '<title>OreOrbit · Atlas kritických surovin, autor David Madali, AI humanista</title>',
             '#<meta property="og:title" content="[^"]*">#' => '<meta property="og:title" content="OreOrbit · Kritické suroviny z oběžné dráhy">',
             '#<meta name="twitter:title" content="[^"]*">#' => '<meta name="twitter:title" content="OreOrbit · Kritické suroviny z oběžné dráhy">',
         ];

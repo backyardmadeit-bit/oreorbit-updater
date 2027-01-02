@@ -9,6 +9,7 @@ This file is the hub. More detail loads when you work in a folder:
 - `docs/sales/README.md`: the sales guide PDF.
 
 Owner: David Madali, Prague, a sole trader (IČO 22229957, not a VAT payer). Bohemia Defense is a **project/brand, not a company**.
+Since 2 January 2027 David's personal brand is **AI humanist** and its home is `madali.cz` (Czech in the root, English on `/en`). Every public text and JSON-LD here describes him that way; Bohemia Defense and OreOrbit are his projects, not his job title. Never write "analyst of the defence industry" about him again.
 Reply to David in Czech unless he writes in English. Be technical and brief.
 
 ## Working rules (non-negotiable)
@@ -25,7 +26,7 @@ Reply to David in Czech unless he writes in English. Be technical and brief.
 |---|---|---|
 | `bohemiadefense.com/atlas` (OreOrbit) | static HTML/JS (three.js globe) + small PHP endpoints | VEDOS.hosting (moved from WEDOS shared hosting on 17 Dec 2026), folder `/www/domains/bohemiadefense.com/atlas`. Source is `atlas/` in this repo, auto-deployed over SFTP after merge (see Atlas deploy). |
 | `bohemiadefense.com` | WordPress (Elementor, Rank Math, W3 Total Cache) | VEDOS.hosting. HTML is pasted by hand into the home pages (EN/CS) and the founder pages `david-madali` and `david-madali-cz`. Root files (`llms.txt`) go up via the file manager or SFTP in `client.vedos.hosting`. See `docs/wordpress/`. |
-| `madali.cz` | static HTML (EN `index.html`, CS `cs/index.html`) | GitHub Pages, repo `backyardmadeit-bit/madali.cz` |
+| `madali.cz` | static HTML (CS in the root, EN on `/en`; `/cs/` only redirects) | GitHub Pages, repo `backyardmadeit-bit/madali.cz` |
 
 Robot:
 - Python in `updater/`, workflow `.github/workflows/update.yml`, cron **every 3 hours**.
