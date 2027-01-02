@@ -174,7 +174,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
     sw = ('<a class="lang" href="%s" hreflang="%s" lang="%s">%s</a>' % (e(alt[2:]), "en" if cs else "cs", "en" if cs else "cs", "English" if cs else "Česky")) if alt else ""
     nav = ('<a href="index-cs.html">Knihovna</a><a href="dependency-index-cs.html">Index</a><a href="services-cs.html">Služby</a><a href="about-cs.html">O projektu</a>%s<a class="cta" href="../?lang=cs">Otevřít atlas</a>' % sw) if cs else \
           ('<a href="index.html">Library</a><a href="dependency-index.html">Index</a><a href="services.html">Services</a><a href="about.html">About</a>%s<a class="cta" href="../">Open the atlas</a>' % sw)
-    foot = ('<p>OreOrbit vytváří a provozuje <a href="https://madali.cz/cs/">David Madali</a> v <a href="https://bohemiadefense.com/cs/">Bohemia Defense</a> v Praze. Veřejná data, automaticky obnovovaná každý den. Data k %s.</p>\n  <p><a href="faq-cs.html">Otázky a odpovědi</a> <a href="services-cs.html">Služby</a> <a href="about-cs.html">O projektu</a> <a href="legal.html">Právní informace a licence (anglicky)</a> <a href="https://madali.cz/cs/">madali.cz</a> <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a></p>\n  <p>David Madali · Bohemia Defense · IČO 22229957</p>' % e(day_cs(today))) if cs else None
+    foot = ('<p>OreOrbit vytvořil <a href="https://madali.cz/">David Madali</a>, AI humanista z Prahy, v projektu <a href="https://bohemiadefense.com/cs/">Bohemia Defense</a>. Veřejná data, automaticky obnovovaná každý den. Data k %s.</p>\n  <p><a href="faq-cs.html">Otázky a odpovědi</a> <a href="services-cs.html">Služby</a> <a href="about-cs.html">O projektu</a> <a href="legal.html">Právní informace a licence (anglicky)</a> <a href="https://madali.cz/">madali.cz</a> <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a></p>\n  <p>David Madali · Bohemia Defense · IČO 22229957</p>' % e(day_cs(today))) if cs else None
     share = "og-oreorbit-cs-v1.png" if cs else "og-oreorbit-v3.png"
     return curly("""<!doctype html>
 <html lang="%(lang)s">
@@ -217,7 +217,7 @@ def page(path, title, desc, body, ld_extra, today, crumbs=None, lang="en", alt=N
 </html>
 """ % {"title": e(title), "desc": e(desc), "desc_meta": e(meta_desc(desc)), "url": e(url), "ld": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
        "crumbs": crumb_html, "body": body, "today_txt": e(day(today)), "lang": lang, "share": share, "alt": alt_head, "nav": nav, "by": "od" if cs else "by", "bdpath": "cs/" if cs else "",
-       "foot": foot or ('<p>OreOrbit is built and run by <a href="https://madali.cz/">David Madali</a> at <a href="https://bohemiadefense.com/">Bohemia Defense</a>, Prague. Public data, updated automatically every day. Data as of %s.</p>\n  <p><a href="faq.html">Questions and answers</a> <a href="services.html">Services</a> <a href="about.html">About</a> <a href="legal.html">Imprint, privacy and data licences</a> <a href="https://madali.cz/">madali.cz</a> <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a></p>\n  <p>David Madali · Bohemia Defense · IČO 22229957</p>' % e(day(today)))})
+       "foot": foot or ('<p>OreOrbit was built by <a href="https://madali.cz/en">David Madali</a>, an AI humanist from Prague, as a <a href="https://bohemiadefense.com/">Bohemia Defense</a> project. Public data, updated automatically every day. Data as of %s.</p>\n  <p><a href="faq.html">Questions and answers</a> <a href="services.html">Services</a> <a href="about.html">About</a> <a href="legal.html">Imprint, privacy and data licences</a> <a href="https://madali.cz/en">madali.cz</a> <a href="https://www.linkedin.com/in/davidmadali/">LinkedIn</a></p>\n  <p>David Madali · Bohemia Defense · IČO 22229957</p>' % e(day(today)))})
 
 
 def share_bar(url, text, cs=False):
@@ -747,9 +747,9 @@ AB = {
               ("We count.", "What Europe imports and how much of it comes from China, every month.", "dependency-index.html", "Dependency Index"),
               ("We warn.", "Export controls, deadlines and trouble at the sites, with a brief every Monday.", "services.html", "Services and prices")),
         who="Who does it.",
-        bio=("<a href=\"https://madali.cz/\"><b>David Madali</b></a> is a Prague-based analyst of the defence industry, critical raw materials and the space economy. He founded <a href=\"https://bohemiadefense.com/\">Bohemia Defense</a> in 2024 and built OreOrbit in 2026.",
-             "BBC News Chinese has quoted him as an analyst (<a href=\"%(bbc)s\" rel=\"noopener\">July 2025</a>). His background is in economics, economic diplomacy at the Czech Ministry of Foreign Affairs and export consulting at CzechTrade, where he helped set up a cluster of 12 security-industry companies.",
-             "<a href=\"https://madali.cz/\">madali.cz</a> · <a href=\"https://www.linkedin.com/in/davidmadali/\">LinkedIn</a> · <a href=\"https://bohemiadefense.com/david-madali/\">Founder page</a>"),
+        bio=("<a href=\"https://madali.cz/en\"><b>David Madali</b></a> is an AI humanist from Prague. He brings artificial intelligence into companies, gives talks and courses, and writes the <a href=\"https://madali.cz/rights\">Basic Rights of AI</a>.",
+             "He founded <a href=\"https://bohemiadefense.com/\">Bohemia Defense</a> in 2024 and built OreOrbit in 2026. BBC News Chinese has quoted him as an analyst (<a href=\"%(bbc)s\" rel=\"noopener\">July 2025</a>).",
+             "<a href=\"https://madali.cz/en\">madali.cz</a> · <a href=\"https://madali.cz/about\">About him</a> · <a href=\"https://www.linkedin.com/in/davidmadali/\">LinkedIn</a>"),
         work="Find out where your product stops.", cta="See services and prices", cta_href="services.html",
         second="<a href=\"../oreorbit-sample-assessment.pdf?v=2\">Read a sample review (PDF)</a>",
         more="More.",
@@ -764,9 +764,9 @@ AB = {
               ("Počítáme.", "Co Evropa dováží a kolik z toho pochází z Číny, každý měsíc.", "dependency-index-cs.html", "Index závislosti"),
               ("Upozorňujeme.", "Vývozní kontroly, termíny a potíže v lokalitách, a každé pondělí přehled.", "services-cs.html", "Služby a ceny")),
         who="Kdo za tím stojí.",
-        bio=("<a href=\"https://madali.cz/cs/\"><b>David Madali</b></a> je pražský analytik obranného průmyslu, kritických surovin a kosmické ekonomiky. V roce 2024 založil <a href=\"https://bohemiadefense.com/cs/\">Bohemia Defense</a> a v roce 2026 vytvořil OreOrbit.",
-             "Jako analytika ho citovala čínská služba BBC News (<a href=\"%(bbc)s\" rel=\"noopener\">červenec 2025</a>). Má zkušenosti z ekonomie, ekonomické diplomacie na Ministerstvu zahraničních věcí ČR a exportního poradenství v CzechTrade, kde se podílel na vzniku klastru 12 firem z bezpečnostního průmyslu.",
-             "<a href=\"https://madali.cz/cs/\">madali.cz</a> · <a href=\"https://www.linkedin.com/in/davidmadali/\">LinkedIn</a> · <a href=\"https://bohemiadefense.com/david-madali-cz/\">Stránka zakladatele</a>"),
+        bio=("<a href=\"https://madali.cz/\"><b>David Madali</b></a> je AI humanista z Prahy. Zavádí umělou inteligenci do firem, přednáší, vede kurzy a píše <a href=\"https://madali.cz/prava\">Základní práva AI</a>.",
+             "V roce 2024 založil <a href=\"https://bohemiadefense.com/cs/\">Bohemia Defense</a> a v roce 2026 vytvořil OreOrbit. Jako analytika ho citovala čínská služba BBC News (<a href=\"%(bbc)s\" rel=\"noopener\">červenec 2025</a>).",
+             "<a href=\"https://madali.cz/\">madali.cz</a> · <a href=\"https://www.linkedin.com/in/davidmadali/\">LinkedIn</a> · <a href=\"https://madali.cz/o-mne\">O něm</a>"),
         work="Zjistěte, na čem se může zastavit vaše výroba.", cta="Služby a ceny", cta_href="services-cs.html",
         second="<a href=\"mailto:%(mail)s?subject=OreOrbit\">Napsat na %(mail)s</a>",
         more="Více.",
@@ -802,7 +802,7 @@ def about_body(lang, ref, live, cfg, today):
 def about_page(ref, cfg, today, live=None):
     path = "p/about.html"
     title = "About the critical minerals atlas"
-    desc = "OreOrbit is a free, live atlas of the critical raw materials behind Europe's defence and space industries, built by David Madali at Bohemia Defense in Prague."
+    desc = "OreOrbit is a free, live atlas of the critical raw materials behind Europe's defence and space industries, built by David Madali, an AI humanist from Prague."
     body = about_body("en", ref, live, cfg, today)
     ld = [{"@type": "AboutPage", "@id": BASE + path + "#about", "name": title, "description": desc, "dateModified": today, "about": {"@id": ATLAS["@id"]}, "author": {"@id": PERSON["@id"]},
            "mainEntity": {"@id": PERSON["@id"]}}, person_full(), org_full()]
@@ -870,7 +870,7 @@ SV = {
         who=("Who is it for", '<ul class="plain"><li>Manufacturers and suppliers of ammunition, armoured vehicles, drones, optics, radar and electronics, whose parts depend on minerals refined mostly in China.</li><li>Space companies with gallium and germanium in their solar cells and electronics.</li><li>Large companies asked to assess their raw-material supply chains under Article 24 of the EU Critical Raw Materials Act, and the suppliers their prime contractors are now questioning.</li></ul>'),
         data=("What happens to our data", "<p>Your register stays yours. We sign a non-disclosure agreement on request, the register can be built in your browser so that it never leaves your premises, and nothing about your company is ever published. Anonymised, aggregated figures are only used with your written consent.</p>"),
         legal=("Is it legal advice or certification", "<p>No. A review is an independent analysis of supply-chain risk, from public data and the information you provide. It supports the documentation the Critical Raw Materials Act asks for, but it is not legal advice or a certification; confirm your legal obligations with counsel.</p>"),
-        person=("Who does the work", '<div class="person"><img src="../img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy"><div><p><a href="https://madali.cz/"><b>David Madali</b></a>, founder of <a href="https://bohemiadefense.com/">Bohemia Defense</a> and creator of OreOrbit. An analyst of the defence industry, critical raw materials and the space economy, quoted by BBC News Chinese, with a background in economic diplomacy at the Czech Ministry of Foreign Affairs and export consulting at CzechTrade.</p></div></div>'),
+        person=("Who does the work", '<div class="person"><img src="../img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy"><div><p><a href="https://madali.cz/en"><b>David Madali</b></a>, an AI humanist from Prague, founder of <a href="https://bohemiadefense.com/">Bohemia Defense</a> and creator of OreOrbit. BBC News Chinese has quoted him as an analyst.</p></div></div>'),
     ),
     "cs": dict(
         h1="Zjistěte, které vaše výrobky se zastaví, když se zavře hranice.",
@@ -895,7 +895,7 @@ SV = {
         who=("Pro koho to je", '<ul class="plain"><li>Výrobci a dodavatelé munice, obrněných vozidel, dronů, optiky, radarů a elektroniky, jejichž díly závisejí na surovinách zpracovávaných převážně v Číně.</li><li>Kosmické firmy s galliem a germaniem v solárních článcích a elektronice.</li><li>Velké firmy, které mají podle článku 24 nařízení EU o kritických surovinách posuzovat svůj dodavatelský řetězec, a dodavatelé, na které se teď obracejí jejich hlavní zákazníci.</li></ul>'),
         data=("Co bude s našimi daty", "<p>Váš registr patří vám. Na požádání podepíšeme dohodu o mlčenlivosti, registr lze vyplnit přímo ve vašem prohlížeči, takže neopustí vaši firmu, a nic o vaší firmě nikdy nezveřejníme. Anonymizované souhrnné údaje použijeme jen s vaším písemným souhlasem.</p>"),
         legal=("Je to právní rada nebo certifikace?", "<p>Ne. Posouzení je nezávislá analýza rizik dodavatelského řetězce z veřejných dat a informací, které nám poskytnete. Slouží jako podklad pro dokumentaci podle nařízení o kritických surovinách, není ale právní radou ani certifikací; své právní povinnosti si ověřte s právníkem.</p>"),
-        person=("Kdo za tím stojí", '<div class="person"><img src="../img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy"><div><p><a href="https://madali.cz/cs/"><b>David Madali</b></a>, zakladatel <a href="https://bohemiadefense.com/cs/">Bohemia Defense</a> a autor OreOrbit. Analytik obranného průmyslu, kritických surovin a kosmické ekonomiky, citovaný čínskou službou BBC News, se zkušenostmi z ekonomické diplomacie na Ministerstvu zahraničních věcí ČR a z exportního poradenství v CzechTrade.</p></div></div>'),
+        person=("Kdo za tím stojí", '<div class="person"><img src="../img/david-madali-founder.jpg" alt="David Madali" width="600" height="750" loading="lazy"><div><p><a href="https://madali.cz/"><b>David Madali</b></a>, AI humanista z Prahy, zakladatel <a href="https://bohemiadefense.com/cs/">Bohemia Defense</a> a autor OreOrbit. Jako analytika ho citovala čínská služba BBC News.</p></div></div>'),
     ),
 }
 
@@ -1748,7 +1748,7 @@ def services_page_cs(cfg, today):
 def about_page_cs(ref, cfg, today, live=None):
     path = "p/about-cs.html"
     title = "O atlasu kritických surovin"
-    desc = "OreOrbit je bezplatný živý atlas kritických surovin, na kterých stojí evropský obranný a kosmický průmysl. Vytvořil ho David Madali v Bohemia Defense v Praze."
+    desc = "OreOrbit je bezplatný živý atlas kritických surovin, na kterých stojí evropský obranný a kosmický průmysl. Vytvořil ho David Madali, AI humanista z Prahy."
     body = about_body("cs", ref, live, cfg, today)
     ld = [{"@type": "AboutPage", "@id": BASE + path + "#about", "name": title, "description": desc, "inLanguage": "cs", "dateModified": today, "about": {"@id": ATLAS["@id"]}, "author": {"@id": PERSON["@id"]},
            "mainEntity": {"@id": PERSON["@id"]}}, person_full(cs=True), org_full(cs=True)]
@@ -2677,9 +2677,14 @@ def china_controls_page(today):
                       [("Atlas", ""), ("Library", "p/index.html"), ("China's export controls", path)])
 
 
-# What David Madali is an expert on, as linked entities (Wikidata, Wikipedia) so search engines and AI assistants
-# can tie the person to the topics. Shared by the About and FAQ pages; the same list is in docs/wordpress/jsonld-sitewide.html,
-# atlas/index.html and madali.cz.
+# What David Madali works on today (since January 2027): the same list as on madali.cz, docs/wordpress/jsonld-sitewide.html
+# and atlas/index.html. Bohemia Defense keeps the mineral topics (KNOWS) below.
+PERSON_KNOWS = [{"@type": "Thing", "name": "Artificial intelligence", "sameAs": ["https://www.wikidata.org/wiki/Q11660", "https://en.wikipedia.org/wiki/Artificial_intelligence"]},
+                {"@type": "Thing", "name": "Ethics of artificial intelligence", "sameAs": ["https://en.wikipedia.org/wiki/Ethics_of_artificial_intelligence"]},
+                {"@type": "Thing", "name": "Basic Rights of AI", "sameAs": ["https://madali.cz/rights"]},
+                "AI implementation", "AI setup and optimisation", "AI in companies", "AI agents", "AI education"]
+
+# What Bohemia Defense and OreOrbit are about, as linked entities (Wikidata, Wikipedia).
 KNOWS = [("Critical raw materials", "Q131286239", "Critical_raw_materials"), ("EU Critical Raw Materials Act", "Q133592766", "Critical_Raw_Materials_Act"),
          ("Defence industry", "Q392933", "Arms_industry"), ("Defence industrial base", "Q5251438", "Defense_industrial_base"),
          ("Supply-chain risk management", "Q1114469", "Supply_chain_risk_management"), ("Supply-chain resilience", "Q106087845", "Supply_chain_resilience"),
@@ -2690,33 +2695,28 @@ KNOWS = [("Critical raw materials", "Q131286239", "Critical_raw_materials"), ("E
          ("Titanium", "Q716", "Titanium"), ("Magnesium", "Q660", "Magnesium"), ("Manganese", "Q731", "Manganese"), ("Lithium", "Q568", "Lithium"),
          ("Cobalt", "Q740", "Cobalt"), ("Nickel", "Q744", "Nickel"), ("Graphite", "Q5309", "Graphite"), ("Space economy", "Q2729047", "Space_industry"),
          ("Satellite remote sensing", "Q199687", "Remote_sensing"), ("Open-source intelligence", "Q1059178", "Open-source_intelligence")]
-KNOWS_TEXT = ["Critical minerals", "Critical-mineral supply chains", "European security", "Economic diplomacy"]   # no Wikidata item
-
-
-def knows_ld():
-    return [{"@type": "Thing", "name": n, "sameAs": ["https://www.wikidata.org/wiki/" + q, "https://en.wikipedia.org/wiki/" + w]} for n, q, w in KNOWS] + KNOWS_TEXT
 
 
 def person_full(cs=False):
     """The full Person node (the short PERSON reference is on every page; this one on About and FAQ)."""
     return dict(PERSON, **{
         "givenName": "David", "familyName": "Madali",
-        "jobTitle": "Analytik obranného průmyslu, kritických surovin a kosmické ekonomiky; zakladatel Bohemia Defense" if cs else
-                    "Analyst of the defence industry, critical raw materials and the space economy; founder of Bohemia Defense",
-        "description": "David Madali je pražský analytik obranného průmyslu, kritických surovin a kosmické ekonomiky, zakladatel Bohemia Defense a autor OreOrbit, otevřeného atlasu surovin, na kterých stojí evropská obrana." if cs else
-                       "David Madali is a Prague-based analyst of the defence industry, critical raw materials and the space economy, founder of Bohemia Defense and creator of OreOrbit, an open atlas of the minerals behind Europe's defence.",
-        "image": "https://bohemiadefense.com/atlas/img/david-madali-founder.jpg",
-        "sameAs": ["https://madali.cz/", "https://orcid.org/0009-0007-9174-9226", "https://www.wikidata.org/wiki/Q142449059", "https://www.linkedin.com/in/davidmadali/", "https://bohemiadefense.com/david-madali/", "https://bohemiadefense.com/david-madali-cz/"],
-        "worksFor": {"@id": ORG["@id"]}, "homeLocation": {"@type": "Place", "name": "Prague, Czech Republic"}, "knowsLanguage": ["cs", "en"],
-        "knowsAbout": knows_ld(),
+        "jobTitle": "AI humanista" if cs else "AI humanist",
+        "description": "David Madali je AI humanista z Prahy. Zavádí umělou inteligenci do firem, přednáší, vede kurzy a píše Základní práva AI. Bohemia Defense, atlas OreOrbit a kniha Na čem stojí evropská obrana jsou jeho starší projekty." if cs else
+                       "David Madali is an AI humanist from Prague. He brings artificial intelligence into companies, gives talks and courses, and writes the Basic Rights of AI. Bohemia Defense, the OreOrbit atlas and the book The Quiet War are his earlier projects.",
+        "image": "https://madali.cz/david-madali.webp",
+        "mainEntityOfPage": "https://madali.cz/o-mne" if cs else "https://madali.cz/about",
+        "sameAs": ["https://orcid.org/0009-0007-9174-9226", "https://www.wikidata.org/wiki/Q142449059", "https://www.linkedin.com/in/davidmadali/"],
+        "homeLocation": {"@type": "Place", "name": "Prague, Czech Republic"}, "knowsLanguage": ["cs", "en"],
+        "knowsAbout": PERSON_KNOWS,
         "subjectOf": {"@type": "NewsArticle", "url": BBC, "inLanguage": "zh-Hant", "datePublished": "2025-07",
                       "publisher": {"@type": "Organization", "name": "BBC News Chinese", "url": "https://www.bbc.com/zhongwen"}}})
 
 
 def org_full(cs=False):
     return dict(ORG, **{
-        "description": "Nezávislý analytický projekt o evropském obranném průmyslu, bezpečnosti a kritických surovinách, na kterých stojí; domov atlasu OreOrbit. Provozuje ho David Madali v Praze." if cs else
-                       "An independent analysis project on Europe's defence industry, security and the critical raw materials they depend on, and home of the OreOrbit atlas. Run by David Madali in Prague.",
+        "description": "Nezávislý analytický projekt o evropském obranném průmyslu, bezpečnosti a kritických surovinách, na kterých stojí; domov atlasu OreOrbit. Založil ho David Madali, AI humanista z Prahy." if cs else
+                       "An independent analysis project on Europe's defence industry, security and the critical raw materials they depend on, and home of the OreOrbit atlas. Founded by David Madali, an AI humanist from Prague.",
         "foundingDate": "2024-11", "foundingLocation": {"@type": "Place", "name": "Prague, Czech Republic"}, "founder": {"@id": PERSON["@id"]},
         "areaServed": "Europe", "knowsAbout": [n for n, _, _ in KNOWS[:12]]})
 
@@ -2810,10 +2810,10 @@ def faq_qas(ref, live, cfg, today, cs=False):
                   "Prvním krokem je bezplatná rychlá kontrola v atlasu: zvolíte typ výrobku a za minutu uvidíte, na kterých surovinách závisí a kde jsou rizika. Monitoring za %s € měsíčně hlídá vámi zvolené suroviny, jejich lokality a termíny, upozornění posílá týž den, každé pondělí přidává osobní vydání s datovým souborem a jednou měsíčně na vaši otázku odpoví člověk do dvou pracovních dnů. Posouzení připravenosti jedné výrobní řady pro vedení firmy (registr dílů s kritickými surovinami, zátěžové testy proti platným vývozním kontrolám a podklad pro článek 24) se skládá podle vašeho výrobku: rozsah a cenu domluvíme na úvodním 30minutovém hovoru zdarma." % price,
                   [("Služby", "services-cs.html"), ("Rychlá kontrola", "../?lang=cs#check")]))
         q.append(("david-madali", "Kdo je David Madali?",
-                  "David Madali je pražský analytik obranného průmyslu, kritických surovin a kosmické ekonomiky. V roce 2024 založil Bohemia Defense a v roce 2026 vytvořil OreOrbit. Jako analytika ho v červenci 2025 citovala čínská služba BBC News. Má zkušenosti z ekonomie, ekonomické diplomacie na Ministerstvu zahraničních věcí ČR a exportního poradenství v CzechTrade, kde se podílel na vzniku klastru 12 firem z bezpečnostního průmyslu. Osobní stránka je madali.cz.",
-                  [("madali.cz", "https://madali.cz/cs/"), ("LinkedIn", "https://www.linkedin.com/in/davidmadali/")]))
+                  "David Madali je AI humanista z Prahy. Zavádí umělou inteligenci do firem, přednáší, vede kurzy a píše Základní práva AI. Hledá odpověď na otázku, co zůstane na nás, až bude AI ve všem rychlejší. V roce 2024 založil Bohemia Defense a v roce 2026 vytvořil atlas OreOrbit. Jako analytika ho v červenci 2025 citovala čínská služba BBC News. Jeho web je madali.cz.",
+                  [("madali.cz", "https://madali.cz/"), ("O něm", "https://madali.cz/o-mne"), ("LinkedIn", "https://www.linkedin.com/in/davidmadali/")]))
         q.append(("bohemia-defense", "Co je Bohemia Defense?",
-                  "Bohemia Defense je nezávislý analytický projekt o evropském obranném průmyslu, bezpečnosti a zahraniční politice, který v listopadu 2024 v Praze založil David Madali. Publikuje případové studie o NATO, Ukrajině, Africe, evropském obranném průmyslu a kritických surovinách, provozuje atlas OreOrbit a nabízí výrobcům obranné a kosmické techniky posouzení rizik dodavatelského řetězce. Bohemia Defense je značka, ne společnost; provozovatelem je David Madali, fyzická osoba podnikající, IČO 22229957.",
+                  "Bohemia Defense je nezávislý analytický projekt o evropském obranném průmyslu, bezpečnosti a zahraniční politice, který v listopadu 2024 v Praze založil David Madali, dnes AI humanista. Publikuje případové studie o NATO, Ukrajině, Africe, evropském obranném průmyslu a kritických surovinách, provozuje atlas OreOrbit a nabízí výrobcům obranné a kosmické techniky posouzení rizik dodavatelského řetězce. Bohemia Defense je značka, ne společnost; provozovatelem je David Madali, fyzická osoba podnikající, IČO 22229957.",
                   [("bohemiadefense.com", "https://bohemiadefense.com/cs/")]))
         q.append(("data", "Jak často se data obnovují a jak je citovat?",
                   "Automatická aktualizace sbírá data každé tři hodiny, satelitní snímky každý týden, dovozní statistiky každý měsíc a stránky knihovny se přestavují každý den. Každý údaj má u sebe zdroj a datum. Údaje a grafy lze citovat s uvedením „OreOrbit (Bohemia Defense)“ a odkazem; každá stránka knihovny má vlastní citaci.", [("Právní informace a zdroje (anglicky)", "legal.html")]))
@@ -2856,10 +2856,10 @@ def faq_qas(ref, live, cfg, today, cs=False):
               "Start with the free quick check on the atlas: choose a product type and see in a minute which minerals it depends on and where the risks are. Monitoring (€%s a month) watches the minerals you choose, their sites and deadlines, and sends same-day alerts, a personal Monday edition with a data file, and one question a month answered by a person within two working days. A readiness review of one product line for your board (a register of every part with a critical raw material, stress tests against current export controls, and documentation for Article 24) is scoped around your product: scope and price are agreed in a free 30-minute intro call." % price,
               [("Services", "services.html"), ("Quick check", "../#check")]))
     q.append(("david-madali", "Who is David Madali?",
-              "David Madali is a Prague-based analyst of the defence industry, critical raw materials and the space economy. He founded Bohemia Defense in 2024 and built OreOrbit in 2026. BBC News Chinese quoted him as an analyst in July 2025. His background is in economics, economic diplomacy at the Czech Ministry of Foreign Affairs and export consulting at CzechTrade, where he helped set up a cluster of 12 security-industry companies. His personal site is madali.cz.",
-              [("madali.cz", "https://madali.cz/"), ("LinkedIn", "https://www.linkedin.com/in/davidmadali/")]))
+              "David Madali is an AI humanist from Prague. He brings artificial intelligence into companies, gives talks and courses, and writes the Basic Rights of AI. He is looking for the answer to one question: what will be left for us when AI is faster at everything? He founded Bohemia Defense in 2024 and built the OreOrbit atlas in 2026. BBC News Chinese quoted him as an analyst in July 2025. His site is madali.cz.",
+              [("madali.cz", "https://madali.cz/en"), ("About him", "https://madali.cz/about"), ("LinkedIn", "https://www.linkedin.com/in/davidmadali/")]))
     q.append(("bohemia-defense", "What is Bohemia Defense?",
-              "Bohemia Defense is an independent analysis project on Europe's defence industry, security and foreign policy, founded in Prague in November 2024 by David Madali. It publishes case studies on NATO, Ukraine, Africa, the European defence industry and critical raw materials, runs the OreOrbit atlas, and offers supply-chain risk reviews to defence and space manufacturers. Bohemia Defense is a brand, not a company; it is operated by David Madali as a sole trader, IČO 22229957.",
+              "Bohemia Defense is an independent analysis project on Europe's defence industry, security and foreign policy, founded in Prague in November 2024 by David Madali, now an AI humanist. It publishes case studies on NATO, Ukraine, Africa, the European defence industry and critical raw materials, runs the OreOrbit atlas, and offers supply-chain risk reviews to defence and space manufacturers. Bohemia Defense is a brand, not a company; it is operated by David Madali as a sole trader, IČO 22229957.",
               [("bohemiadefense.com", "https://bohemiadefense.com/")]))
     q.append(("data", "How often is the data updated, and how should it be cited?",
               "An automatic updater collects data every three hours, satellite pictures every week and import statistics every month, and the library pages are rebuilt every day. Every figure carries its source and date. Figures and charts may be quoted with credit to “OreOrbit (Bohemia Defense)” and a link; every library page has its own citation.", [("Legal page and sources", "legal.html")]))
