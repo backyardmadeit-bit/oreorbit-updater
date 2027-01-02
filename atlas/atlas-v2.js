@@ -561,9 +561,9 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
           <div>
             <div class="label">${T("Who is behind OreOrbit", "Kdo stojí za OreOrbit")}</div>
             <h3>David Madali</h3>
-            <p>${T("A Prague-based analyst of the defence industry, critical raw materials and the space economy, founder of Bohemia Defense and creator of OreOrbit.", "Pražský analytik obranného průmyslu, kritických surovin a kosmické ekonomiky, zakladatel Bohemia Defense a autor OreOrbit.")}</p>
-            <p class="tm-cred">${T("Quoted by BBC News as an analyst. Background in economic diplomacy at the Czech Ministry of Foreign Affairs and in export consulting at CzechTrade, where he helped set up the “Chytrá bezpečnost” (Smart Security) cluster of 12 security-industry companies. EUSPA training in space technologies and building a space business.", "Jako analytika ho citovala BBC News. Zkušenosti z ekonomické diplomacie na Ministerstvu zahraničních věcí ČR a z exportního poradenství v CzechTrade, kde se podílel na vzniku klastru „Chytrá bezpečnost“ dvanácti firem z bezpečnostního průmyslu. Kurzy EUSPA o kosmických technologiích a budování kosmického byznysu.")}</p>
-            <p class="tm-links"><a href="https://madali.cz/" target="_blank" rel="me noopener">madali.cz</a><a href="https://www.linkedin.com/in/davidmadali/" target="_blank" rel="me noopener">LinkedIn</a><a href="https://bohemiadefense.com/" target="_blank" rel="noopener">Bohemia Defense</a><a href="https://www.bbc.com/zhongwen/articles/cy8gjpe7xp8o/trad" target="_blank" rel="noopener" title="${esc(T("BBC News Chinese, July 2025", "BBC News, čínská služba, červenec 2025"))}">BBC News</a></p>
+            <p>${T("AI humanist from Prague. He brings artificial intelligence into companies, gives talks and writes the Basic Rights of AI.", "AI humanista z Prahy. Zavádí umělou inteligenci do firem, přednáší a píše Základní práva AI.")}</p>
+            <p class="tm-cred">${T("He founded Bohemia Defense in 2024 and built OreOrbit in 2026. BBC News has quoted him as an analyst.", "V roce 2024 založil Bohemia Defense a v roce 2026 vytvořil OreOrbit. Jako analytika ho citovala BBC News.")}</p>
+            <p class="tm-links"><a href="${T("https://madali.cz/en", "https://madali.cz/")}" target="_blank" rel="me noopener">madali.cz</a><a href="https://www.linkedin.com/in/davidmadali/" target="_blank" rel="me noopener">LinkedIn</a><a href="https://bohemiadefense.com/" target="_blank" rel="noopener">Bohemia Defense</a><a href="https://www.bbc.com/zhongwen/articles/cy8gjpe7xp8o/trad" target="_blank" rel="noopener" title="${esc(T("BBC News Chinese, July 2025", "BBC News, čínská služba, červenec 2025"))}">BBC News</a></p>
           </div>
         </div>
       </div>
@@ -1176,7 +1176,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
         `<div class="wx-steps"><p class="wx-k">${esc(T("How a review runs", "Jak posouzení probíhá"))}</p><ol>${steps.map(([a, b], k) => `<li style="--k:${k}"><span>${String(k + 1).padStart(2, "0")}</span><b>${esc(a)}</b><p>${esc(b)}</p></li>`).join("")}</ol></div>` +
         `<div class="wx-band"><div class="wx-who"><span class="wx-pin"><img src="img/david-madali-pr.jpg" alt="David Madali" loading="lazy" decoding="async" width="104" height="104"></span><div>` +
           `<p class="wx-k">${esc(T("Who you work with · Prague", "Kdo za tím stojí · Praha"))}</p><b class="wx-nm">David Madali</b>` +
-          `<p>${esc(T("Analyst of the defence industry, critical raw materials and the space economy. Creator of OreOrbit, quoted by BBC News.", "Analytik obranného průmyslu, kritických surovin a kosmické ekonomiky. Autor atlasu OreOrbit, citovala ho BBC News."))}</p>` +
+          `<p>${esc(T("AI humanist. Creator of OreOrbit, quoted by BBC News.", "AI humanista. Autor atlasu OreOrbit, citovala ho BBC News."))}</p>` +
           `<p class="wx-dots">${DOTS.map((c) => `<i style="--c:${c}"></i>`).join("")}<span><a href="https://bohemiadefense.com"><b>Bohemia Defense</b></a> · <a href="./">OreOrbit</a> · <a href="https://madali.cz" rel="author">madali.cz</a></span></p></div></div>` +
           `<div class="wx-act"><p class="wx-big">${esc(T("Start with a", "Začněte"))} <b>${esc(T("free 30-minute call.", "bezplatným 30minutovým hovorem."))}</b></p><p>${esc(T("We pick one product line and the people for two working sessions.", "Společně vybereme jednu produktovou řadu a lidi na dvě pracovní schůzky."))}</p>` +
           `<div class="wx-btns"><a class="btn" href="${ask(T("OreOrbit readiness review: intro call", "OreOrbit: úvodní hovor"))}">${esc(T("Book an intro call", "Domluvit hovor"))}</a><a class="btn ghost" href="oreorbit-sample-assessment.pdf?v=2">${esc(T("Sample review", "Ukázkové posouzení"))}</a><a class="btn ghost" href="p/services.html">${esc(T("All services", "Všechny služby"))}</a></div></div></div>` +
@@ -1197,7 +1197,7 @@ window.addEventListener("unhandledrejection", (e) => { window.ooErrs.push("promi
     // 8. Rules: a heading that says what the section is for
     const rh = document.querySelector("#rules .sec-head h2"); if (rh) rh.textContent = T("The rules that decide who can supply you.", "Pravidla, která rozhodují, kdo vám smí dodávat.");
     const rl = document.querySelector("#rules .sec-head .label"); if (rl) rl.textContent = T("Rules and funding", "Pravidla a financování");
-    if (CS) document.title = "OreOrbit · Atlas kritických surovin pro evropskou obranu | Bohemia Defense";
+    if (CS) document.title = "OreOrbit · Atlas kritických surovin, autor David Madali, AI humanista";
     try { if (O.renderSecList) O.renderSecList(); } catch (e) {}
   }
   try { v20(); } catch (e) { /* the atlas works without it */ }
